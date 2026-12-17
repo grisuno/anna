@@ -1,10 +1,10 @@
 {
   "tool": "readmenator",
   "schema_version": 2,
-  "generated_at": "2026-12-17T23:16:27Z",
+  "generated_at": "2026-12-17T23:20:40Z",
   "project_root": ".",
   "project_name": "anna",
-  "git_commit": "157cdf142140a7b4cb30d62f0ad9aeb989cfe1b6",
+  "git_commit": "91cff3f72a0b8043b6957de21b8f3bd0401c229d",
   "git_branch": "master",
   "source_fingerprint": "448311f412efb81310ee5a6838953841ccf631955ae9838ebb76a999a9a11f39",
   "freshness_check": "readmenator . fresh  # exit 0 = docs match sources, exit 1 = run: readmenator . --rebuild",
@@ -154,8 +154,8 @@
     },
     {
       "path": "MEMORY.md",
-      "lines": 87,
-      "approx_tokens": 1246
+      "lines": 93,
+      "approx_tokens": 1391
     },
     {
       "path": "SECURITY.md",

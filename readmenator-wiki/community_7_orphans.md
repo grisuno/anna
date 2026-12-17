@@ -118,8 +118,7 @@ This community groups 25 file(s) rooted at `cli/tests` with dominant language py
 
 - [INFERRED] shares_context community 0 <-> 7 (strength 0.5): Inferred shared context (language py and layer utility) with no import path between community 0 (cli/src/anna_cli: main) and community 7 (orphans).
 - [INFERRED] shares_context community 3 <-> 7 (strength 0.5): Inferred shared context (layer utility) with no import path between community 3 (gateway/src) and community 7 (orphans).
-- [INFERRED] shares_context community 5 <-> 7 (strength 0.5): Inferred shared context (language py and layer utility) with no import path between community 5 (cli/src/anna_cli: torrent) and community 7 (orphans).
-- [INFERRED] shares_context community 6 <-> 7 (strength 0.5): Inferred shared context (layer utility) with no import path between community 6 (gateway/test) and community 7 (orphans).
+- [INFERRED] shares_context community 4 <-> 7 (strength 0.5): Inferred shared context (layer utility) with no import path between community 4 (indexer/src) and community 7 (orphans).
 
 ## Risks
 

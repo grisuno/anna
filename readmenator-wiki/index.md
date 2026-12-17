@@ -64,12 +64,12 @@ readmenator query "<question>" --target anna
 - 0 -> 5: depends_on (strength 0.9, EXTRACTED)
 - 1 -> 2: depends_on (strength 0.9, EXTRACTED)
 - 0 -> 3: shares_context (strength 0.5, INFERRED)
+- 0 -> 4: shares_context (strength 0.5, INFERRED)
 - 0 -> 6: shares_context (strength 0.5, INFERRED)
 - 0 -> 7: shares_context (strength 0.5, INFERRED)
 - 1 -> 3: shares_context (strength 0.5, INFERRED)
 - 1 -> 4: shares_context (strength 0.5, INFERRED)
 - 1 -> 6: shares_context (strength 0.5, INFERRED)
-- 2 -> 3: shares_context (strength 0.5, INFERRED)
 
 ## Navigation Tips
 
