@@ -87,6 +87,12 @@ anna publish "$(cat my-folder.magnet)" \
 # or for a single file in the browser: npm run dev -w web -> Seed
 ```
 
+One command to get a public link and a matching magnet:
+
+```bash
+scripts/share_local.sh ./my-folder   # starts the gateway, a cloudflared tunnel and creates the torrent
+```
+
 Browser peers need a reachable WebSocket tracker; the gateway provides one at
 `/tracker`. `127.0.0.1` only works on your machine: a magnet with a localhost
 tracker is useless to anyone else (the CLI warns about it). For a public tracker
