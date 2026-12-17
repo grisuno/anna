@@ -4,7 +4,7 @@ export const MAX_ID_LENGTH = 128;
 export const MAX_SDP_LENGTH = 64 * 1024;
 
 export interface AnnounceOffer {
-  offer: string;
+  offer: unknown;
   offerId: string;
 }
 
@@ -21,7 +21,7 @@ export interface AnswerMessage {
   infoHash: string;
   peerId: string;
   toPeerId: string;
-  answer: string;
+  answer: unknown;
   offerId: string;
 }
 
@@ -29,6 +29,21 @@ export type TrackerMessage = AnnounceMessage | AnswerMessage;
 
 function text(value: unknown, max: number): string | null {
   return typeof value === "string" && value.length > 0 && value.length <= max ? value : null;
+}
+
+function signal(value: unknown): unknown | null {
+  if (typeof value === "string") {
+    return value.length > 0 && value.length <= MAX_SDP_LENGTH ? value : null;
+  }
+  if (value && typeof value === "object") {
+    try {
+      const raw = JSON.stringify(value);
+      return raw && raw.length <= MAX_SDP_LENGTH ? value : null;
+    } catch {
+      return null;
+    }
+  }
+  return null;
 }
 
 export function parseTrackerMessage(raw: string): TrackerMessage | null {
@@ -46,10 +61,10 @@ export function parseTrackerMessage(raw: string): TrackerMessage | null {
   const peerId = text(message.peer_id, MAX_ID_LENGTH);
   if (!infoHash || !peerId) return null;
 
-  const answer = text(message.answer, MAX_SDP_LENGTH);
+  const answer = signal(message.answer);
   const toPeerId = text(message.to_peer_id, MAX_ID_LENGTH);
   const offerId = text(message.offer_id, MAX_ID_LENGTH);
-  if (answer && toPeerId && offerId) {
+  if (answer !== null && toPeerId && offerId) {
     return { kind: "answer", infoHash, peerId, toPeerId, answer, offerId };
   }
 
@@ -58,9 +73,9 @@ export function parseTrackerMessage(raw: string): TrackerMessage | null {
     for (const item of message.offers.slice(0, MAX_PEERS)) {
       if (!item || typeof item !== "object") continue;
       const candidate = item as Record<string, unknown>;
-      const offer = text(candidate.offer, MAX_SDP_LENGTH);
+      const offer = signal(candidate.offer);
       const id = text(candidate.offer_id, MAX_ID_LENGTH);
-      if (offer && id) offers.push({ offer, offerId: id });
+      if (offer !== null && id) offers.push({ offer, offerId: id });
     }
   }
   const rawNumwant = Number(message.numwant);

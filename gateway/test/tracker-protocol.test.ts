@@ -43,6 +43,17 @@ describe("parseTrackerMessage", () => {
     expect(parsed.answer).toBe("answer-sdp");
   });
 
+  it("accepts simple-peer signal objects", () => {
+    const parsed = parseTrackerMessage(
+      JSON.stringify({
+        ...announce,
+        offers: [{ offer: { type: "offer", sdp: "v=0" }, offer_id: "1" }],
+      }),
+    );
+    if (parsed?.kind !== "announce") throw new Error("expected announce");
+    expect(parsed.offers[0].offer).toEqual({ type: "offer", sdp: "v=0" });
+  });
+
   it("drops invalid offers", () => {
     const parsed = parseTrackerMessage(
       JSON.stringify({ ...announce, offers: [{ offer: 1 }, { offer: "ok", offer_id: "3" }] }),
