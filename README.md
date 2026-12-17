@@ -99,7 +99,7 @@ tracker is useless to anyone else (the CLI warns about it). For a public tracker
 either deploy the gateway or expose it with `deploy/cloudflared_tunnel.sh`, which
 prints a public `https://...` URL; use `wss://<that-host>/tracker` (quick-tunnel
 URLs rotate on every run). DHT-only desktop clients work without a tracker.
-Trackers and peers see IP addresses: anna gives identity anonymity on-chain, not
+Browser (WebRTC) peers and TCP/uTP clients such as KTorrent cannot connect to each other; use matching client types. Trackers and peers see IP addresses: anna gives identity anonymity on-chain, not
 network anonymity. Use a VPN/Tor if you need that. `anna torrent create` only
 reads the path, never executes its content.
 
