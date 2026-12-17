@@ -65,9 +65,15 @@ npm run dev -w web
 ## Share a file or folder
 
 ```bash
-# create a .torrent + magnet (pure Python, works for files and folders)
+# local development tracker (reachable only from this machine)
 anna torrent create ./my-folder \
   --tracker ws://127.0.0.1:8787/tracker \
+  --out my-folder.torrent \
+  --magnet-out my-folder.magnet
+
+# sharing with the world: use the public URL of a deployed gateway
+anna torrent create ./my-folder \
+  --tracker wss://anna-gateway-a.<account>.workers.dev/tracker \
   --out my-folder.torrent \
   --magnet-out my-folder.magnet
 
@@ -81,10 +87,15 @@ anna publish "$(cat my-folder.magnet)" \
 # or for a single file in the browser: npm run dev -w web -> Seed
 ```
 
-Browser peers need a WebSocket tracker; the gateway provides one at `/tracker`
-(`deploy/cloudflared_tunnel.sh` exposes it without Cloudflare secrets). DHT-only
-clients work without a tracker. `anna torrent create` only reads the path, never
-executes its content.
+Browser peers need a reachable WebSocket tracker; the gateway provides one at
+`/tracker`. `127.0.0.1` only works on your machine: a magnet with a localhost
+tracker is useless to anyone else (the CLI warns about it). For a public tracker
+either deploy the gateway or expose it with `deploy/cloudflared_tunnel.sh`, which
+prints a public `https://...` URL; use `wss://<that-host>/tracker` (quick-tunnel
+URLs rotate on every run). DHT-only desktop clients work without a tracker.
+Trackers and peers see IP addresses: anna gives identity anonymity on-chain, not
+network anonymity. Use a VPN/Tor if you need that. `anna torrent create` only
+reads the path, never executes its content.
 
 Untrusted input? Run the CLI inside the sandbox (read-only filesystem, writable
 `OUT` only, no network by default):

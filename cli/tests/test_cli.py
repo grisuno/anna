@@ -96,3 +96,22 @@ def test_torrent_create_writes_outputs(tmp_path, capsys):
     assert payload["info_hash"].startswith("0x")
     assert out.exists()
     assert magnet.read_text().startswith("magnet:?xt=urn:btih:")
+
+
+def test_torrent_create_warns_on_local_tracker(tmp_path, capsys):
+    source = tmp_path / "note.txt"
+    source.write_bytes(b"hola")
+    code = main(
+        [
+            "torrent",
+            "create",
+            str(source),
+            "--piece-length",
+            "16",
+            "--tracker",
+            "ws://127.0.0.1:8787/tracker",
+            "--json",
+        ]
+    )
+    assert code == 0
+    assert "not reachable from other machines" in capsys.readouterr().err

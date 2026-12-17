@@ -28,7 +28,7 @@ from .magnet import MagnetError, parse_magnet
 from .pure import clamp
 from .rpc import Rpc, RpcError
 from .seed import SeedUnavailable, create_torrent as create_libtorrent_torrent, seed_forever
-from .torrent import create_torrent
+from .torrent import create_torrent, is_local_url
 
 LICENSES = {
     "unknown": 0,
@@ -220,6 +220,18 @@ def cmd_ipfs_add(args: argparse.Namespace) -> int:
 
 
 def cmd_torrent_create(args: argparse.Namespace) -> int:
+    for tracker in args.tracker:
+        if is_local_url(tracker):
+            print(
+                f"warning: tracker {tracker} is not reachable from other machines; "
+                "use a public wss:// URL when sharing",
+                file=sys.stderr,
+            )
+    if not args.tracker:
+        print(
+            "note: no tracker; desktop clients can use DHT, browser peers need a WebSocket tracker",
+            file=sys.stderr,
+        )
     created = create_torrent(
         args.path,
         trackers=args.tracker,

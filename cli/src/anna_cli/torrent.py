@@ -4,7 +4,7 @@ import hashlib
 import os
 from dataclasses import dataclass
 from pathlib import Path
-from urllib.parse import quote
+from urllib.parse import quote, urlsplit
 
 from .bencode import encode as bencode
 
@@ -31,6 +31,25 @@ class CreatedTorrent:
     piece_length: int
     files: tuple[TorrentFile, ...]
     total_length: int
+
+
+def is_local_url(url: str) -> bool:
+    host = (urlsplit(url).hostname or "").lower()
+    if not host:
+        return False
+    if host in {"localhost", "127.0.0.1", "0.0.0.0", "::1"}:
+        return True
+    if host.endswith(".localhost") or host.endswith(".local"):
+        return True
+    if host.startswith("127.") or host.startswith("10.") or host.startswith("192.168."):
+        return True
+    if host.startswith("169.254."):
+        return True
+    if host.startswith("172."):
+        parts = host.split(".")
+        if len(parts) > 1 and parts[1].isdigit() and 16 <= int(parts[1]) <= 31:
+            return True
+    return False
 
 
 def build_magnet(info_hash: bytes, name: str | None = None, trackers: list[str] | None = None) -> str:

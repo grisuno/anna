@@ -6,7 +6,13 @@ import pytest
 
 from anna_cli.bencode import decode
 from anna_cli.magnet import parse_magnet
-from anna_cli.torrent import TorrentError, build_magnet, choose_piece_length, create_torrent
+from anna_cli.torrent import (
+    TorrentError,
+    build_magnet,
+    choose_piece_length,
+    create_torrent,
+    is_local_url,
+)
 
 
 def test_single_file_torrent(tmp_path):
@@ -117,3 +123,22 @@ def test_build_magnet_validates_hash():
         build_magnet(b"short")
     uri = build_magnet(b"\x11" * 20, "name", ["ws://t"])
     assert uri == "magnet:?xt=urn:btih:" + "11" * 20 + "&dn=name&tr=ws%3A%2F%2Ft"
+
+
+def test_is_local_url():
+    for url in (
+        "ws://127.0.0.1:8787/tracker",
+        "ws://localhost:8787/tracker",
+        "wss://foo.localhost/tracker",
+        "ws://192.168.1.10:8787/tracker",
+        "ws://10.0.0.2/tracker",
+        "ws://172.16.5.4/tracker",
+    ):
+        assert is_local_url(url), url
+    for url in (
+        "wss://tracker.example/tracker",
+        "wss://anna-gateway-a.account.workers.dev/tracker",
+        "wss://172.32.0.1/tracker",
+        "wss://tracker.openwebtorrent.com",
+    ):
+        assert not is_local_url(url), url
