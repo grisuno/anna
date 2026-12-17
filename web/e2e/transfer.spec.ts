@@ -12,8 +12,12 @@ function sha256(path: string): string {
 }
 
 test("two browsers share the project README over WebTorrent", async ({ browser, baseURL }) => {
-  const seederContext = await browser.newContext();
-  const downloaderContext = await browser.newContext();
+  const recordVideo =
+    process.env.PLAYWRIGHT_VIDEO === "1"
+      ? { dir: test.info().outputPath("video") }
+      : undefined;
+  const seederContext = await browser.newContext({ recordVideo });
+  const downloaderContext = await browser.newContext({ recordVideo });
   const seeder = await seederContext.newPage();
   const downloader = await downloaderContext.newPage();
 

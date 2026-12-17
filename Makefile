@@ -1,3 +1,5 @@
+export PATH := $(HOME)/.foundry/bin:$(PATH)
+
 .PHONY: install test contracts-test cli-test node-test build demo mutants e2e typecheck
 
 install:
