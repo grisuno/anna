@@ -39,8 +39,9 @@
 - Layer: utility
 - Language: ts
 - Symbols:
-  - `downloadBlob` (function, line 1)
-- Imported by: `web/src/components/DownloadPanel.tsx`, `web/src/components/IdentityPanel.tsx`, `web/src/lib/torrent.ts`
+  - `safeFileName` (function, line 1)
+  - `downloadBlob` (function, line 8)
+- Imported by: `web/src/components/DownloadPanel.tsx`, `web/src/components/IdentityPanel.tsx`, `web/src/lib/torrent.ts`, `web/test/files.test.ts`
 
 ## web/src/lib/gateway.ts
 - Layer: utility

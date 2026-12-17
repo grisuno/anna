@@ -26,6 +26,8 @@ PYTHON_TARGETS = {
     "src/anna_cli/magnet.py": "tests/test_magnet.py",
     "src/anna_cli/abi.py": "tests/test_abi.py",
     "src/anna_cli/index.py": "tests/test_index.py",
+    "src/anna_cli/bencode.py": "tests/test_bencode.py",
+    "src/anna_cli/torrent.py": "tests/test_torrent.py",
 }
 
 SOLIDITY_TARGETS = ["src/Registry.sol", "src/Collections.sol"]

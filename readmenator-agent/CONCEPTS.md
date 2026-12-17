@@ -2,119 +2,119 @@
 
 Nouns map atomically to file sets (EXTRACTED); verbs aggregate structural edges (INFERRED).
 
-- `web` | files=26 | mentions=27 | `gateway/src/tracker.ts`, `web/e2e/transfer.spec.ts`, `web/playwright.config.ts`, `web/src/App.tsx`, `web/src/components/CollectionsPanel.tsx`, `web/src/components/DownloadPanel.tsx`, `web/src/components/IdentityPanel.tsx`, `web/src/components/IndexBrowser.tsx`, `web/src/components/SeedPanel.tsx`, `web/src/components/WalletBar.tsx`
-- `cli` | files=24 | mentions=39 | `cli/src/anna_cli/__init__.py`, `cli/src/anna_cli/abi.py`, `cli/src/anna_cli/chain.py`, `cli/src/anna_cli/crypto.py`, `cli/src/anna_cli/events.py`, `cli/src/anna_cli/index.py`, `cli/src/anna_cli/ipfs.py`, `cli/src/anna_cli/keccak.py`, `cli/src/anna_cli/magnet.py`, `cli/src/anna_cli/main.py`
+- `cli` | files=28 | mentions=45 | `cli/src/anna_cli/__init__.py`, `cli/src/anna_cli/abi.py`, `cli/src/anna_cli/bencode.py`, `cli/src/anna_cli/chain.py`, `cli/src/anna_cli/crypto.py`, `cli/src/anna_cli/events.py`, `cli/src/anna_cli/index.py`, `cli/src/anna_cli/ipfs.py`, `cli/src/anna_cli/keccak.py`, `cli/src/anna_cli/magnet.py`
+- `web` | files=27 | mentions=28 | `gateway/src/tracker.ts`, `web/e2e/transfer.spec.ts`, `web/playwright.config.ts`, `web/src/App.tsx`, `web/src/components/CollectionsPanel.tsx`, `web/src/components/DownloadPanel.tsx`, `web/src/components/IdentityPanel.tsx`, `web/src/components/IndexBrowser.tsx`, `web/src/components/SeedPanel.tsx`, `web/src/components/WalletBar.tsx`
 - `gateway` | files=16 | mentions=20 | `gateway/src/abi.ts`, `gateway/src/chain.ts`, `gateway/src/ens.ts`, `gateway/src/entries.ts`, `gateway/src/index.ts`, `gateway/src/tracker-protocol.ts`, `gateway/src/tracker.ts`, `gateway/src/ui.ts`, `gateway/test/ens.test.ts`, `gateway/test/entries.test.ts`
-- `anna` | files=13 | mentions=13 | `cli/src/anna_cli/__init__.py`, `cli/src/anna_cli/abi.py`, `cli/src/anna_cli/chain.py`, `cli/src/anna_cli/crypto.py`, `cli/src/anna_cli/events.py`, `cli/src/anna_cli/index.py`, `cli/src/anna_cli/ipfs.py`, `cli/src/anna_cli/keccak.py`, `cli/src/anna_cli/magnet.py`, `cli/src/anna_cli/main.py`
-- `magnet` | files=8 | mentions=23 | `cli/src/anna_cli/magnet.py`, `cli/src/anna_cli/main.py`, `cli/tests/test_cli.py`, `cli/tests/test_magnet.py`, `cli/tests/test_publish_bdd.py`, `web/src/lib/magnet.ts`, `web/src/lib/torrent.ts`, `web/test/magnet.test.ts`
+- `anna` | files=15 | mentions=15 | `cli/src/anna_cli/__init__.py`, `cli/src/anna_cli/abi.py`, `cli/src/anna_cli/bencode.py`, `cli/src/anna_cli/chain.py`, `cli/src/anna_cli/crypto.py`, `cli/src/anna_cli/events.py`, `cli/src/anna_cli/index.py`, `cli/src/anna_cli/ipfs.py`, `cli/src/anna_cli/keccak.py`, `cli/src/anna_cli/magnet.py`
+- `magnet` | files=10 | mentions=26 | `cli/src/anna_cli/magnet.py`, `cli/src/anna_cli/main.py`, `cli/src/anna_cli/torrent.py`, `cli/tests/test_cli.py`, `cli/tests/test_magnet.py`, `cli/tests/test_publish_bdd.py`, `cli/tests/test_torrent.py`, `web/src/lib/magnet.ts`, `web/src/lib/torrent.ts`, `web/test/magnet.test.ts`
+- `error` | files=9 | mentions=11 | `cli/src/anna_cli/bencode.py`, `cli/src/anna_cli/chain.py`, `cli/src/anna_cli/ipfs.py`, `cli/src/anna_cli/magnet.py`, `cli/src/anna_cli/rpc.py`, `cli/src/anna_cli/torrent.py`, `cli/tests/test_cli.py`, `cli/tests/test_publish_bdd.py`, `contracts/lib/forge-std/scripts/vm.py`
+- `scripts` | files=9 | mentions=9 | `contracts/lib/forge-std/scripts/vm.py`, `scripts/check_no_rce.py`, `scripts/demo_f0.sh`, `scripts/e2e_browser.sh`, `scripts/e2e_local.sh`, `scripts/interop_crypto.sh`, `scripts/interop_torrent.sh`, `scripts/mutants.py`, `scripts/sandbox.sh`
 - `tsx` | files=8 | mentions=16 | `web/src/App.tsx`, `web/src/components/CollectionsPanel.tsx`, `web/src/components/DownloadPanel.tsx`, `web/src/components/IdentityPanel.tsx`, `web/src/components/IndexBrowser.tsx`, `web/src/components/SeedPanel.tsx`, `web/src/components/WalletBar.tsx`, `web/src/main.tsx`
+- `file` | files=8 | mentions=9 | `cli/src/anna_cli/ipfs.py`, `cli/src/anna_cli/torrent.py`, `cli/tests/test_ipfs.py`, `cli/tests/test_torrent.py`, `contracts/lib/forge-std/scripts/vm.py`, `web/src/components/DownloadPanel.tsx`, `web/src/lib/files.ts`, `web/src/lib/torrent.ts`
+- `torrent` | files=7 | mentions=19 | `cli/src/anna_cli/main.py`, `cli/src/anna_cli/seed.py`, `cli/src/anna_cli/torrent.py`, `cli/tests/test_cli.py`, `cli/tests/test_torrent.py`, `scripts/interop_torrent.sh`, `web/src/lib/torrent.ts`
+- `decode` | files=7 | mentions=17 | `cli/src/anna_cli/abi.py`, `cli/src/anna_cli/bencode.py`, `cli/src/anna_cli/events.py`, `cli/tests/test_abi.py`, `cli/tests/test_bencode.py`, `cli/tests/test_events.py`, `indexer/src/events.ts`
 - `index` | files=7 | mentions=13 | `cli/src/anna_cli/index.py`, `cli/src/anna_cli/main.py`, `cli/tests/test_cli.py`, `cli/tests/test_index.py`, `gateway/src/index.ts`, `indexer/src/events.ts`, `web/src/components/IndexBrowser.tsx`
 - `collections` | files=7 | mentions=11 | `cli/src/anna_cli/events.py`, `cli/src/anna_cli/main.py`, `indexer/src/events.ts`, `indexer/test/scan.test.ts`, `web/src/components/CollectionsPanel.tsx`, `web/src/lib/config.ts`, `web/src/lib/gateway.ts`
 - `events` | files=7 | mentions=11 | `cli/src/anna_cli/events.py`, `cli/src/anna_cli/index.py`, `cli/tests/test_events.py`, `cli/tests/test_index.py`, `contracts/lib/forge-std/scripts/vm.py`, `indexer/src/events.ts`, `indexer/test/events.test.ts`
-- `error` | files=7 | mentions=9 | `cli/src/anna_cli/chain.py`, `cli/src/anna_cli/ipfs.py`, `cli/src/anna_cli/magnet.py`, `cli/src/anna_cli/rpc.py`, `cli/tests/test_cli.py`, `cli/tests/test_publish_bdd.py`, `contracts/lib/forge-std/scripts/vm.py`
+- `create` | files=7 | mentions=8 | `cli/src/anna_cli/main.py`, `cli/src/anna_cli/seed.py`, `cli/src/anna_cli/torrent.py`, `cli/tests/test_abi.py`, `cli/tests/test_cli.py`, `web/src/components/CollectionsPanel.tsx`, `web/src/components/IdentityPanel.tsx`
 - `identity` | files=6 | mentions=16 | `cli/src/anna_cli/crypto.py`, `cli/tests/test_crypto.py`, `cli/tests/test_encryption_bdd.py`, `web/src/components/IdentityPanel.tsx`, `web/src/lib/crypto.ts`, `web/src/lib/storage.ts`
 - `log` | files=6 | mentions=9 | `cli/src/anna_cli/events.py`, `cli/tests/test_events.py`, `cli/tests/test_ipfs.py`, `indexer/src/events.ts`, `indexer/test/events.test.ts`, `indexer/test/scan.test.ts`
 - `address` | files=6 | mentions=8 | `cli/src/anna_cli/abi.py`, `cli/src/anna_cli/chain.py`, `cli/src/anna_cli/main.py`, `cli/tests/test_abi.py`, `cli/tests/test_events.py`, `web/src/lib/config.ts`
 - `decrypt` | files=6 | mentions=8 | `cli/src/anna_cli/crypto.py`, `cli/src/anna_cli/main.py`, `cli/tests/test_cli.py`, `cli/tests/test_encryption_bdd.py`, `web/src/components/DownloadPanel.tsx`, `web/src/lib/crypto.ts`
 - `components` | files=6 | mentions=6 | `web/src/components/CollectionsPanel.tsx`, `web/src/components/DownloadPanel.tsx`, `web/src/components/IdentityPanel.tsx`, `web/src/components/IndexBrowser.tsx`, `web/src/components/SeedPanel.tsx`, `web/src/components/WalletBar.tsx`
 - `indexer` | files=6 | mentions=6 | `indexer/src/events.ts`, `indexer/src/scan.ts`, `indexer/src/worker.ts`, `indexer/test/events.test.ts`, `indexer/test/scan.test.ts`, `indexer/test/worker.test.ts`
-- `scripts` | files=6 | mentions=6 | `contracts/lib/forge-std/scripts/vm.py`, `scripts/demo_f0.sh`, `scripts/e2e_browser.sh`, `scripts/e2e_local.sh`, `scripts/interop_crypto.sh`, `scripts/mutants.py`
-- `decode` | files=5 | mentions=13 | `cli/src/anna_cli/abi.py`, `cli/src/anna_cli/events.py`, `cli/tests/test_abi.py`, `cli/tests/test_events.py`, `indexer/src/events.ts`
+- `registry` | files=6 | mentions=6 | `cli/src/anna_cli/events.py`, `cli/tests/test_torrent.py`, `indexer/src/events.ts`, `indexer/test/scan.test.ts`, `web/src/lib/config.ts`, `web/src/lib/magnet.ts`
 - `crypto` | files=5 | mentions=11 | `cli/src/anna_cli/crypto.py`, `cli/tests/test_crypto.py`, `scripts/interop_crypto.sh`, `web/src/lib/crypto.ts`, `web/test/crypto.test.ts`
 - `tracker` | files=5 | mentions=11 | `gateway/src/tracker-protocol.ts`, `gateway/src/tracker.ts`, `gateway/test/tracker-protocol.test.ts`, `gateway/test/tracker.test.ts`, `web/src/lib/magnet.ts`
 - `publish` | files=5 | mentions=10 | `cli/src/anna_cli/main.py`, `cli/tests/test_abi.py`, `cli/tests/test_cli.py`, `cli/tests/test_publish_bdd.py`, `web/src/components/SeedPanel.tsx`
 - `get` | files=5 | mentions=9 | `cli/src/anna_cli/rpc.py`, `contracts/lib/forge-std/scripts/vm.py`, `indexer/test/scan.test.ts`, `indexer/test/worker.test.ts`, `web/src/lib/gateway.ts`
 - `encrypt` | files=5 | mentions=7 | `cli/src/anna_cli/crypto.py`, `cli/src/anna_cli/main.py`, `cli/tests/test_cli.py`, `cli/tests/test_encryption_bdd.py`, `web/src/lib/crypto.ts`
-- `file` | files=5 | mentions=6 | `cli/src/anna_cli/ipfs.py`, `cli/tests/test_ipfs.py`, `contracts/lib/forge-std/scripts/vm.py`, `web/src/components/DownloadPanel.tsx`, `web/src/lib/torrent.ts`
-- `create` | files=5 | mentions=5 | `cli/src/anna_cli/main.py`, `cli/src/anna_cli/seed.py`, `cli/tests/test_abi.py`, `web/src/components/CollectionsPanel.tsx`, `web/src/components/IdentityPanel.tsx`
 - `deploy` | files=5 | mentions=5 | `deploy/cloudflared_tunnel.sh`, `deploy/ipfs_mirror.sh`, `scripts/demo_f0.sh`, `scripts/e2e_browser.sh`, `scripts/e2e_local.sh`
-- `registry` | files=5 | mentions=5 | `cli/src/anna_cli/events.py`, `indexer/src/events.ts`, `indexer/test/scan.test.ts`, `web/src/lib/config.ts`, `web/src/lib/magnet.ts`
 - `panel` | files=4 | mentions=12 | `web/src/components/CollectionsPanel.tsx`, `web/src/components/DownloadPanel.tsx`, `web/src/components/IdentityPanel.tsx`, `web/src/components/SeedPanel.tsx`
 - `ipfs` | files=4 | mentions=9 | `cli/src/anna_cli/ipfs.py`, `cli/src/anna_cli/main.py`, `cli/tests/test_ipfs.py`, `deploy/ipfs_mirror.sh`
 - `seed` | files=4 | mentions=9 | `cli/src/anna_cli/main.py`, `cli/src/anna_cli/seed.py`, `web/src/components/SeedPanel.tsx`, `web/src/lib/torrent.ts`
 - `run` | files=4 | mentions=8 | `cli/tests/test_cli.py`, `cli/tests/test_publish_bdd.py`, `scripts/mutants.py`, `web/src/components/CollectionsPanel.tsx`
 - `chain` | files=4 | mentions=7 | `cli/src/anna_cli/chain.py`, `cli/src/anna_cli/rpc.py`, `gateway/src/chain.ts`, `web/src/lib/wallet.ts`
+- `encode` | files=4 | mentions=7 | `cli/src/anna_cli/abi.py`, `cli/src/anna_cli/bencode.py`, `cli/tests/test_abi.py`, `cli/tests/test_torrent.py`
 - `parse` | files=4 | mentions=7 | `cli/src/anna_cli/magnet.py`, `cli/tests/test_magnet.py`, `gateway/src/tracker-protocol.ts`, `web/src/lib/crypto.ts`
+- `files` | files=4 | mentions=6 | `cli/src/anna_cli/torrent.py`, `cli/tests/test_torrent.py`, `web/src/lib/files.ts`, `web/test/files.test.ts`
+- `name` | files=4 | mentions=6 | `cli/src/anna_cli/pure.py`, `cli/tests/test_laws.py`, `gateway/src/ens.ts`, `web/src/lib/files.ts`
 - `send` | files=4 | mentions=6 | `cli/src/anna_cli/chain.py`, `gateway/src/tracker.ts`, `gateway/test/tracker.test.ts`, `web/src/lib/wallet.ts`
 - `event` | files=4 | mentions=5 | `cli/src/anna_cli/index.py`, `cli/tests/test_keccak.py`, `contracts/lib/forge-std/scripts/vm.py`, `indexer/test/events.test.ts`
+- `invalid` | files=4 | mentions=5 | `cli/tests/test_cli.py`, `cli/tests/test_magnet.py`, `cli/tests/test_publish_bdd.py`, `cli/tests/test_torrent.py`
 - `json` | files=4 | mentions=5 | `cli/src/anna_cli/index.py`, `cli/tests/test_cli.py`, `contracts/lib/forge-std/scripts/vm.py`, `web/src/lib/gateway.ts`
 - `add` | files=4 | mentions=4 | `cli/src/anna_cli/ipfs.py`, `cli/src/anna_cli/main.py`, `cli/tests/test_ipfs.py`, `web/src/lib/torrent.ts`
 - `client` | files=4 | mentions=4 | `gateway/src/chain.ts`, `indexer/src/scan.ts`, `indexer/test/scan.test.ts`, `web/src/lib/torrent.ts`
 - `collection` | files=4 | mentions=4 | `cli/tests/test_abi.py`, `cli/tests/test_events.py`, `indexer/test/events.test.ts`, `web/src/lib/config.ts`
 - `generate` | files=4 | mentions=4 | `cli/src/anna_cli/crypto.py`, `cli/src/anna_cli/main.py`, `cli/tests/test_cli.py`, `web/src/lib/crypto.ts`
+- `roundtrip` | files=4 | mentions=4 | `cli/tests/test_abi.py`, `cli/tests/test_bencode.py`, `cli/tests/test_cli.py`, `cli/tests/test_crypto.py`
 - `abi` | files=3 | mentions=9 | `cli/src/anna_cli/abi.py`, `cli/tests/test_abi.py`, `gateway/src/abi.ts`
 - `wallet` | files=3 | mentions=9 | `web/src/components/WalletBar.tsx`, `web/src/lib/useWallet.ts`, `web/src/lib/wallet.ts`
 - `entries` | files=3 | mentions=7 | `gateway/src/entries.ts`, `gateway/test/entries.test.ts`, `web/src/lib/gateway.ts`
 - `config` | files=3 | mentions=6 | `web/playwright.config.ts`, `web/src/lib/config.ts`, `web/vite.config.ts`
-- `key` | files=3 | mentions=6 | `cli/src/anna_cli/chain.py`, `cli/src/anna_cli/crypto.py`, `web/src/lib/crypto.ts`
-- `rpc` | files=3 | mentions=6 | `cli/src/anna_cli/rpc.py`, `scripts/e2e_browser.sh`, `scripts/e2e_local.sh`
-- `download` | files=3 | mentions=5 | `web/src/App.tsx`, `web/src/components/DownloadPanel.tsx`, `web/src/lib/files.ts`
-- `e2e` | files=3 | mentions=5 | `scripts/e2e_browser.sh`, `scripts/e2e_local.sh`, `web/e2e/transfer.spec.ts`
-- `infohash` | files=3 | mentions=5 | `cli/src/anna_cli/magnet.py`, `indexer/test/events.test.ts`, `web/src/lib/magnet.ts`
-- `name` | files=3 | mentions=5 | `cli/src/anna_cli/pure.py`, `cli/tests/test_laws.py`, `gateway/src/ens.ts`
 
 ## Verb Edges
 
 - `tsx` --depends_on--> `web` (strength 1.00)
+- `cli` --depends_on--> `anna` (strength 0.79)
 - `components` --depends_on--> `web` (strength 0.76)
-- `cli` --depends_on--> `anna` (strength 0.66)
-- `anna` --depends_on--> `cli` (strength 0.59)
+- `anna` --depends_on--> `cli` (strength 0.66)
 - `panel` --depends_on--> `web` (strength 0.59)
-- `address` --depends_on--> `anna` (strength 0.48)
-- `address` --depends_on--> `cli` (strength 0.48)
-- `add` --depends_on--> `anna` (strength 0.45)
-- `add` --depends_on--> `cli` (strength 0.45)
-- `collections` --depends_on--> `anna` (strength 0.45)
-- `collections` --depends_on--> `cli` (strength 0.45)
-- `index` --depends_on--> `anna` (strength 0.41)
-- `index` --depends_on--> `cli` (strength 0.41)
-- `ipfs` --depends_on--> `anna` (strength 0.41)
-- `ipfs` --depends_on--> `cli` (strength 0.41)
-- `magnet` --depends_on--> `anna` (strength 0.41)
-- `magnet` --depends_on--> `cli` (strength 0.41)
-- `seed` --depends_on--> `anna` (strength 0.41)
-- `seed` --depends_on--> `cli` (strength 0.41)
-- `create` --depends_on--> `anna` (strength 0.38)
-- `create` --depends_on--> `cli` (strength 0.38)
-- `decrypt` --depends_on--> `anna` (strength 0.38)
-- `decrypt` --depends_on--> `cli` (strength 0.38)
-- `download` --depends_on--> `web` (strength 0.38)
-- `encrypt` --depends_on--> `anna` (strength 0.38)
-- `encrypt` --depends_on--> `cli` (strength 0.38)
-- `generate` --depends_on--> `anna` (strength 0.38)
-- `generate` --depends_on--> `cli` (strength 0.38)
-- `publish` --depends_on--> `anna` (strength 0.38)
-- `publish` --depends_on--> `cli` (strength 0.38)
+- `address` --depends_on--> `anna` (strength 0.52)
+- `address` --depends_on--> `cli` (strength 0.52)
+- `magnet` --depends_on--> `anna` (strength 0.52)
+- `magnet` --depends_on--> `cli` (strength 0.52)
+- `torrent` --depends_on--> `anna` (strength 0.52)
+- `torrent` --depends_on--> `cli` (strength 0.52)
+- `add` --depends_on--> `anna` (strength 0.48)
+- `add` --depends_on--> `cli` (strength 0.48)
+- `collections` --depends_on--> `anna` (strength 0.48)
+- `collections` --depends_on--> `cli` (strength 0.48)
+- `create` --depends_on--> `anna` (strength 0.45)
+- `create` --depends_on--> `cli` (strength 0.45)
+- `index` --depends_on--> `anna` (strength 0.45)
+- `index` --depends_on--> `cli` (strength 0.45)
+- `ipfs` --depends_on--> `anna` (strength 0.45)
+- `ipfs` --depends_on--> `cli` (strength 0.45)
+- `seed` --depends_on--> `anna` (strength 0.45)
+- `seed` --depends_on--> `cli` (strength 0.45)
+- `decrypt` --depends_on--> `anna` (strength 0.41)
+- `decrypt` --depends_on--> `cli` (strength 0.41)
+- `encrypt` --depends_on--> `anna` (strength 0.41)
+- `encrypt` --depends_on--> `cli` (strength 0.41)
+- `generate` --depends_on--> `anna` (strength 0.41)
+- `generate` --depends_on--> `cli` (strength 0.41)
+- `publish` --depends_on--> `anna` (strength 0.41)
+- `publish` --depends_on--> `cli` (strength 0.41)
+- `cli` --depends_on--> `error` (strength 0.34)
 - `web` --depends_on--> `collections` (strength 0.34)
 - `web` --depends_on--> `gateway` (strength 0.34)
 - `web` --depends_on--> `registry` (strength 0.31)
 - `web` --depends_on--> `identity` (strength 0.28)
+- `anna` --depends_on--> `error` (strength 0.24)
+- `cli` --depends_on--> `decode` (strength 0.24)
 - `create` --depends_on--> `web` (strength 0.24)
 - `index` --depends_on--> `gateway` (strength 0.24)
+- `magnet` --depends_on--> `error` (strength 0.24)
 - `seed` --depends_on--> `web` (strength 0.24)
+- `torrent` --depends_on--> `error` (strength 0.24)
 - `tsx` --depends_on--> `collections` (strength 0.24)
-- `cli` --depends_on--> `error` (strength 0.21)
+- `web` --depends_on--> `file` (strength 0.24)
+- `add` --depends_on--> `error` (strength 0.21)
+- `address` --depends_on--> `error` (strength 0.21)
+- `cli` --depends_on--> `encode` (strength 0.21)
 - `components` --depends_on--> `collections` (strength 0.21)
 - `components` --depends_on--> `gateway` (strength 0.21)
-- `components` --depends_on--> `registry` (strength 0.21)
-- `download` --depends_on--> `components` (strength 0.21)
-- `download` --depends_on--> `tsx` (strength 0.21)
-- `publish` --depends_on--> `web` (strength 0.21)
-- `tsx` --depends_on--> `components` (strength 0.21)
-- `tsx` --depends_on--> `gateway` (strength 0.21)
-- `tsx` --depends_on--> `identity` (strength 0.21)
-- `tsx` --depends_on--> `registry` (strength 0.21)
-- `web` --depends_on--> `address` (strength 0.21)
 
 ## Dialectic
 
-- Thesis: `abi` centralizes 3 files; Antithesis: `decode` pulls 5 files with 2 shared (Jaccard 0.33); Synthesis: should they merge, split by layer, or keep `bridges` explicit?
-- Thesis: `add` centralizes 4 files; Antithesis: `file` pulls 5 files with 3 shared (Jaccard 0.50); Synthesis: should they merge, split by layer, or keep `bridges` explicit?
+- Thesis: `abi` centralizes 3 files; Antithesis: `encode` pulls 4 files with 2 shared (Jaccard 0.40); Synthesis: should they merge, split by layer, or keep `bridges` explicit?
+- Thesis: `add` centralizes 4 files; Antithesis: `file` pulls 8 files with 3 shared (Jaccard 0.33); Synthesis: should they merge, split by layer, or keep `depends_on` explicit?
 - Thesis: `add` centralizes 4 files; Antithesis: `ipfs` pulls 4 files with 3 shared (Jaccard 0.60); Synthesis: should they merge, split by layer, or keep `bridges` explicit?
 - Thesis: `add` centralizes 4 files; Antithesis: `seed` pulls 4 files with 2 shared (Jaccard 0.33); Synthesis: should they merge, split by layer, or keep `bridges` explicit?
 - Thesis: `address` centralizes 6 files; Antithesis: `collection` pulls 4 files with 3 shared (Jaccard 0.43); Synthesis: should they merge, split by layer, or keep `bridges` explicit?
-- Thesis: `address` centralizes 6 files; Antithesis: `decode` pulls 5 files with 3 shared (Jaccard 0.38); Synthesis: should they merge, split by layer, or keep `bridges` explicit?
-- Thesis: `anna` centralizes 13 files; Antithesis: `cli` pulls 24 files with 13 shared (Jaccard 0.54); Synthesis: should they merge, split by layer, or keep `depends_on` explicit?
+- Thesis: `address` centralizes 6 files; Antithesis: `decode` pulls 7 files with 3 shared (Jaccard 0.30); Synthesis: should they merge, split by layer, or keep `bridges` explicit?
+- Thesis: `anna` centralizes 15 files; Antithesis: `cli` pulls 28 files with 15 shared (Jaccard 0.54); Synthesis: should they merge, split by layer, or keep `depends_on` explicit?
+- Thesis: `anna` centralizes 15 files; Antithesis: `error` pulls 9 files with 6 shared (Jaccard 0.33); Synthesis: should they merge, split by layer, or keep `depends_on` explicit?
 - Thesis: `chain` centralizes 4 files; Antithesis: `send` pulls 4 files with 2 shared (Jaccard 0.33); Synthesis: should they merge, split by layer, or keep `bridges` explicit?
 - Thesis: `collections` centralizes 7 files; Antithesis: `log` pulls 6 files with 3 shared (Jaccard 0.30); Synthesis: should they merge, split by layer, or keep `bridges` explicit?
-- Thesis: `collections` centralizes 7 files; Antithesis: `registry` pulls 5 files with 4 shared (Jaccard 0.50); Synthesis: should they merge, split by layer, or keep `bridges` explicit?

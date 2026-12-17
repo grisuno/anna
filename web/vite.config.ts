@@ -2,12 +2,17 @@ import react from "@vitejs/plugin-react";
 import { nodePolyfills } from "vite-plugin-node-polyfills";
 import { defineConfig } from "vitest/config";
 
-export default defineConfig({
-  plugins: [react(), nodePolyfills({ globals: { Buffer: true, global: true, process: true } })],
+export default defineConfig(({ mode }) => ({
+  plugins: [
+    react(),
+    ...(mode === "test"
+      ? []
+      : [nodePolyfills({ globals: { Buffer: true, global: true, process: true } })]),
+  ],
   server: { port: 5173, strictPort: true },
   preview: { port: 4173, strictPort: true },
   test: {
     environment: "node",
     include: ["test/**/*.test.ts"],
   },
-});
+}));

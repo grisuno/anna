@@ -8,6 +8,14 @@
     "confidence": "EXTRACTED"
   },
   {
+    "community_a": 0,
+    "community_b": 5,
+    "connection_type": "depends_on",
+    "explanation": "Extracted import edge crosses communities: cli/src/anna_cli/main.py imports cli/src/anna_cli/torrent.py.",
+    "strength": 0.9,
+    "confidence": "EXTRACTED"
+  },
+  {
     "community_a": 1,
     "community_b": 2,
     "connection_type": "depends_on",
@@ -19,15 +27,7 @@
     "community_a": 0,
     "community_b": 3,
     "connection_type": "shares_context",
-    "explanation": "Inferred shared context (layer utility) with no import path between community 0 (cli/src/anna_cli) and community 3 (gateway/src).",
-    "strength": 0.5,
-    "confidence": "INFERRED"
-  },
-  {
-    "community_a": 0,
-    "community_b": 4,
-    "connection_type": "shares_context",
-    "explanation": "Inferred shared context (layer utility) with no import path between community 0 (cli/src/anna_cli) and community 4 (indexer/src).",
+    "explanation": "Inferred shared context (layer utility) with no import path between community 0 (cli/src/anna_cli: main) and community 3 (gateway/src).",
     "strength": 0.5,
     "confidence": "INFERRED"
   },
@@ -35,7 +35,15 @@
     "community_a": 0,
     "community_b": 6,
     "connection_type": "shares_context",
-    "explanation": "Inferred shared context (language py) with no import path between community 0 (cli/src/anna_cli) and community 6 (orphans).",
+    "explanation": "Inferred shared context (layer utility) with no import path between community 0 (cli/src/anna_cli: main) and community 6 (gateway/test).",
+    "strength": 0.5,
+    "confidence": "INFERRED"
+  },
+  {
+    "community_a": 0,
+    "community_b": 7,
+    "connection_type": "shares_context",
+    "explanation": "Inferred shared context (language py and layer utility) with no import path between community 0 (cli/src/anna_cli: main) and community 7 (orphans).",
     "strength": 0.5,
     "confidence": "INFERRED"
   },
@@ -57,9 +65,9 @@
   },
   {
     "community_a": 1,
-    "community_b": 5,
+    "community_b": 6,
     "connection_type": "shares_context",
-    "explanation": "Inferred shared context (language ts) with no import path between community 1 (web/src/lib: wallet) and community 5 (gateway/test).",
+    "explanation": "Inferred shared context (language ts) with no import path between community 1 (web/src/lib: wallet) and community 6 (gateway/test).",
     "strength": 0.5,
     "confidence": "INFERRED"
   },
@@ -67,7 +75,7 @@
     "community_a": 2,
     "community_b": 3,
     "connection_type": "shares_context",
-    "explanation": "Inferred shared context (language ts and layer utility) with no import path between community 2 (web/src/lib: crypto) and community 3 (gateway/src).",
+    "explanation": "Inferred shared context (language ts) with no import path between community 2 (web/src/lib: crypto) and community 3 (gateway/src).",
     "strength": 0.5,
     "confidence": "INFERRED"
   },
@@ -75,15 +83,15 @@
     "community_a": 2,
     "community_b": 4,
     "connection_type": "shares_context",
-    "explanation": "Inferred shared context (language ts and layer utility) with no import path between community 2 (web/src/lib: crypto) and community 4 (indexer/src).",
+    "explanation": "Inferred shared context (language ts) with no import path between community 2 (web/src/lib: crypto) and community 4 (indexer/src).",
     "strength": 0.5,
     "confidence": "INFERRED"
   },
   {
     "community_a": 2,
-    "community_b": 5,
+    "community_b": 6,
     "connection_type": "shares_context",
-    "explanation": "Inferred shared context (language ts) with no import path between community 2 (web/src/lib: crypto) and community 5 (gateway/test).",
+    "explanation": "Inferred shared context (language ts) with no import path between community 2 (web/src/lib: crypto) and community 6 (gateway/test).",
     "strength": 0.5,
     "confidence": "INFERRED"
   },
@@ -91,7 +99,7 @@
     "community_a": 3,
     "community_b": 4,
     "connection_type": "shares_context",
-    "explanation": "Inferred shared context (language ts and layer utility) with no import path between community 3 (gateway/src) and community 4 (indexer/src).",
+    "explanation": "Inferred shared context (language ts) with no import path between community 3 (gateway/src) and community 4 (indexer/src).",
     "strength": 0.5,
     "confidence": "INFERRED"
   },
@@ -99,15 +107,31 @@
     "community_a": 3,
     "community_b": 5,
     "connection_type": "shares_context",
-    "explanation": "Inferred shared context (language ts) with no import path between community 3 (gateway/src) and community 5 (gateway/test).",
+    "explanation": "Inferred shared context (layer utility) with no import path between community 3 (gateway/src) and community 5 (cli/src/anna_cli: torrent).",
+    "strength": 0.5,
+    "confidence": "INFERRED"
+  },
+  {
+    "community_a": 3,
+    "community_b": 6,
+    "connection_type": "shares_context",
+    "explanation": "Inferred shared context (language ts and layer utility) with no import path between community 3 (gateway/src) and community 6 (gateway/test).",
+    "strength": 0.5,
+    "confidence": "INFERRED"
+  },
+  {
+    "community_a": 3,
+    "community_b": 7,
+    "connection_type": "shares_context",
+    "explanation": "Inferred shared context (layer utility) with no import path between community 3 (gateway/src) and community 7 (orphans).",
     "strength": 0.5,
     "confidence": "INFERRED"
   },
   {
     "community_a": 4,
-    "community_b": 5,
+    "community_b": 6,
     "connection_type": "shares_context",
-    "explanation": "Inferred shared context (language ts) with no import path between community 4 (indexer/src) and community 5 (gateway/test).",
+    "explanation": "Inferred shared context (language ts) with no import path between community 4 (indexer/src) and community 6 (gateway/test).",
     "strength": 0.5,
     "confidence": "INFERRED"
   },
@@ -115,48 +139,24 @@
     "community_a": 5,
     "community_b": 6,
     "connection_type": "shares_context",
-    "explanation": "Inferred shared context (layer testing) with no import path between community 5 (gateway/test) and community 6 (orphans).",
+    "explanation": "Inferred shared context (layer utility) with no import path between community 5 (cli/src/anna_cli: torrent) and community 6 (gateway/test).",
     "strength": 0.5,
     "confidence": "INFERRED"
   },
   {
-    "community_a": 0,
-    "community_b": 1,
-    "connection_type": "bridges",
-    "explanation": "Inferred cross-community bridge: cli/tests/test_ipfs.py reaches web/test/gateway.test.ts in 8 hops.",
-    "strength": 0.4,
+    "community_a": 5,
+    "community_b": 7,
+    "connection_type": "shares_context",
+    "explanation": "Inferred shared context (language py and layer utility) with no import path between community 5 (cli/src/anna_cli: torrent) and community 7 (orphans).",
+    "strength": 0.5,
     "confidence": "INFERRED"
   },
   {
-    "community_a": 0,
-    "community_b": 1,
-    "connection_type": "bridges",
-    "explanation": "Inferred cross-community bridge: cli/tests/test_keccak.py reaches web/test/gateway.test.ts in 8 hops.",
-    "strength": 0.4,
-    "confidence": "INFERRED"
-  },
-  {
-    "community_a": 0,
-    "community_b": 1,
-    "connection_type": "bridges",
-    "explanation": "Inferred cross-community bridge: cli/src/anna_cli/abi.py reaches web/test/gateway.test.ts in 7 hops.",
-    "strength": 0.4,
-    "confidence": "INFERRED"
-  },
-  {
-    "community_a": 0,
-    "community_b": 1,
-    "connection_type": "bridges",
-    "explanation": "Inferred cross-community bridge: cli/src/anna_cli/chain.py reaches web/test/gateway.test.ts in 7 hops.",
-    "strength": 0.4,
-    "confidence": "INFERRED"
-  },
-  {
-    "community_a": 0,
-    "community_b": 1,
-    "connection_type": "bridges",
-    "explanation": "Inferred cross-community bridge: cli/src/anna_cli/crypto.py reaches web/test/gateway.test.ts in 7 hops.",
-    "strength": 0.4,
+    "community_a": 6,
+    "community_b": 7,
+    "connection_type": "shares_context",
+    "explanation": "Inferred shared context (layer utility) with no import path between community 6 (gateway/test) and community 7 (orphans).",
+    "strength": 0.5,
     "confidence": "INFERRED"
   }
 ]

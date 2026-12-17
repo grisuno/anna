@@ -67,12 +67,7 @@ This community groups 13 file(s) rooted at `web/src/lib` with dominant language 
 - [EXTRACTED] depends_on community 1 <-> 2 (strength 0.9): Extracted import edge crosses communities: web/src/App.tsx imports web/src/components/DownloadPanel.tsx.
 - [INFERRED] shares_context community 1 <-> 3 (strength 0.5): Inferred shared context (language ts) with no import path between community 1 (web/src/lib: wallet) and community 3 (gateway/src).
 - [INFERRED] shares_context community 1 <-> 4 (strength 0.5): Inferred shared context (language ts) with no import path between community 1 (web/src/lib: wallet) and community 4 (indexer/src).
-- [INFERRED] shares_context community 1 <-> 5 (strength 0.5): Inferred shared context (language ts) with no import path between community 1 (web/src/lib: wallet) and community 5 (gateway/test).
-- [INFERRED] bridges community 0 <-> 1 (strength 0.4): Inferred cross-community bridge: cli/tests/test_ipfs.py reaches web/test/gateway.test.ts in 8 hops.
-- [INFERRED] bridges community 0 <-> 1 (strength 0.4): Inferred cross-community bridge: cli/tests/test_keccak.py reaches web/test/gateway.test.ts in 8 hops.
-- [INFERRED] bridges community 0 <-> 1 (strength 0.4): Inferred cross-community bridge: cli/src/anna_cli/abi.py reaches web/test/gateway.test.ts in 7 hops.
-- [INFERRED] bridges community 0 <-> 1 (strength 0.4): Inferred cross-community bridge: cli/src/anna_cli/chain.py reaches web/test/gateway.test.ts in 7 hops.
-- [INFERRED] bridges community 0 <-> 1 (strength 0.4): Inferred cross-community bridge: cli/src/anna_cli/crypto.py reaches web/test/gateway.test.ts in 7 hops.
+- [INFERRED] shares_context community 1 <-> 6 (strength 0.5): Inferred shared context (language ts) with no import path between community 1 (web/src/lib: wallet) and community 6 (gateway/test).
 
 ## Risks
 

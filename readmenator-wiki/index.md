@@ -1,15 +1,15 @@
 # Second Brain
 
-*Last synthesized: 2026-12-17 | 76 files | 7 concept pages | offline, zero tokens*
+*Last synthesized: 2026-12-17 | 84 files | 8 concept pages | offline, zero tokens*
 
 > Raw sources -> readmenator wiki -> links (Karpathy LLM Wiki Pattern, deterministic).
 > Start here, then open one community page. Prefer grep over full reads.
 
 ## Vault Overview
 
-The codebase centres on `main.py`, `SeedPanel.tsx`, `App.tsx`. Architecturally it is 5 layers, dominant utility (35 files) across 7 import-based communities. Recorded risk surface: 0 security findings and 0 dependency cycles.
+The codebase centres on `main.py`, `SeedPanel.tsx`, `App.tsx`. Architecturally it is 5 layers, dominant utility (40 files) across 8 import-based communities. Recorded risk surface: 0 security findings and 0 dependency cycles.
 
-Surprising tissue lives between cli/src/anna_cli, web/src/lib: wallet, web/src/lib: crypto: 2 extracted cross-community imports and 18 inferred bridges. Follow `connections.json` sorted by strength before refactoring.
+Surprising tissue lives between cli/src/anna_cli: main, web/src/lib: wallet, web/src/lib: crypto: 3 extracted cross-community imports and 17 inferred bridges. Follow `connections.json` sorted by strength before refactoring.
 
 Open work clusters around documentation (0% file coverage), 0 security findings, 4 taint paths, and 5 suggested exploration questions in `queries.md`.
 
@@ -17,14 +17,14 @@ Open work clusters around documentation (0% file coverage), 0 security findings,
 
 | Metric | Value |
 |--------|-------|
-| Files | 76 |
-| Symbols | 375 |
-| Resolved imports | 74 |
+| Files | 84 |
+| Symbols | 406 |
+| Resolved imports | 80 |
 | Languages | py, sh, ts, tsx |
-| Communities | 7 |
-| Doc coverage | 0% (0/76 files) |
+| Communities | 8 |
+| Doc coverage | 0% (0/84 files) |
 | Security findings | 0 |
-| Estimated read cost | ~2698 tokens (chars/4, offline so $0) |
+| Estimated read cost | ~2903 tokens (chars/4, offline so $0) |
 
 ## Reading Order
 
@@ -39,19 +39,20 @@ readmenator query "<question>" --target anna
 
 ## Concept Wiki
 
-- [cli/src/anna_cli (13 files, cohesion 0.95)](./community_0_cli_src_anna_cli.md)
+- [cli/src/anna_cli: main (13 files, cohesion 0.90)](./community_0_cli_src_anna_cli_main.md)
 - [web/src/lib: wallet (13 files, cohesion 0.72)](./community_1_web_src_lib_wallet.md)
-- [web/src/lib: crypto (10 files, cohesion 0.62)](./community_2_web_src_lib_crypto.md)
+- [web/src/lib: crypto (11 files, cohesion 0.64)](./community_2_web_src_lib_crypto.md)
 - [gateway/src (9 files, cohesion 1.00)](./community_3_gateway_src.md)
 - [indexer/src (5 files, cohesion 1.00)](./community_4_indexer_src.md)
-- [gateway/test (4 files, cohesion 1.00)](./community_5_gateway_test.md)
-- [orphans (22 files, cohesion 0.00)](./community_6_orphans.md)
+- [cli/src/anna_cli: torrent (4 files, cohesion 0.75)](./community_5_cli_src_anna_cli_torrent.md)
+- [gateway/test (4 files, cohesion 1.00)](./community_6_gateway_test.md)
+- [orphans (25 files, cohesion 0.00)](./community_7_orphans.md)
 
 ## God Nodes
 
 | File | Score |
 |------|-------|
-| `cli/src/anna_cli/main.py` | 23.7 |
+| `cli/src/anna_cli/main.py` | 25.8 |
 | `web/src/components/SeedPanel.tsx` | 14.3 |
 | `web/src/App.tsx` | 14.2 |
 | `web/src/lib/config.ts` | 12.5 |
@@ -60,15 +61,15 @@ readmenator query "<question>" --target anna
 ## Strongest Connections
 
 - 0 -> 2: depends_on (strength 0.9, EXTRACTED)
+- 0 -> 5: depends_on (strength 0.9, EXTRACTED)
 - 1 -> 2: depends_on (strength 0.9, EXTRACTED)
 - 0 -> 3: shares_context (strength 0.5, INFERRED)
-- 0 -> 4: shares_context (strength 0.5, INFERRED)
 - 0 -> 6: shares_context (strength 0.5, INFERRED)
+- 0 -> 7: shares_context (strength 0.5, INFERRED)
 - 1 -> 3: shares_context (strength 0.5, INFERRED)
 - 1 -> 4: shares_context (strength 0.5, INFERRED)
-- 1 -> 5: shares_context (strength 0.5, INFERRED)
+- 1 -> 6: shares_context (strength 0.5, INFERRED)
 - 2 -> 3: shares_context (strength 0.5, INFERRED)
-- 2 -> 4: shares_context (strength 0.5, INFERRED)
 
 ## Navigation Tips
 

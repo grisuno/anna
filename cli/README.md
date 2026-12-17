@@ -21,6 +21,8 @@ anna --help
   rebuilds the whole index from events. No trusted server involved.
 - `anna keys generate`, `anna encrypt --recipient id.json --in f --out f.anna`,
   `anna decrypt --identity id.json --in f.anna --out f` implement ML-KEM-768 + HKDF-SHA256 + AES-256-GCM.
+- `anna torrent create <path> [--tracker ws://..] [--out f.torrent] [--magnet-out f.magnet]`
+  builds a v1 torrent and magnet for a file or folder with no dependencies.
 - `anna ipfs add <file>` pins a file through a local IPFS HTTP API.
 - `anna seed <file> --tracker wss://..` creates a BitTorrent v2 torrent and seeds it (needs `libtorrent`).
 - `anna collections create|grant|archive` manage signed collections and roles.

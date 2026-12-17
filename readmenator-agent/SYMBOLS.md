@@ -10,6 +10,10 @@
 | `encode_string` | function | `cli/src/anna_cli/abi.py:27` | `def encode_string(value)` |
 | `read_word` | function | `cli/src/anna_cli/abi.py:61` | `def read_word(data, index)` |
 | `word` | function | `cli/src/anna_cli/abi.py:8` | `def word(value)` |
+| `BencodeError` | class | `cli/src/anna_cli/bencode.py:4` | `class BencodeError(ValueError)` |
+| `_decode` | function | `cli/src/anna_cli/bencode.py:37` | `def _decode(data, offset)` |
+| `decode` | function | `cli/src/anna_cli/bencode.py:30` | `def decode(data)` |
+| `encode` | function | `cli/src/anna_cli/bencode.py:8` | `def encode(value)` |
 | `ChainError` | class | `cli/src/anna_cli/chain.py:12` | `class ChainError(RuntimeError)` |
 | `_send` | function | `cli/src/anna_cli/chain.py:41` | `def _send(rpc, private_key, to, data, value, confirm)` |
 | `address_of` | function | `cli/src/anna_cli/chain.py:23` | `def address_of(private_key)` |
@@ -53,23 +57,24 @@
 | `_parse_xt` | function | `cli/src/anna_cli/magnet.py:26` | `def _parse_xt(value)` |
 | `infohash_hex` | method | `cli/src/anna_cli/magnet.py:22` | `def infohash_hex(self)` |
 | `parse_magnet` | function | `cli/src/anna_cli/magnet.py:53` | `def parse_magnet(uri)` |
-| `_require_address` | function | `cli/src/anna_cli/main.py:51` | `def _require_address(value, env_name, label)` |
-| `_write_secret` | function | `cli/src/anna_cli/main.py:46` | `def _write_secret(path, text)` |
-| `build_parser` | function | `cli/src/anna_cli/main.py:282` | `def build_parser()` |
-| `cmd_collections_archive` | function | `cli/src/anna_cli/main.py:258` | `def cmd_collections_archive(args)` |
-| `cmd_collections_create` | function | `cli/src/anna_cli/main.py:233` | `def cmd_collections_create(args)` |
-| `cmd_collections_grant` | function | `cli/src/anna_cli/main.py:247` | `def cmd_collections_grant(args)` |
-| `cmd_decrypt` | function | `cli/src/anna_cli/main.py:208` | `def cmd_decrypt(args)` |
-| `cmd_encrypt` | function | `cli/src/anna_cli/main.py:197` | `def cmd_encrypt(args)` |
-| `cmd_index` | function | `cli/src/anna_cli/main.py:154` | `def cmd_index(args)` |
-| `cmd_ipfs_add` | function | `cli/src/anna_cli/main.py:216` | `def cmd_ipfs_add(args)` |
-| `cmd_keys_generate` | function | `cli/src/anna_cli/main.py:187` | `def cmd_keys_generate(args)` |
-| `cmd_magnet` | function | `cli/src/anna_cli/main.py:58` | `def cmd_magnet(args)` |
-| `cmd_moderate_restore` | function | `cli/src/anna_cli/main.py:274` | `def cmd_moderate_restore(args)` |
-| `cmd_moderate_withdraw` | function | `cli/src/anna_cli/main.py:266` | `def cmd_moderate_withdraw(args)` |
-| `cmd_publish` | function | `cli/src/anna_cli/main.py:79` | `def cmd_publish(args)` |
-| `cmd_seed` | function | `cli/src/anna_cli/main.py:221` | `def cmd_seed(args)` |
-| `main` | function | `cli/src/anna_cli/main.py:395` | `def main(argv)` |
+| `_require_address` | function | `cli/src/anna_cli/main.py:52` | `def _require_address(value, env_name, label)` |
+| `_write_secret` | function | `cli/src/anna_cli/main.py:47` | `def _write_secret(path, text)` |
+| `build_parser` | function | `cli/src/anna_cli/main.py:316` | `def build_parser()` |
+| `cmd_collections_archive` | function | `cli/src/anna_cli/main.py:292` | `def cmd_collections_archive(args)` |
+| `cmd_collections_create` | function | `cli/src/anna_cli/main.py:267` | `def cmd_collections_create(args)` |
+| `cmd_collections_grant` | function | `cli/src/anna_cli/main.py:281` | `def cmd_collections_grant(args)` |
+| `cmd_decrypt` | function | `cli/src/anna_cli/main.py:209` | `def cmd_decrypt(args)` |
+| `cmd_encrypt` | function | `cli/src/anna_cli/main.py:198` | `def cmd_encrypt(args)` |
+| `cmd_index` | function | `cli/src/anna_cli/main.py:155` | `def cmd_index(args)` |
+| `cmd_ipfs_add` | function | `cli/src/anna_cli/main.py:217` | `def cmd_ipfs_add(args)` |
+| `cmd_keys_generate` | function | `cli/src/anna_cli/main.py:188` | `def cmd_keys_generate(args)` |
+| `cmd_magnet` | function | `cli/src/anna_cli/main.py:59` | `def cmd_magnet(args)` |
+| `cmd_moderate_restore` | function | `cli/src/anna_cli/main.py:308` | `def cmd_moderate_restore(args)` |
+| `cmd_moderate_withdraw` | function | `cli/src/anna_cli/main.py:300` | `def cmd_moderate_withdraw(args)` |
+| `cmd_publish` | function | `cli/src/anna_cli/main.py:80` | `def cmd_publish(args)` |
+| `cmd_seed` | function | `cli/src/anna_cli/main.py:255` | `def cmd_seed(args)` |
+| `cmd_torrent_create` | function | `cli/src/anna_cli/main.py:222` | `def cmd_torrent_create(args)` |
+| `main` | function | `cli/src/anna_cli/main.py:441` | `def main(argv)` |
 | `clamp` | function | `cli/src/anna_cli/pure.py:11` | `def clamp(value, low, high)` |
 | `role_name` | function | `cli/src/anna_cli/pure.py:1` | `def role_name(role)` |
 | `Rpc` | class | `cli/src/anna_cli/rpc.py:13` | `class Rpc` |
@@ -84,6 +89,14 @@
 | `_libtorrent` | function | `cli/src/anna_cli/seed.py:11` | `def _libtorrent()` |
 | `create_torrent` | function | `cli/src/anna_cli/seed.py:19` | `def create_torrent(path, trackers, webseeds)` |
 | `seed_forever` | function | `cli/src/anna_cli/seed.py:41` | `def seed_forever(torrent_bytes, save_path)` |
+| `CreatedTorrent` | class | `cli/src/anna_cli/torrent.py:26` | `class CreatedTorrent` |
+| `TorrentError` | class | `cli/src/anna_cli/torrent.py:15` | `class TorrentError(ValueError)` |
+| `TorrentFile` | class | `cli/src/anna_cli/torrent.py:20` | `class TorrentFile` |
+| `_hash_pieces` | function | `cli/src/anna_cli/torrent.py:80` | `def _hash_pieces(root, files, piece_length)` |
+| `build_magnet` | function | `cli/src/anna_cli/torrent.py:36` | `def build_magnet(info_hash, name, trackers)` |
+| `choose_piece_length` | function | `cli/src/anna_cli/torrent.py:47` | `def choose_piece_length(total)` |
+| `collect_files` | function | `cli/src/anna_cli/torrent.py:56` | `def collect_files(root)` |
+| `create_torrent` | function | `cli/src/anna_cli/torrent.py:102` | `def create_torrent(path)` |
 | `test_address_masks_to_160_bits` | function | `cli/tests/test_abi.py:56` | `def test_address_masks_to_160_bits()` |
 | `test_create_collection_selector_matches_foundry` | function | `cli/tests/test_abi.py:22` | `def test_create_collection_selector_matches_foundry()` |
 | `test_decode_address_from_topic` | function | `cli/tests/test_abi.py:51` | `def test_decode_address_from_topic()` |
@@ -92,13 +105,19 @@
 | `test_publish_selector_matches_foundry` | function | `cli/tests/test_abi.py:11` | `def test_publish_selector_matches_foundry()` |
 | `test_set_role_selector_matches_foundry` | function | `cli/tests/test_abi.py:26` | `def test_set_role_selector_matches_foundry()` |
 | `test_string_roundtrip` | function | `cli/tests/test_abi.py:32` | `def test_string_roundtrip()` |
-| `test_index_without_addresses_fails` | function | `cli/tests/test_cli.py:42` | `def test_index_without_addresses_fails(capsys)` |
-| `test_invalid_magnet_returns_error` | function | `cli/tests/test_cli.py:19` | `def test_invalid_magnet_returns_error(capsys)` |
-| `test_keys_encrypt_decrypt_roundtrip` | function | `cli/tests/test_cli.py:47` | `def test_keys_encrypt_decrypt_roundtrip(tmp_path)` |
-| `test_keys_generate_refuses_overwrite` | function | `cli/tests/test_cli.py:65` | `def test_keys_generate_refuses_overwrite(tmp_path)` |
-| `test_magnet_command` | function | `cli/tests/test_cli.py:6` | `def test_magnet_command(capsys)` |
-| `test_magnet_json` | function | `cli/tests/test_cli.py:12` | `def test_magnet_json(capsys)` |
-| `test_publish_dry_run_prints_calldata` | function | `cli/tests/test_cli.py:24` | `def test_publish_dry_run_prints_calldata(capsys)` |
+| `test_decode_rejects_malformed_input` | function | `cli/tests/test_bencode.py:32` | `def test_decode_rejects_malformed_input()` |
+| `test_decode_reports_truncated_input` | function | `cli/tests/test_bencode.py:27` | `def test_decode_reports_truncated_input()` |
+| `test_known_vectors` | function | `cli/tests/test_bencode.py:6` | `def test_known_vectors()` |
+| `test_rejects_unsupported_types` | function | `cli/tests/test_bencode.py:21` | `def test_rejects_unsupported_types()` |
+| `test_roundtrip` | function | `cli/tests/test_bencode.py:15` | `def test_roundtrip()` |
+| `test_index_without_addresses_fails` | function | `cli/tests/test_cli.py:44` | `def test_index_without_addresses_fails(capsys)` |
+| `test_invalid_magnet_returns_error` | function | `cli/tests/test_cli.py:21` | `def test_invalid_magnet_returns_error(capsys)` |
+| `test_keys_encrypt_decrypt_roundtrip` | function | `cli/tests/test_cli.py:49` | `def test_keys_encrypt_decrypt_roundtrip(tmp_path)` |
+| `test_keys_generate_refuses_overwrite` | function | `cli/tests/test_cli.py:67` | `def test_keys_generate_refuses_overwrite(tmp_path)` |
+| `test_magnet_command` | function | `cli/tests/test_cli.py:8` | `def test_magnet_command(capsys)` |
+| `test_magnet_json` | function | `cli/tests/test_cli.py:14` | `def test_magnet_json(capsys)` |
+| `test_publish_dry_run_prints_calldata` | function | `cli/tests/test_cli.py:26` | `def test_publish_dry_run_prints_calldata(capsys)` |
+| `test_torrent_create_writes_outputs` | function | `cli/tests/test_cli.py:73` | `def test_torrent_create_writes_outputs(tmp_path, capsys)` |
 | `identity` | function | `cli/tests/test_crypto.py:18` | `def identity()` |
 | `test_multi_recipient` | function | `cli/tests/test_crypto.py:28` | `def test_multi_recipient(identity)` |
 | `test_requires_recipient` | function | `cli/tests/test_crypto.py:58` | `def test_requires_recipient(identity)` |
@@ -159,6 +178,16 @@
 | `run_publish_invalid` | function | `cli/tests/test_publish_bdd.py:46` | `def run_publish_invalid(context, capsys)` |
 | `test_publish_dry_run` | function | `cli/tests/test_publish_bdd.py:18` | `def test_publish_dry_run()` |
 | `test_publish_invalid_magnet` | function | `cli/tests/test_publish_bdd.py:23` | `def test_publish_invalid_magnet()` |
+| `encode_info` | function | `cli/tests/test_torrent.py:32` | `def encode_info(info)` |
+| `test_build_magnet_validates_hash` | function | `cli/tests/test_torrent.py:115` | `def test_build_magnet_validates_hash()` |
+| `test_choose_piece_length_scales` | function | `cli/tests/test_torrent.py:107` | `def test_choose_piece_length_scales()` |
+| `test_deterministic_for_same_content` | function | `cli/tests/test_torrent.py:62` | `def test_deterministic_for_same_content(tmp_path)` |
+| `test_folder_torrent_sorts_and_spans_files` | function | `cli/tests/test_torrent.py:38` | `def test_folder_torrent_sorts_and_spans_files(tmp_path)` |
+| `test_magnet_roundtrips_through_registry_parser` | function | `cli/tests/test_torrent.py:53` | `def test_magnet_roundtrips_through_registry_parser(tmp_path)` |
+| `test_private_flag` | function | `cli/tests/test_torrent.py:71` | `def test_private_flag(tmp_path)` |
+| `test_rejects_invalid_inputs` | function | `cli/tests/test_torrent.py:78` | `def test_rejects_invalid_inputs(tmp_path)` |
+| `test_single_file_torrent` | function | `cli/tests/test_torrent.py:12` | `def test_single_file_torrent(tmp_path)` |
+| `test_symlinks_are_not_shared` | function | `cli/tests/test_torrent.py:92` | `def test_symlinks_are_not_shared(tmp_path)` |
 | `Cheatcode` | class | `contracts/lib/forge-std/scripts/vm.py:243` | `class Cheatcode` |
 | `Cheatcodes` | class | `contracts/lib/forge-std/scripts/vm.py:353` | `class Cheatcodes` |
 | `CheatcodesPrinter` | class | `contracts/lib/forge-std/scripts/vm.py:427` | `class CheatcodesPrinter` |
@@ -298,6 +327,7 @@
 | `get` | method | `indexer/test/worker.test.ts:7` | `` |
 | `makeEnv` | function | `indexer/test/worker.test.ts:16` | `` |
 | `put` | method | `indexer/test/worker.test.ts:11` | `` |
+| `main` | function | `scripts/check_no_rce.py:27` | `def main()` |
 | `cleanup` | function | `scripts/demo_f0.sh:13` | `` |
 | `deploy` | function | `scripts/demo_f0.sh:27` | `` |
 | `cleanup` | function | `scripts/e2e_browser.sh:16` | `` |
@@ -306,12 +336,12 @@
 | `cleanup` | function | `scripts/e2e_local.sh:15` | `` |
 | `deploy` | function | `scripts/e2e_local.sh:29` | `` |
 | `wait_for_rpc` | function | `scripts/e2e_local.sh:20` | `` |
-| `main` | function | `scripts/mutants.py:142` | `def main()` |
-| `mutate` | function | `scripts/mutants.py:34` | `def mutate(source)` |
-| `python_mutants` | function | `scripts/mutants.py:78` | `def python_mutants()` |
-| `run_forge` | function | `scripts/mutants.py:64` | `def run_forge(project)` |
-| `run_python` | function | `scripts/mutants.py:46` | `def run_python(project, test_file)` |
-| `solidity_mutants` | function | `scripts/mutants.py:109` | `def solidity_mutants()` |
+| `main` | function | `scripts/mutants.py:144` | `def main()` |
+| `mutate` | function | `scripts/mutants.py:36` | `def mutate(source)` |
+| `python_mutants` | function | `scripts/mutants.py:80` | `def python_mutants()` |
+| `run_forge` | function | `scripts/mutants.py:66` | `def run_forge(project)` |
+| `run_python` | function | `scripts/mutants.py:48` | `def run_python(project, test_file)` |
+| `solidity_mutants` | function | `scripts/mutants.py:111` | `def solidity_mutants()` |
 | `sha256` | function | `web/e2e/transfer.spec.ts:10` | `` |
 | `App` | function | `web/src/App.tsx:13` | `` |
 | `openDownload` | function | `web/src/App.tsx:18` | `` |
@@ -352,7 +382,8 @@
 | `secretKeyOf` | function | `web/src/lib/crypto.ts:61` | `` |
 | `toBase64` | function | `web/src/lib/crypto.ts:28` | `` |
 | `toBytes` | function | `web/src/lib/crypto.ts:51` | `` |
-| `downloadBlob` | function | `web/src/lib/files.ts:1` | `` |
+| `downloadBlob` | function | `web/src/lib/files.ts:8` | `` |
+| `safeFileName` | function | `web/src/lib/files.ts:1` | `` |
 | `getCollections` | function | `web/src/lib/gateway.ts:39` | `` |
 | `getEntries` | function | `web/src/lib/gateway.ts:33` | `` |
 | `getJson` | function | `web/src/lib/gateway.ts:27` | `` |

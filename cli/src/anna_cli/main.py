@@ -27,7 +27,8 @@ from .keccak import keccak256
 from .magnet import MagnetError, parse_magnet
 from .pure import clamp
 from .rpc import Rpc, RpcError
-from .seed import SeedUnavailable, create_torrent, seed_forever
+from .seed import SeedUnavailable, create_torrent as create_libtorrent_torrent, seed_forever
+from .torrent import create_torrent
 
 LICENSES = {
     "unknown": 0,
@@ -218,8 +219,41 @@ def cmd_ipfs_add(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_torrent_create(args: argparse.Namespace) -> int:
+    created = create_torrent(
+        args.path,
+        trackers=args.tracker,
+        piece_length=args.piece_length,
+        private=args.private,
+    )
+    if args.out:
+        Path(args.out).write_bytes(created.torrent)
+    if args.magnet_out:
+        Path(args.magnet_out).write_text(created.magnet + "\n")
+    payload = {
+        "name": created.name,
+        "info_hash": "0x" + created.info_hash.hex(),
+        "magnet": created.magnet,
+        "piece_length": created.piece_length,
+        "total_length": created.total_length,
+        "files": [{"path": "/".join(file.path), "length": file.length} for file in created.files],
+    }
+    if args.json:
+        print(json.dumps(payload, indent=2, sort_keys=True))
+        return 0
+    print(created.magnet)
+    print(f"info_hash    {payload['info_hash']}", file=sys.stderr)
+    print(f"files        {len(created.files)}", file=sys.stderr)
+    print(f"total length {created.total_length} bytes", file=sys.stderr)
+    if args.out:
+        print(f"torrent      {args.out}", file=sys.stderr)
+    if args.magnet_out:
+        print(f"magnet       {args.magnet_out}", file=sys.stderr)
+    return 0
+
+
 def cmd_seed(args: argparse.Namespace) -> int:
-    magnet, torrent_bytes = create_torrent(args.file, args.tracker, args.webseed)
+    magnet, torrent_bytes = create_libtorrent_torrent(args.file, args.tracker, args.webseed)
     if args.torrent_out:
         Path(args.torrent_out).write_bytes(torrent_bytes)
     if args.out:
@@ -339,6 +373,18 @@ def build_parser() -> argparse.ArgumentParser:
     ipfs_add.add_argument("file")
     ipfs_add.add_argument("--api", default=os.environ.get("IPFS_API_URL", "http://127.0.0.1:5001"))
     ipfs_add.set_defaults(func=cmd_ipfs_add)
+
+    torrent = sub.add_parser("torrent", help="create .torrent files and magnet links")
+    torrent_sub = torrent.add_subparsers(dest="torrent_command", required=True)
+    torrent_create = torrent_sub.add_parser("create", help="share a file or folder")
+    torrent_create.add_argument("path")
+    torrent_create.add_argument("--tracker", action="append", default=[])
+    torrent_create.add_argument("--piece-length", type=int)
+    torrent_create.add_argument("--private", action="store_true")
+    torrent_create.add_argument("--out")
+    torrent_create.add_argument("--magnet-out")
+    torrent_create.add_argument("--json", action="store_true")
+    torrent_create.set_defaults(func=cmd_torrent_create)
 
     seed = sub.add_parser("seed", help="create a torrent v2 and seed it (needs libtorrent)")
     seed.add_argument("file")

@@ -19,6 +19,16 @@
 - Depends on: `cli/src/anna_cli/keccak.py`
 - Imported by: `cli/src/anna_cli/chain.py`, `cli/src/anna_cli/events.py`, `cli/src/anna_cli/main.py`
 
+## cli/src/anna_cli/bencode.py
+- Layer: utility
+- Language: py
+- Symbols:
+  - `BencodeError` (class, line 4) `class BencodeError(ValueError)`
+  - `encode` (function, line 8) `def encode(value)`
+  - `decode` (function, line 30) `def decode(data)`
+  - `_decode` (function, line 37) `def _decode(data, offset)`
+- Imported by: `cli/src/anna_cli/torrent.py`, `cli/tests/test_bencode.py`, `cli/tests/test_torrent.py`
+
 ## cli/src/anna_cli/chain.py
 - Layer: utility
 - Language: py
@@ -111,24 +121,25 @@
 - Layer: utility
 - Language: py
 - Symbols:
-  - `_write_secret` (function, line 46) `def _write_secret(path, text)`
-  - `_require_address` (function, line 51) `def _require_address(value, env_name, label)`
-  - `cmd_magnet` (function, line 58) `def cmd_magnet(args)`
-  - `cmd_publish` (function, line 79) `def cmd_publish(args)`
-  - `cmd_index` (function, line 154) `def cmd_index(args)`
-  - `cmd_keys_generate` (function, line 187) `def cmd_keys_generate(args)`
-  - `cmd_encrypt` (function, line 197) `def cmd_encrypt(args)`
-  - `cmd_decrypt` (function, line 208) `def cmd_decrypt(args)`
-  - `cmd_ipfs_add` (function, line 216) `def cmd_ipfs_add(args)`
-  - `cmd_seed` (function, line 221) `def cmd_seed(args)`
-  - `cmd_collections_create` (function, line 233) `def cmd_collections_create(args)`
-  - `cmd_collections_grant` (function, line 247) `def cmd_collections_grant(args)`
-  - `cmd_collections_archive` (function, line 258) `def cmd_collections_archive(args)`
-  - `cmd_moderate_withdraw` (function, line 266) `def cmd_moderate_withdraw(args)`
-  - `cmd_moderate_restore` (function, line 274) `def cmd_moderate_restore(args)`
-  - `build_parser` (function, line 282) `def build_parser()`
-  - `main` (function, line 395) `def main(argv)`
-- Depends on: `cli/src/anna_cli/abi.py`, `cli/src/anna_cli/chain.py`, `cli/src/anna_cli/crypto.py`, `cli/src/anna_cli/events.py`, `cli/src/anna_cli/index.py`, `cli/src/anna_cli/ipfs.py`, `cli/src/anna_cli/keccak.py`, `cli/src/anna_cli/magnet.py`, `cli/src/anna_cli/pure.py`, `cli/src/anna_cli/rpc.py`, `cli/src/anna_cli/seed.py`
+  - `_write_secret` (function, line 47) `def _write_secret(path, text)`
+  - `_require_address` (function, line 52) `def _require_address(value, env_name, label)`
+  - `cmd_magnet` (function, line 59) `def cmd_magnet(args)`
+  - `cmd_publish` (function, line 80) `def cmd_publish(args)`
+  - `cmd_index` (function, line 155) `def cmd_index(args)`
+  - `cmd_keys_generate` (function, line 188) `def cmd_keys_generate(args)`
+  - `cmd_encrypt` (function, line 198) `def cmd_encrypt(args)`
+  - `cmd_decrypt` (function, line 209) `def cmd_decrypt(args)`
+  - `cmd_ipfs_add` (function, line 217) `def cmd_ipfs_add(args)`
+  - `cmd_torrent_create` (function, line 222) `def cmd_torrent_create(args)`
+  - `cmd_seed` (function, line 255) `def cmd_seed(args)`
+  - `cmd_collections_create` (function, line 267) `def cmd_collections_create(args)`
+  - `cmd_collections_grant` (function, line 281) `def cmd_collections_grant(args)`
+  - `cmd_collections_archive` (function, line 292) `def cmd_collections_archive(args)`
+  - `cmd_moderate_withdraw` (function, line 300) `def cmd_moderate_withdraw(args)`
+  - `cmd_moderate_restore` (function, line 308) `def cmd_moderate_restore(args)`
+  - `build_parser` (function, line 316) `def build_parser()`
+  - `main` (function, line 441) `def main(argv)`
+- Depends on: `cli/src/anna_cli/abi.py`, `cli/src/anna_cli/chain.py`, `cli/src/anna_cli/crypto.py`, `cli/src/anna_cli/events.py`, `cli/src/anna_cli/index.py`, `cli/src/anna_cli/ipfs.py`, `cli/src/anna_cli/keccak.py`, `cli/src/anna_cli/magnet.py`, `cli/src/anna_cli/pure.py`, `cli/src/anna_cli/rpc.py`, `cli/src/anna_cli/seed.py`, `cli/src/anna_cli/torrent.py`
 
 ## cli/src/anna_cli/pure.py
 - Layer: utility
@@ -161,3 +172,18 @@
   - `create_torrent` (function, line 19) `def create_torrent(path, trackers, webseeds)`
   - `seed_forever` (function, line 41) `def seed_forever(torrent_bytes, save_path)`
 - Imported by: `cli/src/anna_cli/main.py`, `web/src/lib/torrent.ts`
+
+## cli/src/anna_cli/torrent.py
+- Layer: utility
+- Language: py
+- Symbols:
+  - `TorrentError` (class, line 15) `class TorrentError(ValueError)`
+  - `TorrentFile` (class, line 20) `class TorrentFile`
+  - `CreatedTorrent` (class, line 26) `class CreatedTorrent`
+  - `build_magnet` (function, line 36) `def build_magnet(info_hash, name, trackers)`
+  - `choose_piece_length` (function, line 47) `def choose_piece_length(total)`
+  - `collect_files` (function, line 56) `def collect_files(root)`
+  - `_hash_pieces` (function, line 80) `def _hash_pieces(root, files, piece_length)`
+  - `create_torrent` (function, line 102) `def create_torrent(path)`
+- Depends on: `cli/src/anna_cli/bencode.py`
+- Imported by: `cli/src/anna_cli/main.py`

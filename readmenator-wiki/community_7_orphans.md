@@ -1,10 +1,10 @@
 # orphans
 
-*Community 6 | 22 files | cohesion 0.00*
+*Community 7 | 25 files | cohesion 0.00*
 
 ## Definition
 
-This community groups 22 file(s) rooted at `cli/tests` with dominant language py (cohesion 0.00). Central symbols: `Cheatcode`, `Cheatcodes`, `CheatcodesPrinter`, `CmpCheatcode`, `Enum`, `EnumVariant`, `Error`, `Event`. Core file: `contracts/lib/forge-std/scripts/vm.py` (75 symbols).
+This community groups 25 file(s) rooted at `cli/tests` with dominant language py (cohesion 0.00). Central symbols: `Cheatcode`, `Cheatcodes`, `CheatcodesPrinter`, `CmpCheatcode`, `Enum`, `EnumVariant`, `Error`, `Event`. Core file: `contracts/lib/forge-std/scripts/vm.py` (75 symbols).
 
 ## Files
 
@@ -13,22 +13,22 @@ This community groups 22 file(s) rooted at `cli/tests` with dominant language py
 | File | Language | Layer | Symbols | Doc |
 |------|----------|-------|---------|-----|
 | `cli/tests/test_abi.py` | py | testing | 8 | no |
-| `cli/tests/test_cli.py` | py | testing | 7 | no |
+| `cli/tests/test_cli.py` | py | testing | 8 | no |
 | `cli/tests/test_crypto.py` | py | testing | 7 | no |
 | `cli/tests/test_encryption_bdd.py` | py | testing | 8 | no |
 | `cli/tests/test_events.py` | py | testing | 9 | no |
 | `cli/tests/test_index.py` | py | testing | 7 | no |
-| `cli/tests/test_laws.py` | py | testing | 6 | no |
 
-### `scripts` (5 files)
+### `scripts` (8 files)
 
 | File | Language | Layer | Symbols | Doc |
 |------|----------|-------|---------|-----|
+| `scripts/check_no_rce.py` | py | utility | 1 | no |
 | `scripts/demo_f0.sh` | sh | utility | 2 | no |
 | `scripts/e2e_browser.sh` | sh | utility | 3 | no |
 | `scripts/e2e_local.sh` | sh | utility | 3 | no |
 | `scripts/interop_crypto.sh` | sh | utility | 0 | no |
-| `scripts/mutants.py` | py | utility | 6 | no |
+| `scripts/interop_torrent.sh` | sh | utility | 0 | no |
 
 ### `deploy` (2 files)
 
@@ -73,7 +73,7 @@ This community groups 22 file(s) rooted at `cli/tests` with dominant language py
 |------|----------|-------|---------|-----|
 | `web/src/main.tsx` | tsx | presentation | 0 | no |
 
-*... and 2 more files in this community.*
+*... and 5 more files in this community.*
 
 
 ## Key Symbols
@@ -86,13 +86,14 @@ This community groups 22 file(s) rooted at `cli/tests` with dominant language py
 - `test_encode_abi_two_strings` (function, `cli/tests/test_abi.py:44`) `def test_encode_abi_two_strings()`
 - `test_decode_address_from_topic` (function, `cli/tests/test_abi.py:51`) `def test_decode_address_from_topic()`
 - `test_address_masks_to_160_bits` (function, `cli/tests/test_abi.py:56`) `def test_address_masks_to_160_bits()`
-- `test_magnet_command` (function, `cli/tests/test_cli.py:6`) `def test_magnet_command(capsys)`
-- `test_magnet_json` (function, `cli/tests/test_cli.py:12`) `def test_magnet_json(capsys)`
-- `test_invalid_magnet_returns_error` (function, `cli/tests/test_cli.py:19`) `def test_invalid_magnet_returns_error(capsys)`
-- `test_publish_dry_run_prints_calldata` (function, `cli/tests/test_cli.py:24`) `def test_publish_dry_run_prints_calldata(capsys)`
-- `test_index_without_addresses_fails` (function, `cli/tests/test_cli.py:42`) `def test_index_without_addresses_fails(capsys)`
-- `test_keys_encrypt_decrypt_roundtrip` (function, `cli/tests/test_cli.py:47`) `def test_keys_encrypt_decrypt_roundtrip(tmp_path)`
-- `test_keys_generate_refuses_overwrite` (function, `cli/tests/test_cli.py:65`) `def test_keys_generate_refuses_overwrite(tmp_path)`
+- `test_magnet_command` (function, `cli/tests/test_cli.py:8`) `def test_magnet_command(capsys)`
+- `test_magnet_json` (function, `cli/tests/test_cli.py:14`) `def test_magnet_json(capsys)`
+- `test_invalid_magnet_returns_error` (function, `cli/tests/test_cli.py:21`) `def test_invalid_magnet_returns_error(capsys)`
+- `test_publish_dry_run_prints_calldata` (function, `cli/tests/test_cli.py:26`) `def test_publish_dry_run_prints_calldata(capsys)`
+- `test_index_without_addresses_fails` (function, `cli/tests/test_cli.py:44`) `def test_index_without_addresses_fails(capsys)`
+- `test_keys_encrypt_decrypt_roundtrip` (function, `cli/tests/test_cli.py:49`) `def test_keys_encrypt_decrypt_roundtrip(tmp_path)`
+- `test_keys_generate_refuses_overwrite` (function, `cli/tests/test_cli.py:67`) `def test_keys_generate_refuses_overwrite(tmp_path)`
+- `test_torrent_create_writes_outputs` (function, `cli/tests/test_cli.py:73`) `def test_torrent_create_writes_outputs(tmp_path, capsys)`
 - `identity` (function, `cli/tests/test_crypto.py:18`) `def identity()`
 - `test_roundtrip` (function, `cli/tests/test_crypto.py:22`) `def test_roundtrip(identity)`
 - `test_multi_recipient` (function, `cli/tests/test_crypto.py:28`) `def test_multi_recipient(identity)`
@@ -107,7 +108,6 @@ This community groups 22 file(s) rooted at `cli/tests` with dominant language py
 - `encrypt_to_identity` (function, `cli/tests/test_encryption_bdd.py:39`) `def encrypt_to_identity(identity)`
 - `encrypt_to_first` (function, `cli/tests/test_encryption_bdd.py:44`) `def encrypt_to_first(identity, other)`
 - `decrypts` (function, `cli/tests/test_encryption_bdd.py:49`) `def decrypts(identity, envelope)`
-- `cannot_decrypt` (function, `cli/tests/test_encryption_bdd.py:54`) `def cannot_decrypt(other, envelope)`
 
 ## Internal vs External Edges
 
@@ -116,8 +116,10 @@ This community groups 22 file(s) rooted at `cli/tests` with dominant language py
 
 ## Connections
 
-- [INFERRED] shares_context community 0 <-> 6 (strength 0.5): Inferred shared context (language py) with no import path between community 0 (cli/src/anna_cli) and community 6 (orphans).
-- [INFERRED] shares_context community 5 <-> 6 (strength 0.5): Inferred shared context (layer testing) with no import path between community 5 (gateway/test) and community 6 (orphans).
+- [INFERRED] shares_context community 0 <-> 7 (strength 0.5): Inferred shared context (language py and layer utility) with no import path between community 0 (cli/src/anna_cli: main) and community 7 (orphans).
+- [INFERRED] shares_context community 3 <-> 7 (strength 0.5): Inferred shared context (layer utility) with no import path between community 3 (gateway/src) and community 7 (orphans).
+- [INFERRED] shares_context community 5 <-> 7 (strength 0.5): Inferred shared context (language py and layer utility) with no import path between community 5 (cli/src/anna_cli: torrent) and community 7 (orphans).
+- [INFERRED] shares_context community 6 <-> 7 (strength 0.5): Inferred shared context (layer utility) with no import path between community 6 (gateway/test) and community 7 (orphans).
 
 ## Risks
 
@@ -127,7 +129,7 @@ This community groups 22 file(s) rooted at `cli/tests` with dominant language py
 
 ## Open Questions
 
-- Why do 22 file(s) lack file-level docs (e.g. `cli/src/anna_cli/__init__.py`)? What purpose do they serve?
+- Why do 25 file(s) lack file-level docs (e.g. `cli/src/anna_cli/__init__.py`)? What purpose do they serve?
 - Is the dangerous import `subprocess` in `contracts/lib/forge-std/scripts/vm.py` still required, or can it be isolated?
 - What would break if the most connected file in orphans changed?
 - Should orphans be split, given cohesion 0.00?
@@ -148,10 +150,10 @@ This community groups 22 file(s) rooted at `cli/tests` with dominant language py
 - `deploy/cloudflared_tunnel.sh`
 - `deploy/ipfs_mirror.sh`
 - `indexer/test/worker.test.ts`
+- `scripts/check_no_rce.py`
 - `scripts/demo_f0.sh`
 - `scripts/e2e_browser.sh`
 - `scripts/e2e_local.sh`
 - `scripts/interop_crypto.sh`
-- `scripts/mutants.py`
-- `web/e2e/transfer.spec.ts`
-- *... and 2 more*
+- `scripts/interop_torrent.sh`
+- *... and 5 more*

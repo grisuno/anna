@@ -1,5 +1,11 @@
 # Subsystem: scripts
 
+## scripts/check_no_rce.py
+- Layer: utility
+- Language: py
+- Symbols:
+  - `main` (function, line 27) `def main()`
+
 ## scripts/demo_f0.sh
 - Layer: utility
 - Language: sh
@@ -27,13 +33,21 @@
 - Layer: utility
 - Language: sh
 
+## scripts/interop_torrent.sh
+- Layer: utility
+- Language: sh
+
 ## scripts/mutants.py
 - Layer: utility
 - Language: py
 - Symbols:
-  - `mutate` (function, line 34) `def mutate(source)`
-  - `run_python` (function, line 46) `def run_python(project, test_file)`
-  - `run_forge` (function, line 64) `def run_forge(project)`
-  - `python_mutants` (function, line 78) `def python_mutants()`
-  - `solidity_mutants` (function, line 109) `def solidity_mutants()`
-  - `main` (function, line 142) `def main()`
+  - `mutate` (function, line 36) `def mutate(source)`
+  - `run_python` (function, line 48) `def run_python(project, test_file)`
+  - `run_forge` (function, line 66) `def run_forge(project)`
+  - `python_mutants` (function, line 80) `def python_mutants()`
+  - `solidity_mutants` (function, line 111) `def solidity_mutants()`
+  - `main` (function, line 144) `def main()`
+
+## scripts/sandbox.sh
+- Layer: utility
+- Language: sh

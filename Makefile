@@ -1,11 +1,14 @@
 export PATH := $(HOME)/.foundry/bin:$(PATH)
 
-.PHONY: install test contracts-test cli-test node-test build demo mutants e2e typecheck
+.PHONY: install test contracts-test cli-test node-test build demo mutants e2e typecheck no-rce
 
 install:
 	python3 -m venv .venv
 	.venv/bin/pip install -e "cli[chain,crypto,test]"
 	npm install
+
+no-rce:
+	.venv/bin/python scripts/check_no_rce.py
 
 contracts-test:
 	cd contracts && forge test
@@ -19,7 +22,7 @@ node-test:
 typecheck:
 	npm run typecheck --workspaces --if-present
 
-test: contracts-test cli-test node-test
+test: no-rce contracts-test cli-test node-test
 
 build:
 	npm run build --workspaces --if-present
@@ -38,3 +41,4 @@ e2e-browser:
 
 interop:
 	scripts/interop_crypto.sh
+	scripts/interop_torrent.sh

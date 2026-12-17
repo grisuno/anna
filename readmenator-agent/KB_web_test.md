@@ -5,6 +5,11 @@
 - Language: ts
 - Depends on: `web/src/lib/crypto.ts`
 
+## web/test/files.test.ts
+- Layer: testing
+- Language: ts
+- Depends on: `web/src/lib/files.ts`
+
 ## web/test/gateway.test.ts
 - Layer: testing
 - Language: ts

@@ -13,17 +13,29 @@
   - `test_decode_address_from_topic` (function, line 51) `def test_decode_address_from_topic()`
   - `test_address_masks_to_160_bits` (function, line 56) `def test_address_masks_to_160_bits()`
 
+## cli/tests/test_bencode.py
+- Layer: testing
+- Language: py
+- Symbols:
+  - `test_known_vectors` (function, line 6) `def test_known_vectors()`
+  - `test_roundtrip` (function, line 15) `def test_roundtrip()`
+  - `test_rejects_unsupported_types` (function, line 21) `def test_rejects_unsupported_types()`
+  - `test_decode_reports_truncated_input` (function, line 27) `def test_decode_reports_truncated_input()`
+  - `test_decode_rejects_malformed_input` (function, line 32) `def test_decode_rejects_malformed_input()`
+- Depends on: `cli/src/anna_cli/bencode.py`
+
 ## cli/tests/test_cli.py
 - Layer: testing
 - Language: py
 - Symbols:
-  - `test_magnet_command` (function, line 6) `def test_magnet_command(capsys)`
-  - `test_magnet_json` (function, line 12) `def test_magnet_json(capsys)`
-  - `test_invalid_magnet_returns_error` (function, line 19) `def test_invalid_magnet_returns_error(capsys)`
-  - `test_publish_dry_run_prints_calldata` (function, line 24) `def test_publish_dry_run_prints_calldata(capsys)`
-  - `test_index_without_addresses_fails` (function, line 42) `def test_index_without_addresses_fails(capsys)`
-  - `test_keys_encrypt_decrypt_roundtrip` (function, line 47) `def test_keys_encrypt_decrypt_roundtrip(tmp_path)`
-  - `test_keys_generate_refuses_overwrite` (function, line 65) `def test_keys_generate_refuses_overwrite(tmp_path)`
+  - `test_magnet_command` (function, line 8) `def test_magnet_command(capsys)`
+  - `test_magnet_json` (function, line 14) `def test_magnet_json(capsys)`
+  - `test_invalid_magnet_returns_error` (function, line 21) `def test_invalid_magnet_returns_error(capsys)`
+  - `test_publish_dry_run_prints_calldata` (function, line 26) `def test_publish_dry_run_prints_calldata(capsys)`
+  - `test_index_without_addresses_fails` (function, line 44) `def test_index_without_addresses_fails(capsys)`
+  - `test_keys_encrypt_decrypt_roundtrip` (function, line 49) `def test_keys_encrypt_decrypt_roundtrip(tmp_path)`
+  - `test_keys_generate_refuses_overwrite` (function, line 67) `def test_keys_generate_refuses_overwrite(tmp_path)`
+  - `test_torrent_create_writes_outputs` (function, line 73) `def test_torrent_create_writes_outputs(tmp_path, capsys)`
 
 ## cli/tests/test_crypto.py
 - Layer: testing
@@ -131,3 +143,19 @@
   - `output_has_selector` (function, line 61) `def output_has_selector(context)`
   - `exits_with_error` (function, line 66) `def exits_with_error(context)`
   - `error_mentions_magnet` (function, line 71) `def error_mentions_magnet(context)`
+
+## cli/tests/test_torrent.py
+- Layer: testing
+- Language: py
+- Symbols:
+  - `test_single_file_torrent` (function, line 12) `def test_single_file_torrent(tmp_path)`
+  - `encode_info` (function, line 32) `def encode_info(info)`
+  - `test_folder_torrent_sorts_and_spans_files` (function, line 38) `def test_folder_torrent_sorts_and_spans_files(tmp_path)`
+  - `test_magnet_roundtrips_through_registry_parser` (function, line 53) `def test_magnet_roundtrips_through_registry_parser(tmp_path)`
+  - `test_deterministic_for_same_content` (function, line 62) `def test_deterministic_for_same_content(tmp_path)`
+  - `test_private_flag` (function, line 71) `def test_private_flag(tmp_path)`
+  - `test_rejects_invalid_inputs` (function, line 78) `def test_rejects_invalid_inputs(tmp_path)`
+  - `test_symlinks_are_not_shared` (function, line 92) `def test_symlinks_are_not_shared(tmp_path)`
+  - `test_choose_piece_length_scales` (function, line 107) `def test_choose_piece_length_scales()`
+  - `test_build_magnet_validates_hash` (function, line 115) `def test_build_magnet_validates_hash()`
+- Depends on: `cli/src/anna_cli/bencode.py`

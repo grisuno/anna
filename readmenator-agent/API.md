@@ -12,6 +12,11 @@ Imported by: `cli/src/anna_cli/chain.py`, `cli/src/anna_cli/events.py`, `cli/src
 - `decode_string` (function) `cli/src/anna_cli/abi.py:65` `def decode_string(data, offset)`
 - `decode_address` (function) `cli/src/anna_cli/abi.py:70` `def decode_address(topic)`
 
+## cli/src/anna_cli/bencode.py
+Imported by: `cli/src/anna_cli/torrent.py`, `cli/tests/test_bencode.py`, `cli/tests/test_torrent.py`
+- `encode` (function) `cli/src/anna_cli/bencode.py:8` `def encode(value)`
+- `decode` (function) `cli/src/anna_cli/bencode.py:30` `def decode(data)`
+
 ## cli/src/anna_cli/chain.py
 Depends on: `cli/src/anna_cli/abi.py`, `cli/src/anna_cli/rpc.py`
 Imported by: `cli/src/anna_cli/main.py`
@@ -62,22 +67,23 @@ Imported by: `cli/src/anna_cli/main.py`
 - `parse_magnet` (function) `cli/src/anna_cli/magnet.py:53` `def parse_magnet(uri)`
 
 ## cli/src/anna_cli/main.py
-Depends on: `cli/src/anna_cli/abi.py`, `cli/src/anna_cli/chain.py`, `cli/src/anna_cli/crypto.py`, `cli/src/anna_cli/events.py`, `cli/src/anna_cli/index.py`, `cli/src/anna_cli/ipfs.py`, `cli/src/anna_cli/keccak.py`, `cli/src/anna_cli/magnet.py`, `cli/src/anna_cli/pure.py`, `cli/src/anna_cli/rpc.py`, `cli/src/anna_cli/seed.py`
-- `cmd_magnet` (function) `cli/src/anna_cli/main.py:58` `def cmd_magnet(args)`
-- `cmd_publish` (function) `cli/src/anna_cli/main.py:79` `def cmd_publish(args)`
-- `cmd_index` (function) `cli/src/anna_cli/main.py:154` `def cmd_index(args)`
-- `cmd_keys_generate` (function) `cli/src/anna_cli/main.py:187` `def cmd_keys_generate(args)`
-- `cmd_encrypt` (function) `cli/src/anna_cli/main.py:197` `def cmd_encrypt(args)`
-- `cmd_decrypt` (function) `cli/src/anna_cli/main.py:208` `def cmd_decrypt(args)`
-- `cmd_ipfs_add` (function) `cli/src/anna_cli/main.py:216` `def cmd_ipfs_add(args)`
-- `cmd_seed` (function) `cli/src/anna_cli/main.py:221` `def cmd_seed(args)`
-- `cmd_collections_create` (function) `cli/src/anna_cli/main.py:233` `def cmd_collections_create(args)`
-- `cmd_collections_grant` (function) `cli/src/anna_cli/main.py:247` `def cmd_collections_grant(args)`
-- `cmd_collections_archive` (function) `cli/src/anna_cli/main.py:258` `def cmd_collections_archive(args)`
-- `cmd_moderate_withdraw` (function) `cli/src/anna_cli/main.py:266` `def cmd_moderate_withdraw(args)`
-- `cmd_moderate_restore` (function) `cli/src/anna_cli/main.py:274` `def cmd_moderate_restore(args)`
-- `build_parser` (function) `cli/src/anna_cli/main.py:282` `def build_parser()`
-- `main` (function) `cli/src/anna_cli/main.py:395` `def main(argv)`
+Depends on: `cli/src/anna_cli/abi.py`, `cli/src/anna_cli/chain.py`, `cli/src/anna_cli/crypto.py`, `cli/src/anna_cli/events.py`, `cli/src/anna_cli/index.py`, `cli/src/anna_cli/ipfs.py`, `cli/src/anna_cli/keccak.py`, `cli/src/anna_cli/magnet.py`, `cli/src/anna_cli/pure.py`, `cli/src/anna_cli/rpc.py`, `cli/src/anna_cli/seed.py`, `cli/src/anna_cli/torrent.py`
+- `cmd_magnet` (function) `cli/src/anna_cli/main.py:59` `def cmd_magnet(args)`
+- `cmd_publish` (function) `cli/src/anna_cli/main.py:80` `def cmd_publish(args)`
+- `cmd_index` (function) `cli/src/anna_cli/main.py:155` `def cmd_index(args)`
+- `cmd_keys_generate` (function) `cli/src/anna_cli/main.py:188` `def cmd_keys_generate(args)`
+- `cmd_encrypt` (function) `cli/src/anna_cli/main.py:198` `def cmd_encrypt(args)`
+- `cmd_decrypt` (function) `cli/src/anna_cli/main.py:209` `def cmd_decrypt(args)`
+- `cmd_ipfs_add` (function) `cli/src/anna_cli/main.py:217` `def cmd_ipfs_add(args)`
+- `cmd_torrent_create` (function) `cli/src/anna_cli/main.py:222` `def cmd_torrent_create(args)`
+- `cmd_seed` (function) `cli/src/anna_cli/main.py:255` `def cmd_seed(args)`
+- `cmd_collections_create` (function) `cli/src/anna_cli/main.py:267` `def cmd_collections_create(args)`
+- `cmd_collections_grant` (function) `cli/src/anna_cli/main.py:281` `def cmd_collections_grant(args)`
+- `cmd_collections_archive` (function) `cli/src/anna_cli/main.py:292` `def cmd_collections_archive(args)`
+- `cmd_moderate_withdraw` (function) `cli/src/anna_cli/main.py:300` `def cmd_moderate_withdraw(args)`
+- `cmd_moderate_restore` (function) `cli/src/anna_cli/main.py:308` `def cmd_moderate_restore(args)`
+- `build_parser` (function) `cli/src/anna_cli/main.py:316` `def build_parser()`
+- `main` (function) `cli/src/anna_cli/main.py:441` `def main(argv)`
 
 ## cli/src/anna_cli/pure.py
 Imported by: `cli/src/anna_cli/index.py`, `cli/src/anna_cli/main.py`
@@ -97,6 +103,14 @@ Imported by: `cli/src/anna_cli/chain.py`, `cli/src/anna_cli/main.py`
 Imported by: `cli/src/anna_cli/main.py`, `web/src/lib/torrent.ts`
 - `create_torrent` (function) `cli/src/anna_cli/seed.py:19` `def create_torrent(path, trackers, webseeds)`
 - `seed_forever` (function) `cli/src/anna_cli/seed.py:41` `def seed_forever(torrent_bytes, save_path)`
+
+## cli/src/anna_cli/torrent.py
+Depends on: `cli/src/anna_cli/bencode.py`
+Imported by: `cli/src/anna_cli/main.py`
+- `build_magnet` (function) `cli/src/anna_cli/torrent.py:36` `def build_magnet(info_hash, name, trackers)`
+- `choose_piece_length` (function) `cli/src/anna_cli/torrent.py:47` `def choose_piece_length(total)`
+- `collect_files` (function) `cli/src/anna_cli/torrent.py:56` `def collect_files(root)`
+- `create_torrent` (function) `cli/src/anna_cli/torrent.py:102` `def create_torrent(path)`
 
 ## contracts/lib/forge-std/scripts/vm.py
 - `main` (function) `contracts/lib/forge-std/scripts/vm.py:31` `def main()`
@@ -219,6 +233,9 @@ Depends on: `indexer/src/events.ts`
 - `event` (function) `indexer/test/events.test.ts:98`
 - `populated` (function) `indexer/test/events.test.ts:105`
 
+## scripts/check_no_rce.py
+- `main` (function) `scripts/check_no_rce.py:27` `def main()`
+
 ## scripts/demo_f0.sh
 - `cleanup` (function) `scripts/demo_f0.sh:13`
 - `deploy` (function) `scripts/demo_f0.sh:27`
@@ -234,12 +251,12 @@ Depends on: `indexer/src/events.ts`
 - `deploy` (function) `scripts/e2e_local.sh:29`
 
 ## scripts/mutants.py
-- `mutate` (function) `scripts/mutants.py:34` `def mutate(source)`
-- `run_python` (function) `scripts/mutants.py:46` `def run_python(project, test_file)`
-- `run_forge` (function) `scripts/mutants.py:64` `def run_forge(project)`
-- `python_mutants` (function) `scripts/mutants.py:78` `def python_mutants()`
-- `solidity_mutants` (function) `scripts/mutants.py:109` `def solidity_mutants()`
-- `main` (function) `scripts/mutants.py:142` `def main()`
+- `mutate` (function) `scripts/mutants.py:36` `def mutate(source)`
+- `run_python` (function) `scripts/mutants.py:48` `def run_python(project, test_file)`
+- `run_forge` (function) `scripts/mutants.py:66` `def run_forge(project)`
+- `python_mutants` (function) `scripts/mutants.py:80` `def python_mutants()`
+- `solidity_mutants` (function) `scripts/mutants.py:111` `def solidity_mutants()`
+- `main` (function) `scripts/mutants.py:144` `def main()`
 
 ## web/src/App.tsx
 Depends on: `web/src/components/CollectionsPanel.tsx`, `web/src/components/DownloadPanel.tsx`, `web/src/components/IdentityPanel.tsx`, `web/src/components/IndexBrowser.tsx`, `web/src/components/SeedPanel.tsx`, `web/src/components/WalletBar.tsx`, `web/src/lib/useWallet.ts`
@@ -314,8 +331,9 @@ Imported by: `web/src/components/DownloadPanel.tsx`, `web/src/components/Identit
 - `decrypt` (function) `web/src/lib/crypto.ts:170`
 
 ## web/src/lib/files.ts
-Imported by: `web/src/components/DownloadPanel.tsx`, `web/src/components/IdentityPanel.tsx`, `web/src/lib/torrent.ts`
-- `downloadBlob` (function) `web/src/lib/files.ts:1`
+Imported by: `web/src/components/DownloadPanel.tsx`, `web/src/components/IdentityPanel.tsx`, `web/src/lib/torrent.ts`, `web/test/files.test.ts`
+- `safeFileName` (function) `web/src/lib/files.ts:1`
+- `downloadBlob` (function) `web/src/lib/files.ts:8`
 
 ## web/src/lib/gateway.ts
 Depends on: `web/src/lib/config.ts`

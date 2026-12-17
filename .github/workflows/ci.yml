@@ -24,6 +24,8 @@ jobs:
           python-version: "3.13"
       - name: Install CLI
         run: pip install -e "cli[test]"
+      - name: No-RCE gate
+        run: python scripts/check_no_rce.py
       - name: Test CLI (unit + BDD)
         run: pytest cli
 
@@ -100,6 +102,11 @@ jobs:
         env:
           ANNA_BIN: anna
         run: scripts/interop_crypto.sh
+      - name: Python <-> create-torrent interop
+        env:
+          ANNA_BIN: anna
+          PYTHON_BIN: python
+        run: scripts/interop_torrent.sh
 
   mutants:
     runs-on: ubuntu-latest

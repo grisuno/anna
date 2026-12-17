@@ -1,3 +1,5 @@
+import json
+
 import pytest
 
 from anna_cli.main import main
@@ -66,3 +68,31 @@ def test_keys_generate_refuses_overwrite(tmp_path):
     identity = tmp_path / "id.json"
     identity.write_text("{}")
     assert main(["keys", "generate", "--out", str(identity)]) == 1
+
+
+def test_torrent_create_writes_outputs(tmp_path, capsys):
+    source = tmp_path / "note.txt"
+    source.write_bytes(b"hola")
+    out = tmp_path / "note.torrent"
+    magnet = tmp_path / "note.magnet"
+    code = main(
+        [
+            "torrent",
+            "create",
+            str(source),
+            "--piece-length",
+            "16",
+            "--out",
+            str(out),
+            "--magnet-out",
+            str(magnet),
+            "--json",
+        ]
+    )
+    assert code == 0
+    payload = json.loads(capsys.readouterr().out)
+    assert payload["name"] == "note.txt"
+    assert payload["total_length"] == 4
+    assert payload["info_hash"].startswith("0x")
+    assert out.exists()
+    assert magnet.read_text().startswith("magnet:?xt=urn:btih:")

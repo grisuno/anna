@@ -1,10 +1,10 @@
-# cli/src/anna_cli
+# cli/src/anna_cli: main
 
-*Community 0 | 13 files | cohesion 0.95*
+*Community 0 | 13 files | cohesion 0.90*
 
 ## Definition
 
-This community groups 13 file(s) rooted at `cli/src/anna_cli` with dominant language py (cohesion 0.95). Central symbols: `ChainError`, `CryptoUnavailable`, `Index`, `IpfsError`, `Magnet`, `MagnetError`, `Rpc`, `RpcError`. Core file: `cli/src/anna_cli/main.py` (17 symbols).
+This community groups 13 file(s) rooted at `cli/src/anna_cli` with dominant language py (cohesion 0.90). Central symbols: `ChainError`, `CryptoUnavailable`, `Index`, `IpfsError`, `Magnet`, `MagnetError`, `Rpc`, `RpcError`. Core file: `cli/src/anna_cli/main.py` (18 symbols).
 
 ## Files
 
@@ -18,7 +18,7 @@ This community groups 13 file(s) rooted at `cli/src/anna_cli` with dominant lang
 | `cli/src/anna_cli/ipfs.py` | py | utility | 2 | no |
 | `cli/src/anna_cli/keccak.py` | py | utility | 3 | no |
 | `cli/src/anna_cli/magnet.py` | py | utility | 5 | no |
-| `cli/src/anna_cli/main.py` | py | utility | 17 | no |
+| `cli/src/anna_cli/main.py` | py | utility | 18 | no |
 | `cli/src/anna_cli/pure.py` | py | utility | 2 | no |
 | `cli/src/anna_cli/rpc.py` | py | utility | 8 | no |
 | `cli/tests/test_ipfs.py` | py | testing | 5 | no |
@@ -60,19 +60,15 @@ This community groups 13 file(s) rooted at `cli/src/anna_cli` with dominant lang
 ## Internal vs External Edges
 
 - Internal resolved imports (EXTRACTED): 18
-- Cross-boundary resolved imports (EXTRACTED): 1
+- Cross-boundary resolved imports (EXTRACTED): 2
 
 ## Connections
 
 - [EXTRACTED] depends_on community 0 <-> 2 (strength 0.9): Extracted import edge crosses communities: cli/src/anna_cli/main.py imports cli/src/anna_cli/seed.py.
-- [INFERRED] shares_context community 0 <-> 3 (strength 0.5): Inferred shared context (layer utility) with no import path between community 0 (cli/src/anna_cli) and community 3 (gateway/src).
-- [INFERRED] shares_context community 0 <-> 4 (strength 0.5): Inferred shared context (layer utility) with no import path between community 0 (cli/src/anna_cli) and community 4 (indexer/src).
-- [INFERRED] shares_context community 0 <-> 6 (strength 0.5): Inferred shared context (language py) with no import path between community 0 (cli/src/anna_cli) and community 6 (orphans).
-- [INFERRED] bridges community 0 <-> 1 (strength 0.4): Inferred cross-community bridge: cli/tests/test_ipfs.py reaches web/test/gateway.test.ts in 8 hops.
-- [INFERRED] bridges community 0 <-> 1 (strength 0.4): Inferred cross-community bridge: cli/tests/test_keccak.py reaches web/test/gateway.test.ts in 8 hops.
-- [INFERRED] bridges community 0 <-> 1 (strength 0.4): Inferred cross-community bridge: cli/src/anna_cli/abi.py reaches web/test/gateway.test.ts in 7 hops.
-- [INFERRED] bridges community 0 <-> 1 (strength 0.4): Inferred cross-community bridge: cli/src/anna_cli/chain.py reaches web/test/gateway.test.ts in 7 hops.
-- [INFERRED] bridges community 0 <-> 1 (strength 0.4): Inferred cross-community bridge: cli/src/anna_cli/crypto.py reaches web/test/gateway.test.ts in 7 hops.
+- [EXTRACTED] depends_on community 0 <-> 5 (strength 0.9): Extracted import edge crosses communities: cli/src/anna_cli/main.py imports cli/src/anna_cli/torrent.py.
+- [INFERRED] shares_context community 0 <-> 3 (strength 0.5): Inferred shared context (layer utility) with no import path between community 0 (cli/src/anna_cli: main) and community 3 (gateway/src).
+- [INFERRED] shares_context community 0 <-> 6 (strength 0.5): Inferred shared context (layer utility) with no import path between community 0 (cli/src/anna_cli: main) and community 6 (gateway/test).
+- [INFERRED] shares_context community 0 <-> 7 (strength 0.5): Inferred shared context (language py and layer utility) with no import path between community 0 (cli/src/anna_cli: main) and community 7 (orphans).
 
 ## Risks
 
@@ -83,8 +79,8 @@ This community groups 13 file(s) rooted at `cli/src/anna_cli` with dominant lang
 
 - Why do 13 file(s) lack file-level docs (e.g. `cli/src/anna_cli/abi.py`)? What purpose do they serve?
 - Is the dangerous import `urllib.request` in `cli/src/anna_cli/ipfs.py` still required, or can it be isolated?
-- What would break if the most connected file in cli/src/anna_cli changed?
-- Should cli/src/anna_cli be split, given cohesion 0.95?
+- What would break if the most connected file in cli/src/anna_cli: main changed?
+- Should cli/src/anna_cli: main be split, given cohesion 0.90?
 
 ## Sources
 

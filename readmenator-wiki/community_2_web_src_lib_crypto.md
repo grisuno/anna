@@ -1,10 +1,10 @@
 # web/src/lib: crypto
 
-*Community 2 | 10 files | cohesion 0.62*
+*Community 2 | 11 files | cohesion 0.64*
 
 ## Definition
 
-This community groups 10 file(s) rooted at `web/src/lib` with dominant language ts (cohesion 0.62). Central symbols: `DownloadPanel`, `IdentityPanel`, `SeedPanel`, `SeedUnavailable`, `_libtorrent`, `aad`, `addMagnet`, `aesDecrypt`. Core file: `web/src/lib/crypto.ts` (13 symbols).
+This community groups 11 file(s) rooted at `web/src/lib` with dominant language ts (cohesion 0.64). Central symbols: `DownloadPanel`, `IdentityPanel`, `SeedPanel`, `SeedUnavailable`, `_libtorrent`, `aad`, `addMagnet`, `aesDecrypt`. Core file: `web/src/lib/crypto.ts` (13 symbols).
 
 ## Files
 
@@ -15,10 +15,11 @@ This community groups 10 file(s) rooted at `web/src/lib` with dominant language 
 | `web/src/components/IdentityPanel.tsx` | tsx | presentation | 5 | no |
 | `web/src/components/SeedPanel.tsx` | tsx | presentation | 3 | no |
 | `web/src/lib/crypto.ts` | ts | utility | 13 | no |
-| `web/src/lib/files.ts` | ts | utility | 1 | no |
+| `web/src/lib/files.ts` | ts | utility | 2 | no |
 | `web/src/lib/storage.ts` | ts | data_access | 3 | no |
 | `web/src/lib/torrent.ts` | ts | utility | 5 | no |
 | `web/test/crypto.test.ts` | ts | testing | 0 | no |
+| `web/test/files.test.ts` | ts | testing | 0 | no |
 | `web/test/interop.test.ts` | ts | testing | 0 | no |
 
 ## Key Symbols
@@ -52,20 +53,20 @@ This community groups 10 file(s) rooted at `web/src/lib` with dominant language 
 - `aad` (function, `web/src/lib/crypto.ts:125`)
 - `encrypt` (function, `web/src/lib/crypto.ts:133`)
 - `decrypt` (function, `web/src/lib/crypto.ts:170`)
-- `downloadBlob` (function, `web/src/lib/files.ts:1`)
+- `safeFileName` (function, `web/src/lib/files.ts:1`)
 
 ## Internal vs External Edges
 
-- Internal resolved imports (EXTRACTED): 13
+- Internal resolved imports (EXTRACTED): 14
 - Cross-boundary resolved imports (EXTRACTED): 8
 
 ## Connections
 
 - [EXTRACTED] depends_on community 0 <-> 2 (strength 0.9): Extracted import edge crosses communities: cli/src/anna_cli/main.py imports cli/src/anna_cli/seed.py.
 - [EXTRACTED] depends_on community 1 <-> 2 (strength 0.9): Extracted import edge crosses communities: web/src/App.tsx imports web/src/components/DownloadPanel.tsx.
-- [INFERRED] shares_context community 2 <-> 3 (strength 0.5): Inferred shared context (language ts and layer utility) with no import path between community 2 (web/src/lib: crypto) and community 3 (gateway/src).
-- [INFERRED] shares_context community 2 <-> 4 (strength 0.5): Inferred shared context (language ts and layer utility) with no import path between community 2 (web/src/lib: crypto) and community 4 (indexer/src).
-- [INFERRED] shares_context community 2 <-> 5 (strength 0.5): Inferred shared context (language ts) with no import path between community 2 (web/src/lib: crypto) and community 5 (gateway/test).
+- [INFERRED] shares_context community 2 <-> 3 (strength 0.5): Inferred shared context (language ts) with no import path between community 2 (web/src/lib: crypto) and community 3 (gateway/src).
+- [INFERRED] shares_context community 2 <-> 4 (strength 0.5): Inferred shared context (language ts) with no import path between community 2 (web/src/lib: crypto) and community 4 (indexer/src).
+- [INFERRED] shares_context community 2 <-> 6 (strength 0.5): Inferred shared context (language ts) with no import path between community 2 (web/src/lib: crypto) and community 6 (gateway/test).
 
 ## Risks
 
@@ -74,9 +75,9 @@ This community groups 10 file(s) rooted at `web/src/lib` with dominant language 
 
 ## Open Questions
 
-- Why do 10 file(s) lack file-level docs (e.g. `cli/src/anna_cli/seed.py`)? What purpose do they serve?
+- Why do 11 file(s) lack file-level docs (e.g. `cli/src/anna_cli/seed.py`)? What purpose do they serve?
 - What would break if the most connected file in web/src/lib: crypto changed?
-- Should web/src/lib: crypto be split, given cohesion 0.62?
+- Should web/src/lib: crypto be split, given cohesion 0.64?
 
 ## Sources
 
@@ -89,4 +90,5 @@ This community groups 10 file(s) rooted at `web/src/lib` with dominant language 
 - `web/src/lib/storage.ts`
 - `web/src/lib/torrent.ts`
 - `web/test/crypto.test.ts`
+- `web/test/files.test.ts`
 - `web/test/interop.test.ts`

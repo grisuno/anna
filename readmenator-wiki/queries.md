@@ -4,7 +4,7 @@ Log each answered question here so the wiki compounds. Format: question, answer,
 
 ## Suggested
 
-### Q: What does main.py depend on, and what depends on it? (11 connections)
+### Q: What does main.py depend on, and what depends on it? (12 connections)
 
 - Status: unanswered
 
@@ -16,11 +16,11 @@ Log each answered question here so the wiki compounds. Format: question, answer,
 
 - Status: unanswered
 
-### Q: How are the 13 files in 'cli/src/anna_cli' related to each other?
+### Q: How are the 13 files in 'cli/src/anna_cli: main' related to each other?
 
 - Status: unanswered
 
-### Q: Why are test_ipfs.py and gateway.test.ts connected through 8 hops across 3 communities?
+### Q: Why are test_bencode.py and gateway.test.ts connected through 9 hops across 4 communities?
 
 - Status: unanswered
 

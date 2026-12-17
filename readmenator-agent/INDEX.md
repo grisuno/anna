@@ -4,6 +4,7 @@
 |------|---------|-----------|---------|---------|
 | `cli/src/anna_cli/__init__.py` | - | anna_cli | 0 | 0 |
 | `cli/src/anna_cli/abi.py` | - | anna_cli | 8 | 3 |
+| `cli/src/anna_cli/bencode.py` | - | anna_cli | 4 | 3 |
 | `cli/src/anna_cli/chain.py` | - | anna_cli | 8 | 1 |
 | `cli/src/anna_cli/crypto.py` | - | anna_cli | 11 | 1 |
 | `cli/src/anna_cli/events.py` | - | anna_cli | 8 | 1 |
@@ -11,12 +12,14 @@
 | `cli/src/anna_cli/ipfs.py` | - | anna_cli | 2 | 2 |
 | `cli/src/anna_cli/keccak.py` | - | anna_cli | 3 | 4 |
 | `cli/src/anna_cli/magnet.py` | - | anna_cli | 5 | 1 |
-| `cli/src/anna_cli/main.py` | - | anna_cli | 17 | 0 |
+| `cli/src/anna_cli/main.py` | - | anna_cli | 18 | 0 |
 | `cli/src/anna_cli/pure.py` | - | anna_cli | 2 | 2 |
 | `cli/src/anna_cli/rpc.py` | - | anna_cli | 8 | 2 |
 | `cli/src/anna_cli/seed.py` | - | anna_cli | 4 | 2 |
+| `cli/src/anna_cli/torrent.py` | - | anna_cli | 8 | 1 |
 | `cli/tests/test_abi.py` | - | tests | 8 | 0 |
-| `cli/tests/test_cli.py` | - | tests | 7 | 0 |
+| `cli/tests/test_bencode.py` | - | tests | 5 | 0 |
+| `cli/tests/test_cli.py` | - | tests | 8 | 0 |
 | `cli/tests/test_crypto.py` | - | tests | 7 | 0 |
 | `cli/tests/test_encryption_bdd.py` | - | tests | 8 | 0 |
 | `cli/tests/test_events.py` | - | tests | 9 | 0 |
@@ -26,6 +29,7 @@
 | `cli/tests/test_laws.py` | - | tests | 6 | 0 |
 | `cli/tests/test_magnet.py` | - | tests | 6 | 0 |
 | `cli/tests/test_publish_bdd.py` | - | tests | 9 | 0 |
+| `cli/tests/test_torrent.py` | - | tests | 10 | 0 |
 | `contracts/lib/forge-std/scripts/vm.py` | - | misc | 75 | 0 |
 | `deploy/cloudflared_tunnel.sh` | - | deploy | 0 | 0 |
 | `deploy/ipfs_mirror.sh` | - | deploy | 0 | 0 |
@@ -48,11 +52,14 @@
 | `indexer/test/events.test.ts` | - | indexer_test | 7 | 0 |
 | `indexer/test/scan.test.ts` | - | indexer_test | 10 | 0 |
 | `indexer/test/worker.test.ts` | - | indexer_test | 4 | 0 |
+| `scripts/check_no_rce.py` | - | scripts | 1 | 0 |
 | `scripts/demo_f0.sh` | - | scripts | 2 | 0 |
 | `scripts/e2e_browser.sh` | - | scripts | 3 | 0 |
 | `scripts/e2e_local.sh` | - | scripts | 3 | 0 |
 | `scripts/interop_crypto.sh` | - | scripts | 0 | 0 |
+| `scripts/interop_torrent.sh` | - | scripts | 0 | 0 |
 | `scripts/mutants.py` | - | scripts | 6 | 0 |
+| `scripts/sandbox.sh` | - | scripts | 0 | 0 |
 | `web/e2e/transfer.spec.ts` | - | misc | 1 | 0 |
 | `web/playwright.config.ts` | - | web | 0 | 0 |
 | `web/src/App.tsx` | - | web_src | 2 | 0 |
@@ -65,7 +72,7 @@
 | `web/src/lib/config.ts` | - | lib | 5 | 6 |
 | `web/src/lib/contracts.ts` | - | lib | 0 | 2 |
 | `web/src/lib/crypto.ts` | - | lib | 13 | 5 |
-| `web/src/lib/files.ts` | - | lib | 1 | 3 |
+| `web/src/lib/files.ts` | - | lib | 2 | 4 |
 | `web/src/lib/gateway.ts` | - | lib | 4 | 3 |
 | `web/src/lib/magnet.ts` | - | lib | 4 | 3 |
 | `web/src/lib/storage.ts` | - | lib | 3 | 2 |
@@ -74,6 +81,7 @@
 | `web/src/lib/wallet.ts` | - | lib | 6 | 4 |
 | `web/src/main.tsx` | - | web_src | 0 | 0 |
 | `web/test/crypto.test.ts` | - | web_test | 0 | 0 |
+| `web/test/files.test.ts` | - | web_test | 0 | 0 |
 | `web/test/gateway.test.ts` | - | web_test | 0 | 0 |
 | `web/test/interop.test.ts` | - | web_test | 0 | 0 |
 | `web/test/magnet.test.ts` | - | web_test | 1 | 0 |

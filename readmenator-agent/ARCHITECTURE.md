@@ -19,8 +19,12 @@
 - `cli/src/anna_cli/main.py` -> `cli/src/anna_cli/pure.py`
 - `cli/src/anna_cli/main.py` -> `cli/src/anna_cli/rpc.py`
 - `cli/src/anna_cli/main.py` -> `cli/src/anna_cli/seed.py`
+- `cli/src/anna_cli/main.py` -> `cli/src/anna_cli/torrent.py`
+- `cli/src/anna_cli/torrent.py` -> `cli/src/anna_cli/bencode.py`
+- `cli/tests/test_bencode.py` -> `cli/src/anna_cli/bencode.py`
 - `cli/tests/test_ipfs.py` -> `cli/src/anna_cli/ipfs.py`
 - `cli/tests/test_keccak.py` -> `cli/src/anna_cli/keccak.py`
+- `cli/tests/test_torrent.py` -> `cli/src/anna_cli/bencode.py`
 - `gateway/src/entries.ts` -> `gateway/src/abi.ts`
 - `gateway/src/index.ts` -> `gateway/src/abi.ts`
 - `gateway/src/index.ts` -> `gateway/src/chain.ts`
@@ -71,6 +75,7 @@
 - `web/src/lib/torrent.ts` -> `web/src/lib/files.ts`
 - `web/src/lib/useWallet.ts` -> `web/src/lib/wallet.ts`
 - `web/test/crypto.test.ts` -> `web/src/lib/crypto.ts`
+- `web/test/files.test.ts` -> `web/src/lib/files.ts`
 - `web/test/gateway.test.ts` -> `web/src/lib/gateway.ts`
 - `web/test/interop.test.ts` -> `web/src/lib/crypto.ts`
 - `web/test/magnet.test.ts` -> `web/src/lib/magnet.ts`
@@ -79,6 +84,7 @@
 ## External Imports
 
 - `cli/src/anna_cli/abi.py` -> __future__
+- `cli/src/anna_cli/bencode.py` -> __future__
 - `cli/src/anna_cli/chain.py` -> __future__, eth_account, os, time
 - `cli/src/anna_cli/crypto.py` -> __future__, base64, cryptography.hazmat.primitives, cryptography.hazmat.primitives.ciphers.aead, cryptography.hazmat.primitives.kdf.hkdf, kyber_py.ml_kem, os
 - `cli/src/anna_cli/events.py` -> __future__
@@ -89,8 +95,10 @@
 - `cli/src/anna_cli/main.py` -> __future__, argparse, eth_account, json, os, pathlib, stat, sys, time
 - `cli/src/anna_cli/rpc.py` -> __future__, itertools, json, urllib.error, urllib.request
 - `cli/src/anna_cli/seed.py` -> __future__, libtorrent, pathlib, time
+- `cli/src/anna_cli/torrent.py` -> __future__, dataclasses, hashlib, os, pathlib, urllib.parse
 - `cli/tests/test_abi.py` -> anna_cli.abi
-- `cli/tests/test_cli.py` -> anna_cli.main, pytest
+- `cli/tests/test_bencode.py` -> pytest
+- `cli/tests/test_cli.py` -> anna_cli.main, json, pytest
 - `cli/tests/test_crypto.py` -> anna_cli.crypto, pytest
 - `cli/tests/test_encryption_bdd.py` -> anna_cli.crypto, pytest, pytest_bdd
 - `cli/tests/test_events.py` -> anna_cli.abi, anna_cli.events
@@ -99,6 +107,7 @@
 - `cli/tests/test_laws.py` -> testme
 - `cli/tests/test_magnet.py` -> anna_cli.magnet, base64, pytest
 - `cli/tests/test_publish_bdd.py` -> anna_cli.main, pytest, pytest_bdd
+- `cli/tests/test_torrent.py` -> anna_cli.magnet, anna_cli.torrent, hashlib, math, os, pytest
 - `contracts/lib/forge-std/scripts/vm.py` -> argparse, copy, enum, json, pathlib, re, subprocess, typing, urllib
 - `gateway/src/abi.ts` -> viem
 - `gateway/src/chain.ts` -> viem
@@ -114,6 +123,7 @@
 - `indexer/test/events.test.ts` -> viem, vitest
 - `indexer/test/scan.test.ts` -> viem, vitest
 - `indexer/test/worker.test.ts` -> vitest
+- `scripts/check_no_rce.py` -> __future__, pathlib, re
 - `scripts/mutants.py` -> __future__, argparse, os, pathlib, shutil, subprocess, sys, tempfile
 - `web/e2e/transfer.spec.ts` -> @playwright/test, node:crypto, node:fs, node:path, node:url
 - `web/playwright.config.ts` -> @playwright/test
@@ -129,6 +139,7 @@
 - `web/src/lib/wallet.ts` -> viem
 - `web/src/main.tsx` -> ./styles.css, react, react-dom/client
 - `web/test/crypto.test.ts` -> vitest
+- `web/test/files.test.ts` -> vitest
 - `web/test/gateway.test.ts` -> vitest
 - `web/test/interop.test.ts` -> node:fs, node:path, vitest
 - `web/test/magnet.test.ts` -> vitest

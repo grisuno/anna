@@ -4,7 +4,7 @@
 
 These files have the most connections. Changes here have high blast radius.
 
-- `cli/src/anna_cli/main.py` (score: 23.70)
+- `cli/src/anna_cli/main.py` (score: 25.80)
 - `web/src/components/SeedPanel.tsx` (score: 14.30, imported by 1 files)
 - `web/src/App.tsx` (score: 14.20)
 - `web/src/lib/config.ts` (score: 12.50, imported by 6 files)
@@ -21,14 +21,14 @@ Editing these files can break the listed number of dependents. Run their tests a
 
 - `web/src/lib/config.ts` -- 6 direct, 8 total dependents
 - `web/src/lib/crypto.ts` -- 5 direct, 6 total dependents
+- `web/src/lib/files.ts` -- 4 direct, 6 total dependents
 - `cli/src/anna_cli/keccak.py` -- 4 direct, 5 total dependents
 - `cli/src/anna_cli/seed.py` -- 2 direct, 5 total dependents
-- `web/src/lib/files.ts` -- 3 direct, 5 total dependents
 - `web/src/lib/wallet.ts` -- 4 direct, 5 total dependents
+- `cli/src/anna_cli/bencode.py` -- 3 direct, 4 total dependents
 - `indexer/src/events.ts` -- 2 direct, 4 total dependents
 - `web/src/lib/gateway.ts` -- 3 direct, 4 total dependents
 - `web/src/lib/magnet.ts` -- 3 direct, 4 total dependents
-- `cli/src/anna_cli/abi.py` -- 3 direct, 3 total dependents
 
 ## Hotspots (complexity + centrality)
 
@@ -39,8 +39,8 @@ Editing these files can break the listed number of dependents. Run their tests a
 - `web/src/components/CollectionsPanel.tsx` -- complexity: 0.1, centrality: 0.7, combined: 0.5
 - `web/src/components/SeedPanel.tsx` -- complexity: 0.0, centrality: 0.6, combined: 0.4
 - `indexer/src/events.ts` -- complexity: 0.1, centrality: 0.5, combined: 0.4
-- `web/src/components/DownloadPanel.tsx` -- complexity: 0.1, centrality: 0.5, combined: 0.3
 - `cli/src/anna_cli/main.py` -- complexity: 0.2, centrality: 0.4, combined: 0.3
+- `web/src/components/DownloadPanel.tsx` -- complexity: 0.1, centrality: 0.5, combined: 0.3
 - `gateway/src/tracker.ts` -- complexity: 0.1, centrality: 0.4, combined: 0.3
 
 ## Layer Violations
