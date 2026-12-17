@@ -165,8 +165,9 @@ Imported by: `gateway/src/index.ts`, `gateway/test/entries.test.ts`
 ## gateway/src/tracker-protocol.ts
 Imported by: `gateway/src/tracker.ts`, `gateway/test/tracker-protocol.test.ts`
 - `text` (function) `gateway/src/tracker-protocol.ts:30`
-- `parseTrackerMessage` (function) `gateway/src/tracker-protocol.ts:34`
-- `chooseTargets` (function) `gateway/src/tracker-protocol.ts:73`
+- `signal` (function) `gateway/src/tracker-protocol.ts:34`
+- `parseTrackerMessage` (function) `gateway/src/tracker-protocol.ts:49`
+- `chooseTargets` (function) `gateway/src/tracker-protocol.ts:88`
 
 ## gateway/src/tracker.ts
 Depends on: `gateway/src/tracker-protocol.ts`
@@ -221,6 +222,11 @@ Depends on: `indexer/src/events.ts`
 ## scripts/demo_f0.sh
 - `cleanup` (function) `scripts/demo_f0.sh:13`
 - `deploy` (function) `scripts/demo_f0.sh:27`
+
+## scripts/e2e_browser.sh
+- `cleanup` (function) `scripts/e2e_browser.sh:16`
+- `wait_rpc` (function) `scripts/e2e_browser.sh:21`
+- `deploy` (function) `scripts/e2e_browser.sh:30`
 
 ## scripts/e2e_local.sh
 - `cleanup` (function) `scripts/e2e_local.sh:15`

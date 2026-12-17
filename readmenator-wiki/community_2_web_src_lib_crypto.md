@@ -63,8 +63,8 @@ This community groups 10 file(s) rooted at `web/src/lib` with dominant language 
 
 - [EXTRACTED] depends_on community 0 <-> 2 (strength 0.9): Extracted import edge crosses communities: cli/src/anna_cli/main.py imports cli/src/anna_cli/seed.py.
 - [EXTRACTED] depends_on community 1 <-> 2 (strength 0.9): Extracted import edge crosses communities: web/src/App.tsx imports web/src/components/DownloadPanel.tsx.
-- [INFERRED] shares_context community 2 <-> 3 (strength 0.5): Inferred shared context (language ts) with no import path between community 2 (web/src/lib: crypto) and community 3 (gateway/src).
-- [INFERRED] shares_context community 2 <-> 4 (strength 0.5): Inferred shared context (language ts) with no import path between community 2 (web/src/lib: crypto) and community 4 (indexer/src).
+- [INFERRED] shares_context community 2 <-> 3 (strength 0.5): Inferred shared context (language ts and layer utility) with no import path between community 2 (web/src/lib: crypto) and community 3 (gateway/src).
+- [INFERRED] shares_context community 2 <-> 4 (strength 0.5): Inferred shared context (language ts and layer utility) with no import path between community 2 (web/src/lib: crypto) and community 4 (indexer/src).
 - [INFERRED] shares_context community 2 <-> 5 (strength 0.5): Inferred shared context (language ts) with no import path between community 2 (web/src/lib: crypto) and community 5 (gateway/test).
 
 ## Risks

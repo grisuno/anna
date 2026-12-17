@@ -2,8 +2,8 @@
 
 Nouns map atomically to file sets (EXTRACTED); verbs aggregate structural edges (INFERRED).
 
+- `web` | files=26 | mentions=27 | `gateway/src/tracker.ts`, `web/e2e/transfer.spec.ts`, `web/playwright.config.ts`, `web/src/App.tsx`, `web/src/components/CollectionsPanel.tsx`, `web/src/components/DownloadPanel.tsx`, `web/src/components/IdentityPanel.tsx`, `web/src/components/IndexBrowser.tsx`, `web/src/components/SeedPanel.tsx`, `web/src/components/WalletBar.tsx`
 - `cli` | files=24 | mentions=39 | `cli/src/anna_cli/__init__.py`, `cli/src/anna_cli/abi.py`, `cli/src/anna_cli/chain.py`, `cli/src/anna_cli/crypto.py`, `cli/src/anna_cli/events.py`, `cli/src/anna_cli/index.py`, `cli/src/anna_cli/ipfs.py`, `cli/src/anna_cli/keccak.py`, `cli/src/anna_cli/magnet.py`, `cli/src/anna_cli/main.py`
-- `web` | files=24 | mentions=25 | `gateway/src/tracker.ts`, `web/src/App.tsx`, `web/src/components/CollectionsPanel.tsx`, `web/src/components/DownloadPanel.tsx`, `web/src/components/IdentityPanel.tsx`, `web/src/components/IndexBrowser.tsx`, `web/src/components/SeedPanel.tsx`, `web/src/components/WalletBar.tsx`, `web/src/lib/config.ts`, `web/src/lib/contracts.ts`
 - `gateway` | files=16 | mentions=20 | `gateway/src/abi.ts`, `gateway/src/chain.ts`, `gateway/src/ens.ts`, `gateway/src/entries.ts`, `gateway/src/index.ts`, `gateway/src/tracker-protocol.ts`, `gateway/src/tracker.ts`, `gateway/src/ui.ts`, `gateway/test/ens.test.ts`, `gateway/test/entries.test.ts`
 - `anna` | files=13 | mentions=13 | `cli/src/anna_cli/__init__.py`, `cli/src/anna_cli/abi.py`, `cli/src/anna_cli/chain.py`, `cli/src/anna_cli/crypto.py`, `cli/src/anna_cli/events.py`, `cli/src/anna_cli/index.py`, `cli/src/anna_cli/ipfs.py`, `cli/src/anna_cli/keccak.py`, `cli/src/anna_cli/magnet.py`, `cli/src/anna_cli/main.py`
 - `magnet` | files=8 | mentions=23 | `cli/src/anna_cli/magnet.py`, `cli/src/anna_cli/main.py`, `cli/tests/test_cli.py`, `cli/tests/test_magnet.py`, `cli/tests/test_publish_bdd.py`, `web/src/lib/magnet.ts`, `web/src/lib/torrent.ts`, `web/test/magnet.test.ts`
@@ -18,6 +18,7 @@ Nouns map atomically to file sets (EXTRACTED); verbs aggregate structural edges 
 - `decrypt` | files=6 | mentions=8 | `cli/src/anna_cli/crypto.py`, `cli/src/anna_cli/main.py`, `cli/tests/test_cli.py`, `cli/tests/test_encryption_bdd.py`, `web/src/components/DownloadPanel.tsx`, `web/src/lib/crypto.ts`
 - `components` | files=6 | mentions=6 | `web/src/components/CollectionsPanel.tsx`, `web/src/components/DownloadPanel.tsx`, `web/src/components/IdentityPanel.tsx`, `web/src/components/IndexBrowser.tsx`, `web/src/components/SeedPanel.tsx`, `web/src/components/WalletBar.tsx`
 - `indexer` | files=6 | mentions=6 | `indexer/src/events.ts`, `indexer/src/scan.ts`, `indexer/src/worker.ts`, `indexer/test/events.test.ts`, `indexer/test/scan.test.ts`, `indexer/test/worker.test.ts`
+- `scripts` | files=6 | mentions=6 | `contracts/lib/forge-std/scripts/vm.py`, `scripts/demo_f0.sh`, `scripts/e2e_browser.sh`, `scripts/e2e_local.sh`, `scripts/interop_crypto.sh`, `scripts/mutants.py`
 - `decode` | files=5 | mentions=13 | `cli/src/anna_cli/abi.py`, `cli/src/anna_cli/events.py`, `cli/tests/test_abi.py`, `cli/tests/test_events.py`, `indexer/src/events.ts`
 - `crypto` | files=5 | mentions=11 | `cli/src/anna_cli/crypto.py`, `cli/tests/test_crypto.py`, `scripts/interop_crypto.sh`, `web/src/lib/crypto.ts`, `web/test/crypto.test.ts`
 - `tracker` | files=5 | mentions=11 | `gateway/src/tracker-protocol.ts`, `gateway/src/tracker.ts`, `gateway/test/tracker-protocol.test.ts`, `gateway/test/tracker.test.ts`, `web/src/lib/magnet.ts`
@@ -26,8 +27,8 @@ Nouns map atomically to file sets (EXTRACTED); verbs aggregate structural edges 
 - `encrypt` | files=5 | mentions=7 | `cli/src/anna_cli/crypto.py`, `cli/src/anna_cli/main.py`, `cli/tests/test_cli.py`, `cli/tests/test_encryption_bdd.py`, `web/src/lib/crypto.ts`
 - `file` | files=5 | mentions=6 | `cli/src/anna_cli/ipfs.py`, `cli/tests/test_ipfs.py`, `contracts/lib/forge-std/scripts/vm.py`, `web/src/components/DownloadPanel.tsx`, `web/src/lib/torrent.ts`
 - `create` | files=5 | mentions=5 | `cli/src/anna_cli/main.py`, `cli/src/anna_cli/seed.py`, `cli/tests/test_abi.py`, `web/src/components/CollectionsPanel.tsx`, `web/src/components/IdentityPanel.tsx`
+- `deploy` | files=5 | mentions=5 | `deploy/cloudflared_tunnel.sh`, `deploy/ipfs_mirror.sh`, `scripts/demo_f0.sh`, `scripts/e2e_browser.sh`, `scripts/e2e_local.sh`
 - `registry` | files=5 | mentions=5 | `cli/src/anna_cli/events.py`, `indexer/src/events.ts`, `indexer/test/scan.test.ts`, `web/src/lib/config.ts`, `web/src/lib/magnet.ts`
-- `scripts` | files=5 | mentions=5 | `contracts/lib/forge-std/scripts/vm.py`, `scripts/demo_f0.sh`, `scripts/e2e_local.sh`, `scripts/interop_crypto.sh`, `scripts/mutants.py`
 - `panel` | files=4 | mentions=12 | `web/src/components/CollectionsPanel.tsx`, `web/src/components/DownloadPanel.tsx`, `web/src/components/IdentityPanel.tsx`, `web/src/components/SeedPanel.tsx`
 - `ipfs` | files=4 | mentions=9 | `cli/src/anna_cli/ipfs.py`, `cli/src/anna_cli/main.py`, `cli/tests/test_ipfs.py`, `deploy/ipfs_mirror.sh`
 - `seed` | files=4 | mentions=9 | `cli/src/anna_cli/main.py`, `cli/src/anna_cli/seed.py`, `web/src/components/SeedPanel.tsx`, `web/src/lib/torrent.ts`
@@ -44,14 +45,13 @@ Nouns map atomically to file sets (EXTRACTED); verbs aggregate structural edges 
 - `abi` | files=3 | mentions=9 | `cli/src/anna_cli/abi.py`, `cli/tests/test_abi.py`, `gateway/src/abi.ts`
 - `wallet` | files=3 | mentions=9 | `web/src/components/WalletBar.tsx`, `web/src/lib/useWallet.ts`, `web/src/lib/wallet.ts`
 - `entries` | files=3 | mentions=7 | `gateway/src/entries.ts`, `gateway/test/entries.test.ts`, `web/src/lib/gateway.ts`
+- `config` | files=3 | mentions=6 | `web/playwright.config.ts`, `web/src/lib/config.ts`, `web/vite.config.ts`
 - `key` | files=3 | mentions=6 | `cli/src/anna_cli/chain.py`, `cli/src/anna_cli/crypto.py`, `web/src/lib/crypto.ts`
+- `rpc` | files=3 | mentions=6 | `cli/src/anna_cli/rpc.py`, `scripts/e2e_browser.sh`, `scripts/e2e_local.sh`
 - `download` | files=3 | mentions=5 | `web/src/App.tsx`, `web/src/components/DownloadPanel.tsx`, `web/src/lib/files.ts`
+- `e2e` | files=3 | mentions=5 | `scripts/e2e_browser.sh`, `scripts/e2e_local.sh`, `web/e2e/transfer.spec.ts`
 - `infohash` | files=3 | mentions=5 | `cli/src/anna_cli/magnet.py`, `indexer/test/events.test.ts`, `web/src/lib/magnet.ts`
 - `name` | files=3 | mentions=5 | `cli/src/anna_cli/pure.py`, `cli/tests/test_laws.py`, `gateway/src/ens.ts`
-- `role` | files=3 | mentions=5 | `cli/src/anna_cli/pure.py`, `cli/tests/test_abi.py`, `cli/tests/test_laws.py`
-- `topic` | files=3 | mentions=5 | `cli/tests/test_abi.py`, `cli/tests/test_events.py`, `cli/tests/test_keccak.py`
-- `call` | files=3 | mentions=4 | `cli/src/anna_cli/abi.py`, `cli/src/anna_cli/chain.py`, `cli/src/anna_cli/rpc.py`
-- `fake` | files=3 | mentions=4 | `gateway/test/tracker.test.ts`, `indexer/test/scan.test.ts`, `indexer/test/worker.test.ts`
 
 ## Verb Edges
 
@@ -93,8 +93,6 @@ Nouns map atomically to file sets (EXTRACTED); verbs aggregate structural edges 
 - `index` --depends_on--> `gateway` (strength 0.24)
 - `seed` --depends_on--> `web` (strength 0.24)
 - `tsx` --depends_on--> `collections` (strength 0.24)
-- `anna` --depends_on--> `call` (strength 0.21)
-- `cli` --depends_on--> `call` (strength 0.21)
 - `cli` --depends_on--> `error` (strength 0.21)
 - `components` --depends_on--> `collections` (strength 0.21)
 - `components` --depends_on--> `gateway` (strength 0.21)
@@ -105,6 +103,8 @@ Nouns map atomically to file sets (EXTRACTED); verbs aggregate structural edges 
 - `tsx` --depends_on--> `components` (strength 0.21)
 - `tsx` --depends_on--> `gateway` (strength 0.21)
 - `tsx` --depends_on--> `identity` (strength 0.21)
+- `tsx` --depends_on--> `registry` (strength 0.21)
+- `web` --depends_on--> `address` (strength 0.21)
 
 ## Dialectic
 
@@ -115,6 +115,6 @@ Nouns map atomically to file sets (EXTRACTED); verbs aggregate structural edges 
 - Thesis: `address` centralizes 6 files; Antithesis: `collection` pulls 4 files with 3 shared (Jaccard 0.43); Synthesis: should they merge, split by layer, or keep `bridges` explicit?
 - Thesis: `address` centralizes 6 files; Antithesis: `decode` pulls 5 files with 3 shared (Jaccard 0.38); Synthesis: should they merge, split by layer, or keep `bridges` explicit?
 - Thesis: `anna` centralizes 13 files; Antithesis: `cli` pulls 24 files with 13 shared (Jaccard 0.54); Synthesis: should they merge, split by layer, or keep `depends_on` explicit?
-- Thesis: `call` centralizes 3 files; Antithesis: `chain` pulls 4 files with 2 shared (Jaccard 0.40); Synthesis: should they merge, split by layer, or keep `bridges` explicit?
 - Thesis: `chain` centralizes 4 files; Antithesis: `send` pulls 4 files with 2 shared (Jaccard 0.33); Synthesis: should they merge, split by layer, or keep `bridges` explicit?
-- Thesis: `collection` centralizes 4 files; Antithesis: `topic` pulls 3 files with 2 shared (Jaccard 0.40); Synthesis: should they merge, split by layer, or keep `bridges` explicit?
+- Thesis: `collections` centralizes 7 files; Antithesis: `log` pulls 6 files with 3 shared (Jaccard 0.30); Synthesis: should they merge, split by layer, or keep `bridges` explicit?
+- Thesis: `collections` centralizes 7 files; Antithesis: `registry` pulls 5 files with 4 shared (Jaccard 0.50); Synthesis: should they merge, split by layer, or keep `bridges` explicit?

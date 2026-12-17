@@ -1,6 +1,39 @@
 {
   "concepts": [
     {
+      "name": "web",
+      "files": [
+        "gateway/src/tracker.ts",
+        "web/e2e/transfer.spec.ts",
+        "web/playwright.config.ts",
+        "web/src/App.tsx",
+        "web/src/components/CollectionsPanel.tsx",
+        "web/src/components/DownloadPanel.tsx",
+        "web/src/components/IdentityPanel.tsx",
+        "web/src/components/IndexBrowser.tsx",
+        "web/src/components/SeedPanel.tsx",
+        "web/src/components/WalletBar.tsx",
+        "web/src/lib/config.ts",
+        "web/src/lib/contracts.ts",
+        "web/src/lib/crypto.ts",
+        "web/src/lib/files.ts",
+        "web/src/lib/gateway.ts",
+        "web/src/lib/magnet.ts",
+        "web/src/lib/storage.ts",
+        "web/src/lib/torrent.ts",
+        "web/src/lib/useWallet.ts",
+        "web/src/lib/wallet.ts",
+        "web/src/main.tsx",
+        "web/test/crypto.test.ts",
+        "web/test/gateway.test.ts",
+        "web/test/interop.test.ts",
+        "web/test/magnet.test.ts",
+        "web/vite.config.ts"
+      ],
+      "mentions": 27,
+      "confidence": "EXTRACTED"
+    },
+    {
       "name": "cli",
       "files": [
         "cli/src/anna_cli/__init__.py",
@@ -29,37 +62,6 @@
         "cli/tests/test_publish_bdd.py"
       ],
       "mentions": 39,
-      "confidence": "EXTRACTED"
-    },
-    {
-      "name": "web",
-      "files": [
-        "gateway/src/tracker.ts",
-        "web/src/App.tsx",
-        "web/src/components/CollectionsPanel.tsx",
-        "web/src/components/DownloadPanel.tsx",
-        "web/src/components/IdentityPanel.tsx",
-        "web/src/components/IndexBrowser.tsx",
-        "web/src/components/SeedPanel.tsx",
-        "web/src/components/WalletBar.tsx",
-        "web/src/lib/config.ts",
-        "web/src/lib/contracts.ts",
-        "web/src/lib/crypto.ts",
-        "web/src/lib/files.ts",
-        "web/src/lib/gateway.ts",
-        "web/src/lib/magnet.ts",
-        "web/src/lib/storage.ts",
-        "web/src/lib/torrent.ts",
-        "web/src/lib/useWallet.ts",
-        "web/src/lib/wallet.ts",
-        "web/src/main.tsx",
-        "web/test/crypto.test.ts",
-        "web/test/gateway.test.ts",
-        "web/test/interop.test.ts",
-        "web/test/magnet.test.ts",
-        "web/vite.config.ts"
-      ],
-      "mentions": 25,
       "confidence": "EXTRACTED"
     },
     {
@@ -270,6 +272,19 @@
       "confidence": "EXTRACTED"
     },
     {
+      "name": "scripts",
+      "files": [
+        "contracts/lib/forge-std/scripts/vm.py",
+        "scripts/demo_f0.sh",
+        "scripts/e2e_browser.sh",
+        "scripts/e2e_local.sh",
+        "scripts/interop_crypto.sh",
+        "scripts/mutants.py"
+      ],
+      "mentions": 6,
+      "confidence": "EXTRACTED"
+    },
+    {
       "name": "decode",
       "files": [
         "cli/src/anna_cli/abi.py",
@@ -366,6 +381,18 @@
       "confidence": "EXTRACTED"
     },
     {
+      "name": "deploy",
+      "files": [
+        "deploy/cloudflared_tunnel.sh",
+        "deploy/ipfs_mirror.sh",
+        "scripts/demo_f0.sh",
+        "scripts/e2e_browser.sh",
+        "scripts/e2e_local.sh"
+      ],
+      "mentions": 5,
+      "confidence": "EXTRACTED"
+    },
+    {
       "name": "registry",
       "files": [
         "cli/src/anna_cli/events.py",
@@ -373,18 +400,6 @@
         "indexer/test/scan.test.ts",
         "web/src/lib/config.ts",
         "web/src/lib/magnet.ts"
-      ],
-      "mentions": 5,
-      "confidence": "EXTRACTED"
-    },
-    {
-      "name": "scripts",
-      "files": [
-        "contracts/lib/forge-std/scripts/vm.py",
-        "scripts/demo_f0.sh",
-        "scripts/e2e_local.sh",
-        "scripts/interop_crypto.sh",
-        "scripts/mutants.py"
       ],
       "mentions": 5,
       "confidence": "EXTRACTED"
@@ -563,6 +578,16 @@
       "confidence": "EXTRACTED"
     },
     {
+      "name": "config",
+      "files": [
+        "web/playwright.config.ts",
+        "web/src/lib/config.ts",
+        "web/vite.config.ts"
+      ],
+      "mentions": 6,
+      "confidence": "EXTRACTED"
+    },
+    {
       "name": "key",
       "files": [
         "cli/src/anna_cli/chain.py",
@@ -573,11 +598,31 @@
       "confidence": "EXTRACTED"
     },
     {
+      "name": "rpc",
+      "files": [
+        "cli/src/anna_cli/rpc.py",
+        "scripts/e2e_browser.sh",
+        "scripts/e2e_local.sh"
+      ],
+      "mentions": 6,
+      "confidence": "EXTRACTED"
+    },
+    {
       "name": "download",
       "files": [
         "web/src/App.tsx",
         "web/src/components/DownloadPanel.tsx",
         "web/src/lib/files.ts"
+      ],
+      "mentions": 5,
+      "confidence": "EXTRACTED"
+    },
+    {
+      "name": "e2e",
+      "files": [
+        "scripts/e2e_browser.sh",
+        "scripts/e2e_local.sh",
+        "web/e2e/transfer.spec.ts"
       ],
       "mentions": 5,
       "confidence": "EXTRACTED"
@@ -600,46 +645,6 @@
         "gateway/src/ens.ts"
       ],
       "mentions": 5,
-      "confidence": "EXTRACTED"
-    },
-    {
-      "name": "role",
-      "files": [
-        "cli/src/anna_cli/pure.py",
-        "cli/tests/test_abi.py",
-        "cli/tests/test_laws.py"
-      ],
-      "mentions": 5,
-      "confidence": "EXTRACTED"
-    },
-    {
-      "name": "topic",
-      "files": [
-        "cli/tests/test_abi.py",
-        "cli/tests/test_events.py",
-        "cli/tests/test_keccak.py"
-      ],
-      "mentions": 5,
-      "confidence": "EXTRACTED"
-    },
-    {
-      "name": "call",
-      "files": [
-        "cli/src/anna_cli/abi.py",
-        "cli/src/anna_cli/chain.py",
-        "cli/src/anna_cli/rpc.py"
-      ],
-      "mentions": 4,
-      "confidence": "EXTRACTED"
-    },
-    {
-      "name": "fake",
-      "files": [
-        "gateway/test/tracker.test.ts",
-        "indexer/test/scan.test.ts",
-        "indexer/test/worker.test.ts"
-      ],
-      "mentions": 4,
       "confidence": "EXTRACTED"
     }
   ],
@@ -1352,36 +1357,6 @@
       ]
     },
     {
-      "source": "anna",
-      "target": "call",
-      "verb": "depends_on",
-      "strength": 0.21,
-      "confidence": "INFERRED",
-      "evidence": [
-        "cli/src/anna_cli/chain.py->cli/src/anna_cli/abi.py",
-        "cli/src/anna_cli/chain.py->cli/src/anna_cli/rpc.py",
-        "cli/src/anna_cli/events.py->cli/src/anna_cli/abi.py",
-        "cli/src/anna_cli/main.py->cli/src/anna_cli/abi.py",
-        "cli/src/anna_cli/main.py->cli/src/anna_cli/chain.py",
-        "cli/src/anna_cli/main.py->cli/src/anna_cli/rpc.py"
-      ]
-    },
-    {
-      "source": "cli",
-      "target": "call",
-      "verb": "depends_on",
-      "strength": 0.21,
-      "confidence": "INFERRED",
-      "evidence": [
-        "cli/src/anna_cli/chain.py->cli/src/anna_cli/abi.py",
-        "cli/src/anna_cli/chain.py->cli/src/anna_cli/rpc.py",
-        "cli/src/anna_cli/events.py->cli/src/anna_cli/abi.py",
-        "cli/src/anna_cli/main.py->cli/src/anna_cli/abi.py",
-        "cli/src/anna_cli/main.py->cli/src/anna_cli/chain.py",
-        "cli/src/anna_cli/main.py->cli/src/anna_cli/rpc.py"
-      ]
-    },
-    {
       "source": "cli",
       "target": "error",
       "verb": "depends_on",
@@ -1593,6 +1568,21 @@
     },
     {
       "source": "web",
+      "target": "config",
+      "verb": "depends_on",
+      "strength": 0.21,
+      "confidence": "INFERRED",
+      "evidence": [
+        "web/src/components/CollectionsPanel.tsx->web/src/lib/config.ts",
+        "web/src/components/IndexBrowser.tsx->web/src/lib/config.ts",
+        "web/src/components/SeedPanel.tsx->web/src/lib/config.ts",
+        "web/src/components/WalletBar.tsx->web/src/lib/config.ts",
+        "web/src/lib/gateway.ts->web/src/lib/config.ts",
+        "web/vite.config.ts->web/src/lib/config.ts"
+      ]
+    },
+    {
+      "source": "web",
       "target": "decrypt",
       "verb": "depends_on",
       "strength": 0.21,
@@ -1663,20 +1653,6 @@
         "cli/src/anna_cli/main.py->cli/src/anna_cli/magnet.py",
         "cli/src/anna_cli/main.py->cli/src/anna_cli/rpc.py",
         "cli/tests/test_ipfs.py->cli/src/anna_cli/ipfs.py"
-      ]
-    },
-    {
-      "source": "address",
-      "target": "call",
-      "verb": "depends_on",
-      "strength": 0.17,
-      "confidence": "INFERRED",
-      "evidence": [
-        "cli/src/anna_cli/chain.py->cli/src/anna_cli/abi.py",
-        "cli/src/anna_cli/chain.py->cli/src/anna_cli/rpc.py",
-        "cli/src/anna_cli/main.py->cli/src/anna_cli/abi.py",
-        "cli/src/anna_cli/main.py->cli/src/anna_cli/chain.py",
-        "cli/src/anna_cli/main.py->cli/src/anna_cli/rpc.py"
       ]
     },
     {
@@ -1929,19 +1905,6 @@
     },
     {
       "source": "collections",
-      "target": "call",
-      "verb": "depends_on",
-      "strength": 0.14,
-      "confidence": "INFERRED",
-      "evidence": [
-        "cli/src/anna_cli/events.py->cli/src/anna_cli/abi.py",
-        "cli/src/anna_cli/main.py->cli/src/anna_cli/abi.py",
-        "cli/src/anna_cli/main.py->cli/src/anna_cli/chain.py",
-        "cli/src/anna_cli/main.py->cli/src/anna_cli/rpc.py"
-      ]
-    },
-    {
-      "source": "collections",
       "target": "error",
       "verb": "depends_on",
       "strength": 0.14,
@@ -1969,6 +1932,19 @@
     {
       "source": "components",
       "target": "collection",
+      "verb": "depends_on",
+      "strength": 0.14,
+      "confidence": "INFERRED",
+      "evidence": [
+        "web/src/components/CollectionsPanel.tsx->web/src/lib/config.ts",
+        "web/src/components/IndexBrowser.tsx->web/src/lib/config.ts",
+        "web/src/components/SeedPanel.tsx->web/src/lib/config.ts",
+        "web/src/components/WalletBar.tsx->web/src/lib/config.ts"
+      ]
+    },
+    {
+      "source": "components",
+      "target": "config",
       "verb": "depends_on",
       "strength": 0.14,
       "confidence": "INFERRED",
@@ -2163,6 +2139,19 @@
     },
     {
       "source": "tsx",
+      "target": "config",
+      "verb": "depends_on",
+      "strength": 0.14,
+      "confidence": "INFERRED",
+      "evidence": [
+        "web/src/components/CollectionsPanel.tsx->web/src/lib/config.ts",
+        "web/src/components/IndexBrowser.tsx->web/src/lib/config.ts",
+        "web/src/components/SeedPanel.tsx->web/src/lib/config.ts",
+        "web/src/components/WalletBar.tsx->web/src/lib/config.ts"
+      ]
+    },
+    {
+      "source": "tsx",
       "target": "decrypt",
       "verb": "depends_on",
       "strength": 0.14,
@@ -2212,6 +2201,19 @@
         "web/src/components/WalletBar.tsx->web/src/lib/wallet.ts",
         "web/src/lib/useWallet.ts->web/src/lib/wallet.ts"
       ]
+    },
+    {
+      "source": "web",
+      "target": "download",
+      "verb": "depends_on",
+      "strength": 0.14,
+      "confidence": "INFERRED",
+      "evidence": [
+        "web/src/App.tsx->web/src/components/DownloadPanel.tsx",
+        "web/src/components/DownloadPanel.tsx->web/src/lib/files.ts",
+        "web/src/components/IdentityPanel.tsx->web/src/lib/files.ts",
+        "web/src/lib/torrent.ts->web/src/lib/files.ts"
+      ]
     }
   ],
   "dialectic": [
@@ -2222,8 +2224,8 @@
     "Thesis: `address` centralizes 6 files; Antithesis: `collection` pulls 4 files with 3 shared (Jaccard 0.43); Synthesis: should they merge, split by layer, or keep `bridges` explicit?",
     "Thesis: `address` centralizes 6 files; Antithesis: `decode` pulls 5 files with 3 shared (Jaccard 0.38); Synthesis: should they merge, split by layer, or keep `bridges` explicit?",
     "Thesis: `anna` centralizes 13 files; Antithesis: `cli` pulls 24 files with 13 shared (Jaccard 0.54); Synthesis: should they merge, split by layer, or keep `depends_on` explicit?",
-    "Thesis: `call` centralizes 3 files; Antithesis: `chain` pulls 4 files with 2 shared (Jaccard 0.40); Synthesis: should they merge, split by layer, or keep `bridges` explicit?",
     "Thesis: `chain` centralizes 4 files; Antithesis: `send` pulls 4 files with 2 shared (Jaccard 0.33); Synthesis: should they merge, split by layer, or keep `bridges` explicit?",
-    "Thesis: `collection` centralizes 4 files; Antithesis: `topic` pulls 3 files with 2 shared (Jaccard 0.40); Synthesis: should they merge, split by layer, or keep `bridges` explicit?"
+    "Thesis: `collections` centralizes 7 files; Antithesis: `log` pulls 6 files with 3 shared (Jaccard 0.30); Synthesis: should they merge, split by layer, or keep `bridges` explicit?",
+    "Thesis: `collections` centralizes 7 files; Antithesis: `registry` pulls 5 files with 4 shared (Jaccard 0.50); Synthesis: should they merge, split by layer, or keep `bridges` explicit?"
   ]
 }

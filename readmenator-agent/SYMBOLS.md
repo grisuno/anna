@@ -241,8 +241,9 @@
 | `fetchEntries` | function | `gateway/src/entries.ts:33` | `` |
 | `filterEntries` | function | `gateway/src/entries.ts:23` | `` |
 | `normalizeLimit` | function | `gateway/src/entries.ts:17` | `` |
-| `chooseTargets` | function | `gateway/src/tracker-protocol.ts:73` | `` |
-| `parseTrackerMessage` | function | `gateway/src/tracker-protocol.ts:34` | `` |
+| `chooseTargets` | function | `gateway/src/tracker-protocol.ts:88` | `` |
+| `parseTrackerMessage` | function | `gateway/src/tracker-protocol.ts:49` | `` |
+| `signal` | function | `gateway/src/tracker-protocol.ts:34` | `` |
 | `text` | function | `gateway/src/tracker-protocol.ts:30` | `` |
 | `TrackerRoom` | class | `gateway/src/tracker.ts:11` | `` |
 | `attachmentOf` | method | `gateway/src/tracker.ts:99` | `` |
@@ -299,6 +300,9 @@
 | `put` | method | `indexer/test/worker.test.ts:11` | `` |
 | `cleanup` | function | `scripts/demo_f0.sh:13` | `` |
 | `deploy` | function | `scripts/demo_f0.sh:27` | `` |
+| `cleanup` | function | `scripts/e2e_browser.sh:16` | `` |
+| `deploy` | function | `scripts/e2e_browser.sh:30` | `` |
+| `wait_rpc` | function | `scripts/e2e_browser.sh:21` | `` |
 | `cleanup` | function | `scripts/e2e_local.sh:15` | `` |
 | `deploy` | function | `scripts/e2e_local.sh:29` | `` |
 | `wait_for_rpc` | function | `scripts/e2e_local.sh:20` | `` |
@@ -308,6 +312,7 @@
 | `run_forge` | function | `scripts/mutants.py:64` | `def run_forge(project)` |
 | `run_python` | function | `scripts/mutants.py:46` | `def run_python(project, test_file)` |
 | `solidity_mutants` | function | `scripts/mutants.py:109` | `def solidity_mutants()` |
+| `sha256` | function | `web/e2e/transfer.spec.ts:10` | `` |
 | `App` | function | `web/src/App.tsx:13` | `` |
 | `openDownload` | function | `web/src/App.tsx:18` | `` |
 | `CollectionsPanel` | function | `web/src/components/CollectionsPanel.tsx:9` | `` |

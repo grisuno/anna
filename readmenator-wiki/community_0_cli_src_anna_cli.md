@@ -66,7 +66,7 @@ This community groups 13 file(s) rooted at `cli/src/anna_cli` with dominant lang
 
 - [EXTRACTED] depends_on community 0 <-> 2 (strength 0.9): Extracted import edge crosses communities: cli/src/anna_cli/main.py imports cli/src/anna_cli/seed.py.
 - [INFERRED] shares_context community 0 <-> 3 (strength 0.5): Inferred shared context (layer utility) with no import path between community 0 (cli/src/anna_cli) and community 3 (gateway/src).
-- [INFERRED] shares_context community 0 <-> 5 (strength 0.5): Inferred shared context (layer utility) with no import path between community 0 (cli/src/anna_cli) and community 5 (gateway/test).
+- [INFERRED] shares_context community 0 <-> 4 (strength 0.5): Inferred shared context (layer utility) with no import path between community 0 (cli/src/anna_cli) and community 4 (indexer/src).
 - [INFERRED] shares_context community 0 <-> 6 (strength 0.5): Inferred shared context (language py) with no import path between community 0 (cli/src/anna_cli) and community 6 (orphans).
 - [INFERRED] bridges community 0 <-> 1 (strength 0.4): Inferred cross-community bridge: cli/tests/test_ipfs.py reaches web/test/gateway.test.ts in 8 hops.
 - [INFERRED] bridges community 0 <-> 1 (strength 0.4): Inferred cross-community bridge: cli/tests/test_keccak.py reaches web/test/gateway.test.ts in 8 hops.

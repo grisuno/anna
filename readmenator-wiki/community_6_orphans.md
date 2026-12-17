@@ -1,16 +1,17 @@
 # orphans
 
-*Community 6 | 18 files | cohesion 0.00*
+*Community 6 | 22 files | cohesion 0.00*
 
 ## Definition
 
-This community groups 18 file(s) rooted at `cli/tests` with dominant language py (cohesion 0.00). Central symbols: `Cheatcode`, `Cheatcodes`, `CheatcodesPrinter`, `CmpCheatcode`, `Enum`, `EnumVariant`, `Error`, `Event`. Core file: `contracts/lib/forge-std/scripts/vm.py` (75 symbols).
+This community groups 22 file(s) rooted at `cli/tests` with dominant language py (cohesion 0.00). Central symbols: `Cheatcode`, `Cheatcodes`, `CheatcodesPrinter`, `CmpCheatcode`, `Enum`, `EnumVariant`, `Error`, `Event`. Core file: `contracts/lib/forge-std/scripts/vm.py` (75 symbols).
 
 ## Files
 
+### `cli/tests` (9 files)
+
 | File | Language | Layer | Symbols | Doc |
 |------|----------|-------|---------|-----|
-| `cli/src/anna_cli/__init__.py` | py | utility | 0 | no |
 | `cli/tests/test_abi.py` | py | testing | 8 | no |
 | `cli/tests/test_cli.py` | py | testing | 7 | no |
 | `cli/tests/test_crypto.py` | py | testing | 7 | no |
@@ -18,16 +19,62 @@ This community groups 18 file(s) rooted at `cli/tests` with dominant language py
 | `cli/tests/test_events.py` | py | testing | 9 | no |
 | `cli/tests/test_index.py` | py | testing | 7 | no |
 | `cli/tests/test_laws.py` | py | testing | 6 | no |
-| `cli/tests/test_magnet.py` | py | testing | 6 | no |
-| `cli/tests/test_publish_bdd.py` | py | testing | 9 | no |
-| `contracts/lib/forge-std/scripts/vm.py` | py | utility | 75 | no |
-| `deploy/ipfs_mirror.sh` | sh | utility | 0 | no |
-| `indexer/test/worker.test.ts` | ts | testing | 4 | no |
+
+### `scripts` (5 files)
+
+| File | Language | Layer | Symbols | Doc |
+|------|----------|-------|---------|-----|
 | `scripts/demo_f0.sh` | sh | utility | 2 | no |
+| `scripts/e2e_browser.sh` | sh | utility | 3 | no |
 | `scripts/e2e_local.sh` | sh | utility | 3 | no |
 | `scripts/interop_crypto.sh` | sh | utility | 0 | no |
 | `scripts/mutants.py` | py | utility | 6 | no |
+
+### `deploy` (2 files)
+
+| File | Language | Layer | Symbols | Doc |
+|------|----------|-------|---------|-----|
+| `deploy/cloudflared_tunnel.sh` | sh | utility | 0 | no |
+| `deploy/ipfs_mirror.sh` | sh | utility | 0 | no |
+
+### `cli/src/anna_cli` (1 files)
+
+| File | Language | Layer | Symbols | Doc |
+|------|----------|-------|---------|-----|
+| `cli/src/anna_cli/__init__.py` | py | utility | 0 | no |
+
+### `contracts/lib/forge-std/scripts` (1 files)
+
+| File | Language | Layer | Symbols | Doc |
+|------|----------|-------|---------|-----|
+| `contracts/lib/forge-std/scripts/vm.py` | py | utility | 75 | no |
+
+### `indexer/test` (1 files)
+
+| File | Language | Layer | Symbols | Doc |
+|------|----------|-------|---------|-----|
+| `indexer/test/worker.test.ts` | ts | testing | 4 | no |
+
+### `web` (1 files)
+
+| File | Language | Layer | Symbols | Doc |
+|------|----------|-------|---------|-----|
+| `web/playwright.config.ts` | ts | infrastructure | 0 | no |
+
+### `web/e2e` (1 files)
+
+| File | Language | Layer | Symbols | Doc |
+|------|----------|-------|---------|-----|
+| `web/e2e/transfer.spec.ts` | ts | testing | 1 | no |
+
+### `web/src` (1 files)
+
+| File | Language | Layer | Symbols | Doc |
+|------|----------|-------|---------|-----|
 | `web/src/main.tsx` | tsx | presentation | 0 | no |
+
+*... and 2 more files in this community.*
+
 
 ## Key Symbols
 
@@ -70,6 +117,7 @@ This community groups 18 file(s) rooted at `cli/tests` with dominant language py
 ## Connections
 
 - [INFERRED] shares_context community 0 <-> 6 (strength 0.5): Inferred shared context (language py) with no import path between community 0 (cli/src/anna_cli) and community 6 (orphans).
+- [INFERRED] shares_context community 5 <-> 6 (strength 0.5): Inferred shared context (layer testing) with no import path between community 5 (gateway/test) and community 6 (orphans).
 
 ## Risks
 
@@ -79,7 +127,7 @@ This community groups 18 file(s) rooted at `cli/tests` with dominant language py
 
 ## Open Questions
 
-- Why do 18 file(s) lack file-level docs (e.g. `cli/src/anna_cli/__init__.py`)? What purpose do they serve?
+- Why do 22 file(s) lack file-level docs (e.g. `cli/src/anna_cli/__init__.py`)? What purpose do they serve?
 - Is the dangerous import `subprocess` in `contracts/lib/forge-std/scripts/vm.py` still required, or can it be isolated?
 - What would break if the most connected file in orphans changed?
 - Should orphans be split, given cohesion 0.00?
@@ -97,10 +145,13 @@ This community groups 18 file(s) rooted at `cli/tests` with dominant language py
 - `cli/tests/test_magnet.py`
 - `cli/tests/test_publish_bdd.py`
 - `contracts/lib/forge-std/scripts/vm.py`
+- `deploy/cloudflared_tunnel.sh`
 - `deploy/ipfs_mirror.sh`
 - `indexer/test/worker.test.ts`
 - `scripts/demo_f0.sh`
+- `scripts/e2e_browser.sh`
 - `scripts/e2e_local.sh`
 - `scripts/interop_crypto.sh`
 - `scripts/mutants.py`
-- `web/src/main.tsx`
+- `web/e2e/transfer.spec.ts`
+- *... and 2 more*

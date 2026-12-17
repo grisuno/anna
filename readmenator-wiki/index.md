@@ -1,15 +1,15 @@
 # Second Brain
 
-*Last synthesized: 2026-12-17 | 72 files | 7 concept pages | offline, zero tokens*
+*Last synthesized: 2026-12-17 | 76 files | 7 concept pages | offline, zero tokens*
 
 > Raw sources -> readmenator wiki -> links (Karpathy LLM Wiki Pattern, deterministic).
 > Start here, then open one community page. Prefer grep over full reads.
 
 ## Vault Overview
 
-The codebase centres on `main.py`, `SeedPanel.tsx`, `App.tsx`. Architecturally it is 5 layers, dominant utility (33 files) across 7 import-based communities. Recorded risk surface: 0 security findings and 0 dependency cycles.
+The codebase centres on `main.py`, `SeedPanel.tsx`, `App.tsx`. Architecturally it is 5 layers, dominant utility (35 files) across 7 import-based communities. Recorded risk surface: 0 security findings and 0 dependency cycles.
 
-Surprising tissue lives between cli/src/anna_cli, web/src/lib: wallet, web/src/lib: crypto: 2 extracted cross-community imports and 17 inferred bridges. Follow `connections.json` sorted by strength before refactoring.
+Surprising tissue lives between cli/src/anna_cli, web/src/lib: wallet, web/src/lib: crypto: 2 extracted cross-community imports and 18 inferred bridges. Follow `connections.json` sorted by strength before refactoring.
 
 Open work clusters around documentation (0% file coverage), 0 security findings, 4 taint paths, and 5 suggested exploration questions in `queries.md`.
 
@@ -17,14 +17,14 @@ Open work clusters around documentation (0% file coverage), 0 security findings,
 
 | Metric | Value |
 |--------|-------|
-| Files | 72 |
-| Symbols | 370 |
+| Files | 76 |
+| Symbols | 375 |
 | Resolved imports | 74 |
 | Languages | py, sh, ts, tsx |
 | Communities | 7 |
-| Doc coverage | 0% (0/72 files) |
+| Doc coverage | 0% (0/76 files) |
 | Security findings | 0 |
-| Estimated read cost | ~2635 tokens (chars/4, offline so $0) |
+| Estimated read cost | ~2698 tokens (chars/4, offline so $0) |
 
 ## Reading Order
 
@@ -45,7 +45,7 @@ readmenator query "<question>" --target anna
 - [gateway/src (9 files, cohesion 1.00)](./community_3_gateway_src.md)
 - [indexer/src (5 files, cohesion 1.00)](./community_4_indexer_src.md)
 - [gateway/test (4 files, cohesion 1.00)](./community_5_gateway_test.md)
-- [orphans (18 files, cohesion 0.00)](./community_6_orphans.md)
+- [orphans (22 files, cohesion 0.00)](./community_6_orphans.md)
 
 ## God Nodes
 
@@ -62,7 +62,7 @@ readmenator query "<question>" --target anna
 - 0 -> 2: depends_on (strength 0.9, EXTRACTED)
 - 1 -> 2: depends_on (strength 0.9, EXTRACTED)
 - 0 -> 3: shares_context (strength 0.5, INFERRED)
-- 0 -> 5: shares_context (strength 0.5, INFERRED)
+- 0 -> 4: shares_context (strength 0.5, INFERRED)
 - 0 -> 6: shares_context (strength 0.5, INFERRED)
 - 1 -> 3: shares_context (strength 0.5, INFERRED)
 - 1 -> 4: shares_context (strength 0.5, INFERRED)

@@ -115,6 +115,8 @@
 - `indexer/test/scan.test.ts` -> viem, vitest
 - `indexer/test/worker.test.ts` -> vitest
 - `scripts/mutants.py` -> __future__, argparse, os, pathlib, shutil, subprocess, sys, tempfile
+- `web/e2e/transfer.spec.ts` -> @playwright/test, node:crypto, node:fs, node:path, node:url
+- `web/playwright.config.ts` -> @playwright/test
 - `web/src/App.tsx` -> react
 - `web/src/components/CollectionsPanel.tsx` -> react, viem
 - `web/src/components/DownloadPanel.tsx` -> react
@@ -130,3 +132,4 @@
 - `web/test/gateway.test.ts` -> vitest
 - `web/test/interop.test.ts` -> node:fs, node:path, vitest
 - `web/test/magnet.test.ts` -> vitest
+- `web/vite.config.ts` -> vite-plugin-node-polyfills

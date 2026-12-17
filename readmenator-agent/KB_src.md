@@ -41,8 +41,9 @@
 - Language: ts
 - Symbols:
   - `text` (function, line 30)
-  - `parseTrackerMessage` (function, line 34)
-  - `chooseTargets` (function, line 73)
+  - `signal` (function, line 34)
+  - `parseTrackerMessage` (function, line 49)
+  - `chooseTargets` (function, line 88)
 - Imported by: `gateway/src/tracker.ts`, `gateway/test/tracker-protocol.test.ts`
 
 ## gateway/src/tracker.ts

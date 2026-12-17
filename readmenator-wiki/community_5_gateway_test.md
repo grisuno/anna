@@ -10,7 +10,7 @@ This community groups 4 file(s) rooted at `gateway/test` with dominant language 
 
 | File | Language | Layer | Symbols | Doc |
 |------|----------|-------|---------|-----|
-| `gateway/src/tracker-protocol.ts` | ts | utility | 3 | no |
+| `gateway/src/tracker-protocol.ts` | ts | utility | 4 | no |
 | `gateway/src/tracker.ts` | ts | utility | 9 | no |
 | `gateway/test/tracker-protocol.test.ts` | ts | testing | 0 | no |
 | `gateway/test/tracker.test.ts` | ts | testing | 7 | no |
@@ -18,8 +18,9 @@ This community groups 4 file(s) rooted at `gateway/test` with dominant language 
 ## Key Symbols
 
 - `text` (function, `gateway/src/tracker-protocol.ts:30`)
-- `parseTrackerMessage` (function, `gateway/src/tracker-protocol.ts:34`)
-- `chooseTargets` (function, `gateway/src/tracker-protocol.ts:73`)
+- `signal` (function, `gateway/src/tracker-protocol.ts:34`)
+- `parseTrackerMessage` (function, `gateway/src/tracker-protocol.ts:49`)
+- `chooseTargets` (function, `gateway/src/tracker-protocol.ts:88`)
 - `TrackerRoom` (class, `gateway/src/tracker.ts:11`)
 - `constructor` (method, `gateway/src/tracker.ts:12`)
 - `fetch` (method, `gateway/src/tracker.ts:17`)
@@ -44,11 +45,11 @@ This community groups 4 file(s) rooted at `gateway/test` with dominant language 
 
 ## Connections
 
-- [INFERRED] shares_context community 0 <-> 5 (strength 0.5): Inferred shared context (layer utility) with no import path between community 0 (cli/src/anna_cli) and community 5 (gateway/test).
 - [INFERRED] shares_context community 1 <-> 5 (strength 0.5): Inferred shared context (language ts) with no import path between community 1 (web/src/lib: wallet) and community 5 (gateway/test).
 - [INFERRED] shares_context community 2 <-> 5 (strength 0.5): Inferred shared context (language ts) with no import path between community 2 (web/src/lib: crypto) and community 5 (gateway/test).
-- [INFERRED] shares_context community 3 <-> 5 (strength 0.5): Inferred shared context (language ts and layer utility) with no import path between community 3 (gateway/src) and community 5 (gateway/test).
+- [INFERRED] shares_context community 3 <-> 5 (strength 0.5): Inferred shared context (language ts) with no import path between community 3 (gateway/src) and community 5 (gateway/test).
 - [INFERRED] shares_context community 4 <-> 5 (strength 0.5): Inferred shared context (language ts) with no import path between community 4 (indexer/src) and community 5 (gateway/test).
+- [INFERRED] shares_context community 5 <-> 6 (strength 0.5): Inferred shared context (layer testing) with no import path between community 5 (gateway/test) and community 6 (orphans).
 
 ## Risks
 

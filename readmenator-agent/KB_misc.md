@@ -80,11 +80,8 @@
   - `_inc_indent` (method, line 647) `def _inc_indent(self)`
   - `_dec_indent` (method, line 650) `def _dec_indent(self)`
 
-## deploy/ipfs_mirror.sh
-- Layer: utility
-- Language: sh
-
-## web/vite.config.ts
-- Layer: infrastructure
+## web/e2e/transfer.spec.ts
+- Layer: testing
 - Language: ts
-- Depends on: `web/src/lib/config.ts`
+- Symbols:
+  - `sha256` (function, line 10)

@@ -42,9 +42,9 @@ This community groups 9 file(s) rooted at `gateway/src` with dominant language t
 
 - [INFERRED] shares_context community 0 <-> 3 (strength 0.5): Inferred shared context (layer utility) with no import path between community 0 (cli/src/anna_cli) and community 3 (gateway/src).
 - [INFERRED] shares_context community 1 <-> 3 (strength 0.5): Inferred shared context (language ts) with no import path between community 1 (web/src/lib: wallet) and community 3 (gateway/src).
-- [INFERRED] shares_context community 2 <-> 3 (strength 0.5): Inferred shared context (language ts) with no import path between community 2 (web/src/lib: crypto) and community 3 (gateway/src).
-- [INFERRED] shares_context community 3 <-> 4 (strength 0.5): Inferred shared context (language ts) with no import path between community 3 (gateway/src) and community 4 (indexer/src).
-- [INFERRED] shares_context community 3 <-> 5 (strength 0.5): Inferred shared context (language ts and layer utility) with no import path between community 3 (gateway/src) and community 5 (gateway/test).
+- [INFERRED] shares_context community 2 <-> 3 (strength 0.5): Inferred shared context (language ts and layer utility) with no import path between community 2 (web/src/lib: crypto) and community 3 (gateway/src).
+- [INFERRED] shares_context community 3 <-> 4 (strength 0.5): Inferred shared context (language ts and layer utility) with no import path between community 3 (gateway/src) and community 4 (indexer/src).
+- [INFERRED] shares_context community 3 <-> 5 (strength 0.5): Inferred shared context (language ts) with no import path between community 3 (gateway/src) and community 5 (gateway/test).
 
 ## Risks
 

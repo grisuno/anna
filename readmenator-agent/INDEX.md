@@ -27,13 +27,14 @@
 | `cli/tests/test_magnet.py` | - | tests | 6 | 0 |
 | `cli/tests/test_publish_bdd.py` | - | tests | 9 | 0 |
 | `contracts/lib/forge-std/scripts/vm.py` | - | misc | 75 | 0 |
-| `deploy/ipfs_mirror.sh` | - | misc | 0 | 0 |
+| `deploy/cloudflared_tunnel.sh` | - | deploy | 0 | 0 |
+| `deploy/ipfs_mirror.sh` | - | deploy | 0 | 0 |
 | `gateway/src/abi.ts` | - | src | 0 | 2 |
 | `gateway/src/chain.ts` | - | src | 2 | 1 |
 | `gateway/src/ens.ts` | - | src | 2 | 2 |
 | `gateway/src/entries.ts` | - | src | 3 | 2 |
 | `gateway/src/index.ts` | - | src | 0 | 0 |
-| `gateway/src/tracker-protocol.ts` | - | src | 3 | 2 |
+| `gateway/src/tracker-protocol.ts` | - | src | 4 | 2 |
 | `gateway/src/tracker.ts` | - | src | 9 | 1 |
 | `gateway/src/ui.ts` | - | src | 3 | 2 |
 | `gateway/test/ens.test.ts` | - | test | 0 | 0 |
@@ -48,9 +49,12 @@
 | `indexer/test/scan.test.ts` | - | indexer_test | 10 | 0 |
 | `indexer/test/worker.test.ts` | - | indexer_test | 4 | 0 |
 | `scripts/demo_f0.sh` | - | scripts | 2 | 0 |
+| `scripts/e2e_browser.sh` | - | scripts | 3 | 0 |
 | `scripts/e2e_local.sh` | - | scripts | 3 | 0 |
 | `scripts/interop_crypto.sh` | - | scripts | 0 | 0 |
 | `scripts/mutants.py` | - | scripts | 6 | 0 |
+| `web/e2e/transfer.spec.ts` | - | misc | 1 | 0 |
+| `web/playwright.config.ts` | - | web | 0 | 0 |
 | `web/src/App.tsx` | - | web_src | 2 | 0 |
 | `web/src/components/CollectionsPanel.tsx` | - | components | 5 | 1 |
 | `web/src/components/DownloadPanel.tsx` | - | components | 4 | 1 |
@@ -73,4 +77,4 @@
 | `web/test/gateway.test.ts` | - | web_test | 0 | 0 |
 | `web/test/interop.test.ts` | - | web_test | 0 | 0 |
 | `web/test/magnet.test.ts` | - | web_test | 1 | 0 |
-| `web/vite.config.ts` | - | misc | 0 | 0 |
+| `web/vite.config.ts` | - | web | 0 | 0 |

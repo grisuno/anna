@@ -7,6 +7,14 @@
   - `cleanup` (function, line 13)
   - `deploy` (function, line 27)
 
+## scripts/e2e_browser.sh
+- Layer: utility
+- Language: sh
+- Symbols:
+  - `cleanup` (function, line 16)
+  - `wait_rpc` (function, line 21)
+  - `deploy` (function, line 30)
+
 ## scripts/e2e_local.sh
 - Layer: utility
 - Language: sh

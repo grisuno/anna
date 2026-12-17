@@ -4,8 +4,8 @@ Second-brain semantic layer: nouns map atomically to file sets (EXTRACTED); verb
 
 | Concept | Files | Mentions | Top Files |
 |---------|-------|----------|-----------|
+| `web` | 26 | 27 | `gateway/src/tracker.ts`, `web/e2e/transfer.spec.ts`, `web/playwright.config.ts`, `web/src/App.tsx`, `web/src/components/CollectionsPanel.tsx` |
 | `cli` | 24 | 39 | `cli/src/anna_cli/__init__.py`, `cli/src/anna_cli/abi.py`, `cli/src/anna_cli/chain.py`, `cli/src/anna_cli/crypto.py`, `cli/src/anna_cli/events.py` |
-| `web` | 24 | 25 | `gateway/src/tracker.ts`, `web/src/App.tsx`, `web/src/components/CollectionsPanel.tsx`, `web/src/components/DownloadPanel.tsx`, `web/src/components/IdentityPanel.tsx` |
 | `gateway` | 16 | 20 | `gateway/src/abi.ts`, `gateway/src/chain.ts`, `gateway/src/ens.ts`, `gateway/src/entries.ts`, `gateway/src/index.ts` |
 | `anna` | 13 | 13 | `cli/src/anna_cli/__init__.py`, `cli/src/anna_cli/abi.py`, `cli/src/anna_cli/chain.py`, `cli/src/anna_cli/crypto.py`, `cli/src/anna_cli/events.py` |
 | `magnet` | 8 | 23 | `cli/src/anna_cli/magnet.py`, `cli/src/anna_cli/main.py`, `cli/tests/test_cli.py`, `cli/tests/test_magnet.py`, `cli/tests/test_publish_bdd.py` |
@@ -20,6 +20,7 @@ Second-brain semantic layer: nouns map atomically to file sets (EXTRACTED); verb
 | `decrypt` | 6 | 8 | `cli/src/anna_cli/crypto.py`, `cli/src/anna_cli/main.py`, `cli/tests/test_cli.py`, `cli/tests/test_encryption_bdd.py`, `web/src/components/DownloadPanel.tsx` |
 | `components` | 6 | 6 | `web/src/components/CollectionsPanel.tsx`, `web/src/components/DownloadPanel.tsx`, `web/src/components/IdentityPanel.tsx`, `web/src/components/IndexBrowser.tsx`, `web/src/components/SeedPanel.tsx` |
 | `indexer` | 6 | 6 | `indexer/src/events.ts`, `indexer/src/scan.ts`, `indexer/src/worker.ts`, `indexer/test/events.test.ts`, `indexer/test/scan.test.ts` |
+| `scripts` | 6 | 6 | `contracts/lib/forge-std/scripts/vm.py`, `scripts/demo_f0.sh`, `scripts/e2e_browser.sh`, `scripts/e2e_local.sh`, `scripts/interop_crypto.sh` |
 | `decode` | 5 | 13 | `cli/src/anna_cli/abi.py`, `cli/src/anna_cli/events.py`, `cli/tests/test_abi.py`, `cli/tests/test_events.py`, `indexer/src/events.ts` |
 | `crypto` | 5 | 11 | `cli/src/anna_cli/crypto.py`, `cli/tests/test_crypto.py`, `scripts/interop_crypto.sh`, `web/src/lib/crypto.ts`, `web/test/crypto.test.ts` |
 | `tracker` | 5 | 11 | `gateway/src/tracker-protocol.ts`, `gateway/src/tracker.ts`, `gateway/test/tracker-protocol.test.ts`, `gateway/test/tracker.test.ts`, `web/src/lib/magnet.ts` |
@@ -28,8 +29,8 @@ Second-brain semantic layer: nouns map atomically to file sets (EXTRACTED); verb
 | `encrypt` | 5 | 7 | `cli/src/anna_cli/crypto.py`, `cli/src/anna_cli/main.py`, `cli/tests/test_cli.py`, `cli/tests/test_encryption_bdd.py`, `web/src/lib/crypto.ts` |
 | `file` | 5 | 6 | `cli/src/anna_cli/ipfs.py`, `cli/tests/test_ipfs.py`, `contracts/lib/forge-std/scripts/vm.py`, `web/src/components/DownloadPanel.tsx`, `web/src/lib/torrent.ts` |
 | `create` | 5 | 5 | `cli/src/anna_cli/main.py`, `cli/src/anna_cli/seed.py`, `cli/tests/test_abi.py`, `web/src/components/CollectionsPanel.tsx`, `web/src/components/IdentityPanel.tsx` |
+| `deploy` | 5 | 5 | `deploy/cloudflared_tunnel.sh`, `deploy/ipfs_mirror.sh`, `scripts/demo_f0.sh`, `scripts/e2e_browser.sh`, `scripts/e2e_local.sh` |
 | `registry` | 5 | 5 | `cli/src/anna_cli/events.py`, `indexer/src/events.ts`, `indexer/test/scan.test.ts`, `web/src/lib/config.ts`, `web/src/lib/magnet.ts` |
-| `scripts` | 5 | 5 | `contracts/lib/forge-std/scripts/vm.py`, `scripts/demo_f0.sh`, `scripts/e2e_local.sh`, `scripts/interop_crypto.sh`, `scripts/mutants.py` |
 | `panel` | 4 | 12 | `web/src/components/CollectionsPanel.tsx`, `web/src/components/DownloadPanel.tsx`, `web/src/components/IdentityPanel.tsx`, `web/src/components/SeedPanel.tsx` |
 | `ipfs` | 4 | 9 | `cli/src/anna_cli/ipfs.py`, `cli/src/anna_cli/main.py`, `cli/tests/test_ipfs.py`, `deploy/ipfs_mirror.sh` |
 | `seed` | 4 | 9 | `cli/src/anna_cli/main.py`, `cli/src/anna_cli/seed.py`, `web/src/components/SeedPanel.tsx`, `web/src/lib/torrent.ts` |
@@ -46,14 +47,13 @@ Second-brain semantic layer: nouns map atomically to file sets (EXTRACTED); verb
 | `abi` | 3 | 9 | `cli/src/anna_cli/abi.py`, `cli/tests/test_abi.py`, `gateway/src/abi.ts` |
 | `wallet` | 3 | 9 | `web/src/components/WalletBar.tsx`, `web/src/lib/useWallet.ts`, `web/src/lib/wallet.ts` |
 | `entries` | 3 | 7 | `gateway/src/entries.ts`, `gateway/test/entries.test.ts`, `web/src/lib/gateway.ts` |
+| `config` | 3 | 6 | `web/playwright.config.ts`, `web/src/lib/config.ts`, `web/vite.config.ts` |
 | `key` | 3 | 6 | `cli/src/anna_cli/chain.py`, `cli/src/anna_cli/crypto.py`, `web/src/lib/crypto.ts` |
+| `rpc` | 3 | 6 | `cli/src/anna_cli/rpc.py`, `scripts/e2e_browser.sh`, `scripts/e2e_local.sh` |
 | `download` | 3 | 5 | `web/src/App.tsx`, `web/src/components/DownloadPanel.tsx`, `web/src/lib/files.ts` |
+| `e2e` | 3 | 5 | `scripts/e2e_browser.sh`, `scripts/e2e_local.sh`, `web/e2e/transfer.spec.ts` |
 | `infohash` | 3 | 5 | `cli/src/anna_cli/magnet.py`, `indexer/test/events.test.ts`, `web/src/lib/magnet.ts` |
 | `name` | 3 | 5 | `cli/src/anna_cli/pure.py`, `cli/tests/test_laws.py`, `gateway/src/ens.ts` |
-| `role` | 3 | 5 | `cli/src/anna_cli/pure.py`, `cli/tests/test_abi.py`, `cli/tests/test_laws.py` |
-| `topic` | 3 | 5 | `cli/tests/test_abi.py`, `cli/tests/test_events.py`, `cli/tests/test_keccak.py` |
-| `call` | 3 | 4 | `cli/src/anna_cli/abi.py`, `cli/src/anna_cli/chain.py`, `cli/src/anna_cli/rpc.py` |
-| `fake` | 3 | 4 | `gateway/test/tracker.test.ts`, `indexer/test/scan.test.ts`, `indexer/test/worker.test.ts` |
 
 ## Verb Edges
 
@@ -97,8 +97,6 @@ Second-brain semantic layer: nouns map atomically to file sets (EXTRACTED); verb
 | `index` | `depends_on` | `gateway` | 0.24 |
 | `seed` | `depends_on` | `web` | 0.24 |
 | `tsx` | `depends_on` | `collections` | 0.24 |
-| `anna` | `depends_on` | `call` | 0.21 |
-| `cli` | `depends_on` | `call` | 0.21 |
 | `cli` | `depends_on` | `error` | 0.21 |
 | `components` | `depends_on` | `collections` | 0.21 |
 | `components` | `depends_on` | `gateway` | 0.21 |
@@ -109,6 +107,8 @@ Second-brain semantic layer: nouns map atomically to file sets (EXTRACTED); verb
 | `tsx` | `depends_on` | `components` | 0.21 |
 | `tsx` | `depends_on` | `gateway` | 0.21 |
 | `tsx` | `depends_on` | `identity` | 0.21 |
+| `tsx` | `depends_on` | `registry` | 0.21 |
+| `web` | `depends_on` | `address` | 0.21 |
 
 ## Dialectic Prompts
 
@@ -119,6 +119,6 @@ Second-brain semantic layer: nouns map atomically to file sets (EXTRACTED); verb
 - Thesis: `address` centralizes 6 files; Antithesis: `collection` pulls 4 files with 3 shared (Jaccard 0.43); Synthesis: should they merge, split by layer, or keep `bridges` explicit?
 - Thesis: `address` centralizes 6 files; Antithesis: `decode` pulls 5 files with 3 shared (Jaccard 0.38); Synthesis: should they merge, split by layer, or keep `bridges` explicit?
 - Thesis: `anna` centralizes 13 files; Antithesis: `cli` pulls 24 files with 13 shared (Jaccard 0.54); Synthesis: should they merge, split by layer, or keep `depends_on` explicit?
-- Thesis: `call` centralizes 3 files; Antithesis: `chain` pulls 4 files with 2 shared (Jaccard 0.40); Synthesis: should they merge, split by layer, or keep `bridges` explicit?
 - Thesis: `chain` centralizes 4 files; Antithesis: `send` pulls 4 files with 2 shared (Jaccard 0.33); Synthesis: should they merge, split by layer, or keep `bridges` explicit?
-- Thesis: `collection` centralizes 4 files; Antithesis: `topic` pulls 3 files with 2 shared (Jaccard 0.40); Synthesis: should they merge, split by layer, or keep `bridges` explicit?
+- Thesis: `collections` centralizes 7 files; Antithesis: `log` pulls 6 files with 3 shared (Jaccard 0.30); Synthesis: should they merge, split by layer, or keep `bridges` explicit?
+- Thesis: `collections` centralizes 7 files; Antithesis: `registry` pulls 5 files with 4 shared (Jaccard 0.50); Synthesis: should they merge, split by layer, or keep `bridges` explicit?

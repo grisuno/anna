@@ -27,3 +27,11 @@ anna --help
 
 Private keys are read from the environment (`ANNA_PRIVATE_KEY`), never from argv.
 Metadata can be encrypted client-side before pinning: the chain only ever sees a CID.
+
+<!-- testme-footer -->
+
+---
+
+Tested with [TestMe](https://github.com/grisuno/testme)
+
+<!-- /testme-footer -->
