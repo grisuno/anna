@@ -52,6 +52,7 @@ make e2e         # anvil + workerd gateway + KV + tracker relay + collection rol
 make e2e-browser # two headless browsers share README.md over WebTorrent/WebRTC
 make mutants     # mutation testing: every mutant must die
 make interop     # Python <-> TypeScript ML-KEM envelope interop
+make package     # build the CLI wheel/sdist into cli/dist (distribution: anna-p2p)
 ```
 
 Run the frontend against the gateway:

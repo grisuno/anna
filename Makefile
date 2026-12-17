@@ -1,6 +1,6 @@
 export PATH := $(HOME)/.foundry/bin:$(PATH)
 
-.PHONY: install test contracts-test cli-test node-test build demo mutants e2e typecheck no-rce
+.PHONY: install test contracts-test cli-test node-test build demo mutants e2e typecheck no-rce package
 
 install:
 	python3 -m venv .venv
@@ -9,6 +9,9 @@ install:
 
 no-rce:
 	.venv/bin/python scripts/check_no_rce.py
+
+package:
+	.venv/bin/python -m build cli
 
 contracts-test:
 	cd contracts && forge test
