@@ -16,6 +16,7 @@ Nothing merges without green specs, unit tests, BDD, E2E and mutation tests.
 | Mutation | `make mutants` | every mutant must be killed or the tests are wrong |
 | Crypto interop | `make interop` | Python envelope → TypeScript decrypt → TypeScript envelope → Python decrypt |
 | E2E | `make e2e` | anvil + real contracts + CLI publish/roles/moderation + workerd gateway + KV + tracker WebSocket relay |
+| Browser E2E | `make e2e-browser` | two headless Chromium contexts exchange `README.md` through WebTorrent/WebRTC and verify the saved SHA-256 |
 | Demo | `make demo` | a full local publish/index cycle including anonymous publishing |
 | Formal | `pytest cli --testme` | testme/Lean laws (needs Lean plus the Testme Lean library) |
 
@@ -28,8 +29,9 @@ Nothing merges without green specs, unit tests, BDD, E2E and mutation tests.
   `pytest --testme` verifies them when a Lean toolchain and the `Testme` Lean
   library are available (the pip wheel ships neither); `lean-toolchain` and
   `lakefile.toml` pin the project.
-- The browser-to-browser WebRTC transfer cannot run headless in this repo. Manual
-  checklist: open two browser profiles, seed a file in one, copy the magnet,
-  download in the other, compare SHA-256 of the saved file.
-- CI runs contracts, CLI/BDD, node unit/typecheck/build, E2E, crypto interop and
-  mutation jobs (`.github/workflows/ci.yml`).
+- `make e2e-browser` needs Playwright's Chromium
+  (`npx playwright install chromium`). It starts anvil, the gateway and the
+  preview server, seeds `README.md` in one browser context and downloads it in a
+  second one, then compares SHA-256.
+- CI runs contracts, CLI/BDD, node unit/typecheck/build, E2E, browser E2E, crypto
+  interop and mutation jobs (`.github/workflows/ci.yml`).

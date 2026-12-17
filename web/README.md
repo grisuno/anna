@@ -22,6 +22,15 @@ Vite env variables (see `src/lib/config.ts`):
 For local development run the gateway with `ALLOWED_ORIGIN=http://localhost:5173`
 so the browser can call its API.
 
+Expose the local gateway without any Cloudflare secret with a quick tunnel:
+
+```bash
+deploy/cloudflared_tunnel.sh   # cloudflared tunnel --url http://127.0.0.1:8787
+```
+
+Only `wrangler deploy` to workers.dev needs `CLOUDFLARE_API_TOKEN` and
+`CLOUDFLARE_ACCOUNT_ID`.
+
 ## Privacy defaults
 
 - No accounts, no cookies, no analytics, no third-party scripts.

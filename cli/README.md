@@ -6,6 +6,8 @@ publishing, local index rebuilding, ML-KEM end-to-end encryption and torrent see
 ```bash
 python -m venv .venv && . .venv/bin/activate
 pip install -e "cli[chain,crypto,test]"
+# or from PyPI once published:
+# pip install anna-p2p
 anna --help
 ```
 

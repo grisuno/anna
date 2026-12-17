@@ -1,5 +1,7 @@
 # anna
 
+**a**nti-censorship **n**ull-trust **n**etwork **a**rchiving.
+
 P2P file collaboration: BitTorrent v2 / WebTorrent content, an on-chain registry
 index, and disposable gateways. Zero-trust by design, no accounts, and
 post-quantum end-to-end encryption.
@@ -47,6 +49,7 @@ python3 -m venv .venv
 make test        # Foundry + pytest (unit/BDD) + vitest
 make demo        # local anvil: deploy, publish a magnet (normal + anonymous), rebuild index
 make e2e         # anvil + workerd gateway + KV + tracker relay + collection roles + moderation
+make e2e-browser # two headless browsers share README.md over WebTorrent/WebRTC
 make mutants     # mutation testing: every mutant must die
 make interop     # Python <-> TypeScript ML-KEM envelope interop
 ```

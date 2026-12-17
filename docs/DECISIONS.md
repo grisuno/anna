@@ -21,4 +21,5 @@
 | 17 | Testing: Foundry + pytest + Gherkin + vitest + mutation + cross-language interop + shell E2E | Each layer covers a different failure mode; mutation gates test quality. |
 | 18 | testme laws are self-contained modules | testme's Lean subset only allows testme imports and same-module functions; the laws mirror `anna_cli.pure`. Full verification needs the Testme Lean library and a Lean toolchain. |
 | 19 | Wallet signatures are ECDSA; PQ signatures are roadmap | ML-DSA wallet support is not yet standard in EIP-1193 wallets. Content encryption is already PQ. |
-| 20 | Deploys require operator secrets | Cloudflare/GitHub/IPFS/Arweave credentials are never committed; CI workflows are provided but deployment is an operator action. |
+| 21 | Browser E2E with Playwright Chromium | Two real browser contexts exercise WebTorrent/WebRTC end to end instead of only unit-testing the tracker. |
+| 20 | Deploys: cloudflared needs no secret; Workers deploys do | A cloudflared quick tunnel exposes a local gateway with zero credentials. `wrangler deploy` to workers.dev needs `CLOUDFLARE_API_TOKEN` + `CLOUDFLARE_ACCOUNT_ID`. IPFS/Arweave credentials are never committed. |

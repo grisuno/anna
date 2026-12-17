@@ -29,3 +29,5 @@ readmenator.mp4
 readmenator_audit.sarif
 .lake/
 lake-manifest.json
+web/test-results/
+web/playwright-report/

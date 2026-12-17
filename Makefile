@@ -31,5 +31,8 @@ mutants:
 e2e:
 	scripts/e2e_local.sh
 
+e2e-browser:
+	scripts/e2e_browser.sh
+
 interop:
 	scripts/interop_crypto.sh
