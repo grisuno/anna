@@ -1,0 +1,90 @@
+# Subsystem: misc
+
+## contracts/lib/forge-std/scripts/vm.py
+- Layer: utility
+- Language: py
+- Symbols:
+  - `main` (function, line 31) `def main()`
+  - `update_interface_ids` (function, line 112) `def update_interface_ids(safe, unsafe)`
+  - `CmpCheatcode` (class, line 128) `class CmpCheatcode`
+  - `cmp_cheatcode` (function, line 144) `def cmp_cheatcode(a, b)`
+  - `prefix_with_group_headers` (function, line 157) `def prefix_with_group_headers(cheats)`
+  - `group` (function, line 172) `def group(s)`
+  - `Visibility` (class, line 180) `class Visibility(PyEnum)`
+  - `Mutability` (class, line 190) `class Mutability(PyEnum)`
+  - `Function` (class, line 199) `class Function`
+  - `Cheatcode` (class, line 243) `class Cheatcode`
+  - `Error` (class, line 265) `class Error`
+  - `Event` (class, line 280) `class Event`
+  - `EnumVariant` (class, line 295) `class EnumVariant`
+  - `Enum` (class, line 304) `class Enum`
+  - `StructField` (class, line 323) `class StructField`
+  - `Struct` (class, line 334) `class Struct`
+  - `Cheatcodes` (class, line 353) `class Cheatcodes`
+  - `Item` (class, line 394) `class Item(PyEnum)`
+  - `ItemOrder` (class, line 402) `class ItemOrder`
+  - `CheatcodesPrinter` (class, line 427) `class CheatcodesPrinter`
+  - `memory_to_calldata` (function, line 97) `def memory_to_calldata(m)`
+  - `__init__` (method, line 131) `def __init__(self, cheatcode)`
+  - `__lt__` (method, line 134) `def __lt__(self, other)`
+  - `__eq__` (method, line 137) `def __eq__(self, other)`
+  - `__gt__` (method, line 140) `def __gt__(self, other)`
+  - `__str__` (method, line 186) `def __str__(self)`
+  - `__str__` (method, line 195) `def __str__(self)`
+  - `__init__` (method, line 209) `def __init__(self, id, description, declaration, visibility, mutability, signature, selector, selector_bytes)`
+  - `from_dict` (method, line 230) `def from_dict(d)`
+  - `__init__` (method, line 249) `def __init__(self, func, group, status, safety)`
+  - `from_dict` (method, line 256) `def from_dict(d)`
+  - `__init__` (method, line 270) `def __init__(self, name, description, declaration)`
+  - `from_dict` (method, line 276) `def from_dict(d)`
+  - `__init__` (method, line 285) `def __init__(self, name, description, declaration)`
+  - `from_dict` (method, line 291) `def from_dict(d)`
+  - `__init__` (method, line 299) `def __init__(self, name, description)`
+  - `__init__` (method, line 309) `def __init__(self, name, description, variants)`
+  - `from_dict` (method, line 315) `def from_dict(d)`
+  - `__init__` (method, line 328) `def __init__(self, name, ty, description)`
+  - `__init__` (method, line 339) `def __init__(self, name, description, fields)`
+  - `from_dict` (method, line 345) `def from_dict(d)`
+  - `__init__` (method, line 360) `def __init__(self, errors, events, enums, structs, cheatcodes)`
+  - `from_dict` (method, line 375) `def from_dict(d)`
+  - `from_json` (method, line 385) `def from_json(s)`
+  - `from_json_file` (method, line 389) `def from_json_file(file_path)`
+  - `__init__` (method, line 405) `def __init__(self, list)`
+  - `get_list` (method, line 411) `def get_list(self)`
+  - `default` (method, line 415) `def default()`
+  - `__init__` (method, line 443) `def __init__(self, buffer, prelude, spdx_identifier, solidity_requirement, block_doc_style, indent_level...`
+  - `finish` (method, line 473) `def finish(self)`
+  - `p_contract` (method, line 478) `def p_contract(self, contract, name, inherits)`
+  - `_p_items` (method, line 497) `def _p_items(self, contract)`
+  - `p_prelude` (method, line 512) `def p_prelude(self, contract)`
+  - `p_errors` (method, line 525) `def p_errors(self, errors)`
+  - `p_error` (method, line 529) `def p_error(self, error)`
+  - `p_events` (method, line 533) `def p_events(self, events)`
+  - `p_event` (method, line 537) `def p_event(self, event)`
+  - `p_enums` (method, line 541) `def p_enums(self, enums)`
+  - `p_enum` (method, line 545) `def p_enum(self, enum)`
+  - `p_enum_variants` (method, line 551) `def p_enum_variants(self, variants)`
+  - `p_structs` (method, line 562) `def p_structs(self, structs)`
+  - `p_struct` (method, line 566) `def p_struct(self, struct)`
+  - `p_struct_fields` (method, line 572) `def p_struct_fields(self, fields)`
+  - `p_struct_field` (method, line 576) `def p_struct_field(self, field)`
+  - `p_functions` (method, line 580) `def p_functions(self, cheatcodes)`
+  - `p_function` (method, line 584) `def p_function(self, func)`
+  - `_p_comment` (method, line 588) `def _p_comment(self, s, doc)`
+  - `_with_indent` (method, line 623) `def _with_indent(self, f)`
+  - `_p_line` (method, line 628) `def _p_line(self, f)`
+  - `_p_indented` (method, line 633) `def _p_indented(self, f)`
+  - `_p_indent` (method, line 637) `def _p_indent(self)`
+  - `_p_nl` (method, line 641) `def _p_nl(self)`
+  - `_p_str` (method, line 644) `def _p_str(self, txt)`
+  - `_inc_indent` (method, line 647) `def _inc_indent(self)`
+  - `_dec_indent` (method, line 650) `def _dec_indent(self)`
+
+## deploy/ipfs_mirror.sh
+- Layer: utility
+- Language: sh
+
+## web/vite.config.ts
+- Layer: infrastructure
+- Language: ts
+- Depends on: `web/src/lib/config.ts`

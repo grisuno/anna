@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "anna-cli"
+version = "0.1.0"
+description = "CLI for the anna P2P file collaboration network"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+dependencies = []
+
+[project.optional-dependencies]
+chain = ["eth-account>=0.13"]
+crypto = ["kyber-py>=1.0", "cryptography>=43"]
+seed = ["libtorrent>=2.0"]
+test = ["pytest>=8", "pytest-bdd>=8", "testme_lean>=0.5", "eth-account>=0.13", "kyber-py>=1.0", "cryptography>=43"]
+
+[project.scripts]
+anna = "anna_cli.main:main"
+
+[tool.setuptools.package-dir]
+"" = "src"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

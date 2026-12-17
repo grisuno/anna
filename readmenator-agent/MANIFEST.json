@@ -1,0 +1,180 @@
+{
+  "tool": "readmenator",
+  "schema_version": 2,
+  "generated_at": "2026-12-17T06:18:40Z",
+  "project_root": ".",
+  "project_name": "anna",
+  "git_commit": "",
+  "git_branch": "master",
+  "source_fingerprint": "380b54351122b2a2c7740792f4d2f0f26a37684f2fe39f0c8cfc8b837be41e15",
+  "freshness_check": "readmenator . fresh  # exit 0 = docs match sources, exit 1 = run: readmenator . --rebuild",
+  "files": 72,
+  "symbols": 370,
+  "imports": 197,
+  "calls": 2083,
+  "inherits": 10,
+  "resolved_imports": 74,
+  "security_findings": 0,
+  "languages": {
+    "py": 26,
+    "sh": 4,
+    "ts": 34,
+    "tsx": 8
+  },
+  "subsystems": {
+    "anna_cli": 13,
+    "components": 6,
+    "indexer_src": 3,
+    "indexer_test": 3,
+    "lib": 10,
+    "misc": 3,
+    "scripts": 4,
+    "src": 8,
+    "test": 5,
+    "tests": 11,
+    "web_src": 2,
+    "web_test": 4
+  },
+  "entrypoints": [
+    "gateway/src/index.ts",
+    "cli/src/anna_cli/main.py"
+  ],
+  "start_here": "INDEX.md",
+  "read_order": [
+    "readmenator-agent/MEMORY.md  # rules, workflow, done criteria, session log",
+    "readmenator-wiki/index.md  # big picture, communities, god nodes",
+    "readmenator-agent/INDEX.md  # file -> purpose -> used-by count",
+    "readmenator-agent/GOTCHAS.md  # blast radius before editing",
+    "readmenator-agent/KB_<subsystem>.md  # only the subsystem you touch"
+  ],
+  "workflow": [
+    "ls *.md readmenator-*/  # orient: docs first, ignore build noise",
+    "grep -n '<keyword>' INDEX*.md SYMBOLS*.md",
+    "readmenator . ask '<question>'  # GraphRAG context (--global for overviews)",
+    "cat KB_<subsystem>.md",
+    "grep -n '<file>' ARCHITECTURE*.md API*.md"
+  ],
+  "documents": [
+    {
+      "path": "API.md",
+      "lines": 356,
+      "approx_tokens": 5578
+    },
+    {
+      "path": "ARCHITECTURE.md",
+      "lines": 132,
+      "approx_tokens": 1851
+    },
+    {
+      "path": "CONCEPTS.md",
+      "lines": 120,
+      "approx_tokens": 3422
+    },
+    {
+      "path": "GOTCHAS.md",
+      "lines": 53,
+      "approx_tokens": 700
+    },
+    {
+      "path": "INDEX.md",
+      "lines": 76,
+      "approx_tokens": 974
+    },
+    {
+      "path": "KB_anna_cli.md",
+      "lines": 163,
+      "approx_tokens": 1910
+    },
+    {
+      "path": "KB_components.md",
+      "lines": 62,
+      "approx_tokens": 516
+    },
+    {
+      "path": "KB_indexer_src.md",
+      "lines": 33,
+      "approx_tokens": 230
+    },
+    {
+      "path": "KB_indexer_test.md",
+      "lines": 39,
+      "approx_tokens": 253
+    },
+    {
+      "path": "KB_lib.md",
+      "lines": 105,
+      "approx_tokens": 927
+    },
+    {
+      "path": "KB_misc.md",
+      "lines": 90,
+      "approx_tokens": 1279
+    },
+    {
+      "path": "KB_scripts.md",
+      "lines": 31,
+      "approx_tokens": 205
+    },
+    {
+      "path": "KB_src.md",
+      "lines": 71,
+      "approx_tokens": 500
+    },
+    {
+      "path": "KB_test.md",
+      "lines": 34,
+      "approx_tokens": 202
+    },
+    {
+      "path": "KB_tests.md",
+      "lines": 133,
+      "approx_tokens": 1805
+    },
+    {
+      "path": "KB_web_src.md",
+      "lines": 13,
+      "approx_tokens": 123
+    },
+    {
+      "path": "KB_web_test.md",
+      "lines": 23,
+      "approx_tokens": 114
+    },
+    {
+      "path": "SECURITY.md",
+      "lines": 3,
+      "approx_tokens": 10
+    },
+    {
+      "path": "SYMBOLS.md",
+      "lines": 374,
+      "approx_tokens": 8140
+    },
+    {
+      "path": "recipes/add-function.md",
+      "lines": 9,
+      "approx_tokens": 99
+    },
+    {
+      "path": "recipes/change-impact.md",
+      "lines": 9,
+      "approx_tokens": 108
+    },
+    {
+      "path": "recipes/fix-cycle.md",
+      "lines": 6,
+      "approx_tokens": 65
+    },
+    {
+      "path": "recipes/fix-security.md",
+      "lines": 6,
+      "approx_tokens": 69
+    },
+    {
+      "path": "recipes/reduce-complexity.md",
+      "lines": 9,
+      "approx_tokens": 77
+    }
+  ],
+  "regenerate": "readmenator . --rebuild"
+}

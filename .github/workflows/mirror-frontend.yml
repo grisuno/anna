@@ -1,0 +1,24 @@
+name: mirror-frontend
+
+on:
+  workflow_dispatch:
+  push:
+    tags: ["web-v*"]
+
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build -w web
+      - name: Pin to IPFS
+        env:
+          IPFS_API_URL: ${{ secrets.IPFS_API_URL }}
+        run: deploy/ipfs_mirror.sh web/dist
+      - name: Arweave
+        run: echo "Arweave mirroring is manual; see deploy/arweave.md" >> "$GITHUB_STEP_SUMMARY"

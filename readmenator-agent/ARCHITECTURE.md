@@ -1,0 +1,132 @@
+# Architecture
+
+## Internal Dependencies
+
+- `cli/src/anna_cli/abi.py` -> `cli/src/anna_cli/keccak.py`
+- `cli/src/anna_cli/chain.py` -> `cli/src/anna_cli/abi.py`
+- `cli/src/anna_cli/chain.py` -> `cli/src/anna_cli/rpc.py`
+- `cli/src/anna_cli/events.py` -> `cli/src/anna_cli/abi.py`
+- `cli/src/anna_cli/events.py` -> `cli/src/anna_cli/keccak.py`
+- `cli/src/anna_cli/index.py` -> `cli/src/anna_cli/pure.py`
+- `cli/src/anna_cli/main.py` -> `cli/src/anna_cli/abi.py`
+- `cli/src/anna_cli/main.py` -> `cli/src/anna_cli/chain.py`
+- `cli/src/anna_cli/main.py` -> `cli/src/anna_cli/crypto.py`
+- `cli/src/anna_cli/main.py` -> `cli/src/anna_cli/events.py`
+- `cli/src/anna_cli/main.py` -> `cli/src/anna_cli/index.py`
+- `cli/src/anna_cli/main.py` -> `cli/src/anna_cli/ipfs.py`
+- `cli/src/anna_cli/main.py` -> `cli/src/anna_cli/keccak.py`
+- `cli/src/anna_cli/main.py` -> `cli/src/anna_cli/magnet.py`
+- `cli/src/anna_cli/main.py` -> `cli/src/anna_cli/pure.py`
+- `cli/src/anna_cli/main.py` -> `cli/src/anna_cli/rpc.py`
+- `cli/src/anna_cli/main.py` -> `cli/src/anna_cli/seed.py`
+- `cli/tests/test_ipfs.py` -> `cli/src/anna_cli/ipfs.py`
+- `cli/tests/test_keccak.py` -> `cli/src/anna_cli/keccak.py`
+- `gateway/src/entries.ts` -> `gateway/src/abi.ts`
+- `gateway/src/index.ts` -> `gateway/src/abi.ts`
+- `gateway/src/index.ts` -> `gateway/src/chain.ts`
+- `gateway/src/index.ts` -> `gateway/src/ens.ts`
+- `gateway/src/index.ts` -> `gateway/src/entries.ts`
+- `gateway/src/index.ts` -> `gateway/src/ui.ts`
+- `gateway/src/tracker.ts` -> `gateway/src/tracker-protocol.ts`
+- `gateway/test/ens.test.ts` -> `gateway/src/ens.ts`
+- `gateway/test/entries.test.ts` -> `gateway/src/entries.ts`
+- `gateway/test/tracker-protocol.test.ts` -> `gateway/src/tracker-protocol.ts`
+- `gateway/test/tracker.test.ts` -> `gateway/src/tracker.ts`
+- `gateway/test/ui.test.ts` -> `gateway/src/ui.ts`
+- `indexer/src/scan.ts` -> `indexer/src/events.ts`
+- `indexer/src/worker.ts` -> `indexer/src/scan.ts`
+- `indexer/test/events.test.ts` -> `indexer/src/events.ts`
+- `indexer/test/scan.test.ts` -> `indexer/src/scan.ts`
+- `web/src/App.tsx` -> `web/src/components/CollectionsPanel.tsx`
+- `web/src/App.tsx` -> `web/src/components/DownloadPanel.tsx`
+- `web/src/App.tsx` -> `web/src/components/IdentityPanel.tsx`
+- `web/src/App.tsx` -> `web/src/components/IndexBrowser.tsx`
+- `web/src/App.tsx` -> `web/src/components/SeedPanel.tsx`
+- `web/src/App.tsx` -> `web/src/components/WalletBar.tsx`
+- `web/src/App.tsx` -> `web/src/lib/useWallet.ts`
+- `web/src/components/CollectionsPanel.tsx` -> `web/src/lib/config.ts`
+- `web/src/components/CollectionsPanel.tsx` -> `web/src/lib/contracts.ts`
+- `web/src/components/CollectionsPanel.tsx` -> `web/src/lib/gateway.ts`
+- `web/src/components/CollectionsPanel.tsx` -> `web/src/lib/wallet.ts`
+- `web/src/components/DownloadPanel.tsx` -> `web/src/lib/crypto.ts`
+- `web/src/components/DownloadPanel.tsx` -> `web/src/lib/files.ts`
+- `web/src/components/DownloadPanel.tsx` -> `web/src/lib/storage.ts`
+- `web/src/components/DownloadPanel.tsx` -> `web/src/lib/torrent.ts`
+- `web/src/components/IdentityPanel.tsx` -> `web/src/lib/crypto.ts`
+- `web/src/components/IdentityPanel.tsx` -> `web/src/lib/files.ts`
+- `web/src/components/IdentityPanel.tsx` -> `web/src/lib/storage.ts`
+- `web/src/components/IndexBrowser.tsx` -> `web/src/lib/config.ts`
+- `web/src/components/IndexBrowser.tsx` -> `web/src/lib/gateway.ts`
+- `web/src/components/IndexBrowser.tsx` -> `web/src/lib/magnet.ts`
+- `web/src/components/SeedPanel.tsx` -> `web/src/lib/config.ts`
+- `web/src/components/SeedPanel.tsx` -> `web/src/lib/contracts.ts`
+- `web/src/components/SeedPanel.tsx` -> `web/src/lib/crypto.ts`
+- `web/src/components/SeedPanel.tsx` -> `web/src/lib/magnet.ts`
+- `web/src/components/SeedPanel.tsx` -> `web/src/lib/torrent.ts`
+- `web/src/components/SeedPanel.tsx` -> `web/src/lib/wallet.ts`
+- `web/src/components/WalletBar.tsx` -> `web/src/lib/config.ts`
+- `web/src/components/WalletBar.tsx` -> `web/src/lib/wallet.ts`
+- `web/src/lib/gateway.ts` -> `web/src/lib/config.ts`
+- `web/src/lib/torrent.ts` -> `cli/src/anna_cli/seed.py`
+- `web/src/lib/torrent.ts` -> `web/src/lib/files.ts`
+- `web/src/lib/useWallet.ts` -> `web/src/lib/wallet.ts`
+- `web/test/crypto.test.ts` -> `web/src/lib/crypto.ts`
+- `web/test/gateway.test.ts` -> `web/src/lib/gateway.ts`
+- `web/test/interop.test.ts` -> `web/src/lib/crypto.ts`
+- `web/test/magnet.test.ts` -> `web/src/lib/magnet.ts`
+- `web/vite.config.ts` -> `web/src/lib/config.ts`
+
+## External Imports
+
+- `cli/src/anna_cli/abi.py` -> __future__
+- `cli/src/anna_cli/chain.py` -> __future__, eth_account, os, time
+- `cli/src/anna_cli/crypto.py` -> __future__, base64, cryptography.hazmat.primitives, cryptography.hazmat.primitives.ciphers.aead, cryptography.hazmat.primitives.kdf.hkdf, kyber_py.ml_kem, os
+- `cli/src/anna_cli/events.py` -> __future__
+- `cli/src/anna_cli/index.py` -> __future__, dataclasses, typing
+- `cli/src/anna_cli/ipfs.py` -> __future__, json, os, pathlib, urllib.request
+- `cli/src/anna_cli/keccak.py` -> __future__
+- `cli/src/anna_cli/magnet.py` -> __future__, base64, dataclasses, urllib.parse
+- `cli/src/anna_cli/main.py` -> __future__, argparse, eth_account, json, os, pathlib, stat, sys, time
+- `cli/src/anna_cli/rpc.py` -> __future__, itertools, json, urllib.error, urllib.request
+- `cli/src/anna_cli/seed.py` -> __future__, libtorrent, pathlib, time
+- `cli/tests/test_abi.py` -> anna_cli.abi
+- `cli/tests/test_cli.py` -> anna_cli.main, pytest
+- `cli/tests/test_crypto.py` -> anna_cli.crypto, pytest
+- `cli/tests/test_encryption_bdd.py` -> anna_cli.crypto, pytest, pytest_bdd
+- `cli/tests/test_events.py` -> anna_cli.abi, anna_cli.events
+- `cli/tests/test_index.py` -> anna_cli.index
+- `cli/tests/test_ipfs.py` -> http.server, json, pytest, threading
+- `cli/tests/test_laws.py` -> testme
+- `cli/tests/test_magnet.py` -> anna_cli.magnet, base64, pytest
+- `cli/tests/test_publish_bdd.py` -> anna_cli.main, pytest, pytest_bdd
+- `contracts/lib/forge-std/scripts/vm.py` -> argparse, copy, enum, json, pathlib, re, subprocess, typing, urllib
+- `gateway/src/abi.ts` -> viem
+- `gateway/src/chain.ts` -> viem
+- `gateway/src/ens.ts` -> viem, viem/chains
+- `gateway/src/index.ts` -> ./cache, hono, hono/cors
+- `gateway/test/ens.test.ts` -> vitest
+- `gateway/test/entries.test.ts` -> vitest
+- `gateway/test/tracker-protocol.test.ts` -> vitest
+- `gateway/test/tracker.test.ts` -> vitest
+- `gateway/test/ui.test.ts` -> vitest
+- `indexer/src/events.ts` -> viem
+- `indexer/src/scan.ts` -> viem
+- `indexer/test/events.test.ts` -> viem, vitest
+- `indexer/test/scan.test.ts` -> viem, vitest
+- `indexer/test/worker.test.ts` -> vitest
+- `scripts/mutants.py` -> __future__, argparse, os, pathlib, shutil, subprocess, sys, tempfile
+- `web/src/App.tsx` -> react
+- `web/src/components/CollectionsPanel.tsx` -> react, viem
+- `web/src/components/DownloadPanel.tsx` -> react
+- `web/src/components/IdentityPanel.tsx` -> react
+- `web/src/components/IndexBrowser.tsx` -> react
+- `web/src/components/SeedPanel.tsx` -> react, viem
+- `web/src/lib/contracts.ts` -> viem
+- `web/src/lib/crypto.ts` -> @noble/post-quantum/ml-kem.js
+- `web/src/lib/useWallet.ts` -> react
+- `web/src/lib/wallet.ts` -> viem
+- `web/src/main.tsx` -> ./styles.css, react, react-dom/client
+- `web/test/crypto.test.ts` -> vitest
+- `web/test/gateway.test.ts` -> vitest
+- `web/test/interop.test.ts` -> node:fs, node:path, vitest
+- `web/test/magnet.test.ts` -> vitest

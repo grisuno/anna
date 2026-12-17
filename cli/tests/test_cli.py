@@ -1,0 +1,68 @@
+import pytest
+
+from anna_cli.main import main
+
+
+def test_magnet_command(capsys):
+    assert main(["magnet", "magnet:?xt=urn:btih:" + "11" * 20]) == 0
+    out = capsys.readouterr().out
+    assert "0x" + "00" * 12 + "11" * 20 in out
+
+
+def test_magnet_json(capsys):
+    assert main(["magnet", "magnet:?xt=urn:btmh:1220" + "ab" * 32 + "&dn=file", "--json"]) == 0
+    out = capsys.readouterr().out
+    assert '"name": "file"' in out
+    assert '"infohash": "0x' + "ab" * 32 + '"' in out
+
+
+def test_invalid_magnet_returns_error(capsys):
+    assert main(["magnet", "https://example.com"]) == 1
+    assert "not a magnet URI" in capsys.readouterr().err
+
+
+def test_publish_dry_run_prints_calldata(capsys):
+    code = main(
+        [
+            "publish",
+            "magnet:?xt=urn:btih:" + "11" * 20,
+            "--registry",
+            "0x" + "00" * 20,
+            "--metadata-cid",
+            "ipfs://meta",
+            "--dry-run",
+        ]
+    )
+    assert code == 0
+    out = capsys.readouterr().out
+    assert "0x400e9743" in out
+    assert '"collection": "0x' + "00" * 32 + '"' in out
+
+
+def test_index_without_addresses_fails(capsys):
+    assert main(["index", "--rpc", "http://127.0.0.1:1"]) == 1
+    assert "need --registry and/or --collections" in capsys.readouterr().err
+
+
+def test_keys_encrypt_decrypt_roundtrip(tmp_path):
+    pytest.importorskip("kyber_py")
+    pytest.importorskip("cryptography")
+    identity = tmp_path / "id.json"
+    assert main(["keys", "generate", "--out", str(identity)]) == 0
+    assert (identity.stat().st_mode & 0o777) == 0o600
+    source = tmp_path / "note.txt"
+    source.write_text("hola anna")
+    envelope = tmp_path / "note.anna"
+    assert (
+        main(["encrypt", "--recipient", str(identity), "--in", str(source), "--out", str(envelope)])
+        == 0
+    )
+    output = tmp_path / "note.out"
+    assert main(["decrypt", "--identity", str(identity), "--in", str(envelope), "--out", str(output)]) == 0
+    assert output.read_text() == "hola anna"
+
+
+def test_keys_generate_refuses_overwrite(tmp_path):
+    identity = tmp_path / "id.json"
+    identity.write_text("{}")
+    assert main(["keys", "generate", "--out", str(identity)]) == 1

@@ -1,0 +1,96 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  contracts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: foundry-rs/foundry-toolchain@v1
+      - name: Test contracts
+        working-directory: contracts
+        run: forge test -vv
+
+  cli:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Install CLI
+        run: pip install -e "cli[test]"
+      - name: Test CLI (unit + BDD)
+        run: pytest cli
+
+  node:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run test
+      - run: npm run build
+
+  e2e:
+    runs-on: ubuntu-latest
+    needs: [contracts, cli, node]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: foundry-rs/foundry-toolchain@v1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: pip install -e "cli[chain,crypto,test]"
+      - name: Local chain + gateway + tracker smoke
+        env:
+          ANNA_BIN: anna
+          PYTHON_BIN: python
+        run: scripts/e2e_local.sh
+
+  crypto-interop:
+    runs-on: ubuntu-latest
+    needs: [cli, node]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: pip install -e "cli[crypto,test]"
+      - name: Python <-> TypeScript envelope interop
+        env:
+          ANNA_BIN: anna
+        run: scripts/interop_crypto.sh
+
+  mutants:
+    runs-on: ubuntu-latest
+    needs: [contracts, cli]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: foundry-rs/foundry-toolchain@v1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install -e "cli[test]"
+      - name: Solidity mutants must die
+        run: python scripts/mutants.py --lang solidity
+      - name: Python mutants must die
+        run: python scripts/mutants.py --lang python

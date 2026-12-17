@@ -1,0 +1,416 @@
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import stat
+import sys
+import time
+from pathlib import Path
+
+from . import __version__
+from .abi import encode_abi, encode_call
+from .chain import ChainError, address_of, call_uint, load_key, send_call, send_value
+from .crypto import (
+    CryptoUnavailable,
+    b64d,
+    decrypt,
+    encrypt,
+    generate_identity,
+    public_key_of,
+    secret_key_of,
+)
+from .events import decode_collections_log, decode_registry_log
+from .index import merge_events, to_json
+from .ipfs import IpfsError, add_file
+from .keccak import keccak256
+from .magnet import MagnetError, parse_magnet
+from .pure import clamp
+from .rpc import Rpc, RpcError
+from .seed import SeedUnavailable, create_torrent, seed_forever
+
+LICENSES = {
+    "unknown": 0,
+    "cc0": 1,
+    "cc-by": 2,
+    "cc-by-sa": 3,
+    "mit": 4,
+    "apache-2.0": 5,
+    "proprietary": 6,
+}
+ROLES = {"none": 0, "viewer": 1, "editor": 2, "owner": 3}
+ZERO_COLLECTION = "0x" + "00" * 32
+DEFAULT_RPC = os.environ.get("ANNA_RPC_URL", "http://127.0.0.1:8545")
+
+
+def _write_secret(path: Path, text: str) -> None:
+    path.write_text(text)
+    path.chmod(stat.S_IRUSR | stat.S_IWUSR)
+
+
+def _require_address(value: str | None, env_name: str, label: str) -> str:
+    address = value or os.environ.get(env_name)
+    if not address:
+        raise ValueError(f"{label} address required: pass --{label} or set {env_name}")
+    return address
+
+
+def cmd_magnet(args: argparse.Namespace) -> int:
+    magnet = parse_magnet(args.uri)
+    payload = {
+        "infohash": magnet.infohash_hex,
+        "v1": magnet.v1.hex() if magnet.v1 else None,
+        "v2": magnet.v2.hex() if magnet.v2 else None,
+        "name": magnet.name,
+        "trackers": list(magnet.trackers),
+        "webseeds": list(magnet.webseeds),
+    }
+    if args.json:
+        print(json.dumps(payload, indent=2, sort_keys=True))
+        return 0
+    print(f"infohash  {payload['infohash']}")
+    if payload["name"]:
+        print(f"name      {payload['name']}")
+    for tracker in payload["trackers"]:
+        print(f"tracker   {tracker}")
+    return 0
+
+
+def cmd_publish(args: argparse.Namespace) -> int:
+    magnet = parse_magnet(args.magnet)
+    registry = _require_address(args.registry, "ANNA_REGISTRY_ADDRESS", "registry")
+    license_id = LICENSES[args.license]
+    if args.dry_run:
+        calldata = encode_call(
+            "publish(bytes32,string,uint16,bytes32)",
+            magnet.infohash_hex,
+            args.metadata_cid,
+            license_id,
+            args.collection,
+        )
+        print(
+            json.dumps(
+                {
+                    "registry": registry,
+                    "infohash": magnet.infohash_hex,
+                    "metadata_cid": args.metadata_cid,
+                    "license": args.license,
+                    "collection": args.collection,
+                    "calldata": "0x" + calldata.hex(),
+                },
+                indent=2,
+                sort_keys=True,
+            )
+        )
+        return 0
+
+    rpc = Rpc(args.rpc)
+    anonymous = args.anonymous or not os.environ.get(args.key_env)
+    if anonymous:
+        from eth_account import Account
+
+        ephemeral = Account.create()
+        if args.fund:
+            funder = load_key(args.key_env)
+            send_value(rpc, funder, ephemeral.address, int(args.fund * 10**18))
+        balance = int(rpc.call("eth_getBalance", [ephemeral.address, "latest"]), 16)
+        if balance == 0:
+            raise ChainError(
+                f"ephemeral {ephemeral.address} has no funds; "
+                f"fund it or pass --fund with a funded {args.key_env}"
+            )
+        key = "0x" + ephemeral.key.hex()
+        out = Path(args.anon_key_out or f"anna-ephemeral-{ephemeral.address}.json")
+        _write_secret(
+            out,
+            json.dumps(
+                {
+                    "address": ephemeral.address,
+                    "private_key": key,
+                    "created_at": int(time.time()),
+                    "warning": "secret key, keep offline",
+                },
+                indent=2,
+            )
+            + "\n",
+        )
+        print(f"anonymous submitter {ephemeral.address} (key saved to {out})", file=sys.stderr)
+    else:
+        key = load_key(args.key_env)
+    tx = send_call(
+        rpc,
+        key,
+        registry,
+        "publish(bytes32,string,uint16,bytes32)",
+        magnet.infohash_hex,
+        args.metadata_cid,
+        license_id,
+        args.collection,
+    )
+    print(tx)
+    return 0
+
+
+def cmd_index(args: argparse.Namespace) -> int:
+    addresses = []
+    if args.registry:
+        addresses.append((args.registry, decode_registry_log))
+    if args.collections:
+        addresses.append((args.collections, decode_collections_log))
+    if not addresses:
+        raise ValueError("need --registry and/or --collections")
+    rpc = Rpc(args.rpc)
+    to_block = args.to_block if args.to_block is not None else rpc.block_number()
+    events = []
+    step = clamp(args.step, 1, 100_000)
+    for address, decoder in addresses:
+        for start in range(args.from_block, to_block + 1, step):
+            end = min(start + step - 1, to_block)
+            for log in rpc.get_logs(address, [], start, end):
+                event = decoder(log)
+                if event:
+                    events.append(event)
+    events.sort(key=lambda item: (item["block"], item["log_index"]))
+    index = merge_events(events)
+    index.chain_id = rpc.chain_id()
+    index.from_block = args.from_block
+    index.to_block = to_block
+    text = json.dumps(to_json(index), indent=2, sort_keys=True) + "\n"
+    if args.out:
+        Path(args.out).write_text(text)
+        print(f"indexed {len(events)} events -> {args.out}", file=sys.stderr)
+    if args.print_index or not args.out:
+        print(text, end="")
+    return 0
+
+
+def cmd_keys_generate(args: argparse.Namespace) -> int:
+    out = Path(args.out)
+    if out.exists() and not args.force:
+        raise ValueError(f"{out} exists (use --force)")
+    identity = generate_identity()
+    _write_secret(out, json.dumps(identity, indent=2) + "\n")
+    print(json.dumps({"identity": str(out), "public_key": identity["public_key"]}, indent=2))
+    return 0
+
+
+def cmd_encrypt(args: argparse.Namespace) -> int:
+    if Path(args.recipient).exists():
+        public_key = public_key_of(json.loads(Path(args.recipient).read_text()))
+    else:
+        public_key = b64d(args.recipient)
+    envelope = encrypt(Path(args.input).read_bytes(), [public_key])
+    Path(args.out).write_text(json.dumps(envelope, indent=2) + "\n")
+    print(f"encrypted {args.input} -> {args.out} ({len(envelope['recipients'])} recipient)")
+    return 0
+
+
+def cmd_decrypt(args: argparse.Namespace) -> int:
+    identity = json.loads(Path(args.identity).read_text())
+    envelope = json.loads(Path(args.input).read_text())
+    Path(args.out).write_bytes(decrypt(envelope, secret_key_of(identity)))
+    print(f"decrypted {args.input} -> {args.out}")
+    return 0
+
+
+def cmd_ipfs_add(args: argparse.Namespace) -> int:
+    print(add_file(args.api, args.file))
+    return 0
+
+
+def cmd_seed(args: argparse.Namespace) -> int:
+    magnet, torrent_bytes = create_torrent(args.file, args.tracker, args.webseed)
+    if args.torrent_out:
+        Path(args.torrent_out).write_bytes(torrent_bytes)
+    if args.out:
+        Path(args.out).write_text(magnet + "\n")
+    print(magnet)
+    if not args.no_seed:
+        seed_forever(torrent_bytes, str(Path(args.file).resolve().parent))
+    return 0
+
+
+def cmd_collections_create(args: argparse.Namespace) -> int:
+    rpc = Rpc(args.rpc)
+    collections = _require_address(args.collections, "ANNA_COLLECTIONS_ADDRESS", "collections")
+    key = load_key(args.key_env)
+    creator = address_of(key)
+    nonce = call_uint(rpc, collections, "nonces(address)", creator)
+    predicted = "0x" + keccak256(
+        encode_abi(["address", "uint256", "uint256", "address"], [creator, nonce, rpc.chain_id(), collections])
+    ).hex()
+    tx = send_call(rpc, key, collections, "createCollection(string,string)", args.name, args.metadata_cid)
+    print(json.dumps({"collection_id": predicted, "tx": tx}, indent=2))
+    return 0
+
+
+def cmd_collections_grant(args: argparse.Namespace) -> int:
+    rpc = Rpc(args.rpc)
+    collections = _require_address(args.collections, "ANNA_COLLECTIONS_ADDRESS", "collections")
+    key = load_key(args.key_env)
+    tx = send_call(
+        rpc, key, collections, "setRole(bytes32,address,uint8)", args.collection, args.member, ROLES[args.role]
+    )
+    print(tx)
+    return 0
+
+
+def cmd_collections_archive(args: argparse.Namespace) -> int:
+    rpc = Rpc(args.rpc)
+    collections = _require_address(args.collections, "ANNA_COLLECTIONS_ADDRESS", "collections")
+    key = load_key(args.key_env)
+    print(send_call(rpc, key, collections, "archiveCollection(bytes32)", args.collection))
+    return 0
+
+
+def cmd_moderate_withdraw(args: argparse.Namespace) -> int:
+    rpc = Rpc(args.rpc)
+    registry = _require_address(args.registry, "ANNA_REGISTRY_ADDRESS", "registry")
+    key = load_key(args.key_env)
+    print(send_call(rpc, key, registry, "withdraw(bytes32)", args.infohash))
+    return 0
+
+
+def cmd_moderate_restore(args: argparse.Namespace) -> int:
+    rpc = Rpc(args.rpc)
+    registry = _require_address(args.registry, "ANNA_REGISTRY_ADDRESS", "registry")
+    key = load_key(args.key_env)
+    print(send_call(rpc, key, registry, "restore(bytes32)", args.infohash))
+    return 0
+
+
+def build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(prog="anna", description="P2P file collaboration CLI")
+    parser.add_argument("--version", action="version", version=__version__)
+    sub = parser.add_subparsers(dest="command", required=True)
+
+    magnet = sub.add_parser("magnet", help="parse a magnet URI")
+    magnet.add_argument("uri")
+    magnet.add_argument("--json", action="store_true")
+    magnet.set_defaults(func=cmd_magnet)
+
+    publish = sub.add_parser("publish", help="publish a magnet in the on-chain registry")
+    publish.add_argument("magnet")
+    publish.add_argument("--metadata-cid", required=True)
+    publish.add_argument("--license", choices=sorted(LICENSES), default="unknown")
+    publish.add_argument("--collection", default=ZERO_COLLECTION)
+    publish.add_argument("--registry", default=os.environ.get("ANNA_REGISTRY_ADDRESS"))
+    publish.add_argument("--rpc", default=DEFAULT_RPC)
+    publish.add_argument("--key-env", default="ANNA_PRIVATE_KEY")
+    publish.add_argument("--anonymous", action="store_true")
+    publish.add_argument("--fund", type=float, default=0.0)
+    publish.add_argument("--anon-key-out")
+    publish.add_argument("--dry-run", action="store_true")
+    publish.set_defaults(func=cmd_publish)
+
+    index = sub.add_parser("index", help="rebuild the index from chain events")
+    index.add_argument("--registry", default=os.environ.get("ANNA_REGISTRY_ADDRESS"))
+    index.add_argument("--collections", default=os.environ.get("ANNA_COLLECTIONS_ADDRESS"))
+    index.add_argument("--rpc", default=DEFAULT_RPC)
+    index.add_argument("--from-block", type=int, default=0)
+    index.add_argument("--to-block", type=int)
+    index.add_argument("--step", type=int, default=10_000)
+    index.add_argument("--out")
+    index.add_argument("--print", dest="print_index", action="store_true")
+    index.set_defaults(func=cmd_index)
+
+    keys = sub.add_parser("keys", help="manage ML-KEM identities")
+    keys_sub = keys.add_subparsers(dest="keys_command", required=True)
+    keys_generate = keys_sub.add_parser("generate")
+    keys_generate.add_argument("--out", default="anna-identity.json")
+    keys_generate.add_argument("--force", action="store_true")
+    keys_generate.set_defaults(func=cmd_keys_generate)
+
+    encrypt_parser = sub.add_parser("encrypt", help="encrypt a file to ML-KEM recipients")
+    encrypt_parser.add_argument("--recipient", required=True, help="base64 public key or identity JSON")
+    encrypt_parser.add_argument("--in", dest="input", required=True)
+    encrypt_parser.add_argument("--out", required=True)
+    encrypt_parser.set_defaults(func=cmd_encrypt)
+
+    decrypt_parser = sub.add_parser("decrypt", help="decrypt an anna envelope")
+    decrypt_parser.add_argument("--identity", required=True)
+    decrypt_parser.add_argument("--in", dest="input", required=True)
+    decrypt_parser.add_argument("--out", required=True)
+    decrypt_parser.set_defaults(func=cmd_decrypt)
+
+    ipfs = sub.add_parser("ipfs", help="IPFS helpers")
+    ipfs_sub = ipfs.add_subparsers(dest="ipfs_command", required=True)
+    ipfs_add = ipfs_sub.add_parser("add")
+    ipfs_add.add_argument("file")
+    ipfs_add.add_argument("--api", default=os.environ.get("IPFS_API_URL", "http://127.0.0.1:5001"))
+    ipfs_add.set_defaults(func=cmd_ipfs_add)
+
+    seed = sub.add_parser("seed", help="create a torrent v2 and seed it (needs libtorrent)")
+    seed.add_argument("file")
+    seed.add_argument("--tracker", action="append", default=[])
+    seed.add_argument("--webseed", action="append", default=[])
+    seed.add_argument("--out")
+    seed.add_argument("--torrent-out")
+    seed.add_argument("--no-seed", action="store_true")
+    seed.set_defaults(func=cmd_seed)
+
+    collections = sub.add_parser("collections", help="manage collections")
+    collections_sub = collections.add_subparsers(dest="collections_command", required=True)
+
+    create = collections_sub.add_parser("create")
+    create.add_argument("--name", required=True)
+    create.add_argument("--metadata-cid", required=True)
+    create.add_argument("--collections", default=os.environ.get("ANNA_COLLECTIONS_ADDRESS"))
+    create.add_argument("--rpc", default=DEFAULT_RPC)
+    create.add_argument("--key-env", default="ANNA_PRIVATE_KEY")
+    create.set_defaults(func=cmd_collections_create)
+
+    grant = collections_sub.add_parser("grant")
+    grant.add_argument("collection")
+    grant.add_argument("member")
+    grant.add_argument("role", choices=sorted(ROLES))
+    grant.add_argument("--collections", default=os.environ.get("ANNA_COLLECTIONS_ADDRESS"))
+    grant.add_argument("--rpc", default=DEFAULT_RPC)
+    grant.add_argument("--key-env", default="ANNA_PRIVATE_KEY")
+    grant.set_defaults(func=cmd_collections_grant)
+
+    archive = collections_sub.add_parser("archive")
+    archive.add_argument("collection")
+    archive.add_argument("--collections", default=os.environ.get("ANNA_COLLECTIONS_ADDRESS"))
+    archive.add_argument("--rpc", default=DEFAULT_RPC)
+    archive.add_argument("--key-env", default="ANNA_PRIVATE_KEY")
+    archive.set_defaults(func=cmd_collections_archive)
+
+    moderate = sub.add_parser("moderate", help="moderate registry entries")
+    moderate_sub = moderate.add_subparsers(dest="moderate_command", required=True)
+    for name, handler, help_text in (
+        ("withdraw", cmd_moderate_withdraw, "delist an entry from the index"),
+        ("restore", cmd_moderate_restore, "restore a withdrawn entry"),
+    ):
+        item = moderate_sub.add_parser(name, help=help_text)
+        item.add_argument("infohash")
+        item.add_argument("--registry", default=os.environ.get("ANNA_REGISTRY_ADDRESS"))
+        item.add_argument("--rpc", default=DEFAULT_RPC)
+        item.add_argument("--key-env", default="ANNA_PRIVATE_KEY")
+        item.set_defaults(func=handler)
+
+    return parser
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = build_parser()
+    args = parser.parse_args(argv)
+    try:
+        return args.func(args) or 0
+    except (
+        MagnetError,
+        RpcError,
+        ChainError,
+        CryptoUnavailable,
+        SeedUnavailable,
+        IpfsError,
+        ValueError,
+        FileNotFoundError,
+        json.JSONDecodeError,
+    ) as exc:
+        print(f"anna: {exc}", file=sys.stderr)
+        return 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

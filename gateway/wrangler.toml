@@ -1,0 +1,26 @@
+name = "anna-gateway"
+main = "src/index.ts"
+compatibility_date = "2026-06-01"
+
+[observability]
+enabled = true
+
+[[kv_namespaces]]
+binding = "INDEX_CACHE"
+id = "replace-with-kv-namespace-id"
+
+[durable_objects]
+bindings = [{ name = "TRACKER", class_name = "TrackerRoom" }]
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["TrackerRoom"]
+
+[vars]
+RPC_URL = "https://sepolia.base.org"
+REGISTRY_ADDRESS = "0x0000000000000000000000000000000000000000"
+COLLECTIONS_ADDRESS = "0x0000000000000000000000000000000000000000"
+MAINNET_RPC_URL = ""
+GATEWAY_NAME = "anna-gateway"
+CACHE_TTL_SECONDS = "60"
+ALLOWED_ORIGIN = ""
