@@ -28,10 +28,12 @@ fi
 GATEWAY_PID=""
 TUNNEL_PID=""
 ANVIL_PID=""
+SEED_PID=""
 cleanup() {
   if [ -n "$TUNNEL_PID" ]; then kill "$TUNNEL_PID" 2>/dev/null || true; fi
   if [ -n "$GATEWAY_PID" ]; then kill "$GATEWAY_PID" 2>/dev/null || true; fi
   if [ -n "$ANVIL_PID" ]; then kill "$ANVIL_PID" 2>/dev/null || true; fi
+  if [ -n "$SEED_PID" ]; then kill "$SEED_PID" 2>/dev/null || true; fi
 }
 trap cleanup EXIT INT TERM
 
@@ -115,9 +117,28 @@ if ! curl -fsS "$PUBLIC_URL/api/health" >/dev/null 2>&1; then
 fi
 
 NAME="$(basename "$TARGET")"
-TORRENT_OUT="$OUT/$NAME.torrent"
-MAGNET_OUT="$OUT/$NAME.magnet"
-MAGNET="$("$ANNA" torrent create "$TARGET" --tracker "$TRACKER" --out "$TORRENT_OUT" --magnet-out "$MAGNET_OUT")"
+SEED_DIR="$OUT/seed"
+NODE="${NODE_BIN:-node}"
+"$NODE" "$ROOT/scripts/seed_node.mjs" "$TARGET" --tracker "$TRACKER" --out-dir "$SEED_DIR" \
+  >"$OUT/seeder.log" 2>&1 &
+SEED_PID=$!
+MAGNET_OUT="$SEED_DIR/$NAME.magnet"
+TORRENT_OUT="$SEED_DIR/$NAME.torrent"
+for _ in $(seq 1 120); do
+  if [ -f "$MAGNET_OUT" ]; then break; fi
+  if ! kill -0 "$SEED_PID" 2>/dev/null; then
+    echo "seeder exited:" >&2
+    tail -n 30 "$OUT/seeder.log" >&2
+    exit 1
+  fi
+  sleep 0.5
+done
+if [ ! -f "$MAGNET_OUT" ]; then
+  echo "seeder did not produce a magnet:" >&2
+  tail -n 30 "$OUT/seeder.log" >&2
+  exit 1
+fi
+MAGNET="$(cat "$MAGNET_OUT")"
 
 "$PYTHON" - "$OUT/share.json" "$PUBLIC_URL" "$TRACKER" "$MAGNET" "$TORRENT_OUT" <<'PY'
 import json
@@ -139,12 +160,9 @@ Share file:     $OUT/share.json
 
 Index UI: $PUBLIC_URL
 
-This script keeps the gateway and the tunnel alive; it does NOT seed the file.
-To seed, add the .torrent to KTorrent/qBittorrent/Transmission pointing at the
-existing folder (force a recheck), or seed a single file from the browser Seed
-tab. Browser peers speak WebRTC through this tracker; desktop clients like
-KTorrent use TCP/uTP and need DHT or an HTTP/UDP tracker instead. Ctrl+C stops
-the tunnel and the services this script started.
+This script keeps the gateway, the tunnel and a WebTorrent seeder alive.
+Browser peers connect over WebRTC through the tracker; desktop clients can use
+DHT/LSD or the .torrent directly. Ctrl+C stops everything.
 EOF
 
 wait "$TUNNEL_PID"

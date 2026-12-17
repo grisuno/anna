@@ -17,6 +17,7 @@
   },
   "allowScripts": {
     "esbuild@0.28.2": true,
-    "workerd@1.20261210.1": true
+    "workerd@1.20261210.1": true,
+    "node-datachannel@0.32.3": true
   }
 }

@@ -90,7 +90,7 @@ anna publish "$(cat my-folder.magnet)" \
 One command to get a public link and a matching magnet:
 
 ```bash
-scripts/share_local.sh ./my-folder   # starts the gateway, a cloudflared tunnel and creates the torrent
+scripts/share_local.sh ./my-folder   # starts gateway + tunnel, seeds the file, prints magnet
 ```
 
 Browser peers need a reachable WebSocket tracker; the gateway provides one at
