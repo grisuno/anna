@@ -5,6 +5,7 @@ import { makeCache } from "./cache";
 import { cacheTtl, publicClient, type Env } from "./chain";
 import { normalizeEnsName, resolveGatewayUrl } from "./ens";
 import { fetchEntries, filterEntries, normalizeLimit, type EntryView } from "./entries";
+import { isOriginAllowed } from "./tracker-protocol";
 import { APP_CSS, APP_JS, INDEX_HTML } from "./ui";
 
 const app = new Hono<{ Bindings: Env }>();
@@ -147,6 +148,11 @@ app.get("/api/resolve/:name", async (c) => {
 app.get("/tracker", async (c) => {
   if (c.req.header("Upgrade") !== "websocket") {
     return c.text("expected websocket", 426);
+  }
+  const origin = c.req.header("Origin");
+  const requestOrigin = new URL(c.req.url).origin;
+  if (!isOriginAllowed(origin, requestOrigin, c.env.ALLOWED_ORIGIN)) {
+    return c.text("origin not allowed", 403);
   }
   const room = c.env.TRACKER.get(c.env.TRACKER.idFromName("lobby"));
   return room.fetch(c.req.raw);

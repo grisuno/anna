@@ -140,6 +140,30 @@ if [ ! -f "$MAGNET_OUT" ]; then
 fi
 MAGNET="$(cat "$MAGNET_OUT")"
 
+META_URI="$("$PYTHON" - "$SEED_DIR/$NAME.metadata.json" "$NAME" "$MAGNET" "$TORRENT_OUT" <<'PY2'
+import base64
+import json
+import sys
+
+path, name, magnet, torrent = sys.argv[1:]
+metadata = {"name": name, "magnet": magnet, "torrent": torrent}
+with open(path, "w") as handle:
+    json.dump(metadata, handle, indent=2)
+    handle.write("\n")
+raw = json.dumps(metadata, separators=(",", ":")).encode()
+print("data:application/json;base64," + base64.b64encode(raw).decode())
+PY2
+)"
+
+export ANNA_PRIVATE_KEY="${ANNA_PRIVATE_KEY:-$ANVIL_KEY}"
+if [ -n "${REGISTRY_ADDRESS:-}" ] && "$ANNA" publish "$MAGNET" \
+  --registry "$REGISTRY_ADDRESS" --rpc "$RPC" \
+  --metadata-cid "$META_URI" --license cc-by >/dev/null 2>"$OUT/publish.log"; then
+  echo "published to the local index"
+else
+  echo "warning: could not publish to the local index (see $OUT/publish.log)" >&2
+fi
+
 "$PYTHON" - "$OUT/share.json" "$PUBLIC_URL" "$TRACKER" "$MAGNET" "$TORRENT_OUT" <<'PY'
 import json
 import sys

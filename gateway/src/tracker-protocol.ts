@@ -99,3 +99,13 @@ export function chooseTargets<T>(
   }
   return [...unique.values()].slice(0, Math.max(0, count));
 }
+
+export function isOriginAllowed(
+  origin: string | undefined,
+  requestOrigin: string,
+  allowed?: string,
+): boolean {
+  if (!origin) return true;
+  if (origin === requestOrigin) return true;
+  return allowed !== undefined && allowed !== "" && origin === allowed;
+}

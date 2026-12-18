@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   chooseTargets,
+  isOriginAllowed,
   MAX_PEERS,
   parseTrackerMessage,
 } from "../src/tracker-protocol";
@@ -92,5 +93,18 @@ describe("chooseTargets", () => {
   it("returns at most count", () => {
     expect(chooseTargets(candidates, "self", (c) => c.peerId, 1)).toHaveLength(1);
     expect(chooseTargets(candidates, "self", (c) => c.peerId, 0)).toHaveLength(0);
+  });
+});
+
+describe("isOriginAllowed", () => {
+  it("allows native clients and same-origin pages", () => {
+    expect(isOriginAllowed(undefined, "https://gw.example")).toBe(true);
+    expect(isOriginAllowed("https://gw.example", "https://gw.example")).toBe(true);
+  });
+
+  it("allows the configured origin only", () => {
+    expect(isOriginAllowed("http://localhost:5173", "https://gw.example", "http://localhost:5173")).toBe(true);
+    expect(isOriginAllowed("https://evil.example", "https://gw.example", "http://localhost:5173")).toBe(false);
+    expect(isOriginAllowed("https://evil.example", "https://gw.example")).toBe(false);
   });
 });

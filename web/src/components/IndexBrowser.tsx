@@ -64,7 +64,11 @@ export function IndexBrowser({ onDownload }: { onDownload: (magnet: string) => v
               <td className="mono">
                 {entry.infohash.slice(0, 10)}...{entry.infohash.slice(-8)}
               </td>
-              <td className="mono">{entry.metadataCID}</td>
+              <td className="mono">
+                {entry.metadataCID.length > 40
+                  ? entry.metadataCID.slice(0, 37) + "..."
+                  : entry.metadataCID}
+              </td>
               <td>{LICENSES[entry.license] ?? entry.license}</td>
               <td className="mono">{entry.submitter.slice(0, 8)}...</td>
               <td className={entry.withdrawn ? "warn" : "ok"}>
