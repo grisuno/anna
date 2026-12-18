@@ -245,7 +245,16 @@ PY2
 
   write_private_artifacts() {
     WEBSEED="$DAEMON_URL/webseed/$INFOHASH/"
-    MAGNET="$("$PYTHON" - "$BASE_MAGNET" "$WEBSEED" <<'PY2'
+    WS_MAGNET="$WEBSEED$("$PYTHON" - "$SEED_DIR/$NAME.torrent" <<'PY2'
+import sys
+from urllib.parse import quote
+from anna_cli.bencode import decode
+info = decode(open(sys.argv[1], "rb").read())[b"info"]
+if b"length" in info:
+    print(quote(info[b"name"].decode()))
+PY2
+)"
+    MAGNET="$("$PYTHON" - "$BASE_MAGNET" "$WS_MAGNET" <<'PY2'
 import sys
 from urllib.parse import quote
 magnet, webseed = sys.argv[1:]

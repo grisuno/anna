@@ -153,14 +153,38 @@ const server = createServer(async (req, res) => {
     serveFile(req, res, file, `attachment; filename="${file.name}"`);
     return;
   }
-  if (req.method === "GET" && url.pathname.startsWith("/webseed/")) {
-    const [, , hash, ...segments] = url.pathname.split("/");
-    const torrent = client.torrents.find((entry) => entry.infoHash === hash.toLowerCase());
-    const path = segments.map(decodeURIComponent).join("/");
-    const file = torrent?.files.find((entry) => entry.path === path);
-    if (!file) return send(res, 404, "text/plain", "not found");
-    serveFile(req, res, file);
-    return;
+  if (url.pathname.replace(/\/{2,}/g, "/").startsWith("/webseed/")) {
+    res.setHeader("access-control-allow-origin", "*");
+    res.setHeader("access-control-expose-headers", "accept-ranges, content-length, content-range");
+    if (req.method === "OPTIONS") {
+      res.setHeader("access-control-allow-methods", "GET, HEAD");
+      res.setHeader("access-control-allow-headers", "range");
+      res.writeHead(204);
+      return res.end();
+    }
+    if (req.method === "GET" || req.method === "HEAD") {
+      const [, , hash, ...segments] = url.pathname.replace(/\/{2,}/g, "/").split("/");
+      const torrent = client.torrents.find((entry) => entry.infoHash === hash.toLowerCase());
+      const wanted = segments.map(decodeURIComponent).filter(Boolean).join("/");
+      let file = torrent?.files.find((entry) => entry.path === wanted);
+      if (!file && torrent?.files.length === 1) {
+        const only = torrent.files[0];
+        if (!wanted || wanted === only.name || wanted.endsWith("/" + only.name)) file = only;
+      }
+      if (!file && torrent && wanted) {
+        file =
+          torrent.files.find((entry) => entry.path === `${torrent.name}/${wanted}`) ??
+          torrent.files.find((entry) => entry.path.replace(`${torrent.name}/`, "") === wanted);
+      }
+      if (!file) return send(res, 404, "text/plain", "not found");
+      if (req.method === "HEAD") {
+        res.writeHead(200, { "accept-ranges": "bytes", "content-length": String(file.length) });
+        return res.end();
+      }
+      serveFile(req, res, file);
+      return;
+    }
+    return send(res, 405, "text/plain", "method not allowed");
   }
   send(res, 404, "text/plain", "not found");
 });
