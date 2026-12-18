@@ -36,15 +36,19 @@ progress{accent-color:var(--pink);width:130px}
 <h1>anna daemon</h1>
 <p>Paste a magnet link, an infohash or open a .torrent file. Files stream from this machine only.</p>
 <form id="f"><textarea id="m" placeholder="magnet:?xt=... or infohash"></textarea>
-<p><input type="file" id="t" accept=".torrent,application/x-bittorrent"> <button>Add</button></p></form>
+<p><input type="file" id="t" accept=".torrent,application/x-bittorrent"> <input type="password" id="k" placeholder="token (if set)"> <button>Add</button> <span id="s"></span></p></form>
 <table><thead><tr><th>Name</th><th>Progress</th><th>Peers</th><th>Files</th></tr></thead><tbody id="rows"></tbody></table>
 <script>
-const f=document.getElementById("f"),m=document.getElementById("m"),t=document.getElementById("t"),rows=document.getElementById("rows");
+const f=document.getElementById("f"),m=document.getElementById("m"),t=document.getElementById("t"),k=document.getElementById("k"),s=document.getElementById("s"),rows=document.getElementById("rows");
+k.value=localStorage.getItem("anna-token")||"";
+k.addEventListener("change",()=>localStorage.setItem("anna-token",k.value));
 f.addEventListener("submit",async(e)=>{e.preventDefault();
   const file=t.files[0];
   const body=file?await file.arrayBuffer():m.value.trim();
   if(!body||(!file&&!m.value.trim()))return;
-  await fetch("/api/add",{method:"POST",body});
+  const res=await fetch("/api/add",{method:"POST",body,headers:k.value?{authorization:"Bearer "+k.value}:{}});
+  s.textContent=res.ok?"":"add failed: "+res.status;
+  if(!res.ok)return;
   m.value="";t.value="";});
 async function poll(){
   const data=await (await fetch("/api/torrents")).json();

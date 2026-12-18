@@ -1,15 +1,44 @@
 #!/usr/bin/env node
 import WebTorrent from "webtorrent";
 
-const [source, path = "downloads"] = process.argv.slice(2);
+const args = process.argv.slice(2);
+const flags = new Set(args.filter((argument) => argument.startsWith("--")));
+const [source, path = "downloads"] = args.filter((argument) => !argument.startsWith("--"));
 if (!source) {
-  console.error("usage: download_node.mjs <magnet|.torrent> [dir]");
+  console.error("usage: download_node.mjs <magnet|.torrent> [dir] [--no-lsd]");
   process.exit(1);
 }
 
-const client = new WebTorrent();
+const client = new WebTorrent(flags.has("--no-lsd") ? { lsd: false, dht: false } : {});
 const torrent = client.add(source, { path });
 let last = 0;
+
+const index = process.env.ANNA_GATEWAY_URL;
+let currentWebseed = "";
+let polling = false;
+if (index) {
+  setInterval(async () => {
+    if (polling) return;
+    polling = true;
+    try {
+      const response = await fetch(index.replace(/\/$/, "") + "/api/entries");
+      const data = await response.json();
+      const entry = data.entries.find((item) =>
+        item.infohash.toLowerCase().endsWith(torrent.infoHash.toLowerCase()),
+      );
+      const metadata = entry?.metadataCID ?? "";
+      if (!metadata.startsWith("data:application/json;base64,")) return;
+      const payload = JSON.parse(Buffer.from(metadata.split(",", 2)[1], "base64").toString());
+      const ws = new URLSearchParams(payload.magnet.split("?")[1]).get("ws");
+      if (ws && ws !== currentWebseed) {
+        currentWebseed = ws;
+        torrent.addWebSeed(ws);
+        console.log(`webseed: ${ws}`);
+      }
+    } catch {}
+    polling = false;
+  }, 5000).unref();
+}
 
 torrent.on("download", () => {
   const now = Date.now();
