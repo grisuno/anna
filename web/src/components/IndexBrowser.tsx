@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
-import { GATEWAY_URL, LICENSES } from "../lib/config";
+import { GATEWAY_URL, LICENSES, TRACKER_URLS } from "../lib/config";
 import { getEntries, type EntryView } from "../lib/gateway";
-import { magnetFromInfohash, trackerUrlFor } from "../lib/magnet";
+import { magnetFromInfohash } from "../lib/magnet";
 
 export function IndexBrowser({ onDownload }: { onDownload: (magnet: string) => void }) {
   const [query, setQuery] = useState("");
@@ -79,7 +79,7 @@ export function IndexBrowser({ onDownload }: { onDownload: (magnet: string) => v
                   onClick={() =>
                     onDownload(
                       magnetFromInfohash(entry.infohash, {
-                        trackers: [trackerUrlFor(GATEWAY_URL)],
+                        trackers: TRACKER_URLS,
                       }),
                     )
                   }

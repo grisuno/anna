@@ -3,8 +3,7 @@ import type { Torrent } from "webtorrent";
 import { decrypt, secretKeyOf } from "../lib/crypto";
 import { downloadBlob } from "../lib/files";
 import { loadIdentity } from "../lib/storage";
-import { GATEWAY_URL } from "../lib/config";
-import { trackerUrlFor } from "../lib/magnet";
+import { TRACKER_URLS } from "../lib/config";
 import { addSource, saveTorrentFile, snapshot, type TorrentSnapshot } from "../lib/torrent";
 
 export function DownloadPanel({ initialMagnet }: { initialMagnet: string }) {
@@ -27,7 +26,7 @@ export function DownloadPanel({ initialMagnet }: { initialMagnet: string }) {
   const start = () => {
     try {
       setError("");
-      setTorrent(addSource(magnet, [trackerUrlFor(GATEWAY_URL)]));
+      setTorrent(addSource(magnet, TRACKER_URLS));
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : String(cause));
     }
@@ -37,7 +36,7 @@ export function DownloadPanel({ initialMagnet }: { initialMagnet: string }) {
     try {
       setError("");
       setTorrent(
-        addSource(new Uint8Array(await file.arrayBuffer()), [trackerUrlFor(GATEWAY_URL)]),
+        addSource(new Uint8Array(await file.arrayBuffer()), TRACKER_URLS),
       );
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : String(cause));

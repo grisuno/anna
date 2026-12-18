@@ -1,9 +1,8 @@
 import { useState } from "react";
 import { encodeFunctionData } from "viem";
-import { GATEWAY_URL, LICENSES, REGISTRY_ADDRESS, ZERO_COLLECTION } from "../lib/config";
+import { LICENSES, REGISTRY_ADDRESS, TRACKER_URLS, ZERO_COLLECTION } from "../lib/config";
 import { registryAbi } from "../lib/contracts";
 import { encrypt, parsePublicKeys } from "../lib/crypto";
-import { trackerUrlFor } from "../lib/magnet";
 import { seedFile, type Seeded } from "../lib/torrent";
 import type { Wallet } from "../lib/useWallet";
 import { sendTransaction } from "../lib/wallet";
@@ -37,7 +36,7 @@ export function SeedPanel({ wallet }: { wallet: Wallet }) {
         });
       }
       setStatus("Seeding over WebRTC...");
-      const result = await seedFile(input, [trackerUrlFor(GATEWAY_URL)]);
+      const result = await seedFile(input, TRACKER_URLS);
       setSeeded(result);
       setStatus(`Seeding ${input.name}. Keep this tab open.`);
     } catch (cause) {

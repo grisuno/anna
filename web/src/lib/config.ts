@@ -1,3 +1,5 @@
+import { trackerUrlFor } from "./magnet";
+
 export const LICENSES = [
   "unknown",
   "cc0",
@@ -28,5 +30,13 @@ export const COLLECTIONS_ADDRESS = ((import.meta.env.VITE_COLLECTIONS_ADDRESS as
   | undefined) ?? "0x0000000000000000000000000000000000000000") as `0x${string}`;
 
 export const TARGET_CHAIN_ID = Number(import.meta.env.VITE_CHAIN_ID ?? 84532);
+
+export const TRACKER_URLS = [
+  trackerUrlFor(GATEWAY_URL),
+  ...((import.meta.env.VITE_TRACKER_URLS as string | undefined) ?? "")
+    .split(",")
+    .map((value) => value.trim())
+    .filter(Boolean),
+];
 
 export const ZERO_COLLECTION = ("0x" + "00".repeat(32)) as `0x${string}`;
