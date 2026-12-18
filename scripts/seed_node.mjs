@@ -62,6 +62,7 @@ client.seed(
 );
 
 function stop() {
+  if (client.destroyed) process.exit(0);
   client.destroy(() => process.exit(0));
 }
 process.on("SIGINT", stop);

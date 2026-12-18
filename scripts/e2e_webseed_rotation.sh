@@ -38,6 +38,7 @@ MAGNET_FILE="$OUT/share/seed/$NAME.private.magnet"
 
 aria2c --enable-rpc --rpc-listen-port=6800 --rpc-secret=secret \
   --enable-dht=false --bt-enable-lpd=false --seed-time=0 --file-allocation=none \
+  --max-overall-download-limit="${E2E_MAX_DL:-2M}" \
   --summary-interval=0 --console-log-level=warn -d "$OUT/download" \
   >"$OUT/aria2.log" 2>&1 &
 ARIA2_PID=$!
@@ -59,28 +60,39 @@ print(result["result"])
 PY
 }
 
+decode_ws() { "$PYTHON" -c 'import sys,urllib.parse; print(urllib.parse.unquote(sys.argv[1]))' "$1"; }
+wait_ws() {
+  local url="$1" limit="$2" ok=no
+  for _ in $(seq 1 "$limit"); do
+    if curl -fsS -r 0-0 "$url" >/dev/null 2>&1; then ok=yes; break; fi
+    sleep 1
+  done
+  [ "$ok" = yes ]
+}
+
+WS_BEFORE_RAW="$(sed -E 's/.*ws=([^&]+).*/\1/' "$MAGNET_FILE")"
+WS_BEFORE="$(decode_ws "$WS_BEFORE_RAW")"
+echo "waiting for the initial webseed to answer: $WS_BEFORE"
+wait_ws "$WS_BEFORE" 180 || { echo "initial webseed never answered" >&2; exit 1; }
+
 GID="$(rpc aria2.addTorrent "[\"$(base64 -w0 "$TORRENT")\", []]")"
 echo "aria2 gid: $GID"
 sleep 3
 
-WS_BEFORE="$(sed -E 's/.*ws=([^&]+).*/\1/' "$MAGNET_FILE")"
 echo "killing the webseed tunnel..."
 kill "$(cat "$OUT/share/daemon-tunnel.pid")"
 for _ in $(seq 1 180); do
   WS_AFTER="$(sed -E 's/.*ws=([^&]+).*/\1/' "$MAGNET_FILE")"
-  if [ "$WS_AFTER" != "$WS_BEFORE" ]; then break; fi
+  if [ "$WS_AFTER" != "$WS_BEFORE_RAW" ]; then break; fi
   sleep 1
 done
-if [ "$WS_AFTER" = "$WS_BEFORE" ]; then
+if [ "$WS_AFTER" = "$WS_BEFORE_RAW" ]; then
   echo "webseed did not rotate" >&2
   exit 1
 fi
-NEW_WS="$("$PYTHON" -c 'import sys,urllib.parse; print(urllib.parse.unquote(sys.argv[1]))' "$WS_AFTER")"
+NEW_WS="$(decode_ws "$WS_AFTER")"
 echo "rotated to $NEW_WS"
-for _ in $(seq 1 120); do
-  if curl -fsS -r 0-0 "$NEW_WS" >/dev/null 2>&1; then break; fi
-  sleep 1
-done
+wait_ws "$NEW_WS" 180 || { echo "rotated webseed never answered" >&2; exit 1; }
 rpc aria2.changeUri "[\"$GID\", 1, [], [\"$NEW_WS\"]]" >/dev/null
 
 for _ in $(seq 1 300); do
