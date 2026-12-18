@@ -27,7 +27,7 @@ def create_torrent(
         raise FileNotFoundError(path)
     storage = lt.file_storage()
     lt.add_files(storage, str(file_path))
-    creator = lt.create_torrent(storage, flags=lt.create_torrent.v2_only)
+    creator = lt.create_torrent(storage)
     for tracker in trackers or []:
         creator.add_tracker(tracker)
     for webseed in webseeds or []:

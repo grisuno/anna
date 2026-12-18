@@ -3,7 +3,9 @@ import type { Torrent } from "webtorrent";
 import { decrypt, secretKeyOf } from "../lib/crypto";
 import { downloadBlob } from "../lib/files";
 import { loadIdentity } from "../lib/storage";
-import { addMagnet, saveTorrentFile, snapshot, type TorrentSnapshot } from "../lib/torrent";
+import { GATEWAY_URL } from "../lib/config";
+import { trackerUrlFor } from "../lib/magnet";
+import { addSource, saveTorrentFile, snapshot, type TorrentSnapshot } from "../lib/torrent";
 
 export function DownloadPanel({ initialMagnet }: { initialMagnet: string }) {
   const [magnet, setMagnet] = useState(initialMagnet);
@@ -25,7 +27,18 @@ export function DownloadPanel({ initialMagnet }: { initialMagnet: string }) {
   const start = () => {
     try {
       setError("");
-      setTorrent(addMagnet(magnet.trim()));
+      setTorrent(addSource(magnet, [trackerUrlFor(GATEWAY_URL)]));
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : String(cause));
+    }
+  };
+
+  const addTorrentFile = async (file: File) => {
+    try {
+      setError("");
+      setTorrent(
+        addSource(new Uint8Array(await file.arrayBuffer()), [trackerUrlFor(GATEWAY_URL)]),
+      );
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : String(cause));
     }
@@ -70,11 +83,22 @@ export function DownloadPanel({ initialMagnet }: { initialMagnet: string }) {
         <input
           value={magnet}
           onChange={(event) => setMagnet(event.target.value)}
-          placeholder="magnet:?xt=..."
+          placeholder="magnet:?xt=... or an infohash"
           className="mono"
         />
         <button type="submit">Add</button>
       </form>
+      <div className="panel">
+        <p className="hint">Or open a .torrent file directly.</p>
+        <input
+          type="file"
+          accept=".torrent,application/x-bittorrent"
+          onChange={(event) => {
+            const file = event.target.files?.[0];
+            if (file) void addTorrentFile(file);
+          }}
+        />
+      </div>
       {state && (
         <div className="panel">
           <progress value={state.progress} max={1} />

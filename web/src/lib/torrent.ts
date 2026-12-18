@@ -1,6 +1,7 @@
 import WebTorrent from "webtorrent";
 import type { Torrent } from "webtorrent";
 import { downloadBlob } from "./files";
+import { magnetFromInfohash } from "./magnet";
 
 let client: WebTorrent | null = null;
 
@@ -46,8 +47,18 @@ export function snapshot(torrent: Torrent): TorrentSnapshot {
   };
 }
 
-export function addMagnet(magnet: string): Torrent {
-  return torrentClient().add(magnet);
+export function addSource(source: string | Uint8Array, trackers: string[] = []): Torrent {
+  if (source instanceof Uint8Array) {
+    return torrentClient().add(source, { announce: trackers });
+  }
+  const [base] = source.trim().split("#");
+  if (/^magnet:/i.test(base)) {
+    return torrentClient().add(base, { announce: trackers });
+  }
+  if (/^(0x)?[0-9a-f]{40}$/i.test(base) || /^(0x)?[0-9a-f]{64}$/i.test(base)) {
+    return torrentClient().add(magnetFromInfohash(base, { trackers }));
+  }
+  throw new Error("paste a magnet link, an infohash or choose a .torrent file");
 }
 
 export async function saveTorrentFile(torrent: Torrent, name: string): Promise<void> {

@@ -167,7 +167,7 @@ PY2
 )"
 
 export ANNA_PRIVATE_KEY="${ANNA_PRIVATE_KEY:-$ANVIL_KEY}"
-if [ -n "${REGISTRY_ADDRESS:-}" ] && "$ANNA" publish "$MAGNET" \
+if [ "${PUBLISH:-1}" = "1" ] && [ -n "${REGISTRY_ADDRESS:-}" ] && "$ANNA" publish "$MAGNET" \
   --registry "$REGISTRY_ADDRESS" --rpc "$RPC" \
   --metadata-cid "$META_URI" --license cc-by >/dev/null 2>"$OUT/publish.log"; then
   echo "published to the local index"

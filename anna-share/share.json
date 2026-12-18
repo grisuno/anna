@@ -1,6 +1,6 @@
 {
-  "gateway": "https://connectivity-conviction-prophet-certificate.trycloudflare.com",
-  "tracker": "wss://connectivity-conviction-prophet-certificate.trycloudflare.com/tracker",
+  "gateway": "https://urge-honolulu-beans-forming.trycloudflare.com",
+  "tracker": "wss://urge-honolulu-beans-forming.trycloudflare.com/tracker",
   "magnet": "magnet:?xt=urn:btih:0f6da3305e72068cfd76335018be94dee669670f&dn=mi-carpeta&tr=wss%3A%2F%2Fconnectivity-conviction-prophet-certificate.trycloudflare.com%2Ftracker",
   "torrent": "/home/grisun0/src_note/py/anna/anna-share/seed/mi-carpeta.torrent"
 }
