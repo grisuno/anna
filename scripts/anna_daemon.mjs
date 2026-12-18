@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 import { timingSafeEqual } from "node:crypto";
 import { createServer } from "node:http";
+import { pathToFileURL } from "node:url";
 import WebTorrent from "webtorrent";
 
 const port = Number(process.env.PORT ?? 6880);
@@ -12,7 +13,7 @@ function authorized(req) {
   const expected = Buffer.from(token);
   return given.length === expected.length && timingSafeEqual(given, expected);
 }
-const client = new WebTorrent();
+export const client = new WebTorrent();
 client.on("error", (error) => console.error("daemon error:", error));
 
 const page = `<!doctype html>
@@ -70,6 +71,49 @@ const send = (res, code, type, body) => {
   res.end(body);
 };
 
+export function parseRange(header, size) {
+  if (!header) return null;
+  const match = /^bytes=(\d*)-(\d*)$/.exec(header.trim());
+  if (!match) return null;
+  const [, rawStart, rawEnd] = match;
+  if (rawStart === "" && rawEnd === "") return "invalid";
+  let start;
+  let end;
+  if (rawStart === "") {
+    const suffix = Number(rawEnd);
+    if (suffix === 0) return "invalid";
+    start = Math.max(0, size - suffix);
+    end = size - 1;
+  } else {
+    start = Number(rawStart);
+    end = rawEnd === "" ? size - 1 : Math.min(Number(rawEnd), size - 1);
+  }
+  if (start >= size || start > end) return "invalid";
+  return { start, end };
+}
+
+export function serveFile(req, res, file, disposition) {
+  const size = file.length;
+  const headers = { "accept-ranges": "bytes", "content-type": "application/octet-stream" };
+  if (disposition) headers["content-disposition"] = disposition;
+  const range = parseRange(req.headers.range, size);
+  if (range === "invalid") {
+    res.writeHead(416, { ...headers, "content-range": `bytes */${size}` });
+    res.end();
+    return;
+  }
+  if (range) {
+    headers["content-range"] = `bytes ${range.start}-${range.end}/${size}`;
+    headers["content-length"] = String(range.end - range.start + 1);
+    res.writeHead(206, headers);
+    file.createReadStream({ start: range.start, end: range.end }).pipe(res);
+    return;
+  }
+  headers["content-length"] = String(size);
+  res.writeHead(200, headers);
+  file.createReadStream().pipe(res);
+}
+
 const server = createServer(async (req, res) => {
   const url = new URL(req.url, `http://${req.headers.host}`);
   if (req.method === "GET" && url.pathname === "/") {
@@ -106,16 +150,23 @@ const server = createServer(async (req, res) => {
     const torrent = client.torrents.find((entry) => entry.infoHash === url.searchParams.get("hash"));
     const file = torrent?.files.find((entry) => entry.path === url.searchParams.get("path"));
     if (!file) return send(res, 404, "text/plain", "not found");
-    res.writeHead(200, {
-      "content-type": "application/octet-stream",
-      "content-disposition": `attachment; filename="${file.name}"`,
-    });
-    file.createReadStream().pipe(res);
+    serveFile(req, res, file, `attachment; filename="${file.name}"`);
+    return;
+  }
+  if (req.method === "GET" && url.pathname.startsWith("/webseed/")) {
+    const [, , hash, ...segments] = url.pathname.split("/");
+    const torrent = client.torrents.find((entry) => entry.infoHash === hash.toLowerCase());
+    const path = segments.map(decodeURIComponent).join("/");
+    const file = torrent?.files.find((entry) => entry.path === path);
+    if (!file) return send(res, 404, "text/plain", "not found");
+    serveFile(req, res, file);
     return;
   }
   send(res, 404, "text/plain", "not found");
 });
 
-server.listen(port, "127.0.0.1", () => {
-  console.log(`anna daemon: http://127.0.0.1:${port}`);
-});
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  server.listen(port, "127.0.0.1", () => {
+    console.log(`anna daemon: http://127.0.0.1:${port}`);
+  });
+}
