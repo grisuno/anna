@@ -8,7 +8,20 @@ client.on("error", (error) => console.error("daemon error:", error));
 
 const page = `<!doctype html>
 <html><head><meta charset="utf-8"><title>anna daemon</title>
-<style>body{font:14px system-ui;max-width:820px;margin:2rem auto;padding:0 1rem}textarea{width:100%;height:4rem;font-family:monospace}table{width:100%;border-collapse:collapse;margin-top:1rem}td,th{border-bottom:1px solid #ddd;padding:.35rem;text-align:left}progress{width:120px}</style>
+<style>
+:root{--bg:#05010d;--fg:#e8f9ff;--cyan:#00f0ff;--pink:#ff2bd6}
+*{box-sizing:border-box}
+body{background:radial-gradient(circle at 20% 0%,#1a0b2e 0,var(--bg) 55%);color:var(--fg);font:14px/1.5 ui-monospace,Menlo,monospace;max-width:860px;margin:2rem auto;padding:0 1rem;min-height:100vh}
+h1{color:var(--cyan);text-transform:uppercase;letter-spacing:.18em;text-shadow:0 0 12px var(--cyan)}
+textarea,input{background:#0b0518;border:1px solid var(--cyan);color:var(--fg);padding:.5rem;box-shadow:0 0 8px #00f0ff33}
+textarea{width:100%;height:4.5rem;font-family:inherit;resize:vertical}
+button{background:var(--pink);border:0;color:#0b0518;font-weight:700;padding:.5rem 1.2rem;text-transform:uppercase;letter-spacing:.1em;box-shadow:0 0 14px #ff2bd680;cursor:pointer}
+table{width:100%;border-collapse:collapse;margin-top:1.5rem}
+th{color:var(--pink);text-transform:uppercase;font-size:.75rem;letter-spacing:.12em}
+td,th{border-bottom:1px solid #2a1445;padding:.45rem;text-align:left}
+a{color:var(--cyan)}
+progress{accent-color:var(--pink);width:130px}
+</style>
 </head><body>
 <h1>anna daemon</h1>
 <p>Paste a magnet link, an infohash or open a .torrent file. Files stream from this machine only.</p>
