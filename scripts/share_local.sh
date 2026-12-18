@@ -54,6 +54,9 @@ deploy() {
     awk '/Deployed to:/ {print $3}'
 }
 
+case "${REGISTRY_ADDRESS:-}" in ""|0x0000000000000000000000000000000000000000) REGISTRY_ADDRESS="" ;; esac
+case "${COLLECTIONS_ADDRESS:-}" in ""|0x0000000000000000000000000000000000000000) COLLECTIONS_ADDRESS="" ;; esac
+
 if cast chain-id --rpc-url "$RPC" >/dev/null 2>&1; then
   if [ -z "${REGISTRY_ADDRESS:-}" ]; then
     REGISTRY_ADDRESS="$(deploy "$ROOT/contracts/src/Registry.sol:Registry")"
@@ -63,7 +66,15 @@ if cast chain-id --rpc-url "$RPC" >/dev/null 2>&1; then
   fi
 fi
 
-if ! curl -fsS "$GATEWAY_URL/api/health" >/dev/null 2>&1; then
+if curl -fsS "$GATEWAY_URL/api/health" >/dev/null 2>&1; then
+  STATUS="$(curl -s -o /dev/null -w '%{http_code}' "$GATEWAY_URL/api/entries" || true)"
+  if [ "${STATUS#5}" != "$STATUS" ]; then
+    echo "gateway on port $PORT is stale (index answers $STATUS)." >&2
+    echo "Stop it (Ctrl+C in its terminal) or rerun with PORT=<free port>." >&2
+    exit 1
+  fi
+  echo "gateway already running on $GATEWAY_URL, reusing it"
+else
   echo "starting gateway on $GATEWAY_URL..."
   (
     cd "$ROOT/gateway"
