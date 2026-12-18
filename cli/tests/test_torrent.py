@@ -65,6 +65,16 @@ def test_magnet_roundtrips_through_registry_parser(tmp_path):
     assert magnet.infohash_hex == "0x" + "00" * 12 + created.info_hash.hex()
 
 
+def test_webseeds_land_in_metainfo_and_magnet(tmp_path):
+    source = tmp_path / "note.txt"
+    source.write_bytes(b"data")
+    url = "https://seed.example/webseed/"
+    created = create_torrent(source, piece_length=16, webseeds=[url])
+    metainfo = decode(created.torrent)
+    assert metainfo[b"url-list"] == [url.encode()]
+    assert parse_magnet(created.magnet).webseeds == (url,)
+
+
 def test_deterministic_for_same_content(tmp_path):
     source = tmp_path / "note.txt"
     source.write_bytes(b"same")

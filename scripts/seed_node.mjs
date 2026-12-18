@@ -11,9 +11,11 @@ if (!target) {
 
 let tracker = null;
 let outDir = null;
+const webseeds = [];
 for (let index = 1; index < args.length; index++) {
   if (args[index] === "--tracker") tracker = args[++index];
   else if (args[index] === "--out-dir") outDir = args[++index];
+  else if (args[index] === "--webseed") webseeds.push(args[++index]);
   else {
     console.error(`unknown option: ${args[index]}`);
     process.exit(2);
@@ -23,7 +25,7 @@ for (let index = 1; index < args.length; index++) {
 const client = new WebTorrent();
 client.on("error", (error) => console.error("seeder error:", error));
 
-client.seed(target, { announce: tracker ? [tracker] : [] }, (torrent) => {
+client.seed(target, { announce: tracker ? [tracker] : [], ...(webseeds.length ? { urlList: webseeds } : {}) }, (torrent) => {
   const name = basename(torrent.name || target);
   if (outDir) {
     mkdirSync(outDir, { recursive: true });
@@ -34,6 +36,7 @@ client.seed(target, { announce: tracker ? [tracker] : [] }, (torrent) => {
       JSON.stringify(
         {
           magnet: torrent.magnetURI,
+          webseeds,
           infoHash: torrent.infoHash,
           files: torrent.files.map((file) => ({ name: file.name, length: file.length })),
         },

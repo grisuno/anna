@@ -52,7 +52,12 @@ def is_local_url(url: str) -> bool:
     return False
 
 
-def build_magnet(info_hash: bytes, name: str | None = None, trackers: list[str] | None = None) -> str:
+def build_magnet(
+    info_hash: bytes,
+    name: str | None = None,
+    trackers: list[str] | None = None,
+    webseeds: list[str] | None = None,
+) -> str:
     if len(info_hash) != 20:
         raise TorrentError("v1 infohash must be 20 bytes")
     parts = [f"xt=urn:btih:{info_hash.hex()}"]
@@ -60,6 +65,8 @@ def build_magnet(info_hash: bytes, name: str | None = None, trackers: list[str] 
         parts.append("dn=" + quote(name, safe=""))
     for tracker in trackers or []:
         parts.append("tr=" + quote(tracker, safe=""))
+    for webseed in webseeds or []:
+        parts.append("ws=" + quote(webseed, safe=""))
     return "magnet:?" + "&".join(parts)
 
 
@@ -122,6 +129,7 @@ def create_torrent(
     path: str | Path,
     *,
     trackers: list[str] | None = None,
+    webseeds: list[str] | None = None,
     piece_length: int | None = None,
     private: bool = False,
 ) -> CreatedTorrent:
@@ -151,8 +159,10 @@ def create_torrent(
     if trackers:
         metainfo["announce"] = trackers[0]
         metainfo["announce-list"] = [[tracker] for tracker in trackers]
+    if webseeds:
+        metainfo["url-list"] = list(webseeds)
     torrent = bencode(metainfo)
-    magnet = build_magnet(info_hash, name, trackers)
+    magnet = build_magnet(info_hash, name, trackers, webseeds)
     return CreatedTorrent(
         name=name,
         info_hash=info_hash,
