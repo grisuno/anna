@@ -1,8 +1,17 @@
 #!/usr/bin/env node
+import { timingSafeEqual } from "node:crypto";
 import { createServer } from "node:http";
 import WebTorrent from "webtorrent";
 
 const port = Number(process.env.PORT ?? 6880);
+const token = process.env.ANNA_DAEMON_TOKEN ?? "";
+
+function authorized(req) {
+  if (!token) return true;
+  const given = Buffer.from((req.headers.authorization ?? "").replace(/^Bearer /i, ""));
+  const expected = Buffer.from(token);
+  return given.length === expected.length && timingSafeEqual(given, expected);
+}
 const client = new WebTorrent();
 client.on("error", (error) => console.error("daemon error:", error));
 
@@ -67,6 +76,7 @@ const server = createServer(async (req, res) => {
     return send(res, 200, "text/html; charset=utf-8", page);
   }
   if (req.method === "POST" && url.pathname === "/api/add") {
+    if (!authorized(req)) return send(res, 401, "application/json", JSON.stringify({ error: "unauthorized" }));
     const chunks = [];
     for await (const chunk of req) chunks.push(chunk);
     const body = Buffer.concat(chunks);
