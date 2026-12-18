@@ -81,7 +81,7 @@ sleep 3
 
 echo "killing the webseed tunnel..."
 kill "$(cat "$OUT/share/daemon-tunnel.pid")"
-for _ in $(seq 1 180); do
+for _ in $(seq 1 "${E2E_ROTATE_WAIT:-180}"); do
   WS_AFTER="$(sed -E 's/.*ws=([^&]+).*/\1/' "$MAGNET_FILE")"
   if [ "$WS_AFTER" != "$WS_BEFORE_RAW" ]; then break; fi
   sleep 1
