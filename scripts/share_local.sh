@@ -290,10 +290,14 @@ PY2
     done
     if [ -z "$DAEMON_URL" ]; then return 1; fi
     for _ in $(seq 1 60); do
-      if curl -fsS "$DAEMON_URL/api/torrents" >/dev/null 2>&1; then break; fi
+      if curl -fsS "$DAEMON_URL/api/torrents" >/dev/null 2>&1; then
+        write_private_artifacts
+        return 0
+      fi
       sleep 1
     done
-    write_private_artifacts
+    kill "$DAEMON_TUNNEL_PID" 2>/dev/null || true
+    return 1
   }
 
   if ! start_daemon_tunnel; then
