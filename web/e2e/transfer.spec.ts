@@ -21,15 +21,18 @@ test("two browsers share the project README over WebTorrent", async ({ browser, 
   const seeder = await seederContext.newPage();
   const downloader = await downloaderContext.newPage();
 
-  await seeder.goto(baseURL!);
-  await seeder.locator("nav").getByRole("button", { name: "Seed" }).click();
-  await seeder.locator('main input[type="file"]').first().setInputFiles(README);
-  await seeder.locator("main").getByRole("button", { name: "Seed", exact: true }).click();
+  let magnet = process.env.EXTERNAL_MAGNET ?? "";
+  if (!magnet) {
+    await seeder.goto(baseURL!);
+    await seeder.locator("nav").getByRole("button", { name: "Seed" }).click();
+    await seeder.locator('main input[type="file"]').first().setInputFiles(README);
+    await seeder.locator("main").getByRole("button", { name: "Seed", exact: true }).click();
 
-  const magnetField = seeder.locator("main .panel textarea[readonly]").first();
-  await expect(magnetField).toHaveValue(/^magnet:\?/, { timeout: 60_000 });
-  const magnet = await magnetField.inputValue();
-  expect(magnet).toContain("xt=urn:btih:");
+    const magnetField = seeder.locator("main .panel textarea[readonly]").first();
+    await expect(magnetField).toHaveValue(/^magnet:\?/, { timeout: 60_000 });
+    magnet = await magnetField.inputValue();
+    expect(magnet).toContain("xt=urn:btih:");
+  }
 
   await downloader.goto(baseURL!);
   await downloader.locator("nav").getByRole("button", { name: "Download" }).click();

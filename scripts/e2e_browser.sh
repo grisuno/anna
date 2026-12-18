@@ -69,6 +69,24 @@ for _ in $(seq 1 120); do
   sleep 0.5
 done
 
+if [ "${NODE_SEED:-0}" = "1" ]; then
+  node "$ROOT/scripts/seed_node.mjs" "$ROOT/README.md" \
+    --tracker "ws://127.0.0.1:$PORT/tracker" --out-dir "$WORK/seed" \
+    >"$WORK/seeder.log" 2>&1 &
+  PIDS+=("$!")
+  for _ in $(seq 1 60); do
+    if [ -f "$WORK/seed/README.md.magnet" ]; then break; fi
+    sleep 0.5
+  done
+  if [ ! -f "$WORK/seed/README.md.magnet" ]; then
+    echo "node seeder did not start" >&2
+    tail -n 20 "$WORK/seeder.log" >&2
+    exit 1
+  fi
+  export EXTERNAL_MAGNET
+  EXTERNAL_MAGNET="$(cat "$WORK/seed/README.md.magnet")"
+fi
+
 npm run preview -w web -- --port "$WEB_PORT" --strictPort >"$WORK/preview.log" 2>&1 &
 PIDS+=("$!")
 
