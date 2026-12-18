@@ -12,20 +12,29 @@ if (!target) {
 let tracker = null;
 let outDir = null;
 const webseeds = [];
+let isPrivate = false;
 for (let index = 1; index < args.length; index++) {
   if (args[index] === "--tracker") tracker = args[++index];
   else if (args[index] === "--out-dir") outDir = args[++index];
   else if (args[index] === "--webseed") webseeds.push(args[++index]);
+  else if (args[index] === "--private") isPrivate = true;
   else {
     console.error(`unknown option: ${args[index]}`);
     process.exit(2);
   }
 }
 
-const client = new WebTorrent();
+const client = new WebTorrent(isPrivate ? { dht: false } : {});
 client.on("error", (error) => console.error("seeder error:", error));
 
-client.seed(target, { announce: tracker ? [tracker] : [], ...(webseeds.length ? { urlList: webseeds } : {}) }, (torrent) => {
+client.seed(
+  target,
+  {
+    announce: tracker ? [tracker] : [],
+    ...(webseeds.length ? { urlList: webseeds } : {}),
+    ...(isPrivate ? { private: true } : {}),
+  },
+  (torrent) => {
   const name = basename(torrent.name || target);
   if (outDir) {
     mkdirSync(outDir, { recursive: true });
@@ -45,11 +54,12 @@ client.seed(target, { announce: tracker ? [tracker] : [], ...(webseeds.length ? 
       ) + "\n",
     );
   }
-  console.log("SEED_READY");
-  console.log(`magnet   ${torrent.magnetURI}`);
-  console.log(`infohash ${torrent.infoHash}`);
-  console.log(`files    ${torrent.files.length}`);
-});
+    console.log("SEED_READY");
+    console.log(`magnet   ${torrent.magnetURI}`);
+    console.log(`infohash ${torrent.infoHash}`);
+    console.log(`files    ${torrent.files.length}`);
+  },
+);
 
 function stop() {
   client.destroy(() => process.exit(0));

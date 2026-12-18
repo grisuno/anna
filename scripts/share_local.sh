@@ -3,12 +3,24 @@ set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 export PATH="$PATH:$HOME/.foundry/bin"
-TARGET="${1:-}"
+PRIVATE="${PRIVATE:-0}"
+TARGET=""
+OUT=""
+for arg in "$@"; do
+  case "$arg" in
+    --private) PRIVATE=1 ;;
+    *)
+      if [ -z "$TARGET" ]; then TARGET="$arg"
+      elif [ -z "$OUT" ]; then OUT="$arg"
+      fi
+      ;;
+  esac
+done
 if [ -z "$TARGET" ]; then
-  echo "usage: scripts/share_local.sh <file-or-folder> [output-dir]" >&2
+  echo "usage: scripts/share_local.sh <file-or-folder> [output-dir] [--private]" >&2
   exit 2
 fi
-OUT="${2:-$PWD/anna-share}"
+OUT="${OUT:-$PWD/anna-share}"
 mkdir -p "$OUT"
 
 PORT="${PORT:-8787}"
@@ -29,11 +41,15 @@ GATEWAY_PID=""
 TUNNEL_PID=""
 ANVIL_PID=""
 SEED_PID=""
+DAEMON_PID=""
+DAEMON_TUNNEL_PID=""
 cleanup() {
   if [ -n "$TUNNEL_PID" ]; then kill "$TUNNEL_PID" 2>/dev/null || true; fi
+  if [ -n "$DAEMON_TUNNEL_PID" ]; then kill "$DAEMON_TUNNEL_PID" 2>/dev/null || true; fi
   if [ -n "$GATEWAY_PID" ]; then kill "$GATEWAY_PID" 2>/dev/null || true; fi
   if [ -n "$ANVIL_PID" ]; then kill "$ANVIL_PID" 2>/dev/null || true; fi
   if [ -n "$SEED_PID" ]; then kill "$SEED_PID" 2>/dev/null || true; fi
+  if [ -n "$DAEMON_PID" ]; then kill "$DAEMON_PID" 2>/dev/null || true; fi
 }
 trap cleanup EXIT INT TERM
 
@@ -131,7 +147,9 @@ fi
 NAME="$(basename "$TARGET")"
 SEED_DIR="$OUT/seed"
 NODE="${NODE_BIN:-node}"
-"$NODE" "$ROOT/scripts/seed_node.mjs" "$TARGET" --tracker "$TRACKER" --out-dir "$SEED_DIR" \
+SEED_FLAGS=""
+if [ "$PRIVATE" = "1" ]; then SEED_FLAGS="--private"; fi
+"$NODE" "$ROOT/scripts/seed_node.mjs" "$TARGET" --tracker "$TRACKER" --out-dir "$SEED_DIR" $SEED_FLAGS \
   >"$OUT/seeder.log" 2>&1 &
 SEED_PID=$!
 MAGNET_OUT="$SEED_DIR/$NAME.magnet"
@@ -151,6 +169,71 @@ if [ ! -f "$MAGNET_OUT" ]; then
   exit 1
 fi
 MAGNET="$(cat "$MAGNET_OUT")"
+INFOHASH="$("$PYTHON" -c 'import json,sys; print(json.load(open(sys.argv[1]))["infoHash"])' "$SEED_DIR/$NAME.seed.json")"
+
+if [ "$PRIVATE" = "1" ]; then
+  DAEMON_PORT="${DAEMON_PORT:-6880}"
+  DAEMON_TOKEN="${ANNA_DAEMON_TOKEN:-$("$PYTHON" -c 'import secrets; print(secrets.token_hex(16))')}"
+  PORT="$DAEMON_PORT" ANNA_DAEMON_TOKEN="$DAEMON_TOKEN" "$NODE" "$ROOT/scripts/anna_daemon.mjs" \
+    >"$OUT/daemon.log" 2>&1 &
+  DAEMON_PID=$!
+  DAEMON_LOCAL="http://127.0.0.1:$DAEMON_PORT"
+  for _ in $(seq 1 60); do
+    if curl -fsS "$DAEMON_LOCAL/api/torrents" >/dev/null 2>&1; then break; fi
+    sleep 0.25
+  done
+  curl -fsS -X POST -H "Authorization: Bearer $DAEMON_TOKEN" --data "$MAGNET" "$DAEMON_LOCAL/api/add" >/dev/null
+  echo "waiting for the daemon to fetch the torrent..."
+  for _ in $(seq 1 600); do
+    if "$PYTHON" - "$DAEMON_LOCAL" "$INFOHASH" <<'PY2'
+import json, sys, urllib.request
+local, infohash = sys.argv[1:]
+data = json.load(urllib.request.urlopen(local + "/api/torrents"))
+done = any(t["done"] and t["infoHash"] == infohash for t in data["torrents"])
+sys.exit(0 if done else 1)
+PY2
+    then break; fi
+    sleep 1
+  done
+  "$CLOUDFLARED" tunnel --no-autoupdate --url "$DAEMON_LOCAL" >"$OUT/daemon-cloudflared.log" 2>&1 &
+  DAEMON_TUNNEL_PID=$!
+  DAEMON_URL=""
+  for _ in $(seq 1 120); do
+    DAEMON_URL="$(grep -oE 'https://[a-z0-9-]+\.trycloudflare\.com' "$OUT/daemon-cloudflared.log" | head -1 || true)"
+    if [ -n "$DAEMON_URL" ]; then break; fi
+    sleep 0.5
+  done
+  if [ -z "$DAEMON_URL" ]; then
+    echo "could not get a public URL for the daemon" >&2
+    exit 1
+  fi
+  WEBSEED="$DAEMON_URL/webseed/$INFOHASH/"
+  for _ in $(seq 1 60); do
+    if curl -fsS "$DAEMON_URL/api/torrents" >/dev/null 2>&1; then break; fi
+    sleep 1
+  done
+  MAGNET="$("$PYTHON" - "$MAGNET" "$WEBSEED" <<'PY2'
+import sys
+from urllib.parse import quote
+magnet, webseed = sys.argv[1:]
+print(magnet + "&ws=" + quote(webseed, safe=""))
+PY2
+)"
+  TORRENT_OUT="$SEED_DIR/$NAME.private.torrent"
+  "$PYTHON" - "$SEED_DIR/$NAME.torrent" "$TORRENT_OUT" "$WEBSEED" <<'PY2'
+import sys
+from anna_cli.bencode import decode, encode
+source, target, webseed = sys.argv[1:]
+with open(source, "rb") as handle:
+    metainfo = decode(handle.read())
+metainfo.pop(b"announce", None)
+metainfo.pop(b"announce-list", None)
+metainfo[b"url-list"] = [webseed.encode()]
+with open(target, "wb") as handle:
+    handle.write(encode(metainfo))
+PY2
+  printf '%s\n' "$MAGNET" >"$SEED_DIR/$NAME.private.magnet"
+fi
 
 META_URI="$("$PYTHON" - "$SEED_DIR/$NAME.metadata.json" "$NAME" "$MAGNET" "$TORRENT_OUT" <<'PY2'
 import base64
