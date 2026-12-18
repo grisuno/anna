@@ -91,6 +91,7 @@ One command to get a public link and a matching magnet:
 
 ```bash
 scripts/share_local.sh ./my-folder   # starts gateway + tunnel, seeds the file, prints magnet
+node scripts/download_node.mjs '<magnet>' ./downloads   # download with Node, no torrent client
 ```
 
 Browser peers need a reachable WebSocket tracker; the gateway provides one at

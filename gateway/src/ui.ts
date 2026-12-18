@@ -24,7 +24,7 @@ export const INDEX_HTML = `<!doctype html>
 <div id="status" class="status">Loading latest entries...</div>
 <table>
 <thead>
-<tr><th>Infohash</th><th>Metadata</th><th>License</th><th>Submitter</th><th>Status</th></tr>
+<tr><th>Infohash</th><th>Metadata</th><th>License</th><th>Submitter</th><th>Status</th><th>Download</th></tr>
 </thead>
 <tbody id="entries"></tbody>
 </table>
@@ -108,6 +108,15 @@ function cell(text, className) {
   return td;
 }
 
+function magnetFor(infohash) {
+  const hex = String(infohash || "").replace(/^0x/, "");
+  const xt = hex.slice(0, 24) === "000000000000000000000000"
+    ? "urn:btih:" + hex.slice(-40)
+    : "urn:btmh:1220" + hex;
+  const scheme = location.protocol === "https:" ? "wss" : "ws";
+  return "magnet:?xt=" + xt + "&tr=" + encodeURIComponent(scheme + "://" + location.host + "/tracker");
+}
+
 function short(value, size) {
   const width = size || 10;
   if (!value || value.length <= width * 2 + 2) return value || "";
@@ -129,6 +138,12 @@ async function load(query) {
       tr.append(cell(LICENSES[entry.license] || String(entry.license)));
       tr.append(cell(short(entry.submitter), "mono"));
       tr.append(cell(entry.withdrawn ? "withdrawn" : "active", entry.withdrawn ? "warn" : "ok"));
+      const magnetCell = document.createElement("td");
+      const magnetLink = document.createElement("a");
+      magnetLink.href = magnetFor(entry.infohash);
+      magnetLink.textContent = "magnet";
+      magnetCell.append(magnetLink);
+      tr.append(magnetCell);
       tbody.append(tr);
     }
   } catch (error) {
