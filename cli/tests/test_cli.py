@@ -2,6 +2,7 @@ import json
 
 import pytest
 
+from anna_cli.abi import encode_call
 from anna_cli.main import main
 
 
@@ -115,3 +116,17 @@ def test_torrent_create_warns_on_local_tracker(tmp_path, capsys):
     )
     assert code == 0
     assert "not reachable from other machines" in capsys.readouterr().err
+
+
+def test_publish_update_dry_run_uses_update_metadata(capsys):
+    magnet = "magnet:?xt=urn:btih:" + "11" * 20
+    assert main(["publish", magnet, "--registry", "0x" + "00" * 20, "--metadata-cid", "ipfs://meta", "--update", "--dry-run"]) == 0
+    payload = json.loads(capsys.readouterr().out)
+    assert "collection" not in payload
+    expected = "0x" + encode_call(
+        "updateMetadata(bytes32,string,uint16)",
+        "0x" + "00" * 12 + "11" * 20,
+        "ipfs://meta",
+        0,
+    ).hex()
+    assert payload["calldata"] == expected

@@ -82,27 +82,37 @@ def cmd_publish(args: argparse.Namespace) -> int:
     registry = _require_address(args.registry, "ANNA_REGISTRY_ADDRESS", "registry")
     license_id = LICENSES[args.license]
     if args.dry_run:
-        calldata = encode_call(
-            "publish(bytes32,string,uint16,bytes32)",
-            magnet.infohash_hex,
-            args.metadata_cid,
-            license_id,
-            args.collection,
-        )
-        print(
-            json.dumps(
-                {
-                    "registry": registry,
-                    "infohash": magnet.infohash_hex,
-                    "metadata_cid": args.metadata_cid,
-                    "license": args.license,
-                    "collection": args.collection,
-                    "calldata": "0x" + calldata.hex(),
-                },
-                indent=2,
-                sort_keys=True,
+        if args.update:
+            calldata = encode_call(
+                "updateMetadata(bytes32,string,uint16)",
+                magnet.infohash_hex,
+                args.metadata_cid,
+                license_id,
             )
-        )
+            payload = {
+                "registry": registry,
+                "infohash": magnet.infohash_hex,
+                "metadata_cid": args.metadata_cid,
+                "license": args.license,
+                "calldata": "0x" + calldata.hex(),
+            }
+        else:
+            calldata = encode_call(
+                "publish(bytes32,string,uint16,bytes32)",
+                magnet.infohash_hex,
+                args.metadata_cid,
+                license_id,
+                args.collection,
+            )
+            payload = {
+                "registry": registry,
+                "infohash": magnet.infohash_hex,
+                "metadata_cid": args.metadata_cid,
+                "license": args.license,
+                "collection": args.collection,
+                "calldata": "0x" + calldata.hex(),
+            }
+        print(json.dumps(payload, indent=2, sort_keys=True))
         return 0
 
     rpc = Rpc(args.rpc)
@@ -138,16 +148,27 @@ def cmd_publish(args: argparse.Namespace) -> int:
         print(f"anonymous submitter {ephemeral.address} (key saved to {out})", file=sys.stderr)
     else:
         key = load_key(args.key_env)
-    tx = send_call(
-        rpc,
-        key,
-        registry,
-        "publish(bytes32,string,uint16,bytes32)",
-        magnet.infohash_hex,
-        args.metadata_cid,
-        license_id,
-        args.collection,
-    )
+    if args.update:
+        tx = send_call(
+            rpc,
+            key,
+            registry,
+            "updateMetadata(bytes32,string,uint16)",
+            magnet.infohash_hex,
+            args.metadata_cid,
+            license_id,
+        )
+    else:
+        tx = send_call(
+            rpc,
+            key,
+            registry,
+            "publish(bytes32,string,uint16,bytes32)",
+            magnet.infohash_hex,
+            args.metadata_cid,
+            license_id,
+            args.collection,
+        )
     print(tx)
     return 0
 
@@ -340,6 +361,7 @@ def build_parser() -> argparse.ArgumentParser:
     publish.add_argument("--metadata-cid", required=True)
     publish.add_argument("--license", choices=sorted(LICENSES), default="unknown")
     publish.add_argument("--collection", default=ZERO_COLLECTION)
+    publish.add_argument("--update", action="store_true", help="update an existing entry instead of registering")
     publish.add_argument("--registry", default=os.environ.get("ANNA_REGISTRY_ADDRESS"))
     publish.add_argument("--rpc", default=DEFAULT_RPC)
     publish.add_argument("--key-env", default="ANNA_PRIVATE_KEY")

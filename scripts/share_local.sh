@@ -43,8 +43,11 @@ ANVIL_PID=""
 SEED_PID=""
 DAEMON_PID=""
 DAEMON_TUNNEL_PID=""
+WATCH_PID=""
 cleanup() {
   if [ -n "$TUNNEL_PID" ]; then kill "$TUNNEL_PID" 2>/dev/null || true; fi
+  if [ -n "$WATCH_PID" ]; then kill "$WATCH_PID" 2>/dev/null || true; fi
+  if [ -f "$OUT/daemon-tunnel.pid" ]; then kill "$(cat "$OUT/daemon-tunnel.pid")" 2>/dev/null || true; fi
   if [ -n "$DAEMON_TUNNEL_PID" ]; then kill "$DAEMON_TUNNEL_PID" 2>/dev/null || true; fi
   if [ -n "$GATEWAY_PID" ]; then kill "$GATEWAY_PID" 2>/dev/null || true; fi
   if [ -n "$ANVIL_PID" ]; then kill "$ANVIL_PID" 2>/dev/null || true; fi
@@ -171,6 +174,48 @@ fi
 MAGNET="$(cat "$MAGNET_OUT")"
 INFOHASH="$("$PYTHON" -c 'import json,sys; print(json.load(open(sys.argv[1]))["infoHash"])' "$SEED_DIR/$NAME.seed.json")"
 
+write_metadata() {
+  META_URI="$("$PYTHON" - "$SEED_DIR/$NAME.metadata.json" "$NAME" "$MAGNET" "$TORRENT_OUT" <<'PY2'
+import base64
+import json
+import sys
+
+path, name, magnet, torrent = sys.argv[1:]
+metadata = {"name": name, "magnet": magnet, "torrent": torrent}
+with open(path, "w") as handle:
+    json.dump(metadata, handle, indent=2)
+    handle.write("\n")
+raw = json.dumps(metadata, separators=(",", ":")).encode()
+print("data:application/json;base64," + base64.b64encode(raw).decode())
+PY2
+)"
+}
+
+publish_entry() {
+  if [ "${PUBLISH:-1}" != "1" ] || [ -z "${REGISTRY_ADDRESS:-}" ]; then return 0; fi
+  if "$ANNA" publish "$MAGNET" \
+    --registry "$REGISTRY_ADDRESS" --rpc "$RPC" \
+    --metadata-cid "$META_URI" --license cc-by "$@" >/dev/null 2>"$OUT/publish.log"; then
+    echo "published to the local index"
+  else
+    echo "warning: could not publish to the local index (see $OUT/publish.log)" >&2
+  fi
+}
+
+write_share_json() {
+  "$PYTHON" - "$OUT/share.json" "$PUBLIC_URL" "$TRACKER" "$MAGNET" "$TORRENT_OUT" <<'PY'
+import json
+import sys
+
+path, url, tracker, magnet, torrent = sys.argv[1:]
+with open(path, "w") as handle:
+    json.dump({"gateway": url, "tracker": tracker, "magnet": magnet, "torrent": torrent}, handle, indent=2)
+    handle.write("\n")
+PY
+}
+
+export ANNA_PRIVATE_KEY="${ANNA_PRIVATE_KEY:-$ANVIL_KEY}"
+
 if [ "$PRIVATE" = "1" ]; then
   DAEMON_PORT="${DAEMON_PORT:-6880}"
   DAEMON_TOKEN="${ANNA_DAEMON_TOKEN:-$("$PYTHON" -c 'import secrets; print(secrets.token_hex(16))')}"
@@ -195,32 +240,19 @@ PY2
     then break; fi
     sleep 1
   done
-  "$CLOUDFLARED" tunnel --no-autoupdate --url "$DAEMON_LOCAL" >"$OUT/daemon-cloudflared.log" 2>&1 &
-  DAEMON_TUNNEL_PID=$!
-  DAEMON_URL=""
-  for _ in $(seq 1 120); do
-    DAEMON_URL="$(grep -oE 'https://[a-z0-9-]+\.trycloudflare\.com' "$OUT/daemon-cloudflared.log" | head -1 || true)"
-    if [ -n "$DAEMON_URL" ]; then break; fi
-    sleep 0.5
-  done
-  if [ -z "$DAEMON_URL" ]; then
-    echo "could not get a public URL for the daemon" >&2
-    exit 1
-  fi
-  WEBSEED="$DAEMON_URL/webseed/$INFOHASH/"
-  for _ in $(seq 1 60); do
-    if curl -fsS "$DAEMON_URL/api/torrents" >/dev/null 2>&1; then break; fi
-    sleep 1
-  done
-  MAGNET="$("$PYTHON" - "$MAGNET" "$WEBSEED" <<'PY2'
+  BASE_MAGNET="$MAGNET"
+  TORRENT_OUT="$SEED_DIR/$NAME.private.torrent"
+
+  write_private_artifacts() {
+    WEBSEED="$DAEMON_URL/webseed/$INFOHASH/"
+    MAGNET="$("$PYTHON" - "$BASE_MAGNET" "$WEBSEED" <<'PY2'
 import sys
 from urllib.parse import quote
 magnet, webseed = sys.argv[1:]
 print(magnet + "&ws=" + quote(webseed, safe=""))
 PY2
 )"
-  TORRENT_OUT="$SEED_DIR/$NAME.private.torrent"
-  "$PYTHON" - "$SEED_DIR/$NAME.torrent" "$TORRENT_OUT" "$WEBSEED" <<'PY2'
+    "$PYTHON" - "$SEED_DIR/$NAME.torrent" "$TORRENT_OUT" "$WEBSEED" <<'PY2'
 import sys
 from anna_cli.bencode import decode, encode
 source, target, webseed = sys.argv[1:]
@@ -232,42 +264,60 @@ metainfo[b"url-list"] = [webseed.encode()]
 with open(target, "wb") as handle:
     handle.write(encode(metainfo))
 PY2
-  printf '%s\n' "$MAGNET" >"$SEED_DIR/$NAME.private.magnet"
+    printf '%s\n' "$MAGNET" >"$SEED_DIR/$NAME.private.magnet"
+    write_metadata
+  }
+
+  start_daemon_tunnel() {
+    "$CLOUDFLARED" tunnel --no-autoupdate --url "$DAEMON_LOCAL" >"$OUT/daemon-cloudflared.log" 2>&1 &
+    DAEMON_TUNNEL_PID=$!
+    echo "$DAEMON_TUNNEL_PID" >"$OUT/daemon-tunnel.pid"
+    DAEMON_URL=""
+    for _ in $(seq 1 120); do
+      DAEMON_URL="$(grep -oE 'https://[a-z0-9-]+\.trycloudflare\.com' "$OUT/daemon-cloudflared.log" | head -1 || true)"
+      if [ -n "$DAEMON_URL" ]; then break; fi
+      if ! kill -0 "$DAEMON_TUNNEL_PID" 2>/dev/null; then return 1; fi
+      sleep 0.5
+    done
+    if [ -z "$DAEMON_URL" ]; then return 1; fi
+    for _ in $(seq 1 60); do
+      if curl -fsS "$DAEMON_URL/api/torrents" >/dev/null 2>&1; then break; fi
+      sleep 1
+    done
+    write_private_artifacts
+  }
+
+  if ! start_daemon_tunnel; then
+    echo "could not get a public URL for the daemon" >&2
+    exit 1
+  fi
+  publish_entry
+
+  watch_daemon_tunnel() {
+    while true; do
+      sleep 5
+      if ! kill -0 "$DAEMON_TUNNEL_PID" 2>/dev/null; then
+        echo "daemon tunnel is down, rotating the webseed domain..." >&2
+        if start_daemon_tunnel; then
+          publish_entry --update
+          write_share_json
+          echo "webseed rotated to $WEBSEED" >&2
+        else
+          echo "could not rotate the webseed tunnel" >&2
+          sleep 10
+        fi
+      fi
+    done
+  }
+  watch_daemon_tunnel &
+  WATCH_PID=$!
 fi
 
-META_URI="$("$PYTHON" - "$SEED_DIR/$NAME.metadata.json" "$NAME" "$MAGNET" "$TORRENT_OUT" <<'PY2'
-import base64
-import json
-import sys
-
-path, name, magnet, torrent = sys.argv[1:]
-metadata = {"name": name, "magnet": magnet, "torrent": torrent}
-with open(path, "w") as handle:
-    json.dump(metadata, handle, indent=2)
-    handle.write("\n")
-raw = json.dumps(metadata, separators=(",", ":")).encode()
-print("data:application/json;base64," + base64.b64encode(raw).decode())
-PY2
-)"
-
-export ANNA_PRIVATE_KEY="${ANNA_PRIVATE_KEY:-$ANVIL_KEY}"
-if [ "${PUBLISH:-1}" = "1" ] && [ -n "${REGISTRY_ADDRESS:-}" ] && "$ANNA" publish "$MAGNET" \
-  --registry "$REGISTRY_ADDRESS" --rpc "$RPC" \
-  --metadata-cid "$META_URI" --license cc-by >/dev/null 2>"$OUT/publish.log"; then
-  echo "published to the local index"
-else
-  echo "warning: could not publish to the local index (see $OUT/publish.log)" >&2
+if [ "$PRIVATE" != "1" ]; then
+  write_metadata
+  publish_entry
 fi
-
-"$PYTHON" - "$OUT/share.json" "$PUBLIC_URL" "$TRACKER" "$MAGNET" "$TORRENT_OUT" <<'PY'
-import json
-import sys
-
-path, url, tracker, magnet, torrent = sys.argv[1:]
-with open(path, "w") as handle:
-    json.dump({"gateway": url, "tracker": tracker, "magnet": magnet, "torrent": torrent}, handle, indent=2)
-    handle.write("\n")
-PY
+write_share_json
 
 cat <<EOF
 
