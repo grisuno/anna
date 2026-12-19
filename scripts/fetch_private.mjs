@@ -433,6 +433,7 @@ async function main() {
   interval.unref();
   console.log(`pieces: ${piecesCount} length: ${totalLength} webseed: ${webseed}`);
   let verified = 0;
+  const saveEvery = Math.min(32, Math.max(1, Math.ceil(piecesCount / 4)));
   const started = Date.now();
   for (let piece = 0; piece < piecesCount; piece++) {
     if (state[piece]) continue;
@@ -451,7 +452,7 @@ async function main() {
         if (consumed !== data.length) throw new Error("internal span mismatch");
         state[piece] = true;
         verified++;
-        if (verified % 32 === 0) saveResume(state);
+        if (verified % saveEvery === 0) saveResume(state);
         if (verified % 8 === 0 || verified === piecesCount) {
           const percent = ((verified / piecesCount) * 100).toFixed(1);
           process.stdout.write(`\r${percent}% ${verified}/${piecesCount} pieces`);
