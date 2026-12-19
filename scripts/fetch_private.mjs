@@ -153,6 +153,21 @@ for (const file of files) {
   streamOffset += file.length;
 }
 
+function normalizeWebseed(url) {
+  try {
+    const parsed = new URL(url);
+    if (!parsed.pathname.endsWith("/")) {
+      const last = parsed.pathname.split("/").pop() ?? "";
+      parsed.pathname = last.includes(".")
+        ? parsed.pathname.replace(/\/[^/]*$/, "/")
+        : parsed.pathname + "/";
+    }
+    return parsed.toString();
+  } catch {
+    return url;
+  }
+}
+
 let webseed = "";
 const urlList = metainfo["url-list"];
 if (urlList) {
@@ -160,7 +175,7 @@ if (urlList) {
   webseed = first.toString();
 }
 if (magnetWebseed) webseed = magnetWebseed;
-if (webseed && !webseed.endsWith("/")) webseed = webseed.replace(/\/[^/]*$/, "/");
+if (webseed) webseed = normalizeWebseed(webseed);
 
 async function refreshIndex() {
   if (!index) return;
@@ -168,7 +183,7 @@ async function refreshIndex() {
     const payload = payloadOf(await entryFromIndex(canon(infoHash)));
     if (!payload?.magnet) return;
     const ws = new URLSearchParams(payload.magnet.split("#")[0].split("?")[1]).get("ws");
-    const next = ws ? (ws.endsWith("/") ? ws : ws.replace(/\/[^/]*$/, "/")) : "";
+    const next = ws ? normalizeWebseed(ws) : "";
     if (next && next !== webseed) {
       webseed = next;
       console.log(`\nwebseed: ${webseed}`);
@@ -255,15 +270,65 @@ function decryptShare(master) {
   console.log(`decrypted: ${manifest.files.length} file(s) -> ${join(outDir, rootName)}`);
 }
 
+const resumePath = join(outDir, ".anna-resume.json");
+
+function loadResume() {
+  try {
+    const saved = JSON.parse(readFileSync(resumePath, "utf8"));
+    if (saved.infohash !== infoHash || saved.pieceLength !== pieceLength || saved.totalLength !== totalLength) return null;
+    if (!Array.isArray(saved.verified) || saved.verified.length !== piecesCount) return null;
+    if (!Array.isArray(saved.files) || saved.files.length !== files.length) return null;
+    for (let i = 0; i < files.length; i++) {
+      if (saved.files[i].path !== files[i].path || saved.files[i].length !== files[i].length) return null;
+    }
+    return saved.verified.map(Boolean);
+  } catch {
+    return null;
+  }
+}
+
+function saveResume(bitmap) {
+  const tmp = resumePath + ".tmp";
+  const payload = {
+    infohash: infoHash,
+    pieceLength,
+    totalLength,
+    verified: bitmap,
+    files: files.map((file) => ({ path: file.path, length: file.length })),
+  };
+  const fd = openSync(tmp, "w");
+  try {
+    writeSync(fd, Buffer.from(JSON.stringify(payload)));
+    fsyncSync(fd);
+  } finally {
+    closeSync(fd);
+  }
+  renameSync(tmp, resumePath);
+}
+
 async function main() {
   mkdirSync(outDir, { recursive: true });
+  const loaded = loadResume();
+  const state = loaded ?? new Array(piecesCount).fill(false);
+  const resumed = state.filter(Boolean).length;
   for (const file of files) {
     file.target = join(outDir, file.path);
     file.part = file.target + ".part";
     mkdirSync(dirname(file.target), { recursive: true });
-    file.fd = openSync(file.part, "w");
-    ftruncateSync(file.fd, file.length);
+    let size = -1;
+    try { size = statSync(file.part).size; } catch {}
+    if (resumed > 0 && size === file.length) {
+      file.fd = openSync(file.part, "r+");
+    } else {
+      if (size >= 0) rmSync(file.part, { force: true });
+      file.fd = openSync(file.part, "w");
+      ftruncateSync(file.fd, file.length);
+      const first = Math.floor(file.offset / pieceLength);
+      const last = Math.floor((file.offset + file.length - 1) / pieceLength);
+      for (let piece = first; piece <= last; piece++) state[piece] = false;
+    }
   }
+  if (resumed > 0) console.log(`resumed: ${resumed} pieces skipped`);
   await refreshIndex();
   const interval = setInterval(refreshIndex, pollMs);
   interval.unref();
@@ -271,6 +336,7 @@ async function main() {
   let verified = 0;
   const started = Date.now();
   for (let piece = 0; piece < piecesCount; piece++) {
+    if (state[piece]) continue;
     let attempt = 0;
     for (;;) {
       try {
@@ -284,7 +350,9 @@ async function main() {
           consumed += chunk.length;
         }
         if (consumed !== data.length) throw new Error("internal span mismatch");
+        state[piece] = true;
         verified++;
+        if (verified % 32 === 0) saveResume(state);
         if (verified % 8 === 0 || verified === piecesCount) {
           const percent = ((verified / piecesCount) * 100).toFixed(1);
           process.stdout.write(`\r${percent}% ${verified}/${piecesCount} pieces`);
@@ -307,6 +375,7 @@ async function main() {
     closeSync(file.fd);
     renameSync(file.part, file.target);
   }
+  rmSync(resumePath, { force: true });
   const rss = Math.round(process.resourceUsage().maxRSS / 1024);
   console.log(`\ndone: ${totalLength} bytes in ${((Date.now() - started) / 1000).toFixed(1)}s (rss ${rss}MB)`);
   const encrypted = files.some((f) => f.path === "m.anna" || f.path.endsWith("/m.anna"));
@@ -321,5 +390,6 @@ async function main() {
 
 main().catch((error) => {
   console.error(error.message ?? error);
+  if (error.cause) console.error(error.cause);
   process.exit(1);
 });
