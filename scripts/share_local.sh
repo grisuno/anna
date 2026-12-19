@@ -316,16 +316,17 @@ if [ "$PRIVATE" = "1" ]; then
   DAEMON_PID=$!
   DAEMON_LOCAL="http://127.0.0.1:$DAEMON_PORT"
   for _ in $(seq 1 60); do
-    if curl -fsS "$DAEMON_LOCAL/api/torrents" >/dev/null 2>&1; then break; fi
+    if curl -fsS -H "Authorization: Bearer $DAEMON_TOKEN" "$DAEMON_LOCAL/api/torrents" >/dev/null 2>&1; then break; fi
     sleep 0.25
   done
   curl -fsS -X POST -H "Authorization: Bearer $DAEMON_TOKEN" --data "$MAGNET" "$DAEMON_LOCAL/api/add" >/dev/null
   echo "waiting for the daemon to fetch the torrent..."
   for _ in $(seq 1 600); do
-    if "$PYTHON" - "$DAEMON_LOCAL" "$INFOHASH" <<'PY2'
+    if "$PYTHON" - "$DAEMON_LOCAL" "$INFOHASH" "$DAEMON_TOKEN" <<'PY2'
 import json, sys, urllib.request
-local, infohash = sys.argv[1:]
-data = json.load(urllib.request.urlopen(local + "/api/torrents"))
+local, infohash, token = sys.argv[1:]
+request = urllib.request.Request(local + "/api/torrents", headers={"Authorization": "Bearer " + token})
+data = json.load(urllib.request.urlopen(request))
 done = any(t["done"] and t["infoHash"] == infohash for t in data["torrents"])
 sys.exit(0 if done else 1)
 PY2
@@ -348,7 +349,7 @@ PY2
     done
     if [ -z "$DAEMON_URL" ]; then return 1; fi
     for _ in $(seq 1 60); do
-      if curl -fsS "$DAEMON_URL/api/torrents" >/dev/null 2>&1; then
+      if curl -fsS -H "Authorization: Bearer $DAEMON_TOKEN" "$DAEMON_URL/api/torrents" >/dev/null 2>&1; then
         WEBSEED="$DAEMON_URL/webseed/$INFOHASH/"
         write_private_artifacts
         return 0

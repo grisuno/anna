@@ -143,6 +143,9 @@ test("daemon rejects malicious adds before WebTorrent sees them", async () => {
     assert.equal((await post(ssrf)).status, 400);
     assert.equal((await post(validTorrent())).status, 200);
     assert.equal((await fetch(`http://127.0.0.1:${port}/api/add`, { method: "POST", body: validTorrent() })).status, 401);
+    assert.equal((await fetch(`http://127.0.0.1:${port}/api/torrents`)).status, 401);
+    assert.equal((await fetch(`http://127.0.0.1:${port}/api/torrents`, { headers: { authorization: "Bearer test-token" } })).status, 200);
+    assert.equal((await fetch(`http://127.0.0.1:${port}/api/file?hash=x&path=y`)).status, 401);
     const stray = readdirSync(tmp).filter((name) => name !== "dl");
     assert.deepEqual(stray, [], `unexpected files next to the sandbox: ${stray}`);
   } finally {

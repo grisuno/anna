@@ -10,6 +10,7 @@ from pathlib import Path
 
 from . import __version__
 from .abi import encode_abi, encode_call
+from .ann1 import Ann1Error, decrypt_share, key_from_b64url
 from .chain import ChainError, address_of, call_uint, load_key, send_call, send_value
 from .crypto import (
     CryptoUnavailable,
@@ -235,6 +236,18 @@ def cmd_decrypt(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_decrypt_cap(args: argparse.Namespace) -> int:
+    try:
+        result = decrypt_share(Path(args.input), Path(args.out), key_from_b64url(args.key), keep_blobs=args.keep_blobs)
+    except Ann1Error as error:
+        print(f"error: {error}", file=sys.stderr)
+        return 1
+    for path in result["files"]:
+        print(path)
+    print(f"decrypted {len(result['files'])} file(s) -> {result['root']}")
+    return 0
+
+
 def cmd_ipfs_add(args: argparse.Namespace) -> int:
     print(add_file(args.api, args.file))
     return 0
@@ -400,6 +413,13 @@ def build_parser() -> argparse.ArgumentParser:
     decrypt_parser.add_argument("--in", dest="input", required=True)
     decrypt_parser.add_argument("--out", required=True)
     decrypt_parser.set_defaults(func=cmd_decrypt)
+
+    decrypt_cap = sub.add_parser("decrypt-cap", help="decrypt ANN1 capability blobs downloaded by any client")
+    decrypt_cap.add_argument("--key", required=True, help="capability key (base64url, from magnet#k=)")
+    decrypt_cap.add_argument("--in", dest="input", required=True, help="directory with m.anna and the blobs")
+    decrypt_cap.add_argument("--out", required=True)
+    decrypt_cap.add_argument("--keep-blobs", action="store_true")
+    decrypt_cap.set_defaults(func=cmd_decrypt_cap)
 
     ipfs = sub.add_parser("ipfs", help="IPFS helpers")
     ipfs_sub = ipfs.add_subparsers(dest="ipfs_command", required=True)

@@ -69,7 +69,7 @@ sleep 1.5
 curl -s -X POST -H "Authorization: Bearer test-token" --data "$MAGNET" "http://127.0.0.1:$DAEMON_PORT/api/add" >/dev/null
 DONE=0
 for _ in $(seq 1 90); do
-  DONE=$(curl -s "http://127.0.0.1:$DAEMON_PORT/api/torrents" | grep -o '"done":true' | wc -l || true)
+  DONE=$(curl -s -H "Authorization: Bearer test-token" "http://127.0.0.1:$DAEMON_PORT/api/torrents" | grep -o '"done":true' | wc -l || true)
   if [ "$DONE" -ge 1 ]; then break; fi
   sleep 1
 done

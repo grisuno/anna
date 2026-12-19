@@ -41,7 +41,7 @@ curl -s -X POST -H "Authorization: Bearer test-token" --data "$MAGNET" "http://1
 curl -s -X POST -H "Authorization: Bearer test-token" --data "$MAGNET" "http://127.0.0.1:$PORT_B/api/add" >/dev/null
 DONE=0
 for _ in $(seq 1 120); do
-  DONE=$({ curl -s "http://127.0.0.1:$PORT_A/api/torrents"; curl -s "http://127.0.0.1:$PORT_B/api/torrents"; } | grep -o '"done":true' | wc -l || true)
+  DONE=$({ curl -s -H "Authorization: Bearer test-token" "http://127.0.0.1:$PORT_A/api/torrents"; curl -s -H "Authorization: Bearer test-token" "http://127.0.0.1:$PORT_B/api/torrents"; } | grep -o '"done":true' | wc -l || true)
   if [ "$DONE" -ge 2 ]; then break; fi
   sleep 1
 done

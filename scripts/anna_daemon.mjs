@@ -58,7 +58,7 @@ f.addEventListener("submit",async(e)=>{e.preventDefault();
   if(!res.ok)return;
   m.value="";t.value="";});
 async function poll(){
-  const data=await (await fetch("/api/torrents")).json();
+  const data=await (await fetch("/api/torrents",{headers:k.value?{authorization:"Bearer "+k.value}:{}})).json();
   rows.replaceChildren();
   for(const tor of data.torrents){
     const tr=document.createElement("tr");
@@ -156,6 +156,7 @@ const server = createServer(async (req, res) => {
     }
   }
   if (req.method === "GET" && url.pathname === "/api/torrents") {
+    if (!authorized(req)) return send(res, 401, "application/json", JSON.stringify({ error: "unauthorized" }));
     const torrents = client.torrents.map((torrent) => ({
       infoHash: torrent.infoHash,
       name: torrent.name,
@@ -167,6 +168,7 @@ const server = createServer(async (req, res) => {
     return send(res, 200, "application/json", JSON.stringify({ torrents }));
   }
   if (req.method === "GET" && url.pathname === "/api/file") {
+    if (!authorized(req)) return send(res, 401, "application/json", JSON.stringify({ error: "unauthorized" }));
     const torrent = client.torrents.find((entry) => entry.infoHash === url.searchParams.get("hash"));
     const file = torrent?.files.find((entry) => entry.path === url.searchParams.get("path"));
     if (!file) return send(res, 404, "text/plain", "not found");
