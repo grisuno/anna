@@ -70,7 +70,7 @@ wait_ws() {
   [ "$ok" = yes ]
 }
 
-WS_BEFORE_RAW="$(sed -E 's/.*ws=([^&]+).*/\1/' "$MAGNET_FILE")"
+WS_BEFORE_RAW="$(sed -E 's/.*ws=([^&#]+).*/\1/' "$MAGNET_FILE")"
 WS_BEFORE="$(decode_ws "$WS_BEFORE_RAW")"
 echo "waiting for the initial webseed to answer: $WS_BEFORE"
 wait_ws "$WS_BEFORE" 180 || { echo "initial webseed never answered" >&2; exit 1; }
@@ -82,7 +82,7 @@ sleep 3
 echo "killing the webseed tunnel..."
 kill "$(cat "$OUT/share/daemon-tunnel.pid")"
 for _ in $(seq 1 "${E2E_ROTATE_WAIT:-180}"); do
-  WS_AFTER="$(sed -E 's/.*ws=([^&]+).*/\1/' "$MAGNET_FILE")"
+  WS_AFTER="$(sed -E 's/.*ws=([^&#]+).*/\1/' "$MAGNET_FILE")"
   if [ "$WS_AFTER" != "$WS_BEFORE_RAW" ]; then break; fi
   sleep 1
 done

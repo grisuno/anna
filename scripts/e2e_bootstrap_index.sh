@@ -107,7 +107,7 @@ ANNA_PRIVATE_KEY="$ANVIL_KEY" "$ANNA" publish "$MAGNET_WS" \
 
 ENTRY_HEX=""
 for _ in $(seq 1 60); do
-  ENTRY_HEX="$(curl -s "$GATEWAY/api/entries" | "$PYTHON" -c 'import json,sys; entries = json.load(sys.stdin)["entries"]; print(entries[0]["infohash"] if entries else "")')"
+  ENTRY_HEX="$(curl -s "$GATEWAY/api/entries" | "$PYTHON" -c 'import json,sys; h = sys.argv[1].lower(); entries = json.load(sys.stdin)["entries"]; print(next((e["infohash"] for e in entries if e["infohash"].lower().endswith(h)), ""))' "$H")"
   [ -n "$ENTRY_HEX" ] && break
   sleep 1
 done

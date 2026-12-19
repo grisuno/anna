@@ -151,7 +151,16 @@ NAME="$(basename "$TARGET")"
 SEED_DIR="$OUT/seed"
 NODE="${NODE_BIN:-node}"
 SEED_FLAGS=""
-if [ "$PRIVATE" = "1" ]; then SEED_FLAGS="--private"; fi
+CAPABILITY_KEY=""
+CAP_MAGNET=""
+if [ "$PRIVATE" = "1" ]; then
+  SEED_FLAGS="--private"
+  ENC_JSON="$("$NODE" "$ROOT/scripts/encrypt_share.mjs" "$TARGET" --out "$OUT/enc")"
+  TARGET="$("$PYTHON" -c 'import json,sys; print(json.loads(sys.argv[1])["staging"])' "$ENC_JSON")"
+  CAPABILITY_KEY="$("$PYTHON" -c 'import json,sys; print(json.loads(sys.argv[1])["key"])' "$ENC_JSON")"
+  NAME="$(basename "$TARGET")"
+  echo "encrypted share: $TARGET (capability key in the magnet fragment)"
+fi
 "$NODE" "$ROOT/scripts/seed_node.mjs" "$TARGET" --tracker "$TRACKER" --out-dir "$SEED_DIR" $SEED_FLAGS \
   >"$OUT/seeder.log" 2>&1 &
 SEED_PID=$!
@@ -205,7 +214,7 @@ publish_entry() {
 }
 
 write_share_json() {
-  "$PYTHON" - "$OUT/share.json" "$PUBLIC_URL" "$TRACKER" "$MAGNET" "$TORRENT_OUT" <<'PY'
+  "$PYTHON" - "$OUT/share.json" "$PUBLIC_URL" "$TRACKER" "${CAP_MAGNET:-$MAGNET}" "$TORRENT_OUT" <<'PY'
 import json
 import sys
 
@@ -275,7 +284,8 @@ metainfo[b"url-list"] = [webseed.encode()]
 with open(target, "wb") as handle:
     handle.write(encode(metainfo))
 PY2
-    printf '%s\n' "$MAGNET" >"$SEED_DIR/$NAME.private.magnet"
+    if [ -n "$CAPABILITY_KEY" ]; then CAP_MAGNET="$MAGNET#k=$CAPABILITY_KEY"; else CAP_MAGNET="$MAGNET"; fi
+    printf '%s\n' "$CAP_MAGNET" >"$SEED_DIR/$NAME.private.magnet"
     write_metadata
   }
 
@@ -338,7 +348,7 @@ cat <<EOF
 
 Public gateway: $PUBLIC_URL
 Tracker:        $TRACKER
-Magnet:         $MAGNET
+Magnet:         ${CAP_MAGNET:-$MAGNET}
 Torrent:        $TORRENT_OUT
 Share file:     $OUT/share.json
 
