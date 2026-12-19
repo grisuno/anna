@@ -99,3 +99,4 @@ Who sees what in `share_local.sh --private` + `fetch_private.mjs`:
   fallback to a direct connection when the proxy is unreachable. Tor costs
   speed (minutes per MB). KTorrent can fetch the blobs but cannot decrypt them;
   that is inherent to encrypted shares.
+- The daemon validates webseed/tracker URLs (literal IPs, local names, DNS) but a rebinding DNS can still change its answer between validation and connection; contain egress with a firewall/netns for high-risk setups.
