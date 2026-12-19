@@ -55,17 +55,28 @@ if (!torrentPath) {
   process.exit(1);
 }
 
-function normalizeHash(value) {
-  return String(value ?? "").replace(/^0x/i, "").toLowerCase();
+function canon(value) {
+  let hash = String(value ?? "").replace(/^0x/i, "").toLowerCase();
+  if (hash.length === 40) hash = "0".repeat(24) + hash;
+  if (hash.length !== 64) throw new Error(`bad infohash: ${value}`);
+  return hash;
 }
 
-const requestedHash = /^(0x)?[0-9a-f]{40}$/i.test(torrentPath) ? normalizeHash(torrentPath) : "";
+function sameHash(left, right) {
+  try {
+    return canon(left) === canon(right);
+  } catch {
+    return false;
+  }
+}
+
+const requestedHash = /^(0x)?([0-9a-f]{40}|[0-9a-f]{64})$/i.test(torrentPath) ? canon(torrentPath) : "";
 
 async function torrentFromIndex(hash) {
   if (!index) throw new Error("an infohash source needs --index");
   const response = await fetch(index.replace(/\/$/, "") + "/api/entries");
   const data = await response.json();
-  const entry = data.entries.find((item) => normalizeHash(item.infohash) === hash);
+  const entry = data.entries.find((item) => sameHash(item.infohash, hash));
   if (!entry) throw new Error(`infohash ${hash} is not in the index`);
   const metadata = entry.metadataCID ?? "";
   if (!metadata.startsWith("data:application/json;base64,")) {
@@ -87,7 +98,7 @@ for (let offset = 0; offset + 20 <= info.pieces.length; offset += 20) {
 }
 const piecesCount = hashes.length;
 const infoHash = createHash("sha1").update(encodeInfo(info)).digest("hex");
-if (requestedHash && infoHash !== requestedHash) {
+if (requestedHash && !sameHash(infoHash, requestedHash)) {
   throw new Error(`torrent from the index hashes to ${infoHash}, expected ${requestedHash}`);
 }
 
@@ -135,7 +146,7 @@ async function refreshIndex() {
   try {
     const response = await fetch(index.replace(/\/$/, "") + "/api/entries");
     const data = await response.json();
-    const entry = data.entries.find((item) => normalizeHash(item.infohash) === infoHash);
+    const entry = data.entries.find((item) => sameHash(item.infohash, infoHash));
     const metadata = entry?.metadataCID ?? "";
     if (!metadata.startsWith("data:application/json;base64,")) return;
     const payload = JSON.parse(Buffer.from(metadata.split(",", 2)[1], "base64").toString());
