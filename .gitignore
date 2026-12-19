@@ -32,3 +32,5 @@ lake-manifest.json
 web/test-results/
 web/playwright-report/
 .tools/
+anna-share/
+*.magnet
