@@ -1,11 +1,18 @@
 #!/usr/bin/env node
-import { timingSafeEqual } from "node:crypto";
+import { randomBytes, timingSafeEqual } from "node:crypto";
+import { mkdtempSync } from "node:fs";
 import { createServer } from "node:http";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 import WebTorrent from "webtorrent";
+import { inspectAdd } from "./torrent_guard.mjs";
 
 const port = Number(process.env.PORT ?? 6880);
-const token = process.env.ANNA_DAEMON_TOKEN ?? "";
+const generatedToken = !process.env.ANNA_DAEMON_TOKEN;
+const token = process.env.ANNA_DAEMON_TOKEN ?? randomBytes(16).toString("hex");
+const downloadDir = process.env.ANNA_DAEMON_DOWNLOAD_DIR ?? mkdtempSync(join(tmpdir(), "anna-daemon-"));
+const maxAddBytes = 16 * 1024 * 1024;
 
 function authorized(req) {
   if (!token) return true;
@@ -126,17 +133,19 @@ const server = createServer(async (req, res) => {
   if (req.method === "POST" && url.pathname === "/api/add") {
     if (!authorized(req)) return send(res, 401, "application/json", JSON.stringify({ error: "unauthorized" }));
     const chunks = [];
-    for await (const chunk of req) chunks.push(chunk);
+    let size = 0;
+    for await (const chunk of req) {
+      size += chunk.length;
+      if (size > maxAddBytes) return send(res, 413, "application/json", JSON.stringify({ error: "body too large" }));
+      chunks.push(chunk);
+    }
     const body = Buffer.concat(chunks);
-    const text = body.toString("utf8").trim();
     try {
-      const torrent =
-        text.startsWith("magnet:") || /^(0x)?[0-9a-f]{40,64}$/i.test(text)
-          ? client.add(text)
-          : client.add(new Uint8Array(body));
+      const source = await inspectAdd(body, { resolveDns: true });
+      const torrent = client.add(source, { path: downloadDir });
       return send(res, 200, "application/json", JSON.stringify({ infoHash: torrent.infoHash ?? null }));
     } catch (error) {
-      return send(res, 400, "application/json", JSON.stringify({ error: String(error) }));
+      return send(res, 400, "application/json", JSON.stringify({ error: String(error.message ?? error) }));
     }
   }
   if (req.method === "GET" && url.pathname === "/api/torrents") {
@@ -196,5 +205,7 @@ const server = createServer(async (req, res) => {
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   server.listen(port, "127.0.0.1", () => {
     console.log(`anna daemon: http://127.0.0.1:${port}`);
+    console.log(`download dir: ${downloadDir}`);
+    if (generatedToken) console.log(`control token (generated): ${token}`);
   });
 }

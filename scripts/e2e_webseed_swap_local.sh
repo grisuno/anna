@@ -31,14 +31,14 @@ MAGNET="$(cat "$OUT/seed/swapfile.bin.magnet")"
 INFO_HASH="$("$PYTHON" -c 'import json,sys; print(json.load(open(sys.argv[1]))["infoHash"])' "$OUT/seed/swapfile.bin.seed.json")"
 
 mkdir -p "$OUT/a" "$OUT/b"
-( cd "$OUT/a" && exec env PORT=$PORT_A node "$ROOT/scripts/anna_daemon.mjs" ) >"$OUT/daemon-a.log" 2>&1 &
+( cd "$OUT/a" && exec env PORT=$PORT_A ANNA_DAEMON_TOKEN=test-token node "$ROOT/scripts/anna_daemon.mjs" ) >"$OUT/daemon-a.log" 2>&1 &
 DA_PID=$!
-( cd "$OUT/b" && exec env PORT=$PORT_B node "$ROOT/scripts/anna_daemon.mjs" ) >"$OUT/daemon-b.log" 2>&1 &
+( cd "$OUT/b" && exec env PORT=$PORT_B ANNA_DAEMON_TOKEN=test-token node "$ROOT/scripts/anna_daemon.mjs" ) >"$OUT/daemon-b.log" 2>&1 &
 DB_PID=$!
 sleep 2
 
-curl -s -X POST --data "$MAGNET" "http://127.0.0.1:$PORT_A/api/add" >/dev/null
-curl -s -X POST --data "$MAGNET" "http://127.0.0.1:$PORT_B/api/add" >/dev/null
+curl -s -X POST -H "Authorization: Bearer test-token" --data "$MAGNET" "http://127.0.0.1:$PORT_A/api/add" >/dev/null
+curl -s -X POST -H "Authorization: Bearer test-token" --data "$MAGNET" "http://127.0.0.1:$PORT_B/api/add" >/dev/null
 DONE=0
 for _ in $(seq 1 120); do
   DONE=$({ curl -s "http://127.0.0.1:$PORT_A/api/torrents"; curl -s "http://127.0.0.1:$PORT_B/api/torrents"; } | grep -o '"done":true' | wc -l || true)

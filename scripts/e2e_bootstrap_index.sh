@@ -63,10 +63,10 @@ MAGNET="$(cat "$OUT/seed/big.bin.magnet")"
 H="$("$PYTHON" -c 'import json,sys; print(json.load(open(sys.argv[1]))["infoHash"])' "$OUT/seed/big.bin.seed.json")"
 echo "infohash: $H (${#H} hex)"
 
-( cd "$OUT/daemon" && exec env PORT="$DAEMON_PORT" node "$ROOT/scripts/anna_daemon.mjs" ) >"$OUT/daemon.log" 2>&1 &
+( cd "$OUT/daemon" && exec env PORT="$DAEMON_PORT" ANNA_DAEMON_TOKEN=test-token node "$ROOT/scripts/anna_daemon.mjs" ) >"$OUT/daemon.log" 2>&1 &
 PIDS+=($!)
 sleep 1.5
-curl -s -X POST --data "$MAGNET" "http://127.0.0.1:$DAEMON_PORT/api/add" >/dev/null
+curl -s -X POST -H "Authorization: Bearer test-token" --data "$MAGNET" "http://127.0.0.1:$DAEMON_PORT/api/add" >/dev/null
 DONE=0
 for _ in $(seq 1 90); do
   DONE=$(curl -s "http://127.0.0.1:$DAEMON_PORT/api/torrents" | grep -o '"done":true' | wc -l || true)

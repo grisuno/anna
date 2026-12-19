@@ -1,0 +1,15 @@
+{
+  "magnet": "magnet:?xt=urn:btih:1da3bd523456246e695f44a36f85426386e938f4&dn=anna-06009eb5&tr=wss%3A%2F%2Flab-advances-august-nuts.trycloudflare.com%2Ftracker",
+  "webseeds": [],
+  "infoHash": "1da3bd523456246e695f44a36f85426386e938f4",
+  "files": [
+    {
+      "name": "0.bin",
+      "length": 33
+    },
+    {
+      "name": "m.anna",
+      "length": 111
+    }
+  ]
+}
