@@ -3,11 +3,12 @@ import { CollectionsPanel } from "./components/CollectionsPanel";
 import { DownloadPanel } from "./components/DownloadPanel";
 import { IdentityPanel } from "./components/IdentityPanel";
 import { IndexBrowser } from "./components/IndexBrowser";
+import { PrivatePanel } from "./components/PrivatePanel";
 import { SeedPanel } from "./components/SeedPanel";
 import { WalletBar } from "./components/WalletBar";
 import { useWallet } from "./lib/useWallet";
 
-const TABS = ["Index", "Seed", "Download", "Collections", "Identity"] as const;
+const TABS = ["Index", "Seed", "Download", "Private", "Collections", "Identity"] as const;
 type Tab = (typeof TABS)[number];
 
 export default function App() {
@@ -42,6 +43,7 @@ export default function App() {
         {tab === "Index" && <IndexBrowser onDownload={openDownload} />}
         {tab === "Seed" && <SeedPanel wallet={wallet} />}
         {tab === "Download" && <DownloadPanel initialMagnet={magnet} />}
+        {tab === "Private" && <PrivatePanel />}
         {tab === "Collections" && <CollectionsPanel wallet={wallet} />}
         {tab === "Identity" && <IdentityPanel />}
       </main>

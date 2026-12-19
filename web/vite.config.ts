@@ -9,6 +9,11 @@ export default defineConfig(({ mode }) => ({
       ? []
       : [nodePolyfills({ globals: { Buffer: true, global: true, process: true } })]),
   ],
+  build: {
+    rollupOptions: {
+      input: { main: "index.html", private: "private.html" },
+    },
+  },
   server: { port: 5173, strictPort: true },
   preview: { port: 4173, strictPort: true },
   test: {
