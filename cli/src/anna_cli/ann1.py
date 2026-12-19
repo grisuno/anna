@@ -83,6 +83,14 @@ def decrypt_bytes(data: bytes, key: bytes) -> bytes:
 def decrypt_file(src: Path, dst: Path, master: bytes, label: str) -> int:
     key = derive_key(master, label)
     dst.parent.mkdir(parents=True, exist_ok=True)
+    try:
+        return _decrypt_file_into(src, dst, key)
+    except Exception:
+        dst.unlink(missing_ok=True)
+        raise
+
+
+def _decrypt_file_into(src: Path, dst: Path, key: bytes) -> int:
     with src.open("rb") as handle:
         head = handle.read(12)
         if len(head) < 12 or head[:4] != MAGIC:
@@ -101,7 +109,6 @@ def decrypt_file(src: Path, dst: Path, master: bytes, label: str) -> int:
                 try:
                     plain = aes.decrypt(_nonce(base, index), chunk, None)
                 except Exception as exc:
-                    dst.unlink(missing_ok=True)
                     raise Ann1Error(f"decrypt failed (wrong key or corrupt data) at chunk {index}") from exc
                 out.write(plain)
                 written += len(plain)

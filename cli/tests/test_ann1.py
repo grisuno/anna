@@ -95,3 +95,36 @@ def test_cli_decrypt_cap(tmp_path: Path, capsys):
     assert code == 0
     assert "decrypted 2 file(s)" in capsys.readouterr().out
     assert (tmp_path / "out" / "mi-carpeta" / "f0.txt").read_bytes() == blobs["0.bin"]
+
+
+def test_truncated_envelope_leaves_no_partial_file(tmp_path: Path):
+    payload = bytes(range(256)) * ((1 << 20) // 128)
+    envelope = encrypt_bytes(payload, MASTER, "cut.bin") + b"\x01\x02\x03"
+    source = tmp_path / "cut.bin"
+    source.write_bytes(envelope)
+    target = tmp_path / "out" / "cut.bin"
+    with pytest.raises(Ann1Error, match="truncated"):
+        decrypt_file(source, target, MASTER, "cut.bin")
+    assert not target.exists()
+
+
+def test_exact_chunk_boundary_and_empty_file(tmp_path: Path):
+    for name, payload in {b"exact.bin": b"x" * (1 << 20), b"empty.bin": b""}.items():
+        label = name.decode()
+        source = tmp_path / label
+        source.write_bytes(encrypt_bytes(payload, MASTER, label))
+        target = tmp_path / "out" / label
+        assert decrypt_file(source, target, MASTER, label) == len(payload)
+        assert target.read_bytes() == payload
+
+
+def test_decrypt_share_rejects_an_ambiguous_blob(tmp_path: Path):
+    staging = tmp_path / "in"
+    staging.mkdir()
+    (staging / "sub").mkdir()
+    (staging / "0.bin").write_bytes(encrypt_bytes(b"one", MASTER, "0.bin"))
+    (staging / "sub" / "0.bin").write_bytes(encrypt_bytes(b"two", MASTER, "0.bin"))
+    manifest = {"v": 1, "name": "amb", "files": [{"blob": "0.bin", "path": "x.txt", "length": 3}]}
+    (staging / "m.anna").write_bytes(encrypt_bytes(json.dumps(manifest).encode(), MASTER, "m.anna"))
+    with pytest.raises(Ann1Error, match="ambiguous"):
+        decrypt_share(staging, tmp_path / "out", MASTER)

@@ -85,17 +85,19 @@ let index = process.env.ANNA_GATEWAY_URL ?? "";
 let pollMs = 5000;
 let keyB64 = "";
 let proxy = process.env.ANNA_PROXY ?? "";
+const extraWebseeds = [];
 const positional = [];
 for (let i = 0; i < args.length; i++) {
   if (args[i] === "--index") index = args[++i];
   else if (args[i] === "--poll-ms") pollMs = Number(args[++i]);
   else if (args[i] === "--key") keyB64 = args[++i];
   else if (args[i] === "--proxy") proxy = args[++i];
+  else if (args[i] === "--webseed") extraWebseeds.push(args[++i]);
   else positional.push(args[i]);
 }
 let [source, outDir = "downloads"] = positional;
 if (!source) {
-  console.error("usage: fetch_private.mjs <file.torrent|infohash|magnet:...#k=KEY> [dir] [--index URL] [--key B64URL] [--poll-ms 5000] [--proxy socks5://HOST:PORT]");
+  console.error("usage: fetch_private.mjs <file.torrent|infohash|magnet:...#k=KEY> [dir] [--index URL] [--key B64URL] [--poll-ms 5000] [--proxy socks5://HOST:PORT] [--webseed URL]...");
   process.exit(1);
 }
 
@@ -270,6 +272,13 @@ if (urlList) {
 if (magnetWebseed) webseed = magnetWebseed;
 if (webseed) webseed = normalizeWebseed(webseed);
 
+let webseedOffset = 0;
+const webseedCandidates = () => [webseed, ...extraWebseeds.map(normalizeWebseed)].filter(Boolean);
+const activeWebseed = () => {
+  const list = webseedCandidates();
+  return list.length ? list[webseedOffset % list.length] : "";
+};
+
 async function refreshIndex() {
   if (!index) return;
   try {
@@ -279,16 +288,18 @@ async function refreshIndex() {
     const next = ws ? normalizeWebseed(ws) : "";
     if (next && next !== webseed) {
       webseed = next;
+      webseedOffset = 0;
       console.log(`\nwebseed: ${webseed}`);
     }
   } catch {}
 }
 
 function fileUrl(file) {
+  const base = activeWebseed();
   if (files.length === 1) {
-    return webseed.replace(/\/$/, "") + "/" + encodeURIComponent(file.path);
+    return base.replace(/\/$/, "") + "/" + encodeURIComponent(file.path);
   }
-  return webseed + file.path.split("/").map(encodeURIComponent).join("/");
+  return base + file.path.split("/").map(encodeURIComponent).join("/");
 }
 
 async function fetchRange(url, start, end) {
@@ -463,6 +474,10 @@ async function main() {
         if (attempt >= 30) {
           for (const file of files) closeSync(file.fd);
           throw error;
+        }
+        if (webseedCandidates().length > 1) {
+          webseedOffset++;
+          console.log(`\nfailing over to webseed: ${activeWebseed()}`);
         }
         await refreshIndex();
         await new Promise((resolve) => setTimeout(resolve, Math.min(1000 * attempt, pollMs)));

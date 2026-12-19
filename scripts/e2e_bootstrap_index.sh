@@ -56,11 +56,15 @@ for _ in $(seq 1 120); do
 done
 curl -fsS "$GATEWAY/api/health" >/dev/null || { echo "gateway did not start" >&2; tail -n 20 "$OUT/gateway.log" >&2; exit 1; }
 
-node "$ROOT/scripts/seed_node.mjs" "$OUT/big.bin" --out-dir "$OUT/seed" --private >"$OUT/seed.log" 2>&1 &
+ENC_JSON="$(node "$ROOT/scripts/encrypt_share.mjs" "$OUT/big.bin" --out "$OUT/enc")"
+ENC_STAGING="$("$PYTHON" -c 'import json,sys; print(json.loads(sys.argv[1])["staging"])' "$ENC_JSON")"
+CAP_KEY="$("$PYTHON" -c 'import json,sys; print(json.loads(sys.argv[1])["key"])' "$ENC_JSON")"
+ENC_NAME="$(basename "$ENC_STAGING")"
+node "$ROOT/scripts/seed_node.mjs" "$ENC_STAGING" --out-dir "$OUT/seed" --private >"$OUT/seed.log" 2>&1 &
 PIDS+=($!)
-for _ in $(seq 1 60); do [ -f "$OUT/seed/big.bin.magnet" ] && break; sleep 0.5; done
-MAGNET="$(cat "$OUT/seed/big.bin.magnet")"
-H="$("$PYTHON" -c 'import json,sys; print(json.load(open(sys.argv[1]))["infoHash"])' "$OUT/seed/big.bin.seed.json")"
+for _ in $(seq 1 60); do [ -f "$OUT/seed/$ENC_NAME.magnet" ] && break; sleep 0.5; done
+MAGNET="$(cat "$OUT/seed/$ENC_NAME.magnet")"
+H="$("$PYTHON" -c 'import json,sys; print(json.load(open(sys.argv[1]))["infoHash"])' "$OUT/seed/$ENC_NAME.seed.json")"
 echo "infohash: $H (${#H} hex)"
 
 ( cd "$OUT/daemon" && exec env PORT="$DAEMON_PORT" ANNA_DAEMON_TOKEN=test-token node "$ROOT/scripts/anna_daemon.mjs" ) >"$OUT/daemon.log" 2>&1 &
@@ -75,7 +79,7 @@ for _ in $(seq 1 90); do
 done
 [ "$DONE" -ge 1 ] || { echo "daemon did not fetch the torrent" >&2; exit 1; }
 
-"$PYTHON" - "$H" "$OUT/seed/big.bin.torrent" "$DAEMON_PORT" "$OUT/meta_uri.txt" <<'PY'
+"$PYTHON" - "$H" "$OUT/seed/$ENC_NAME.torrent" "$DAEMON_PORT" "$OUT/meta_uri.txt" <<'PY'
 import base64
 import json
 import sys
@@ -120,7 +124,9 @@ esac
 
 node "$ROOT/scripts/fetch_private.mjs" "$H" "$OUT/dl" --index "$GATEWAY"
 
-if [ "$(sha256sum "$OUT/big.bin" | cut -d' ' -f1)" = "$(sha256sum "$OUT/dl/big.bin" | cut -d' ' -f1)" ]; then
+"$ANNA" decrypt-cap --key "$CAP_KEY" --in "$OUT/dl" --out "$OUT/real"
+( cd "$OUT" && sha256sum big.bin ) >"$OUT/orig.sha"
+if ( cd "$OUT/real/big.bin" && sha256sum -c "$OUT/orig.sha" ); then
   echo "BOOTSTRAP_OK"
 else
   echo "checksum mismatch" >&2

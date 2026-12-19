@@ -58,7 +58,9 @@ f.addEventListener("submit",async(e)=>{e.preventDefault();
   if(!res.ok)return;
   m.value="";t.value="";});
 async function poll(){
-  const data=await (await fetch("/api/torrents",{headers:k.value?{authorization:"Bearer "+k.value}:{}})).json();
+  const res=await fetch("/api/torrents",{headers:k.value?{authorization:"Bearer "+k.value}:{}});
+  if(res.status===401){rows.replaceChildren();const tr=document.createElement("tr");const td=document.createElement("td");td.textContent="token required: paste it above";td.colSpan=4;tr.append(td);rows.append(tr);return;}
+  const data=await res.json();
   rows.replaceChildren();
   for(const tor of data.torrents){
     const tr=document.createElement("tr");
@@ -67,7 +69,11 @@ async function poll(){
     const peers=document.createElement("td");peers.textContent=String(tor.peers);tr.append(peers);
     const files=document.createElement("td");
     for(const file of tor.files){
-      if(tor.done){const a=document.createElement("a");a.href="/api/file?hash="+tor.infoHash+"&path="+encodeURIComponent(file.path);a.textContent=file.path;a.download=file.name;files.append(a);}
+      if(tor.done){const a=document.createElement("a");a.href="#";a.textContent=file.path;a.addEventListener("click",async(event)=>{event.preventDefault();
+        const res=await fetch("/api/file?hash="+tor.infoHash+"&path="+encodeURIComponent(file.path),{headers:k.value?{authorization:"Bearer "+k.value}:{}});
+        if(!res.ok){s.textContent="download failed: "+res.status;return;}
+        const url=URL.createObjectURL(await res.blob());const link=document.createElement("a");link.href=url;link.download=file.name;link.click();
+        setTimeout(()=>URL.revokeObjectURL(url),60000);});files.append(a);}
       else {files.append(document.createTextNode(file.path+" "));}
       files.append(document.createElement("br"));
     }
