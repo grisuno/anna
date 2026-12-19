@@ -74,3 +74,28 @@ and timing can link addresses.
 - Moderation is a trusted role; zero-trust clients must decide whether to honor
   the withdrawn flag.
 - The PoC has not been audited.
+
+## Private webseed mode (encrypted, tunnel-only)
+
+Who sees what in `share_local.sh --private` + `fetch_private.mjs`:
+
+| Actor | Sees | Does not see |
+|-------|------|--------------|
+| Downloader | ephemeral CF domains, infohash, ciphertext | seeder IP, peer IPs, real file location |
+| Seeder (daemon) | requests arriving via its local tunnel | downloader IP (the daemon does not read `CF-Connecting-IP`/`X-Forwarded-For`) |
+| Cloudflare | downloader IP, seeder tunnel IP, ciphertext | `#k=` (never leaves the client), plaintext |
+| Chain / index | infohash, encrypted `torrentData`, ephemeral domains, address | `#k=`, real names, IPs |
+
+- Topology privacy: no tracker, no DHT, no LSD, no PEX, no peers between each
+  other; the only "peer" is the daemon behind its tunnel. Participants never
+  learn each other's IPs.
+- Content confidentiality: files are encrypted (AES-256-GCM per 1 MiB chunk,
+  HKDF-derived per blob) before torrentizing; the capability key lives in the
+  magnet fragment `#k=` and is never sent to the index, the chain or the tunnel.
+  Without `#k=` a downloader gets ciphertext only.
+- Honest limits: Cloudflare still sees the downloader's IP - it is the chosen
+  intermediary. Use `--proxy socks5://127.0.0.1:9050` (or `ANNA_PROXY`) to route
+  index and webseed traffic through Tor; there is deliberately no silent
+  fallback to a direct connection when the proxy is unreachable. Tor costs
+  speed (minutes per MB). KTorrent can fetch the blobs but cannot decrypt them;
+  that is inherent to encrypted shares.

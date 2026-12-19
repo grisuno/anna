@@ -6,7 +6,11 @@ import {
   openSync, closeSync, writeSync, fsyncSync, ftruncateSync, mkdirSync,
   readFileSync, renameSync, rmSync, rmdirSync, statSync,
 } from "node:fs";
+import { request as httpRequest } from "node:http";
+import { request as httpsRequest } from "node:https";
+import net from "node:net";
 import { dirname, join } from "node:path";
+import tls from "node:tls";
 import { decryptFile, keyFromB64url } from "./anna_crypto.mjs";
 
 function decode(input) {
@@ -80,16 +84,18 @@ const args = process.argv.slice(2);
 let index = process.env.ANNA_GATEWAY_URL ?? "";
 let pollMs = 5000;
 let keyB64 = "";
+let proxy = process.env.ANNA_PROXY ?? "";
 const positional = [];
 for (let i = 0; i < args.length; i++) {
   if (args[i] === "--index") index = args[++i];
   else if (args[i] === "--poll-ms") pollMs = Number(args[++i]);
   else if (args[i] === "--key") keyB64 = args[++i];
+  else if (args[i] === "--proxy") proxy = args[++i];
   else positional.push(args[i]);
 }
 let [source, outDir = "downloads"] = positional;
 if (!source) {
-  console.error("usage: fetch_private.mjs <file.torrent|infohash|magnet:...#k=KEY> [dir] [--index URL] [--key B64URL] [--poll-ms 5000]");
+  console.error("usage: fetch_private.mjs <file.torrent|infohash|magnet:...#k=KEY> [dir] [--index URL] [--key B64URL] [--poll-ms 5000] [--proxy socks5://HOST:PORT]");
   process.exit(1);
 }
 
@@ -108,10 +114,97 @@ if (source.startsWith("magnet:")) {
   requestedHash = canon(source);
 }
 
+function socksConnect(proxyUrl, targetHost, targetPort) {
+  const parsed = new URL(proxyUrl);
+  const proxyHost = parsed.hostname;
+  const proxyPort = Number(parsed.port || 1080);
+  const user = decodeURIComponent(parsed.username ?? "");
+  const pass = decodeURIComponent(parsed.password ?? "");
+  return new Promise((resolve, reject) => {
+    const socket = net.connect(proxyPort, proxyHost);
+    let stage = 0;
+    let buffer = Buffer.alloc(0);
+    const sendConnect = () => {
+      stage = 2;
+      const host = Buffer.from(targetHost);
+      const port = Buffer.from([(targetPort >> 8) & 0xff, targetPort & 0xff]);
+      socket.write(Buffer.concat([Buffer.from([5, 1, 0, 3, host.length]), host, port]));
+    };
+    const onData = (chunk) => {
+      buffer = Buffer.concat([buffer, chunk]);
+      if (stage === 0) {
+        if (buffer.length < 2) return;
+        if (buffer[0] !== 5) return reject(new Error("not a socks5 proxy"));
+        const method = buffer[1];
+        buffer = buffer.subarray(2);
+        if (method === 0) return sendConnect();
+        if (method === 2 && user) {
+          stage = 1;
+          const userBuf = Buffer.from(user);
+          const passBuf = Buffer.from(pass);
+          return socket.write(Buffer.concat([Buffer.from([1, userBuf.length]), userBuf, Buffer.from([passBuf.length]), passBuf]));
+        }
+        return reject(new Error("socks5 proxy rejected the auth methods"));
+      }
+      if (stage === 1) {
+        if (buffer.length < 2) return;
+        if (buffer[1] !== 0) return reject(new Error("socks5 auth failed"));
+        buffer = buffer.subarray(2);
+        return sendConnect();
+      }
+      if (buffer.length < 5) return;
+      if (buffer[1] !== 0) return reject(new Error(`socks5 connect failed (code ${buffer[1]})`));
+      const addressLength = buffer[3] === 1 ? 4 : buffer[3] === 4 ? 16 : buffer[4] + 1;
+      const replyLength = 4 + addressLength + 2;
+      if (buffer.length < replyLength) return;
+      socket.removeListener("data", onData);
+      socket.removeAllListeners("error");
+      resolve(socket);
+    };
+    socket.on("connect", () => {
+      socket.write(user ? Buffer.from([5, 2, 0, 2]) : Buffer.from([5, 1, 0]));
+    });
+    socket.on("data", onData);
+    socket.once("error", reject);
+  });
+}
+
+async function proxyGet(url, headers = {}) {
+  const target = new URL(url);
+  const secure = target.protocol !== "http:";
+  const targetPort = Number(target.port || (secure ? 443 : 80));
+  const socket = await socksConnect(proxy, target.hostname, targetPort);
+  return new Promise((resolve, reject) => {
+    const request = (secure ? httpsRequest : httpRequest)({
+      method: "GET",
+      host: target.hostname,
+      path: target.pathname + target.search,
+      headers: { host: target.host, ...headers },
+      createConnection: () => (secure ? tls.connect({ socket, servername: target.hostname }) : socket),
+    }, (response) => {
+      const chunks = [];
+      response.on("data", (chunk) => chunks.push(chunk));
+      response.on("end", () => resolve({ status: response.statusCode, body: Buffer.concat(chunks) }));
+    });
+    request.on("error", reject);
+    request.setTimeout(30000, () => request.destroy(new Error("request timeout")));
+    request.end();
+  });
+}
+
+async function getJson(url) {
+  if (proxy) {
+    const { status, body } = await proxyGet(url);
+    if (status !== 200) throw new Error(`HTTP ${status} for ${url}`);
+    return JSON.parse(body.toString());
+  }
+  const response = await fetch(url);
+  return response.json();
+}
+
 async function entryFromIndex(hashCanon) {
   if (!index) throw new Error("an infohash or magnet source needs --index");
-  const response = await fetch(index.replace(/\/$/, "") + "/api/entries");
-  const data = await response.json();
+  const data = await getJson(index.replace(/\/$/, "") + "/api/entries");
   return data.entries.find((item) => canon(item.infohash) === hashCanon);
 }
 function payloadOf(entry) {
@@ -199,15 +292,21 @@ function fileUrl(file) {
 }
 
 async function fetchRange(url, start, end) {
-  const response = await fetch(url, {
-    headers: { Range: `bytes=${start}-${end}` },
-    signal: AbortSignal.timeout(30000),
-  });
-  if (response.status === 206) return Buffer.from(await response.arrayBuffer());
-  if (response.status === 200 && start === 0) {
-    return Buffer.from(await response.arrayBuffer()).subarray(0, end + 1);
+  let status;
+  let body;
+  if (proxy) {
+    ({ status, body } = await proxyGet(url, { Range: `bytes=${start}-${end}` }));
+  } else {
+    const response = await fetch(url, {
+      headers: { Range: `bytes=${start}-${end}` },
+      signal: AbortSignal.timeout(30000),
+    });
+    status = response.status;
+    body = Buffer.from(await response.arrayBuffer());
   }
-  throw new Error(`HTTP ${response.status} for ${url} (${start}-${end})`);
+  if (status === 206) return body;
+  if (status === 200 && start === 0) return body.subarray(0, end + 1);
+  throw new Error(`HTTP ${status} for ${url} (${start}-${end})`);
 }
 
 async function fetchPiece(index) {
