@@ -11,11 +11,13 @@ PYTHON="${PYTHON_BIN:-$ROOT/.venv/bin/python}"
 ANNA="${ANNA_BIN:-$ROOT/.venv/bin/anna}"
 WRANGLER="${WRANGLER_BIN:-$ROOT/node_modules/.bin/wrangler}"
 RPC="${RPC:-http://127.0.0.1:8545}"
-PORT="${PORT:-8787}"
+PORT="${PORT:-$("$PYTHON" -c 'import socket; s=socket.socket(); s.bind(("127.0.0.1",0)); print(s.getsockname()[1]); s.close()')}"
 GATEWAY="http://127.0.0.1:$PORT"
 DAEMON_PORT="${DAEMON_PORT:-6880}"
 ANVIL_KEY="${ANVIL_KEY:-0xac0974bec39a17e36ba4a6b4d238ff944bacb478cbed5efcae784d7bf4f2ff80}"
 OUT="${1:-$PWD/anna-bootstrap}"
+ANNA_MIRRORS="${ANNA_MIRRORS:-ipfs://bafybeitest}"
+export ANNA_MIRRORS
 
 rm -rf "$OUT"
 mkdir -p "$OUT/dl" "$OUT/daemon"
@@ -47,7 +49,8 @@ echo "registry: $REGISTRY"
     --var "RPC_URL:$RPC" \
     --var "REGISTRY_ADDRESS:$REGISTRY" \
     --var "COLLECTIONS_ADDRESS:0x0000000000000000000000000000000000000000" \
-    --var "ALLOWED_ORIGIN:*"
+    --var "ALLOWED_ORIGIN:*" \
+    --var "CACHE_TTL_SECONDS:5"
 ) >"$OUT/gateway.log" 2>&1 &
 PIDS+=($!)
 for _ in $(seq 1 120); do
@@ -82,6 +85,7 @@ done
 "$PYTHON" - "$H" "$OUT/seed/$ENC_NAME.torrent" "$DAEMON_PORT" "$OUT/meta_uri.txt" <<'PY'
 import base64
 import json
+import os
 import sys
 import urllib.parse
 
@@ -99,6 +103,9 @@ payload = {
     "magnet": magnet,
     "torrentData": base64.b64encode(encode(meta)).decode(),
 }
+mirrors = [item.strip() for item in os.environ.get("ANNA_MIRRORS", "").split(",") if item.strip()]
+if mirrors:
+    payload["mirrors"] = [{"kind": item.split("://", 1)[0], "cid": item.split("://", 1)[1]} for item in mirrors]
 raw = json.dumps(payload, separators=(",", ":")).encode()
 open(dst, "w").write("data:application/json;base64," + base64.b64encode(raw).decode())
 open(dst + ".magnet", "w").write(magnet)
@@ -127,6 +134,46 @@ node "$ROOT/scripts/fetch_private.mjs" "$H" "$OUT/dl" --index "$GATEWAY"
 "$ANNA" decrypt-cap --key "$CAP_KEY" --in "$OUT/dl" --out "$OUT/real"
 ( cd "$OUT" && sha256sum big.bin ) >"$OUT/orig.sha"
 if ( cd "$OUT/real/big.bin" && sha256sum -c "$OUT/orig.sha" ); then
+  MIRROR_SEEN="$(curl -s "$GATEWAY/api/entries" | "$PYTHON" -c '
+import base64, json, sys
+h = sys.argv[1].lower()
+for entry in json.load(sys.stdin)["entries"]:
+    if entry["infohash"].lower().endswith(h):
+        cid = entry["metadataCID"]
+        payload = json.loads(base64.b64decode(cid.split(",", 1)[1])) if cid.startswith("data:") else {}
+        print((payload.get("mirrors") or [{}])[0].get("cid", ""))
+        break
+' "$H")"
+  [ "$MIRROR_SEEN" = "${ANNA_MIRRORS#ipfs://}" ] || { echo "mirror not in metadata: $MIRROR_SEEN" >&2; exit 1; }
+  echo "mirror in metadata: $MIRROR_SEEN"
+  "$PYTHON" - "$OUT/meta_uri.txt" "$OUT/meta_uri2.txt" "ipfs://bafybeiupdated" <<'PY2'
+import base64, json, sys
+src, dst, mirror = sys.argv[1:]
+cid = open(src).read()
+payload = json.loads(base64.b64decode(cid.split(",", 1)[1]))
+payload["mirrors"] = [{"kind": mirror.split("://", 1)[0], "cid": mirror.split("://", 1)[1]}]
+open(dst, "w").write("data:application/json;base64," + base64.b64encode(json.dumps(payload, separators=(",", ":")).encode()).decode())
+PY2
+  ANNA_PRIVATE_KEY="$ANVIL_KEY" "$ANNA" publish "$MAGNET_WS" \
+    --registry "$REGISTRY" --rpc "$RPC" --metadata-cid "$(cat "$OUT/meta_uri2.txt")" --license cc-by --update \
+    >"$OUT/update.log" 2>&1 || { echo "publish --update failed" >&2; tail -n 20 "$OUT/update.log" >&2; exit 1; }
+  UPDATED=""
+  for _ in $(seq 1 90); do
+    UPDATED="$(curl -s "$GATEWAY/api/entries" | "$PYTHON" -c '
+import base64, json, sys
+h = sys.argv[1].lower()
+for entry in json.load(sys.stdin)["entries"]:
+    if entry["infohash"].lower().endswith(h):
+        cid = entry["metadataCID"]
+        payload = json.loads(base64.b64decode(cid.split(",", 1)[1])) if cid.startswith("data:") else {}
+        print((payload.get("mirrors") or [{}])[0].get("cid", ""))
+        break
+' "$H")"
+    [ "$UPDATED" = "bafybeiupdated" ] && break
+    sleep 1
+  done
+  [ "$UPDATED" = "bafybeiupdated" ] || { echo "update not reflected: $UPDATED" >&2; exit 1; }
+  echo "update reflected: $UPDATED"
   echo "BOOTSTRAP_OK"
 else
   echo "checksum mismatch" >&2

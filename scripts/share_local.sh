@@ -221,12 +221,16 @@ write_metadata() {
   META_URI="$("$PYTHON" - "$SEED_DIR/$NAME.metadata.json" "$NAME" "$MAGNET" "$TORRENT_OUT" <<'PY2'
 import base64
 import json
+import os
 import sys
 
 path, name, magnet, torrent = sys.argv[1:]
 with open(torrent, "rb") as handle:
     torrent_data = base64.b64encode(handle.read()).decode()
 metadata = {"name": name, "magnet": magnet, "torrentData": torrent_data}
+mirrors = [item.strip() for item in os.environ.get("ANNA_MIRRORS", "").split(",") if item.strip()]
+if mirrors:
+    metadata["mirrors"] = [{"kind": item.split("://", 1)[0], "cid": item.split("://", 1)[1]} for item in mirrors]
 with open(path, "w") as handle:
     json.dump(metadata, handle, indent=2)
     handle.write("\n")

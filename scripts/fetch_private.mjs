@@ -12,6 +12,7 @@ import net from "node:net";
 import { dirname, join } from "node:path";
 import tls from "node:tls";
 import { decryptFile, keyFromB64url } from "./anna_crypto.mjs";
+import { normalizeWebseed, resolveCandidates } from "./mirror_resolve.mjs";
 
 function decode(input) {
   const buffer = Buffer.isBuffer(input) ? input : Buffer.from(input);
@@ -86,6 +87,7 @@ let pollMs = 5000;
 let keyB64 = "";
 let proxy = process.env.ANNA_PROXY ?? "";
 const extraWebseeds = [];
+const ipfsGateways = [];
 const positional = [];
 for (let i = 0; i < args.length; i++) {
   if (args[i] === "--index") index = args[++i];
@@ -93,16 +95,18 @@ for (let i = 0; i < args.length; i++) {
   else if (args[i] === "--key") keyB64 = args[++i];
   else if (args[i] === "--proxy") proxy = args[++i];
   else if (args[i] === "--webseed") extraWebseeds.push(args[++i]);
+  else if (args[i] === "--ipfs-gateway") ipfsGateways.push(args[++i]);
   else positional.push(args[i]);
 }
 let [source, outDir = "downloads"] = positional;
 if (!source) {
-  console.error("usage: fetch_private.mjs <file.torrent|infohash|magnet:...#k=KEY> [dir] [--index URL] [--key B64URL] [--poll-ms 5000] [--proxy socks5://HOST:PORT] [--webseed URL]...");
+  console.error("usage: fetch_private.mjs <file.torrent|infohash|magnet:...#k=KEY> [dir] [--index URL] [--key B64URL] [--poll-ms 5000] [--proxy socks5://HOST:PORT] [--webseed URL]... [--ipfs-gateway URL]...");
   process.exit(1);
 }
 
 let requestedHash = "";
 let magnetWebseed = "";
+let mirrors = [];
 if (source.startsWith("magnet:")) {
   const [query, fragment = ""] = source.split("#");
   const params = new URLSearchParams(query.split("?")[1] ?? "");
@@ -221,6 +225,7 @@ const metainfoBytes = requestedHash
       if (!entry) throw new Error(`infohash ${requestedHash} is not in the index`);
       const payload = payloadOf(entry);
       if (!payload?.torrentData) throw new Error(`entry ${requestedHash} metadata has no torrentData`);
+      mirrors = Array.isArray(payload.mirrors) ? payload.mirrors : [];
       return Buffer.from(payload.torrentData, "base64");
     })()
   : readFileSync(source);
@@ -248,21 +253,6 @@ for (const file of files) {
   streamOffset += file.length;
 }
 
-function normalizeWebseed(url) {
-  try {
-    const parsed = new URL(url);
-    if (!parsed.pathname.endsWith("/")) {
-      const last = parsed.pathname.split("/").pop() ?? "";
-      parsed.pathname = last.includes(".")
-        ? parsed.pathname.replace(/\/[^/]*$/, "/")
-        : parsed.pathname + "/";
-    }
-    return parsed.toString();
-  } catch {
-    return url;
-  }
-}
-
 let webseed = "";
 const urlList = metainfo["url-list"];
 if (urlList) {
@@ -273,10 +263,11 @@ if (magnetWebseed) webseed = magnetWebseed;
 if (webseed) webseed = normalizeWebseed(webseed);
 
 let webseedOffset = 0;
-const webseedCandidates = () => [webseed, ...extraWebseeds.map(normalizeWebseed)].filter(Boolean);
+const gateways = () => (ipfsGateways.length ? ipfsGateways : mirrors.length ? ["https://ipfs.io", "https://dweb.link"] : []);
+const webseedCandidates = () => resolveCandidates({ webseed, extraWebseeds, ipfsGateways: gateways(), mirrors });
 const activeWebseed = () => {
   const list = webseedCandidates();
-  return list.length ? list[webseedOffset % list.length] : "";
+  return list.length ? list[webseedOffset % list.length] : { url: "" };
 };
 
 async function refreshIndex() {
@@ -295,7 +286,7 @@ async function refreshIndex() {
 }
 
 function fileUrl(file) {
-  const base = activeWebseed();
+  const base = activeWebseed().url;
   if (files.length === 1) {
     return base.replace(/\/$/, "") + "/" + encodeURIComponent(file.path);
   }
@@ -477,7 +468,8 @@ async function main() {
         }
         if (webseedCandidates().length > 1) {
           webseedOffset++;
-          console.log(`\nfailing over to webseed: ${activeWebseed()}`);
+          const next = activeWebseed();
+          console.log(next.mirror ? `\nmirror: ${next.mirror} via ${next.url}` : `\nfailing over to webseed: ${next.url}`);
         }
         await refreshIndex();
         await new Promise((resolve) => setTimeout(resolve, Math.min(1000 * attempt, pollMs)));

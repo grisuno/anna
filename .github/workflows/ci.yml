@@ -62,6 +62,22 @@ jobs:
           ANNA_BIN: anna
           PYTHON_BIN: python
         run: scripts/e2e_local.sh
+      - name: Daemon torrent guard
+        run: node --test scripts/torrent_guard.test.mjs
+      - name: Bootstrap index + decrypt-cap interop
+        env:
+          ANNA_BIN: anna
+          PYTHON_BIN: python
+        run: scripts/e2e_bootstrap_index.sh
+      - name: Webseed failover
+        run: scripts/e2e_webseed_retry_local.sh "$PWD/anna-bootstrap/big.bin"
+      - name: Browser core
+        run: node scripts/e2e_browser_core.mjs
+      - name: IPFS mirror (kubo local)
+        env:
+          ANNA_BIN: anna
+          PYTHON_BIN: python
+        run: scripts/e2e_ipfs_mirror_local.sh
 
   e2e-browser:
     runs-on: ubuntu-latest
