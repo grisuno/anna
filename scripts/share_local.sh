@@ -4,11 +4,13 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 export PATH="$PATH:$HOME/.foundry/bin"
 PRIVATE="${PRIVATE:-0}"
+ONION="${ONION:-0}"
 TARGET=""
 OUT=""
 for arg in "$@"; do
   case "$arg" in
     --private) PRIVATE=1 ;;
+    --onion) ONION=1; PRIVATE=1 ;;
     *)
       if [ -z "$TARGET" ]; then TARGET="$arg"
       elif [ -z "$OUT" ]; then OUT="$arg"
@@ -17,7 +19,7 @@ for arg in "$@"; do
   esac
 done
 if [ -z "$TARGET" ]; then
-  echo "usage: scripts/share_local.sh <file-or-folder> [output-dir] [--private]" >&2
+  echo "usage: scripts/share_local.sh <file-or-folder> [output-dir] [--private] [--onion]" >&2
   exit 2
 fi
 OUT="${OUT:-$PWD/anna-share}"
@@ -32,7 +34,7 @@ RPC="${RPC:-http://127.0.0.1:8545}"
 ANVIL_KEY="${ANVIL_KEY:-0xac0974bec39a17e36ba4a6b4d238ff944bacb478cbed5efcae784d7bf4f2ff80}"
 CLOUDFLARED="${CLOUDFLARED_BIN:-$(command -v cloudflared || true)}"
 
-if [ -z "$CLOUDFLARED" ]; then
+if [ "$ONION" != "1" ] && [ -z "$CLOUDFLARED" ]; then
   echo "cloudflared not found; downloading the official binary..." >&2
   CLOUDFLARED="$("$ROOT/deploy/install_cloudflared.sh" | tail -n 1)"
 fi
@@ -44,6 +46,8 @@ SEED_PID=""
 DAEMON_PID=""
 DAEMON_TUNNEL_PID=""
 WATCH_PID=""
+ONION_PID=""
+WEBSEED_PID=""
 cleanup() {
   if [ -n "$TUNNEL_PID" ]; then kill "$TUNNEL_PID" 2>/dev/null || true; fi
   if [ -n "$WATCH_PID" ]; then kill "$WATCH_PID" 2>/dev/null || true; fi
@@ -53,6 +57,8 @@ cleanup() {
   if [ -n "$ANVIL_PID" ]; then kill "$ANVIL_PID" 2>/dev/null || true; fi
   if [ -n "$SEED_PID" ]; then kill "$SEED_PID" 2>/dev/null || true; fi
   if [ -n "$DAEMON_PID" ]; then kill "$DAEMON_PID" 2>/dev/null || true; fi
+  if [ -n "$WEBSEED_PID" ]; then kill "$WEBSEED_PID" 2>/dev/null || true; fi
+  if [ -n "$ONION_PID" ]; then kill "$ONION_PID" 2>/dev/null || true; fi
 }
 trap cleanup EXIT INT TERM
 
@@ -116,6 +122,33 @@ else
   fi
 fi
 
+if [ "$ONION" = "1" ]; then
+  ONION_SOCKS="${ONION_SOCKS_PORT:-9070}"
+  ONION_WEBSEED_PORT="${ONION_WEBSEED_PORT:-6882}"
+  "$ROOT/scripts/onion_up.sh" "$OUT/onion" "$ONION_SOCKS" "webseed:$ONION_WEBSEED_PORT" "gateway:$PORT" >"$OUT/onion.log" 2>&1 &
+  ONION_PID=$!
+  WS_ONION=""
+  GW_ONION=""
+  for _ in $(seq 1 180); do
+    WS_ONION="$(sed -n 's/^webseed=//p' "$OUT/onion.log" | head -1 || true)"
+    GW_ONION="$(sed -n 's/^gateway=//p' "$OUT/onion.log" | head -1 || true)"
+    if [ -n "$WS_ONION" ] && [ -n "$GW_ONION" ]; then break; fi
+    if ! kill -0 "$ONION_PID" 2>/dev/null; then
+      echo "tor exited while creating the onion services:" >&2
+      tail -n 20 "$OUT/onion.log" >&2
+      exit 1
+    fi
+    sleep 1
+  done
+  if [ -z "$WS_ONION" ] || [ -z "$GW_ONION" ]; then
+    echo "could not create the onion services" >&2
+    exit 1
+  fi
+  PUBLIC_URL="$GW_ONION"
+  TRACKER=""
+  echo "onion gateway: $GW_ONION"
+  echo "onion webseed: $WS_ONION (socks 127.0.0.1:$ONION_SOCKS)"
+else
 "$CLOUDFLARED" tunnel --no-autoupdate --url "$GATEWAY_URL" >"$OUT/cloudflared.log" 2>&1 &
 TUNNEL_PID=$!
 
@@ -145,6 +178,7 @@ for _ in $(seq 1 60); do
 done
 if ! curl -fsS "$PUBLIC_URL/api/health" >/dev/null 2>&1; then
   echo "warning: $PUBLIC_URL is not answering yet" >&2
+fi
 fi
 
 NAME="$(basename "$TARGET")"
@@ -227,7 +261,54 @@ PY
 
 export ANNA_PRIVATE_KEY="${ANNA_PRIVATE_KEY:-$ANVIL_KEY}"
 
+write_private_artifacts() {
+  WS_MAGNET="$WEBSEED$("$PYTHON" - "$SEED_DIR/$NAME.torrent" <<'PY2'
+import sys
+from urllib.parse import quote
+from anna_cli.bencode import decode
+info = decode(open(sys.argv[1], "rb").read())[b"info"]
+if b"length" in info:
+    print(quote(info[b"name"].decode()))
+PY2
+)"
+  MAGNET="$("$PYTHON" - "$BASE_MAGNET" "$WS_MAGNET" <<'PY2'
+import sys
+from urllib.parse import quote
+magnet, webseed = sys.argv[1:]
+print(magnet + "&ws=" + quote(webseed, safe=""))
+PY2
+)"
+  "$PYTHON" - "$SEED_DIR/$NAME.torrent" "$TORRENT_OUT" "$WEBSEED" <<'PY2'
+import sys
+from anna_cli.bencode import decode, encode
+source, target, webseed = sys.argv[1:]
+with open(source, "rb") as handle:
+    metainfo = decode(handle.read())
+metainfo.pop(b"announce", None)
+metainfo.pop(b"announce-list", None)
+metainfo[b"url-list"] = [webseed.encode()]
+with open(target, "wb") as handle:
+    handle.write(encode(metainfo))
+PY2
+  if [ -n "$CAPABILITY_KEY" ]; then CAP_MAGNET="$MAGNET#k=$CAPABILITY_KEY"; else CAP_MAGNET="$MAGNET"; fi
+  printf '%s\n' "$CAP_MAGNET" >"$SEED_DIR/$NAME.private.magnet"
+  write_metadata
+}
+
 if [ "$PRIVATE" = "1" ]; then
+  if [ "$ONION" = "1" ]; then
+    BASE_MAGNET="$MAGNET"
+    TORRENT_OUT="$SEED_DIR/$NAME.private.torrent"
+    WEBSEED="$WS_ONION/webseed/$INFOHASH/"
+    "$NODE" "$ROOT/scripts/webseed_onion.mjs" "$TARGET" "$INFOHASH" "$ONION_WEBSEED_PORT" >"$OUT/webseed-onion.log" 2>&1 &
+    WEBSEED_PID=$!
+    for _ in $(seq 1 30); do
+      if grep -q "webseed onion backend" "$OUT/webseed-onion.log" 2>/dev/null; then break; fi
+      sleep 0.5
+    done
+    write_private_artifacts
+    publish_entry
+  else
   DAEMON_PORT="${DAEMON_PORT:-6880}"
   DAEMON_TOKEN="${ANNA_DAEMON_TOKEN:-$("$PYTHON" -c 'import secrets; print(secrets.token_hex(16))')}"
   PORT="$DAEMON_PORT" ANNA_DAEMON_TOKEN="$DAEMON_TOKEN" "$NODE" "$ROOT/scripts/anna_daemon.mjs" \
@@ -254,41 +335,6 @@ PY2
   BASE_MAGNET="$MAGNET"
   TORRENT_OUT="$SEED_DIR/$NAME.private.torrent"
 
-  write_private_artifacts() {
-    WEBSEED="$DAEMON_URL/webseed/$INFOHASH/"
-    WS_MAGNET="$WEBSEED$("$PYTHON" - "$SEED_DIR/$NAME.torrent" <<'PY2'
-import sys
-from urllib.parse import quote
-from anna_cli.bencode import decode
-info = decode(open(sys.argv[1], "rb").read())[b"info"]
-if b"length" in info:
-    print(quote(info[b"name"].decode()))
-PY2
-)"
-    MAGNET="$("$PYTHON" - "$BASE_MAGNET" "$WS_MAGNET" <<'PY2'
-import sys
-from urllib.parse import quote
-magnet, webseed = sys.argv[1:]
-print(magnet + "&ws=" + quote(webseed, safe=""))
-PY2
-)"
-    "$PYTHON" - "$SEED_DIR/$NAME.torrent" "$TORRENT_OUT" "$WEBSEED" <<'PY2'
-import sys
-from anna_cli.bencode import decode, encode
-source, target, webseed = sys.argv[1:]
-with open(source, "rb") as handle:
-    metainfo = decode(handle.read())
-metainfo.pop(b"announce", None)
-metainfo.pop(b"announce-list", None)
-metainfo[b"url-list"] = [webseed.encode()]
-with open(target, "wb") as handle:
-    handle.write(encode(metainfo))
-PY2
-    if [ -n "$CAPABILITY_KEY" ]; then CAP_MAGNET="$MAGNET#k=$CAPABILITY_KEY"; else CAP_MAGNET="$MAGNET"; fi
-    printf '%s\n' "$CAP_MAGNET" >"$SEED_DIR/$NAME.private.magnet"
-    write_metadata
-  }
-
   start_daemon_tunnel() {
     "$CLOUDFLARED" tunnel --no-autoupdate --url "$DAEMON_LOCAL" >"$OUT/daemon-cloudflared.log" 2>&1 &
     DAEMON_TUNNEL_PID=$!
@@ -303,6 +349,7 @@ PY2
     if [ -z "$DAEMON_URL" ]; then return 1; fi
     for _ in $(seq 1 60); do
       if curl -fsS "$DAEMON_URL/api/torrents" >/dev/null 2>&1; then
+        WEBSEED="$DAEMON_URL/webseed/$INFOHASH/"
         write_private_artifacts
         return 0
       fi
@@ -336,6 +383,7 @@ PY2
   }
   watch_daemon_tunnel &
   WATCH_PID=$!
+  fi
 fi
 
 if [ "$PRIVATE" != "1" ]; then
@@ -359,4 +407,4 @@ Browser peers connect over WebRTC through the tracker; desktop clients can use
 DHT/LSD or the .torrent directly. Ctrl+C stops everything.
 EOF
 
-wait "$TUNNEL_PID"
+if [ "$ONION" = "1" ]; then wait "$ONION_PID"; else wait "$TUNNEL_PID"; fi

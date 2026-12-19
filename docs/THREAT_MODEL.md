@@ -100,3 +100,9 @@ Who sees what in `share_local.sh --private` + `fetch_private.mjs`:
   speed (minutes per MB). KTorrent can fetch the blobs but cannot decrypt them;
   that is inherent to encrypted shares.
 - The daemon validates webseed/tracker URLs (literal IPs, local names, DNS) but a rebinding DNS can still change its answer between validation and connection; contain egress with a firewall/netns for high-risk setups.
+
+## Onion data path (--onion)
+
+- Gateway and webseed run as Tor onion services: no Cloudflare in the path, no exit node for onion rendezvous, stable addresses derived from the service keys.
+- The downloader reaches both through a Tor SOCKS proxy (`--proxy socks5h://127.0.0.1:9070`); Tor Browser covers the browser case.
+- Honest limits: the seeder ISP can see Tor usage (bridges/obfs4 for high risk); the gateway host still talks to its Base RPC provider; the on-chain entry links the infohash to the onion (the onion is a locator, not an IP); global adversaries can still correlate timing/volume.
