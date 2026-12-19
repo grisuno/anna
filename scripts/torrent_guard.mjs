@@ -175,7 +175,7 @@ export async function assertPublicUrl(raw, { resolve = false } = {}) {
     try {
       addresses = (await dns.lookup(name, { all: true })).map((entry) => entry.address);
     } catch {
-      return url;
+      throw new Error(`could not resolve ${name}; refusing to trust an unresolvable host`);
     }
     for (const address of addresses) {
       if (isPrivateAddress(address)) throw new Error(`URL resolves to a private address (${address}): ${raw}`);
@@ -185,6 +185,30 @@ export async function assertPublicUrl(raw, { resolve = false } = {}) {
 }
 
 const urlOptions = (resolveDns) => ({ resolve: resolveDns });
+
+export function validateTorrentObject(torrent, limits = LIMITS) {
+  const name = String(torrent?.name ?? "");
+  for (const part of name.split("/")) validateComponent(Buffer.from(part));
+  if (!Array.isArray(torrent?.files) || torrent.files.length === 0) throw new Error("torrent has no files");
+  if (torrent.files.length > limits.maxFiles) throw new Error(`torrent has more than ${limits.maxFiles} files`);
+  let total = 0;
+  for (const file of torrent.files) {
+    for (const part of String(file.path ?? "").split("/")) validateComponent(Buffer.from(part));
+    if (!Number.isSafeInteger(file.length) || file.length < 0 || file.length > limits.maxFileLength) throw new Error("bad file length");
+    total += file.length;
+    if (!Number.isSafeInteger(total)) throw new Error("total length overflow");
+  }
+  return { name, totalLength: total };
+}
+
+export function guardMetadata(torrent, limits = LIMITS) {
+  try {
+    return validateTorrentObject(torrent, limits);
+  } catch (error) {
+    try { torrent.destroy(); } catch {}
+    throw error;
+  }
+}
 
 export async function inspectAdd(body, { resolveDns = false, limits = LIMITS } = {}) {
   const text = Buffer.isBuffer(body) ? body.toString("utf8").trim() : String(body).trim();

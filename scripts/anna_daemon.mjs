@@ -6,7 +6,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 import WebTorrent from "webtorrent";
-import { inspectAdd } from "./torrent_guard.mjs";
+import { guardMetadata, inspectAdd } from "./torrent_guard.mjs";
 
 const port = Number(process.env.PORT ?? 6880);
 const generatedToken = !process.env.ANNA_DAEMON_TOKEN;
@@ -143,6 +143,13 @@ const server = createServer(async (req, res) => {
     try {
       const source = await inspectAdd(body, { resolveDns: true });
       const torrent = client.add(source, { path: downloadDir });
+      torrent.on("metadata", () => {
+        try {
+          guardMetadata(torrent);
+        } catch (error) {
+          console.error("rejected torrent metadata:", error.message);
+        }
+      });
       return send(res, 200, "application/json", JSON.stringify({ infoHash: torrent.infoHash ?? null }));
     } catch (error) {
       return send(res, 400, "application/json", JSON.stringify({ error: String(error.message ?? error) }));

@@ -150,3 +150,30 @@ test("daemon rejects malicious adds before WebTorrent sees them", async () => {
     rmSync(tmp, { recursive: true, force: true });
   }
 });
+
+test("rejects backslash components (windows traversal)", async () => {
+  for (const part of ["..\\evil", "a\\b"]) {
+    const info = validInfo({ length: undefined, files: [{ length: 10, path: [Buffer.from(part)] }] });
+    delete info.length;
+    await assert.rejects(() => inspectAdd(validTorrent(info)), /unsafe path/);
+  }
+});
+
+test("fails closed when a hostname cannot be resolved", async () => {
+  await assert.rejects(() => assertPublicUrl("http://nope.invalid/", { resolve: true }), /could not resolve/);
+});
+
+test("metadata guard destroys a torrent with unsafe paths", async () => {
+  const { guardMetadata } = await import("./torrent_guard.mjs");
+  const evil = {
+    name: "../evil",
+    files: [{ path: "../evil/x.bin", length: 10 }],
+    destroyed: false,
+    destroy() { this.destroyed = true; },
+  };
+  assert.throws(() => guardMetadata(evil), /unsafe path/);
+  assert.equal(evil.destroyed, true);
+  const good = { name: "ok", files: [{ path: "ok/a.bin", length: 10 }], destroyed: false, destroy() { this.destroyed = true; } };
+  assert.deepEqual(guardMetadata(good), { name: "ok", totalLength: 10 });
+  assert.equal(good.destroyed, false);
+});
