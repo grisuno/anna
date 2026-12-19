@@ -181,7 +181,9 @@ import json
 import sys
 
 path, name, magnet, torrent = sys.argv[1:]
-metadata = {"name": name, "magnet": magnet, "torrent": torrent}
+with open(torrent, "rb") as handle:
+    torrent_data = base64.b64encode(handle.read()).decode()
+metadata = {"name": name, "magnet": magnet, "torrentData": torrent_data}
 with open(path, "w") as handle:
     json.dump(metadata, handle, indent=2)
     handle.write("\n")

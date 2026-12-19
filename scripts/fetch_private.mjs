@@ -55,7 +55,29 @@ if (!torrentPath) {
   process.exit(1);
 }
 
-const metainfo = decode(readFileSync(torrentPath));
+function normalizeHash(value) {
+  return String(value ?? "").replace(/^0x/i, "").toLowerCase();
+}
+
+const requestedHash = /^(0x)?[0-9a-f]{40}$/i.test(torrentPath) ? normalizeHash(torrentPath) : "";
+
+async function torrentFromIndex(hash) {
+  if (!index) throw new Error("an infohash source needs --index");
+  const response = await fetch(index.replace(/\/$/, "") + "/api/entries");
+  const data = await response.json();
+  const entry = data.entries.find((item) => normalizeHash(item.infohash) === hash);
+  if (!entry) throw new Error(`infohash ${hash} is not in the index`);
+  const metadata = entry.metadataCID ?? "";
+  if (!metadata.startsWith("data:application/json;base64,")) {
+    throw new Error(`entry ${hash} has no inline metadata`);
+  }
+  const payload = JSON.parse(Buffer.from(metadata.split(",", 2)[1], "base64").toString());
+  if (!payload.torrentData) throw new Error(`entry ${hash} metadata has no torrentData`);
+  return Buffer.from(payload.torrentData, "base64");
+}
+
+const metainfoBytes = requestedHash ? await torrentFromIndex(requestedHash) : readFileSync(torrentPath);
+const metainfo = decode(metainfoBytes);
 const info = metainfo.info;
 const pieceLength = info["piece length"];
 const totalLength = info.length ?? info.files.reduce((sum, file) => sum + file.length, 0);
@@ -65,12 +87,23 @@ for (let offset = 0; offset + 20 <= info.pieces.length; offset += 20) {
 }
 const piecesCount = hashes.length;
 const infoHash = createHash("sha1").update(encodeInfo(info)).digest("hex");
+if (requestedHash && infoHash !== requestedHash) {
+  throw new Error(`torrent from the index hashes to ${infoHash}, expected ${requestedHash}`);
+}
+
+function safePath(components) {
+  const parts = components.map((part) => part.toString());
+  for (const part of parts) {
+    if (part === "" || part === "." || part === ".." || /[/\\\0]/.test(part)) {
+      throw new Error(`unsafe path in torrent: ${parts.join("/")}`);
+    }
+  }
+  return parts.join("/");
+}
+
 const files = info.files
-  ? info.files.map((file) => ({
-      length: file.length,
-      path: file.path.map((part) => part.toString()).join("/"),
-    }))
-  : [{ length: info.length, path: info.name.toString() }];
+  ? info.files.map((file) => ({ length: file.length, path: safePath(file.path) }))
+  : [{ length: info.length, path: safePath([info.name]) }];
 let streamOffset = 0;
 for (const file of files) {
   file.offset = streamOffset;
@@ -102,7 +135,7 @@ async function refreshIndex() {
   try {
     const response = await fetch(index.replace(/\/$/, "") + "/api/entries");
     const data = await response.json();
-    const entry = data.entries.find((item) => item.infohash.toLowerCase().endsWith(infoHash));
+    const entry = data.entries.find((item) => normalizeHash(item.infohash) === infoHash);
     const metadata = entry?.metadataCID ?? "";
     if (!metadata.startsWith("data:application/json;base64,")) return;
     const payload = JSON.parse(Buffer.from(metadata.split(",", 2)[1], "base64").toString());
