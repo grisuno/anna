@@ -30,7 +30,7 @@
 | `cli/tests/test_bridge.py` | - | tests | 6 | 0 |
 | `cli/tests/test_catalog.py` | - | tests | 17 | 0 |
 | `cli/tests/test_cli.py` | - | tests | 22 | 0 |
-| `cli/tests/test_crypto.py` | - | tests | 7 | 0 |
+| `cli/tests/test_crypto.py` | - | tests | 20 | 0 |
 | `cli/tests/test_doctor.py` | - | tests | 9 | 0 |
 | `cli/tests/test_encryption_bdd.py` | - | tests | 8 | 0 |
 | `cli/tests/test_events.py` | - | tests | 9 | 0 |
@@ -41,7 +41,7 @@
 | `cli/tests/test_magnet.py` | - | tests | 6 | 0 |
 | `cli/tests/test_node.py` | - | tests | 14 | 0 |
 | `cli/tests/test_publish_bdd.py` | - | tests | 9 | 0 |
-| `cli/tests/test_torrent.py` | - | tests | 12 | 0 |
+| `cli/tests/test_torrent.py` | - | tests | 13 | 0 |
 | `cli/tests/test_vectors.py` | - | tests | 4 | 0 |
 | `contracts/lib/forge-std/scripts/vm.py` | - | misc | 75 | 0 |
 | `deploy/cloudflared_tunnel.sh` | - | deploy | 1 | 0 |

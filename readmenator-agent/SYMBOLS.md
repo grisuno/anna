@@ -75,20 +75,20 @@ Pages: [SYMBOLS.md](SYMBOLS.md), [SYMBOLS_p2.md](SYMBOLS_p2.md)
 | `send_call` | function | `cli/src/anna_cli/chain.py:74` | `def send_call(rpc, private_key, to, signature)` |
 | `send_value` | function | `cli/src/anna_cli/chain.py:86` | `def send_value(rpc, private_key, to, amount_wei, confirm)` |
 | `wait_receipt` | function | `cli/src/anna_cli/chain.py:29` | `def wait_receipt(rpc, tx_hash, timeout)` |
-| `CryptoUnavailable` | class | `cli/src/anna_cli/crypto.py:12` | `class CryptoUnavailable(RuntimeError)` |
-| `_aad` | function | `cli/src/anna_cli/crypto.py:73` | `def _aad(alg, recipients)` |
-| `_derive` | function | `cli/src/anna_cli/crypto.py:69` | `def _derive(shared_secret, kem_ciphertext)` |
-| `_require` | function | `cli/src/anna_cli/crypto.py:16` | `def _require()` |
-| `aes_gcm_decrypt` | function | `cli/src/anna_cli/crypto.py:64` | `def aes_gcm_decrypt(key, nonce, data, aad)` |
-| `aes_gcm_encrypt` | function | `cli/src/anna_cli/crypto.py:59` | `def aes_gcm_encrypt(key, nonce, data, aad)` |
-| `b64d` | function | `cli/src/anna_cli/crypto.py:31` | `def b64d(text)` |
-| `b64e` | function | `cli/src/anna_cli/crypto.py:27` | `def b64e(raw)` |
-| `decrypt` | function | `cli/src/anna_cli/crypto.py:101` | `def decrypt(envelope, secret_key)` |
-| `encrypt` | function | `cli/src/anna_cli/crypto.py:79` | `def encrypt(plaintext, public_keys)` |
-| `generate_identity` | function | `cli/src/anna_cli/crypto.py:35` | `def generate_identity()` |
-| `hkdf_sha256` | function | `cli/src/anna_cli/crypto.py:54` | `def hkdf_sha256(ikm, salt, info, length)` |
-| `public_key_of` | function | `cli/src/anna_cli/crypto.py:46` | `def public_key_of(identity)` |
-| `secret_key_of` | function | `cli/src/anna_cli/crypto.py:50` | `def secret_key_of(identity)` |
+| `CryptoUnavailable` | class | `cli/src/anna_cli/crypto.py:14` | `class CryptoUnavailable(RuntimeError)` |
+| `_aad` | function | `cli/src/anna_cli/crypto.py:75` | `def _aad(alg, recipients)` |
+| `_derive` | function | `cli/src/anna_cli/crypto.py:71` | `def _derive(shared_secret, kem_ciphertext)` |
+| `_require` | function | `cli/src/anna_cli/crypto.py:18` | `def _require()` |
+| `aes_gcm_decrypt` | function | `cli/src/anna_cli/crypto.py:66` | `def aes_gcm_decrypt(key, nonce, data, aad)` |
+| `aes_gcm_encrypt` | function | `cli/src/anna_cli/crypto.py:61` | `def aes_gcm_encrypt(key, nonce, data, aad)` |
+| `b64d` | function | `cli/src/anna_cli/crypto.py:33` | `def b64d(text)` |
+| `b64e` | function | `cli/src/anna_cli/crypto.py:29` | `def b64e(raw)` |
+| `decrypt` | function | `cli/src/anna_cli/crypto.py:105` | `def decrypt(envelope, secret_key)` |
+| `encrypt` | function | `cli/src/anna_cli/crypto.py:81` | `def encrypt(plaintext, public_keys)` |
+| `generate_identity` | function | `cli/src/anna_cli/crypto.py:37` | `def generate_identity()` |
+| `hkdf_sha256` | function | `cli/src/anna_cli/crypto.py:56` | `def hkdf_sha256(ikm, salt, info, length)` |
+| `public_key_of` | function | `cli/src/anna_cli/crypto.py:48` | `def public_key_of(identity)` |
+| `secret_key_of` | function | `cli/src/anna_cli/crypto.py:52` | `def secret_key_of(identity)` |
 | `Check` | class | `cli/src/anna_cli/doctor.py:20` | `class Check` |
 | `check_cache` | function | `cli/src/anna_cli/doctor.py:46` | `def check_cache(path)` |
 | `check_optional` | function | `cli/src/anna_cli/doctor.py:32` | `def check_optional(module, extra)` |
@@ -283,8 +283,21 @@ Pages: [SYMBOLS.md](SYMBOLS.md), [SYMBOLS_p2.md](SYMBOLS_p2.md)
 | `test_torrent_create_warns_on_local_tracker` | function | `cli/tests/test_cli.py:102` | `def test_torrent_create_warns_on_local_tracker(tmp_path, capsys)` |
 | `test_torrent_create_writes_outputs` | function | `cli/tests/test_cli.py:74` | `def test_torrent_create_writes_outputs(tmp_path, capsys)` |
 | `test_version_flag` | function | `cli/tests/test_cli.py:221` | `def test_version_flag(capsys)` |
+| `_bad_alg` | function | `cli/tests/test_crypto.py:114` | `def _bad_alg(envelope)` |
+| `_bad_version` | function | `cli/tests/test_crypto.py:110` | `def _bad_version(envelope)` |
+| `_drop_recipients` | function | `cli/tests/test_crypto.py:90` | `def _drop_recipients(envelope)` |
+| `_empty_recipients` | function | `cli/tests/test_crypto.py:94` | `def _empty_recipients(envelope)` |
+| `_null_payload` | function | `cli/tests/test_crypto.py:98` | `def _null_payload(envelope)` |
+| `_payload_without_data` | function | `cli/tests/test_crypto.py:102` | `def _payload_without_data(envelope)` |
+| `_recipient_without_kem_ct` | function | `cli/tests/test_crypto.py:106` | `def _recipient_without_kem_ct(envelope)` |
 | `identity` | function | `cli/tests/test_crypto.py:18` | `def identity()` |
+| `test_envelope_is_self_describing` | function | `cli/tests/test_crypto.py:63` | `def test_envelope_is_self_describing(identity)` |
+| `test_flipping_any_sealed_byte_is_rejected` | function | `cli/tests/test_crypto.py:145` | `def test_flipping_any_sealed_byte_is_rejected(identity, target)` |
+| `test_malformed_envelopes_fail_cleanly` | function | `cli/tests/test_crypto.py:130` | `def test_malformed_envelopes_fail_cleanly(identity, mutate)` |
 | `test_multi_recipient` | function | `cli/tests/test_crypto.py:28` | `def test_multi_recipient(identity)` |
+| `test_non_object_envelope_rejected` | function | `cli/tests/test_crypto.py:139` | `def test_non_object_envelope_rejected(identity)` |
+| `test_old_envelopes_without_kem_fields_still_decrypt` | function | `cli/tests/test_crypto.py:80` | `def test_old_envelopes_without_kem_fields_still_decrypt(identity)` |
+| `test_rejects_unknown_kem_or_suite` | function | `cli/tests/test_crypto.py:69` | `def test_rejects_unknown_kem_or_suite(identity)` |
 | `test_requires_recipient` | function | `cli/tests/test_crypto.py:58` | `def test_requires_recipient(identity)` |
 | `test_roundtrip` | function | `cli/tests/test_crypto.py:22` | `def test_roundtrip(identity)` |
 | `test_tampered_payload_rejected` | function | `cli/tests/test_crypto.py:42` | `def test_tampered_payload_rejected(identity)` |
@@ -378,6 +391,7 @@ Pages: [SYMBOLS.md](SYMBOLS.md), [SYMBOLS_p2.md](SYMBOLS_p2.md)
 | `test_rejects_invalid_inputs` | function | `cli/tests/test_torrent.py:94` | `def test_rejects_invalid_inputs(tmp_path)` |
 | `test_single_file_torrent` | function | `cli/tests/test_torrent.py:18` | `def test_single_file_torrent(tmp_path)` |
 | `test_symlinks_are_not_shared` | function | `cli/tests/test_torrent.py:108` | `def test_symlinks_are_not_shared(tmp_path)` |
+| `test_v1_infohash_matches_create_torrent_oracle` | function | `cli/tests/test_torrent.py:157` | `def test_v1_infohash_matches_create_torrent_oracle(tmp_path)` |
 | `test_webseeds_land_in_metainfo_and_magnet` | function | `cli/tests/test_torrent.py:68` | `def test_webseeds_land_in_metainfo_and_magnet(tmp_path)` |
 | `load` | function | `cli/tests/test_vectors.py:13` | `def load(name)` |
 | `test_aes_256_gcm_nist` | function | `cli/tests/test_vectors.py:28` | `def test_aes_256_gcm_nist()` |
@@ -482,19 +496,5 @@ Pages: [SYMBOLS.md](SYMBOLS.md), [SYMBOLS_p2.md](SYMBOLS_p2.md)
 | `fetchEntries` | function | `gateway/src/entries.ts:33` | `` |
 | `filterEntries` | function | `gateway/src/entries.ts:23` | `` |
 | `normalizeLimit` | function | `gateway/src/entries.ts:17` | `` |
-| `chooseTargets` | function | `gateway/src/tracker-protocol.ts:88` | `` |
-| `isOriginAllowed` | function | `gateway/src/tracker-protocol.ts:103` | `` |
-| `parseTrackerMessage` | function | `gateway/src/tracker-protocol.ts:49` | `` |
-| `signal` | function | `gateway/src/tracker-protocol.ts:34` | `` |
-| `text` | function | `gateway/src/tracker-protocol.ts:30` | `` |
-| `TrackerRoom` | class | `gateway/src/tracker.ts:11` | `` |
-| `attachmentOf` | method | `gateway/src/tracker.ts:99` | `` |
-| `constructor` | method | `gateway/src/tracker.ts:12` | `` |
-| `fetch` | method | `gateway/src/tracker.ts:17` | `` |
-| `infoHashOf` | method | `gateway/src/tracker.ts:95` | `` |
-| `peerIdOf` | method | `gateway/src/tracker.ts:91` | `` |
-| `send` | method | `gateway/src/tracker.ts:103` | `` |
-| `webSocketClose` | method | `gateway/src/tracker.ts:85` | `` |
-| `webSocketMessage` | method | `gateway/src/tracker.ts:30` | `` |
 
 Next: [SYMBOLS_p2.md](SYMBOLS_p2.md)

@@ -127,20 +127,20 @@
 - Layer: utility
 - Language: py
 - Symbols:
-  - `CryptoUnavailable` (class, line 12) `class CryptoUnavailable(RuntimeError)`
-  - `_require` (function, line 16) `def _require()`
-  - `b64e` (function, line 27) `def b64e(raw)`
-  - `b64d` (function, line 31) `def b64d(text)`
-  - `generate_identity` (function, line 35) `def generate_identity()`
-  - `public_key_of` (function, line 46) `def public_key_of(identity)`
-  - `secret_key_of` (function, line 50) `def secret_key_of(identity)`
-  - `hkdf_sha256` (function, line 54) `def hkdf_sha256(ikm, salt, info, length)`
-  - `aes_gcm_encrypt` (function, line 59) `def aes_gcm_encrypt(key, nonce, data, aad)`
-  - `aes_gcm_decrypt` (function, line 64) `def aes_gcm_decrypt(key, nonce, data, aad)`
-  - `_derive` (function, line 69) `def _derive(shared_secret, kem_ciphertext)`
-  - `_aad` (function, line 73) `def _aad(alg, recipients)`
-  - `encrypt` (function, line 79) `def encrypt(plaintext, public_keys)`
-  - `decrypt` (function, line 101) `def decrypt(envelope, secret_key)`
+  - `CryptoUnavailable` (class, line 14) `class CryptoUnavailable(RuntimeError)`
+  - `_require` (function, line 18) `def _require()`
+  - `b64e` (function, line 29) `def b64e(raw)`
+  - `b64d` (function, line 33) `def b64d(text)`
+  - `generate_identity` (function, line 37) `def generate_identity()`
+  - `public_key_of` (function, line 48) `def public_key_of(identity)`
+  - `secret_key_of` (function, line 52) `def secret_key_of(identity)`
+  - `hkdf_sha256` (function, line 56) `def hkdf_sha256(ikm, salt, info, length)`
+  - `aes_gcm_encrypt` (function, line 61) `def aes_gcm_encrypt(key, nonce, data, aad)`
+  - `aes_gcm_decrypt` (function, line 66) `def aes_gcm_decrypt(key, nonce, data, aad)`
+  - `_derive` (function, line 71) `def _derive(shared_secret, kem_ciphertext)`
+  - `_aad` (function, line 75) `def _aad(alg, recipients)`
+  - `encrypt` (function, line 81) `def encrypt(plaintext, public_keys)`
+  - `decrypt` (function, line 105) `def decrypt(envelope, secret_key)`
 - Imported by: `cli/src/anna_cli/main.py`
 
 ## cli/src/anna_cli/doctor.py

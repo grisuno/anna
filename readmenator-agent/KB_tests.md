@@ -137,6 +137,19 @@
   - `test_tampered_payload_rejected` (function, line 42) `def test_tampered_payload_rejected(identity)`
   - `test_tampered_recipient_list_rejected` (function, line 51) `def test_tampered_recipient_list_rejected(identity)`
   - `test_requires_recipient` (function, line 58) `def test_requires_recipient(identity)`
+  - `test_envelope_is_self_describing` (function, line 63) `def test_envelope_is_self_describing(identity)`
+  - `test_rejects_unknown_kem_or_suite` (function, line 69) `def test_rejects_unknown_kem_or_suite(identity)`
+  - `test_old_envelopes_without_kem_fields_still_decrypt` (function, line 80) `def test_old_envelopes_without_kem_fields_still_decrypt(identity)`
+  - `_drop_recipients` (function, line 90) `def _drop_recipients(envelope)`
+  - `_empty_recipients` (function, line 94) `def _empty_recipients(envelope)`
+  - `_null_payload` (function, line 98) `def _null_payload(envelope)`
+  - `_payload_without_data` (function, line 102) `def _payload_without_data(envelope)`
+  - `_recipient_without_kem_ct` (function, line 106) `def _recipient_without_kem_ct(envelope)`
+  - `_bad_version` (function, line 110) `def _bad_version(envelope)`
+  - `_bad_alg` (function, line 114) `def _bad_alg(envelope)`
+  - `test_malformed_envelopes_fail_cleanly` (function, line 130) `def test_malformed_envelopes_fail_cleanly(identity, mutate)`
+  - `test_non_object_envelope_rejected` (function, line 139) `def test_non_object_envelope_rejected(identity)`
+  - `test_flipping_any_sealed_byte_is_rejected` (function, line 145) `def test_flipping_any_sealed_byte_is_rejected(identity, target)`
 
 ## cli/tests/test_doctor.py
 - Layer: testing
@@ -285,6 +298,7 @@
   - `test_choose_piece_length_scales` (function, line 123) `def test_choose_piece_length_scales()`
   - `test_build_magnet_validates_hash` (function, line 131) `def test_build_magnet_validates_hash()`
   - `test_is_local_url` (function, line 138) `def test_is_local_url()`
+  - `test_v1_infohash_matches_create_torrent_oracle` (function, line 157) `def test_v1_infohash_matches_create_torrent_oracle(tmp_path)`
 - Depends on: `cli/src/anna_cli/bencode.py`
 
 ## cli/tests/test_vectors.py

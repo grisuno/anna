@@ -1,0 +1,7 @@
+{
+  "source": "create-torrent (npm, the WebTorrent implementation) used as an independent oracle",
+  "name": "note.txt",
+  "piece_length": 16,
+  "content_hex": "686f6c6120616e6e610a",
+  "infohash": "4273a27b7ccba5c0b40b27cec244c8cea0db8881"
+}

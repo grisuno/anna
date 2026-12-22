@@ -75,16 +75,16 @@ Imported by: `cli/src/anna_cli/main.py`
 
 ## cli/src/anna_cli/crypto.py
 Imported by: `cli/src/anna_cli/main.py`
-- `b64e` (function) `cli/src/anna_cli/crypto.py:27` `def b64e(raw)`
-- `b64d` (function) `cli/src/anna_cli/crypto.py:31` `def b64d(text)`
-- `generate_identity` (function) `cli/src/anna_cli/crypto.py:35` `def generate_identity()`
-- `public_key_of` (function) `cli/src/anna_cli/crypto.py:46` `def public_key_of(identity)`
-- `secret_key_of` (function) `cli/src/anna_cli/crypto.py:50` `def secret_key_of(identity)`
-- `hkdf_sha256` (function) `cli/src/anna_cli/crypto.py:54` `def hkdf_sha256(ikm, salt, info, length)`
-- `aes_gcm_encrypt` (function) `cli/src/anna_cli/crypto.py:59` `def aes_gcm_encrypt(key, nonce, data, aad)`
-- `aes_gcm_decrypt` (function) `cli/src/anna_cli/crypto.py:64` `def aes_gcm_decrypt(key, nonce, data, aad)`
-- `encrypt` (function) `cli/src/anna_cli/crypto.py:79` `def encrypt(plaintext, public_keys)`
-- `decrypt` (function) `cli/src/anna_cli/crypto.py:101` `def decrypt(envelope, secret_key)`
+- `b64e` (function) `cli/src/anna_cli/crypto.py:29` `def b64e(raw)`
+- `b64d` (function) `cli/src/anna_cli/crypto.py:33` `def b64d(text)`
+- `generate_identity` (function) `cli/src/anna_cli/crypto.py:37` `def generate_identity()`
+- `public_key_of` (function) `cli/src/anna_cli/crypto.py:48` `def public_key_of(identity)`
+- `secret_key_of` (function) `cli/src/anna_cli/crypto.py:52` `def secret_key_of(identity)`
+- `hkdf_sha256` (function) `cli/src/anna_cli/crypto.py:56` `def hkdf_sha256(ikm, salt, info, length)`
+- `aes_gcm_encrypt` (function) `cli/src/anna_cli/crypto.py:61` `def aes_gcm_encrypt(key, nonce, data, aad)`
+- `aes_gcm_decrypt` (function) `cli/src/anna_cli/crypto.py:66` `def aes_gcm_decrypt(key, nonce, data, aad)`
+- `encrypt` (function) `cli/src/anna_cli/crypto.py:81` `def encrypt(plaintext, public_keys)`
+- `decrypt` (function) `cli/src/anna_cli/crypto.py:105` `def decrypt(envelope, secret_key)`
 
 ## cli/src/anna_cli/doctor.py
 Depends on: `cli/src/anna_cli/aa_torrents.py`, `cli/src/anna_cli/node.py`

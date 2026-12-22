@@ -142,7 +142,7 @@
 - `cli/tests/test_bridge.py` -> anna_cli.bridge, pytest
 - `cli/tests/test_catalog.py` -> anna_cli.catalog, io, json, pytest, urllib.error
 - `cli/tests/test_cli.py` -> anna_cli, anna_cli.abi, anna_cli.chain, anna_cli.crypto, anna_cli.main, gzip, importlib, io, json, pytest
-- `cli/tests/test_crypto.py` -> anna_cli.crypto, pytest
+- `cli/tests/test_crypto.py` -> anna_cli.crypto, copy, pytest
 - `cli/tests/test_encryption_bdd.py` -> anna_cli.crypto, pytest, pytest_bdd
 - `cli/tests/test_events.py` -> anna_cli.abi, anna_cli.events
 - `cli/tests/test_index.py` -> anna_cli.index
@@ -151,7 +151,7 @@
 - `cli/tests/test_magnet.py` -> anna_cli.magnet, base64, pytest
 - `cli/tests/test_node.py` -> anna_cli.main, json, pytest
 - `cli/tests/test_publish_bdd.py` -> anna_cli.main, pytest, pytest_bdd
-- `cli/tests/test_torrent.py` -> anna_cli.magnet, anna_cli.torrent, hashlib, math, os, pytest
+- `cli/tests/test_torrent.py` -> anna_cli.magnet, anna_cli.torrent, hashlib, json, math, os, pathlib, pytest
 - `cli/tests/test_vectors.py` -> anna_cli.crypto, json, kyber_py.ml_kem, pathlib, pytest
 - `contracts/lib/forge-std/scripts/vm.py` -> argparse, copy, enum, json, pathlib, re, subprocess, typing, urllib
 - `gateway/src/abi.ts` -> viem

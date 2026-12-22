@@ -13,23 +13,23 @@ Nouns map atomically to file sets (EXTRACTED); verbs aggregate structural edges 
 - `private` | files=12 | mentions=28 | `cli/tests/test_catalog.py`, `cli/tests/test_torrent.py`, `scripts/e2e_bootstrap_index.sh`, `scripts/e2e_webseed_retry_local.sh`, `scripts/share_local.sh`, `web/e2e/private.spec.ts`, `web/src/components/PrivatePanel.tsx`, `web/src/lib/private-fetch-node.js`, `web/src/lib/private-fetch-opfs.d.ts`, `web/src/lib/private-fetch-opfs.js`
 - `parse` | files=12 | mentions=15 | `cli/src/anna_cli/aa_torrents.py`, `cli/src/anna_cli/catalog.py`, `cli/src/anna_cli/magnet.py`, `cli/src/anna_cli/node.py`, `cli/tests/test_aa_torrents.py`, `cli/tests/test_magnet.py`, `cli/tests/test_node.py`, `gateway/src/bridge.ts`, `gateway/src/catalog.ts`, `gateway/src/tracker-protocol.ts`
 - `magnet` | files=11 | mentions=28 | `cli/src/anna_cli/magnet.py`, `cli/src/anna_cli/main.py`, `cli/src/anna_cli/torrent.py`, `cli/tests/test_aa_torrents.py`, `cli/tests/test_cli.py`, `cli/tests/test_magnet.py`, `cli/tests/test_publish_bdd.py`, `cli/tests/test_torrent.py`, `gateway/src/ui.ts`, `web/src/lib/magnet.ts`
+- `torrent` | files=11 | mentions=26 | `cli/src/anna_cli/aa_torrents.py`, `cli/src/anna_cli/main.py`, `cli/src/anna_cli/seed.py`, `cli/src/anna_cli/torrent.py`, `cli/tests/test_aa_torrents.py`, `cli/tests/test_cli.py`, `cli/tests/test_torrent.py`, `scripts/e2e_webseed_retry_local.sh`, `scripts/interop_torrent.sh`, `web/src/components/DownloadPanel.tsx`
 - `index` | files=11 | mentions=25 | `cli/src/anna_cli/aa_torrents.py`, `cli/src/anna_cli/index.py`, `cli/src/anna_cli/main.py`, `cli/tests/test_aa_torrents.py`, `cli/tests/test_cli.py`, `cli/tests/test_index.py`, `gateway/src/index.ts`, `indexer/src/events.ts`, `scripts/e2e_bootstrap_index.sh`, `web/src/components/IndexBrowser.tsx`
-- `torrent` | files=11 | mentions=25 | `cli/src/anna_cli/aa_torrents.py`, `cli/src/anna_cli/main.py`, `cli/src/anna_cli/seed.py`, `cli/src/anna_cli/torrent.py`, `cli/tests/test_aa_torrents.py`, `cli/tests/test_cli.py`, `cli/tests/test_torrent.py`, `scripts/e2e_webseed_retry_local.sh`, `scripts/interop_torrent.sh`, `web/src/components/DownloadPanel.tsx`
 - `e2e` | files=11 | mentions=19 | `scripts/e2e_bootstrap_index.sh`, `scripts/e2e_browser.sh`, `scripts/e2e_ipfs_mirror_local.sh`, `scripts/e2e_local.sh`, `scripts/e2e_webseed_retry_local.sh`, `scripts/e2e_webseed_rotation.sh`, `scripts/e2e_webseed_swap_local.sh`, `web/e2e/daemon.spec.ts`, `web/e2e/private.spec.ts`, `web/e2e/transfer.spec.ts`
 - `url` | files=11 | mentions=16 | `cli/src/anna_cli/catalog.py`, `cli/src/anna_cli/torrent.py`, `cli/tests/test_aa_torrents.py`, `cli/tests/test_catalog.py`, `cli/tests/test_torrent.py`, `gateway/src/catalog.ts`, `gateway/src/ens.ts`, `scripts/e2e_webseed_retry_local.sh`, `web/src/lib/config.ts`, `web/src/lib/magnet.ts`
+- `decrypt` | files=10 | mentions=23 | `cli/src/anna_cli/ann1.py`, `cli/src/anna_cli/crypto.py`, `cli/src/anna_cli/main.py`, `cli/tests/test_ann1.py`, `cli/tests/test_cli.py`, `cli/tests/test_crypto.py`, `cli/tests/test_encryption_bdd.py`, `web/src/components/DownloadPanel.tsx`, `web/src/lib/crypto.ts`, `web/src/lib/private-fetch.js`
 - `tsx` | files=10 | mentions=20 | `web/src/App.tsx`, `web/src/components/CatalogPanel.tsx`, `web/src/components/CollectionsPanel.tsx`, `web/src/components/DownloadPanel.tsx`, `web/src/components/IdentityPanel.tsx`, `web/src/components/IndexBrowser.tsx`, `web/src/components/PrivatePanel.tsx`, `web/src/components/SeedPanel.tsx`, `web/src/components/WalletBar.tsx`, `web/src/main.tsx`
 - `load` | files=10 | mentions=17 | `cli/src/anna_cli/aa_torrents.py`, `cli/src/anna_cli/chain.py`, `cli/src/anna_cli/main.py`, `cli/src/anna_cli/node.py`, `cli/tests/test_aa_torrents.py`, `cli/tests/test_node.py`, `cli/tests/test_vectors.py`, `gateway/src/ui.ts`, `web/src/components/CatalogPanel.tsx`, `web/src/lib/storage.ts`
 - `local` | files=10 | mentions=17 | `cli/src/anna_cli/torrent.py`, `cli/tests/test_cli.py`, `cli/tests/test_torrent.py`, `scripts/e2e_bootstrap_index.sh`, `scripts/e2e_ipfs_mirror_local.sh`, `scripts/e2e_local.sh`, `scripts/e2e_webseed_retry_local.sh`, `scripts/e2e_webseed_swap_local.sh`, `scripts/onion_up.sh`, `scripts/share_local.sh`
 - `cleanup` | files=10 | mentions=10 | `deploy/cloudflared_tunnel.sh`, `scripts/demo_f0.sh`, `scripts/e2e_bootstrap_index.sh`, `scripts/e2e_browser.sh`, `scripts/e2e_local.sh`, `scripts/e2e_webseed_retry_local.sh`, `scripts/e2e_webseed_rotation.sh`, `scripts/e2e_webseed_swap_local.sh`, `scripts/resilient_tracker.sh`, `scripts/share_local.sh`
 - `catalog` | files=9 | mentions=36 | `cli/src/anna_cli/bridge.py`, `cli/src/anna_cli/catalog.py`, `cli/src/anna_cli/main.py`, `cli/tests/test_catalog.py`, `cli/tests/test_cli.py`, `gateway/src/catalog.ts`, `gateway/test/catalog.test.ts`, `web/src/components/CatalogPanel.tsx`, `web/src/lib/gateway.ts`
-- `decrypt` | files=9 | mentions=22 | `cli/src/anna_cli/ann1.py`, `cli/src/anna_cli/crypto.py`, `cli/src/anna_cli/main.py`, `cli/tests/test_ann1.py`, `cli/tests/test_cli.py`, `cli/tests/test_encryption_bdd.py`, `web/src/components/DownloadPanel.tsx`, `web/src/lib/crypto.ts`, `web/src/lib/private-fetch.js`
+- `create` | files=9 | mentions=14 | `cli/src/anna_cli/main.py`, `cli/src/anna_cli/seed.py`, `cli/src/anna_cli/torrent.py`, `cli/tests/test_abi.py`, `cli/tests/test_cli.py`, `cli/tests/test_torrent.py`, `web/src/components/CollectionsPanel.tsx`, `web/src/components/IdentityPanel.tsx`, `web/src/lib/private-fetch-opfs.js`
 - `normalize` | files=9 | mentions=13 | `cli/src/anna_cli/bridge.py`, `cli/src/anna_cli/catalog.py`, `cli/tests/test_bridge.py`, `gateway/src/bridge.ts`, `gateway/src/catalog.ts`, `gateway/src/ens.ts`, `gateway/src/entries.ts`, `web/src/lib/private-fetch.d.ts`, `web/src/lib/private-fetch.js`
 - `json` | files=9 | mentions=10 | `cli/src/anna_cli/aa_torrents.py`, `cli/src/anna_cli/catalog.py`, `cli/src/anna_cli/index.py`, `cli/tests/test_catalog.py`, `cli/tests/test_cli.py`, `contracts/lib/forge-std/scripts/vm.py`, `scripts/share_local.sh`, `web/src/lib/gateway.ts`, `web/src/lib/private-fetch.js`
 - `identity` | files=8 | mentions=21 | `cli/src/anna_cli/crypto.py`, `cli/src/anna_cli/node.py`, `cli/tests/test_crypto.py`, `cli/tests/test_encryption_bdd.py`, `cli/tests/test_node.py`, `web/src/components/IdentityPanel.tsx`, `web/src/lib/crypto.ts`, `web/src/lib/storage.ts`
 - `decode` | files=8 | mentions=19 | `cli/src/anna_cli/abi.py`, `cli/src/anna_cli/bencode.py`, `cli/src/anna_cli/events.py`, `cli/tests/test_abi.py`, `cli/tests/test_bencode.py`, `cli/tests/test_events.py`, `indexer/src/events.ts`, `scripts/e2e_webseed_rotation.sh`
 - `publish` | files=8 | mentions=15 | `cli/src/anna_cli/main.py`, `cli/tests/test_abi.py`, `cli/tests/test_cli.py`, `cli/tests/test_publish_bdd.py`, `scripts/e2e_bootstrap_index.sh`, `scripts/resilient_tracker.sh`, `scripts/share_local.sh`, `web/src/components/SeedPanel.tsx`
 - `run` | files=8 | mentions=14 | `cli/src/anna_cli/doctor.py`, `cli/tests/test_cli.py`, `cli/tests/test_doctor.py`, `cli/tests/test_publish_bdd.py`, `scripts/mutants.py`, `web/e2e/daemon.spec.ts`, `web/src/components/CollectionsPanel.tsx`, `web/src/components/PrivatePanel.tsx`
-- `create` | files=8 | mentions=13 | `cli/src/anna_cli/main.py`, `cli/src/anna_cli/seed.py`, `cli/src/anna_cli/torrent.py`, `cli/tests/test_abi.py`, `cli/tests/test_cli.py`, `web/src/components/CollectionsPanel.tsx`, `web/src/components/IdentityPanel.tsx`, `web/src/lib/private-fetch-opfs.js`
 - `rpc` | files=8 | mentions=12 | `cli/src/anna_cli/doctor.py`, `cli/src/anna_cli/rpc.py`, `cli/tests/test_cli.py`, `cli/tests/test_doctor.py`, `scripts/e2e_browser.sh`, `scripts/e2e_local.sh`, `scripts/e2e_webseed_rotation.sh`, `scripts/e2e_webseed_swap_local.sh`
 - `log` | files=8 | mentions=11 | `cli/src/anna_cli/events.py`, `cli/src/anna_cli/index.py`, `cli/tests/test_events.py`, `cli/tests/test_index.py`, `cli/tests/test_ipfs.py`, `indexer/src/events.ts`, `indexer/test/events.test.ts`, `indexer/test/scan.test.ts`
 - `components` | files=8 | mentions=8 | `web/src/components/CatalogPanel.tsx`, `web/src/components/CollectionsPanel.tsx`, `web/src/components/DownloadPanel.tsx`, `web/src/components/IdentityPanel.tsx`, `web/src/components/IndexBrowser.tsx`, `web/src/components/PrivatePanel.tsx`, `web/src/components/SeedPanel.tsx`, `web/src/components/WalletBar.tsx`
@@ -42,6 +42,7 @@ Nouns map atomically to file sets (EXTRACTED); verbs aggregate structural edges 
 - `webseed` | files=7 | mentions=14 | `scripts/e2e_bootstrap_index.sh`, `scripts/e2e_ipfs_mirror_local.sh`, `scripts/e2e_webseed_retry_local.sh`, `scripts/e2e_webseed_rotation.sh`, `scripts/e2e_webseed_swap_local.sh`, `web/src/lib/private-fetch.d.ts`, `web/src/lib/private-fetch.js`
 - `collections` | files=7 | mentions=11 | `cli/src/anna_cli/events.py`, `cli/src/anna_cli/main.py`, `indexer/src/events.ts`, `indexer/test/scan.test.ts`, `web/src/components/CollectionsPanel.tsx`, `web/src/lib/config.ts`, `web/src/lib/gateway.ts`
 - `get` | files=7 | mentions=11 | `cli/src/anna_cli/rpc.py`, `cli/tests/test_cli.py`, `contracts/lib/forge-std/scripts/vm.py`, `indexer/test/scan.test.ts`, `indexer/test/worker.test.ts`, `web/src/lib/gateway.ts`, `web/src/lib/private-fetch.js`
+- `without` | files=7 | mentions=11 | `cli/src/anna_cli/bridge.py`, `cli/src/anna_cli/index.py`, `cli/tests/test_aa_torrents.py`, `cli/tests/test_catalog.py`, `cli/tests/test_cli.py`, `cli/tests/test_crypto.py`, `scripts/e2e_webseed_swap_local.sh`
 - `chain` | files=7 | mentions=10 | `cli/src/anna_cli/bridge.py`, `cli/src/anna_cli/chain.py`, `cli/src/anna_cli/rpc.py`, `cli/tests/test_cli.py`, `gateway/src/chain.ts`, `scripts/e2e_bootstrap_index.sh`, `web/src/lib/wallet.ts`
 - `metadata` | files=7 | mentions=8 | `cli/src/anna_cli/bridge.py`, `cli/src/anna_cli/catalog.py`, `cli/tests/test_bridge.py`, `cli/tests/test_cli.py`, `cli/tests/test_events.py`, `gateway/src/bridge.ts`, `scripts/share_local.sh`
 - `client` | files=7 | mentions=7 | `cli/src/anna_cli/ann1.py`, `cli/src/anna_cli/bridge.py`, `gateway/src/chain.ts`, `indexer/src/scan.ts`, `indexer/test/scan.test.ts`, `scripts/e2e_webseed_swap_local.sh`, `web/src/lib/torrent.ts`
@@ -49,9 +50,8 @@ Nouns map atomically to file sets (EXTRACTED); verbs aggregate structural edges 
 - `node` | files=6 | mentions=18 | `cli/src/anna_cli/main.py`, `cli/src/anna_cli/node.py`, `cli/tests/test_ann1.py`, `cli/tests/test_node.py`, `web/src/lib/private-fetch-node.js`, `web/src/lib/private-fetch.js`
 - `panel` | files=6 | mentions=18 | `web/src/components/CatalogPanel.tsx`, `web/src/components/CollectionsPanel.tsx`, `web/src/components/DownloadPanel.tsx`, `web/src/components/IdentityPanel.tsx`, `web/src/components/PrivatePanel.tsx`, `web/src/components/SeedPanel.tsx`
 - `write` | files=6 | mentions=11 | `cli/src/anna_cli/main.py`, `cli/src/anna_cli/node.py`, `cli/tests/test_aa_torrents.py`, `scripts/share_local.sh`, `web/src/lib/private-fetch-node.js`, `web/src/lib/private-fetch-opfs.js`
+- `rejects` | files=6 | mentions=10 | `cli/tests/test_ann1.py`, `cli/tests/test_bencode.py`, `cli/tests/test_bridge.py`, `cli/tests/test_catalog.py`, `cli/tests/test_crypto.py`, `cli/tests/test_torrent.py`
 - `encrypt` | files=6 | mentions=9 | `cli/src/anna_cli/crypto.py`, `cli/src/anna_cli/main.py`, `cli/tests/test_ann1.py`, `cli/tests/test_cli.py`, `cli/tests/test_encryption_bdd.py`, `web/src/lib/crypto.ts`
-- `address` | files=6 | mentions=8 | `cli/src/anna_cli/abi.py`, `cli/src/anna_cli/chain.py`, `cli/src/anna_cli/main.py`, `cli/tests/test_abi.py`, `cli/tests/test_events.py`, `web/src/lib/config.ts`
-- `without` | files=6 | mentions=8 | `cli/src/anna_cli/bridge.py`, `cli/src/anna_cli/index.py`, `cli/tests/test_aa_torrents.py`, `cli/tests/test_catalog.py`, `cli/tests/test_cli.py`, `scripts/e2e_webseed_swap_local.sh`
 
 ## Verb Edges
 
@@ -71,12 +71,10 @@ Nouns map atomically to file sets (EXTRACTED); verbs aggregate structural edges 
 - `node` --depends_on--> `anna` (strength 0.56)
 - `node` --depends_on--> `cli` (strength 0.56)
 - `panel` --depends_on--> `web` (strength 0.56)
-- `address` --depends_on--> `anna` (strength 0.54)
-- `address` --depends_on--> `cli` (strength 0.54)
+- `create` --depends_on--> `anna` (strength 0.54)
+- `create` --depends_on--> `cli` (strength 0.54)
 - `collections` --depends_on--> `anna` (strength 0.51)
 - `collections` --depends_on--> `cli` (strength 0.51)
-- `create` --depends_on--> `anna` (strength 0.51)
-- `create` --depends_on--> `cli` (strength 0.51)
 - `decrypt` --depends_on--> `anna` (strength 0.51)
 - `decrypt` --depends_on--> `cli` (strength 0.51)
 - `encrypt` --depends_on--> `anna` (strength 0.51)
@@ -93,18 +91,20 @@ Nouns map atomically to file sets (EXTRACTED); verbs aggregate structural edges 
 - `magnet` --depends_on--> `error` (strength 0.36)
 - `node` --depends_on--> `error` (strength 0.36)
 - `web` --depends_on--> `url` (strength 0.36)
+- `create` --depends_on--> `error` (strength 0.33)
 - `index` --depends_on--> `error` (strength 0.33)
 - `web` --depends_on--> `collections` (strength 0.33)
 - `web` --depends_on--> `gateway` (strength 0.33)
 - `web` --depends_on--> `registry` (strength 0.33)
-- `create` --depends_on--> `error` (strength 0.31)
 - `decrypt` --depends_on--> `error` (strength 0.31)
 - `encrypt` --depends_on--> `error` (strength 0.31)
 - `write` --depends_on--> `error` (strength 0.31)
-- `address` --depends_on--> `error` (strength 0.28)
 - `catalog` --depends_on--> `error` (strength 0.28)
 - `publish` --depends_on--> `error` (strength 0.28)
 - `cli` --depends_on--> `parse` (strength 0.26)
+- `collections` --depends_on--> `error` (strength 0.26)
+- `index` --depends_on--> `gateway` (strength 0.26)
+- `tsx` --depends_on--> `collections` (strength 0.26)
 
 ## Dialectic
 

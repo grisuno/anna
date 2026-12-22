@@ -5,6 +5,8 @@ import os
 
 ALG = "ML-KEM-768+HKDF-SHA256+AES-256-GCM"
 IDENTITY_ALG = "ML-KEM-768"
+KEM = "ML-KEM-768"
+SUITE = "HKDF-SHA256+AES-256-GCM"
 VERSION = 1
 AAD_PREFIX = "anna-e2e-v1"
 
@@ -93,6 +95,8 @@ def encrypt(plaintext: bytes, public_keys: list[bytes]) -> dict:
     return {
         "v": VERSION,
         "alg": ALG,
+        "kem": KEM,
+        "suite": SUITE,
         "recipients": recipients,
         "payload": {"nonce": b64e(nonce), "data": b64e(ciphertext)},
     }
@@ -100,9 +104,21 @@ def encrypt(plaintext: bytes, public_keys: list[bytes]) -> dict:
 
 def decrypt(envelope: dict, secret_key: bytes) -> bytes:
     ml_kem, aesgcm, _, _ = _require()
+    if not isinstance(envelope, dict):
+        raise ValueError("envelope must be an object")
     if envelope.get("v") != VERSION or envelope.get("alg") != ALG:
         raise ValueError("unsupported envelope format")
-    recipients = envelope["recipients"]
+    if envelope.get("kem", KEM) != KEM or envelope.get("suite", SUITE) != SUITE:
+        raise ValueError("unsupported envelope suite")
+    recipients = envelope.get("recipients")
+    if not isinstance(recipients, list) or not recipients:
+        raise ValueError("envelope has no recipients")
+    for recipient in recipients:
+        if not isinstance(recipient, dict) or not {"kem_ct", "nonce", "data"} <= recipient.keys():
+            raise ValueError("malformed recipient")
+    payload = envelope.get("payload")
+    if not isinstance(payload, dict) or not {"nonce", "data"} <= payload.keys():
+        raise ValueError("malformed payload")
     content_key = None
     for recipient in recipients:
         kem_ciphertext = b64d(recipient["kem_ct"])
@@ -119,7 +135,6 @@ def decrypt(envelope: dict, secret_key: bytes) -> bytes:
             continue
     if content_key is None:
         raise ValueError("no recipient key in this envelope matches the identity")
-    payload = envelope["payload"]
     return aes_gcm_decrypt(
         content_key,
         b64d(payload["nonce"]),

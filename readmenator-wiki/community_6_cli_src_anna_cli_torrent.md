@@ -4,7 +4,7 @@
 
 ## Definition
 
-This community groups 4 file(s) rooted at `cli/src/anna_cli` with dominant language py (cohesion 0.75). Central symbols: `BencodeError`, `CreatedTorrent`, `TorrentError`, `TorrentFile`, `_decode`, `_hash_pieces`, `_random_value`, `build_magnet`. Core file: `cli/tests/test_torrent.py` (12 symbols).
+This community groups 4 file(s) rooted at `cli/src/anna_cli` with dominant language py (cohesion 0.75). Central symbols: `BencodeError`, `CreatedTorrent`, `TorrentError`, `TorrentFile`, `_decode`, `_hash_pieces`, `_random_value`, `build_magnet`. Core file: `cli/tests/test_torrent.py` (13 symbols).
 
 ## Files
 
@@ -13,7 +13,7 @@ This community groups 4 file(s) rooted at `cli/src/anna_cli` with dominant langu
 | `cli/src/anna_cli/bencode.py` | py | utility | 4 | no |
 | `cli/src/anna_cli/torrent.py` | py | utility | 9 | no |
 | `cli/tests/test_bencode.py` | py | testing | 8 | no |
-| `cli/tests/test_torrent.py` | py | testing | 12 | no |
+| `cli/tests/test_torrent.py` | py | testing | 13 | no |
 
 ## Key Symbols
 

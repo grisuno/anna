@@ -15,23 +15,23 @@ Second-brain semantic layer: nouns map atomically to file sets (EXTRACTED); verb
 | `private` | 12 | 28 | `cli/tests/test_catalog.py`, `cli/tests/test_torrent.py`, `scripts/e2e_bootstrap_index.sh`, `scripts/e2e_webseed_retry_local.sh`, `scripts/share_local.sh` |
 | `parse` | 12 | 15 | `cli/src/anna_cli/aa_torrents.py`, `cli/src/anna_cli/catalog.py`, `cli/src/anna_cli/magnet.py`, `cli/src/anna_cli/node.py`, `cli/tests/test_aa_torrents.py` |
 | `magnet` | 11 | 28 | `cli/src/anna_cli/magnet.py`, `cli/src/anna_cli/main.py`, `cli/src/anna_cli/torrent.py`, `cli/tests/test_aa_torrents.py`, `cli/tests/test_cli.py` |
+| `torrent` | 11 | 26 | `cli/src/anna_cli/aa_torrents.py`, `cli/src/anna_cli/main.py`, `cli/src/anna_cli/seed.py`, `cli/src/anna_cli/torrent.py`, `cli/tests/test_aa_torrents.py` |
 | `index` | 11 | 25 | `cli/src/anna_cli/aa_torrents.py`, `cli/src/anna_cli/index.py`, `cli/src/anna_cli/main.py`, `cli/tests/test_aa_torrents.py`, `cli/tests/test_cli.py` |
-| `torrent` | 11 | 25 | `cli/src/anna_cli/aa_torrents.py`, `cli/src/anna_cli/main.py`, `cli/src/anna_cli/seed.py`, `cli/src/anna_cli/torrent.py`, `cli/tests/test_aa_torrents.py` |
 | `e2e` | 11 | 19 | `scripts/e2e_bootstrap_index.sh`, `scripts/e2e_browser.sh`, `scripts/e2e_ipfs_mirror_local.sh`, `scripts/e2e_local.sh`, `scripts/e2e_webseed_retry_local.sh` |
 | `url` | 11 | 16 | `cli/src/anna_cli/catalog.py`, `cli/src/anna_cli/torrent.py`, `cli/tests/test_aa_torrents.py`, `cli/tests/test_catalog.py`, `cli/tests/test_torrent.py` |
+| `decrypt` | 10 | 23 | `cli/src/anna_cli/ann1.py`, `cli/src/anna_cli/crypto.py`, `cli/src/anna_cli/main.py`, `cli/tests/test_ann1.py`, `cli/tests/test_cli.py` |
 | `tsx` | 10 | 20 | `web/src/App.tsx`, `web/src/components/CatalogPanel.tsx`, `web/src/components/CollectionsPanel.tsx`, `web/src/components/DownloadPanel.tsx`, `web/src/components/IdentityPanel.tsx` |
 | `load` | 10 | 17 | `cli/src/anna_cli/aa_torrents.py`, `cli/src/anna_cli/chain.py`, `cli/src/anna_cli/main.py`, `cli/src/anna_cli/node.py`, `cli/tests/test_aa_torrents.py` |
 | `local` | 10 | 17 | `cli/src/anna_cli/torrent.py`, `cli/tests/test_cli.py`, `cli/tests/test_torrent.py`, `scripts/e2e_bootstrap_index.sh`, `scripts/e2e_ipfs_mirror_local.sh` |
 | `cleanup` | 10 | 10 | `deploy/cloudflared_tunnel.sh`, `scripts/demo_f0.sh`, `scripts/e2e_bootstrap_index.sh`, `scripts/e2e_browser.sh`, `scripts/e2e_local.sh` |
 | `catalog` | 9 | 36 | `cli/src/anna_cli/bridge.py`, `cli/src/anna_cli/catalog.py`, `cli/src/anna_cli/main.py`, `cli/tests/test_catalog.py`, `cli/tests/test_cli.py` |
-| `decrypt` | 9 | 22 | `cli/src/anna_cli/ann1.py`, `cli/src/anna_cli/crypto.py`, `cli/src/anna_cli/main.py`, `cli/tests/test_ann1.py`, `cli/tests/test_cli.py` |
+| `create` | 9 | 14 | `cli/src/anna_cli/main.py`, `cli/src/anna_cli/seed.py`, `cli/src/anna_cli/torrent.py`, `cli/tests/test_abi.py`, `cli/tests/test_cli.py` |
 | `normalize` | 9 | 13 | `cli/src/anna_cli/bridge.py`, `cli/src/anna_cli/catalog.py`, `cli/tests/test_bridge.py`, `gateway/src/bridge.ts`, `gateway/src/catalog.ts` |
 | `json` | 9 | 10 | `cli/src/anna_cli/aa_torrents.py`, `cli/src/anna_cli/catalog.py`, `cli/src/anna_cli/index.py`, `cli/tests/test_catalog.py`, `cli/tests/test_cli.py` |
 | `identity` | 8 | 21 | `cli/src/anna_cli/crypto.py`, `cli/src/anna_cli/node.py`, `cli/tests/test_crypto.py`, `cli/tests/test_encryption_bdd.py`, `cli/tests/test_node.py` |
 | `decode` | 8 | 19 | `cli/src/anna_cli/abi.py`, `cli/src/anna_cli/bencode.py`, `cli/src/anna_cli/events.py`, `cli/tests/test_abi.py`, `cli/tests/test_bencode.py` |
 | `publish` | 8 | 15 | `cli/src/anna_cli/main.py`, `cli/tests/test_abi.py`, `cli/tests/test_cli.py`, `cli/tests/test_publish_bdd.py`, `scripts/e2e_bootstrap_index.sh` |
 | `run` | 8 | 14 | `cli/src/anna_cli/doctor.py`, `cli/tests/test_cli.py`, `cli/tests/test_doctor.py`, `cli/tests/test_publish_bdd.py`, `scripts/mutants.py` |
-| `create` | 8 | 13 | `cli/src/anna_cli/main.py`, `cli/src/anna_cli/seed.py`, `cli/src/anna_cli/torrent.py`, `cli/tests/test_abi.py`, `cli/tests/test_cli.py` |
 | `rpc` | 8 | 12 | `cli/src/anna_cli/doctor.py`, `cli/src/anna_cli/rpc.py`, `cli/tests/test_cli.py`, `cli/tests/test_doctor.py`, `scripts/e2e_browser.sh` |
 | `log` | 8 | 11 | `cli/src/anna_cli/events.py`, `cli/src/anna_cli/index.py`, `cli/tests/test_events.py`, `cli/tests/test_index.py`, `cli/tests/test_ipfs.py` |
 | `components` | 8 | 8 | `web/src/components/CatalogPanel.tsx`, `web/src/components/CollectionsPanel.tsx`, `web/src/components/DownloadPanel.tsx`, `web/src/components/IdentityPanel.tsx`, `web/src/components/IndexBrowser.tsx` |
@@ -44,6 +44,7 @@ Second-brain semantic layer: nouns map atomically to file sets (EXTRACTED); verb
 | `webseed` | 7 | 14 | `scripts/e2e_bootstrap_index.sh`, `scripts/e2e_ipfs_mirror_local.sh`, `scripts/e2e_webseed_retry_local.sh`, `scripts/e2e_webseed_rotation.sh`, `scripts/e2e_webseed_swap_local.sh` |
 | `collections` | 7 | 11 | `cli/src/anna_cli/events.py`, `cli/src/anna_cli/main.py`, `indexer/src/events.ts`, `indexer/test/scan.test.ts`, `web/src/components/CollectionsPanel.tsx` |
 | `get` | 7 | 11 | `cli/src/anna_cli/rpc.py`, `cli/tests/test_cli.py`, `contracts/lib/forge-std/scripts/vm.py`, `indexer/test/scan.test.ts`, `indexer/test/worker.test.ts` |
+| `without` | 7 | 11 | `cli/src/anna_cli/bridge.py`, `cli/src/anna_cli/index.py`, `cli/tests/test_aa_torrents.py`, `cli/tests/test_catalog.py`, `cli/tests/test_cli.py` |
 | `chain` | 7 | 10 | `cli/src/anna_cli/bridge.py`, `cli/src/anna_cli/chain.py`, `cli/src/anna_cli/rpc.py`, `cli/tests/test_cli.py`, `gateway/src/chain.ts` |
 | `metadata` | 7 | 8 | `cli/src/anna_cli/bridge.py`, `cli/src/anna_cli/catalog.py`, `cli/tests/test_bridge.py`, `cli/tests/test_cli.py`, `cli/tests/test_events.py` |
 | `client` | 7 | 7 | `cli/src/anna_cli/ann1.py`, `cli/src/anna_cli/bridge.py`, `gateway/src/chain.ts`, `indexer/src/scan.ts`, `indexer/test/scan.test.ts` |
@@ -51,9 +52,8 @@ Second-brain semantic layer: nouns map atomically to file sets (EXTRACTED); verb
 | `node` | 6 | 18 | `cli/src/anna_cli/main.py`, `cli/src/anna_cli/node.py`, `cli/tests/test_ann1.py`, `cli/tests/test_node.py`, `web/src/lib/private-fetch-node.js` |
 | `panel` | 6 | 18 | `web/src/components/CatalogPanel.tsx`, `web/src/components/CollectionsPanel.tsx`, `web/src/components/DownloadPanel.tsx`, `web/src/components/IdentityPanel.tsx`, `web/src/components/PrivatePanel.tsx` |
 | `write` | 6 | 11 | `cli/src/anna_cli/main.py`, `cli/src/anna_cli/node.py`, `cli/tests/test_aa_torrents.py`, `scripts/share_local.sh`, `web/src/lib/private-fetch-node.js` |
+| `rejects` | 6 | 10 | `cli/tests/test_ann1.py`, `cli/tests/test_bencode.py`, `cli/tests/test_bridge.py`, `cli/tests/test_catalog.py`, `cli/tests/test_crypto.py` |
 | `encrypt` | 6 | 9 | `cli/src/anna_cli/crypto.py`, `cli/src/anna_cli/main.py`, `cli/tests/test_ann1.py`, `cli/tests/test_cli.py`, `cli/tests/test_encryption_bdd.py` |
-| `address` | 6 | 8 | `cli/src/anna_cli/abi.py`, `cli/src/anna_cli/chain.py`, `cli/src/anna_cli/main.py`, `cli/tests/test_abi.py`, `cli/tests/test_events.py` |
-| `without` | 6 | 8 | `cli/src/anna_cli/bridge.py`, `cli/src/anna_cli/index.py`, `cli/tests/test_aa_torrents.py`, `cli/tests/test_catalog.py`, `cli/tests/test_cli.py` |
 
 ## Verb Edges
 
@@ -75,12 +75,10 @@ Second-brain semantic layer: nouns map atomically to file sets (EXTRACTED); verb
 | `node` | `depends_on` | `anna` | 0.56 |
 | `node` | `depends_on` | `cli` | 0.56 |
 | `panel` | `depends_on` | `web` | 0.56 |
-| `address` | `depends_on` | `anna` | 0.54 |
-| `address` | `depends_on` | `cli` | 0.54 |
+| `create` | `depends_on` | `anna` | 0.54 |
+| `create` | `depends_on` | `cli` | 0.54 |
 | `collections` | `depends_on` | `anna` | 0.51 |
 | `collections` | `depends_on` | `cli` | 0.51 |
-| `create` | `depends_on` | `anna` | 0.51 |
-| `create` | `depends_on` | `cli` | 0.51 |
 | `decrypt` | `depends_on` | `anna` | 0.51 |
 | `decrypt` | `depends_on` | `cli` | 0.51 |
 | `encrypt` | `depends_on` | `anna` | 0.51 |
@@ -97,18 +95,20 @@ Second-brain semantic layer: nouns map atomically to file sets (EXTRACTED); verb
 | `magnet` | `depends_on` | `error` | 0.36 |
 | `node` | `depends_on` | `error` | 0.36 |
 | `web` | `depends_on` | `url` | 0.36 |
+| `create` | `depends_on` | `error` | 0.33 |
 | `index` | `depends_on` | `error` | 0.33 |
 | `web` | `depends_on` | `collections` | 0.33 |
 | `web` | `depends_on` | `gateway` | 0.33 |
 | `web` | `depends_on` | `registry` | 0.33 |
-| `create` | `depends_on` | `error` | 0.31 |
 | `decrypt` | `depends_on` | `error` | 0.31 |
 | `encrypt` | `depends_on` | `error` | 0.31 |
 | `write` | `depends_on` | `error` | 0.31 |
-| `address` | `depends_on` | `error` | 0.28 |
 | `catalog` | `depends_on` | `error` | 0.28 |
 | `publish` | `depends_on` | `error` | 0.28 |
 | `cli` | `depends_on` | `parse` | 0.26 |
+| `collections` | `depends_on` | `error` | 0.26 |
+| `index` | `depends_on` | `gateway` | 0.26 |
+| `tsx` | `depends_on` | `collections` | 0.26 |
 
 ## Dialectic Prompts
 

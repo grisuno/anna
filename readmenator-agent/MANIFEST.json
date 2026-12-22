@@ -1,17 +1,17 @@
 {
   "tool": "readmenator",
   "schema_version": 2,
-  "generated_at": "2026-12-22T22:59:52Z",
+  "generated_at": "2026-12-22T23:32:23Z",
   "project_root": ".",
   "project_name": "anna",
-  "git_commit": "c31c8a09ea00f2e0a9eb7981994608add45cc83d",
+  "git_commit": "dc355cc2660439efe76687ead6a2b749856a5097",
   "git_branch": "master",
-  "source_fingerprint": "c2bc73d1182a6fa853daca9a1c885e214c645e0b2c1840889364e732d4418e3b",
+  "source_fingerprint": "f51e9ccc39d6363d34c02d097a926aa18f11b7c7b3fef7eebe514e2eb1665862",
   "freshness_check": "readmenator . fresh  # exit 0 = docs match sources, exit 1 = run: readmenator . --rebuild",
   "files": 120,
-  "symbols": 705,
-  "imports": 371,
-  "calls": 4312,
+  "symbols": 719,
+  "imports": 377,
+  "calls": 4375,
   "inherits": 17,
   "resolved_imports": 112,
   "security_findings": 0,
@@ -72,12 +72,12 @@
     {
       "path": "ARCHITECTURE.md",
       "lines": 198,
-      "approx_tokens": 3042
+      "approx_tokens": 3047
     },
     {
       "path": "CONCEPTS.md",
       "lines": 120,
-      "approx_tokens": 4713
+      "approx_tokens": 4739
     },
     {
       "path": "GOTCHAS.md",
@@ -146,8 +146,8 @@
     },
     {
       "path": "KB_tests.md",
-      "lines": 297,
-      "approx_tokens": 4647
+      "lines": 311,
+      "approx_tokens": 4999
     },
     {
       "path": "KB_web.md",
@@ -177,12 +177,12 @@
     {
       "path": "SYMBOLS.md",
       "lines": 500,
-      "approx_tokens": 12497
+      "approx_tokens": 12708
     },
     {
       "path": "SYMBOLS_p2.md",
-      "lines": 218,
-      "approx_tokens": 3573
+      "lines": 232,
+      "approx_tokens": 3803
     },
     {
       "path": "recipes/add-function.md",

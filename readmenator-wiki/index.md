@@ -18,13 +18,13 @@ Open work clusters around documentation (8% file coverage), 0 security findings,
 | Metric | Value |
 |--------|-------|
 | Files | 120 |
-| Symbols | 705 |
+| Symbols | 719 |
 | Resolved imports | 112 |
 | Languages | js, py, sh, ts, tsx |
 | Communities | 9 |
 | Doc coverage | 8% (9/120 files) |
 | Security findings | 0 |
-| Estimated read cost | ~4938 tokens (chars/4, offline so $0) |
+| Estimated read cost | ~5034 tokens (chars/4, offline so $0) |
 
 ## Reading Order
 

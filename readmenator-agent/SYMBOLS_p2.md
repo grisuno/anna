@@ -3,6 +3,20 @@ Previous: [SYMBOLS.md](SYMBOLS.md)
 
 | Symbol | Kind | File:Line | Signature |
 |--------|------|-----------|-----------|
+| `chooseTargets` | function | `gateway/src/tracker-protocol.ts:88` | `` |
+| `isOriginAllowed` | function | `gateway/src/tracker-protocol.ts:103` | `` |
+| `parseTrackerMessage` | function | `gateway/src/tracker-protocol.ts:49` | `` |
+| `signal` | function | `gateway/src/tracker-protocol.ts:34` | `` |
+| `text` | function | `gateway/src/tracker-protocol.ts:30` | `` |
+| `TrackerRoom` | class | `gateway/src/tracker.ts:11` | `` |
+| `attachmentOf` | method | `gateway/src/tracker.ts:99` | `` |
+| `constructor` | method | `gateway/src/tracker.ts:12` | `` |
+| `fetch` | method | `gateway/src/tracker.ts:17` | `` |
+| `infoHashOf` | method | `gateway/src/tracker.ts:95` | `` |
+| `peerIdOf` | method | `gateway/src/tracker.ts:91` | `` |
+| `send` | method | `gateway/src/tracker.ts:103` | `` |
+| `webSocketClose` | method | `gateway/src/tracker.ts:85` | `` |
+| `webSocketMessage` | method | `gateway/src/tracker.ts:30` | `` |
 | `cell` | function | `gateway/src/ui.ts:104` | `` |
 | `load` | function | `gateway/src/ui.ts:126` | `` |
 | `magnetFor` | function | `gateway/src/ui.ts:111` | `` |

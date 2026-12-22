@@ -58,3 +58,113 @@ def test_tampered_recipient_list_rejected(identity):
 def test_requires_recipient(identity):
     with pytest.raises(ValueError):
         encrypt(b"secret", [])
+
+
+def test_envelope_is_self_describing(identity):
+    envelope = encrypt(b"x", [public_key_of(identity)])
+    assert envelope["kem"] == "ML-KEM-768"
+    assert envelope["suite"] == "HKDF-SHA256+AES-256-GCM"
+
+
+def test_rejects_unknown_kem_or_suite(identity):
+    import copy
+
+    envelope = encrypt(b"x", [public_key_of(identity)])
+    for field, value in (("kem", "X25519"), ("suite", "AES-128-GCM")):
+        tampered = copy.deepcopy(envelope)
+        tampered[field] = value
+        with pytest.raises(ValueError):
+            decrypt(tampered, secret_key_of(identity))
+
+
+def test_old_envelopes_without_kem_fields_still_decrypt(identity):
+    import copy
+
+    envelope = encrypt(b"legacy", [public_key_of(identity)])
+    legacy = copy.deepcopy(envelope)
+    del legacy["kem"]
+    del legacy["suite"]
+    assert decrypt(legacy, secret_key_of(identity)) == b"legacy"
+
+
+def _drop_recipients(envelope):
+    del envelope["recipients"]
+
+
+def _empty_recipients(envelope):
+    envelope["recipients"] = []
+
+
+def _null_payload(envelope):
+    envelope["payload"] = None
+
+
+def _payload_without_data(envelope):
+    envelope["payload"] = {"nonce": "AA=="}
+
+
+def _recipient_without_kem_ct(envelope):
+    del envelope["recipients"][0]["kem_ct"]
+
+
+def _bad_version(envelope):
+    envelope["v"] = 2
+
+
+def _bad_alg(envelope):
+    envelope["alg"] = "other"
+
+
+@pytest.mark.parametrize(
+    "mutate",
+    [
+        _drop_recipients,
+        _empty_recipients,
+        _null_payload,
+        _payload_without_data,
+        _recipient_without_kem_ct,
+        _bad_version,
+        _bad_alg,
+    ],
+)
+def test_malformed_envelopes_fail_cleanly(identity, mutate):
+    import copy
+
+    envelope = copy.deepcopy(encrypt(b"x", [public_key_of(identity)]))
+    mutate(envelope)
+    with pytest.raises(ValueError):
+        decrypt(envelope, secret_key_of(identity))
+
+
+def test_non_object_envelope_rejected(identity):
+    with pytest.raises(ValueError):
+        decrypt("not a dict", secret_key_of(identity))
+
+
+@pytest.mark.parametrize("target", ["kem_ct", "nonce", "data", "payload_nonce", "payload_data"])
+def test_flipping_any_sealed_byte_is_rejected(identity, target):
+    import copy
+
+    envelope = encrypt(b"x", [public_key_of(identity)])
+    tampered = copy.deepcopy(envelope)
+    if target == "kem_ct":
+        holder = tampered["recipients"][0]
+        raw = bytearray(b64d(holder["kem_ct"]))
+    elif target in ("nonce", "data"):
+        holder = tampered["recipients"][0]
+        raw = bytearray(b64d(holder[target]))
+    elif target == "payload_nonce":
+        holder = tampered["payload"]
+        raw = bytearray(b64d(holder["nonce"]))
+    else:
+        holder = tampered["payload"]
+        raw = bytearray(b64d(holder["data"]))
+    raw[0] ^= 1
+    key = "payload_data" if target == "payload_data" else target
+    if target == "payload_nonce":
+        key = "nonce"
+    if target == "payload_data":
+        key = "data"
+    holder[key] = b64e(bytes(raw))
+    with pytest.raises(Exception):
+        decrypt(tampered, secret_key_of(identity))

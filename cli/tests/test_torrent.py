@@ -152,3 +152,16 @@ def test_is_local_url():
         "wss://tracker.openwebtorrent.com",
     ):
         assert not is_local_url(url), url
+
+
+def test_v1_infohash_matches_create_torrent_oracle(tmp_path):
+    import json
+    from pathlib import Path
+
+    vector = json.loads(
+        (Path(__file__).parent / "vectors" / "torrent_v1_create_torrent.json").read_text()
+    )
+    source = tmp_path / vector["name"]
+    source.write_bytes(bytes.fromhex(vector["content_hex"]))
+    made = create_torrent(source, piece_length=vector["piece_length"])
+    assert made.info_hash.hex() == vector["infohash"]
