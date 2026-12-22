@@ -6,6 +6,8 @@
 - `cli/src/anna_cli/abi.py` -> `cli/src/anna_cli/keccak.py`
 - `cli/src/anna_cli/chain.py` -> `cli/src/anna_cli/abi.py`
 - `cli/src/anna_cli/chain.py` -> `cli/src/anna_cli/rpc.py`
+- `cli/src/anna_cli/doctor.py` -> `cli/src/anna_cli/aa_torrents.py`
+- `cli/src/anna_cli/doctor.py` -> `cli/src/anna_cli/node.py`
 - `cli/src/anna_cli/events.py` -> `cli/src/anna_cli/abi.py`
 - `cli/src/anna_cli/events.py` -> `cli/src/anna_cli/keccak.py`
 - `cli/src/anna_cli/index.py` -> `cli/src/anna_cli/pure.py`
@@ -16,6 +18,7 @@
 - `cli/src/anna_cli/main.py` -> `cli/src/anna_cli/catalog.py`
 - `cli/src/anna_cli/main.py` -> `cli/src/anna_cli/chain.py`
 - `cli/src/anna_cli/main.py` -> `cli/src/anna_cli/crypto.py`
+- `cli/src/anna_cli/main.py` -> `cli/src/anna_cli/doctor.py`
 - `cli/src/anna_cli/main.py` -> `cli/src/anna_cli/events.py`
 - `cli/src/anna_cli/main.py` -> `cli/src/anna_cli/index.py`
 - `cli/src/anna_cli/main.py` -> `cli/src/anna_cli/ipfs.py`
@@ -31,6 +34,7 @@
 - `cli/tests/test_aa_torrents.py` -> `cli/src/anna_cli/aa_torrents.py`
 - `cli/tests/test_ann1.py` -> `cli/src/anna_cli/ann1.py`
 - `cli/tests/test_bencode.py` -> `cli/src/anna_cli/bencode.py`
+- `cli/tests/test_doctor.py` -> `cli/src/anna_cli/doctor.py`
 - `cli/tests/test_ipfs.py` -> `cli/src/anna_cli/ipfs.py`
 - `cli/tests/test_keccak.py` -> `cli/src/anna_cli/keccak.py`
 - `cli/tests/test_node.py` -> `cli/src/anna_cli/aa_torrents.py`
@@ -119,6 +123,7 @@
 - `cli/src/anna_cli/catalog.py` -> __future__, dataclasses, json, re, typing, urllib.error, urllib.parse, urllib.request
 - `cli/src/anna_cli/chain.py` -> __future__, eth_account, os, time
 - `cli/src/anna_cli/crypto.py` -> __future__, base64, cryptography.hazmat.primitives, cryptography.hazmat.primitives.ciphers.aead, cryptography.hazmat.primitives.kdf.hkdf, kyber_py.ml_kem, os
+- `cli/src/anna_cli/doctor.py` -> __future__, dataclasses, importlib.util, pathlib, shutil, sys, typing
 - `cli/src/anna_cli/events.py` -> __future__
 - `cli/src/anna_cli/index.py` -> __future__, dataclasses, typing
 - `cli/src/anna_cli/ipfs.py` -> __future__, json, os, pathlib, urllib.request
@@ -132,10 +137,10 @@
 - `cli/tests/test_aa_torrents.py` -> gzip, io, json, pytest
 - `cli/tests/test_abi.py` -> anna_cli.abi
 - `cli/tests/test_ann1.py` -> __future__, anna_cli.main, base64, cryptography.hazmat.primitives.ciphers.aead, json, pathlib, pytest
-- `cli/tests/test_bencode.py` -> pytest
+- `cli/tests/test_bencode.py` -> pytest, random
 - `cli/tests/test_bridge.py` -> anna_cli.bridge, pytest
 - `cli/tests/test_catalog.py` -> anna_cli.catalog, io, json, pytest, urllib.error
-- `cli/tests/test_cli.py` -> anna_cli, anna_cli.abi, anna_cli.main, gzip, io, json, pytest
+- `cli/tests/test_cli.py` -> anna_cli, anna_cli.abi, anna_cli.main, gzip, importlib, io, json, pytest
 - `cli/tests/test_crypto.py` -> anna_cli.crypto, pytest
 - `cli/tests/test_encryption_bdd.py` -> anna_cli.crypto, pytest, pytest_bdd
 - `cli/tests/test_events.py` -> anna_cli.abi, anna_cli.events

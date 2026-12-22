@@ -33,3 +33,40 @@ def test_decode_rejects_malformed_input():
     for raw in (b"", b"i42", b"4:sp", b"x", b"i1ei2e", b"d1:ae"):
         with pytest.raises(BencodeError):
             decode(raw)
+
+
+import random
+
+
+def _random_value(rng, depth=0):
+    kinds = ["int", "bytes", "list"] + (["dict"] if depth < 2 else [])
+    kind = rng.choice(kinds)
+    if kind == "int":
+        return rng.randint(-10**6, 10**6)
+    if kind == "bytes":
+        return bytes(rng.randrange(256) for _ in range(rng.randrange(0, 12)))
+    if kind == "list":
+        return [_random_value(rng, depth + 1) for _ in range(rng.randrange(0, 4))]
+    return {
+        bytes(rng.randrange(97, 123) for _ in range(rng.randrange(1, 5))): _random_value(
+            rng, depth + 1
+        )
+        for _ in range(rng.randrange(0, 4))
+    }
+
+
+def test_roundtrip_deterministic_fuzz():
+    rng = random.Random(1234)
+    for _ in range(300):
+        value = _random_value(rng)
+        assert decode(encode(value)) == value
+
+
+def test_decode_only_raises_bencode_error_on_garbage():
+    rng = random.Random(99)
+    for _ in range(500):
+        raw = bytes(rng.randrange(256) for _ in range(rng.randrange(0, 24)))
+        try:
+            decode(raw)
+        except BencodeError:
+            pass

@@ -35,6 +35,7 @@ from .catalog import (
     lookup_md5,
 )
 from .chain import ChainError, address_of, call_uint, load_key, send_call, send_value
+from .doctor import run_checks
 from .crypto import (
     CryptoUnavailable,
     b64d,
@@ -45,7 +46,7 @@ from .crypto import (
     secret_key_of,
 )
 from .events import decode_collections_log, decode_registry_log
-from .index import merge_events, to_json
+from .index import dedupe_events, merge_events, to_json
 from .ipfs import IpfsError, add_file
 from .keccak import keccak256
 from .magnet import MagnetError, parse_magnet
@@ -215,6 +216,17 @@ def cmd_publish(args: argparse.Namespace) -> int:
     return 0
 
 
+def _load_checkpoint(path: str, registry: str | None, collections: str | None) -> dict | None:
+    checkpoint = json.loads(Path(path).read_text())
+    if not isinstance(checkpoint, dict) or checkpoint.get("v") != 1:
+        raise ValueError(f"{path} has an unsupported checkpoint format")
+    if checkpoint.get("registry") != registry or checkpoint.get("collections") != collections:
+        raise ValueError(f"{path} belongs to different contracts")
+    if not isinstance(checkpoint.get("next_block"), int):
+        raise ValueError(f"{path} has no next_block")
+    return checkpoint
+
+
 def cmd_index(args: argparse.Namespace) -> int:
     addresses = []
     if args.registry:
@@ -225,24 +237,47 @@ def cmd_index(args: argparse.Namespace) -> int:
         raise ValueError("need --registry and/or --collections")
     rpc = Rpc(args.rpc)
     to_block = args.to_block if args.to_block is not None else rpc.block_number()
+    from_block = args.from_block if args.from_block is not None else 0
+    checkpoint = None
+    if args.checkpoint and args.from_block is None and Path(args.checkpoint).exists():
+        checkpoint = _load_checkpoint(args.checkpoint, args.registry, args.collections)
+        from_block = max(from_block, checkpoint["next_block"])
+    if from_block > to_block:
+        print(f"nothing to index: checkpoint is at block {from_block}", file=sys.stderr)
+        return 0
     events = []
     step = clamp(args.step, 1, 100_000)
     for address, decoder in addresses:
-        for start in range(args.from_block, to_block + 1, step):
+        for start in range(from_block, to_block + 1, step):
             end = min(start + step - 1, to_block)
             for log in rpc.get_logs(address, [], start, end):
                 event = decoder(log)
                 if event:
                     events.append(event)
-    events.sort(key=lambda item: (item["block"], item["log_index"]))
+    events = dedupe_events(sorted(events, key=lambda item: (item["block"], item["log_index"])))
     index = merge_events(events)
     index.chain_id = rpc.chain_id()
-    index.from_block = args.from_block
+    index.from_block = from_block
     index.to_block = to_block
     text = json.dumps(to_json(index), indent=2, sort_keys=True) + "\n"
+    if args.checkpoint:
+        Path(args.checkpoint).write_text(
+            json.dumps(
+                {
+                    "v": 1,
+                    "registry": args.registry,
+                    "collections": args.collections,
+                    "chain_id": index.chain_id,
+                    "next_block": to_block + 1,
+                },
+                indent=2,
+                sort_keys=True,
+            )
+            + "\n"
+        )
     if args.out:
         Path(args.out).write_text(text)
-        print(f"indexed {len(events)} events -> {args.out}", file=sys.stderr)
+        print(f"indexed {len(events)} events ({from_block}..{to_block}) -> {args.out}", file=sys.stderr)
     if args.print_index or not args.out:
         print(text, end="")
     return 0
@@ -351,6 +386,23 @@ def cmd_catalog_locate(args: argparse.Namespace) -> int:
             else:
                 print("tip: anna catalog torrents sync && anna catalog torrents index <offsets.jsonl>")
     return 0
+
+
+def cmd_doctor(args: argparse.Namespace) -> int:
+    rpc_url = args.rpc or os.environ.get("ANNA_RPC_URL")
+    checks = run_checks(rpc_url, Rpc)
+    if args.json:
+        print(
+            json.dumps(
+                [{"name": item.name, "status": item.status, "detail": item.detail} for item in checks],
+                indent=2,
+                sort_keys=True,
+            )
+        )
+    else:
+        for item in checks:
+            print(f"{item.status:4} {item.name}: {item.detail}")
+    return 1 if any(item.status == "fail" for item in checks) else 0
 
 
 def cmd_node_init(args: argparse.Namespace) -> int:
@@ -609,6 +661,11 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--version", action="version", version=__version__)
     sub = parser.add_subparsers(dest="command", required=True)
 
+    doctor = sub.add_parser("doctor", help="check optional dependencies, permissions and rpc")
+    doctor.add_argument("--rpc", default=None)
+    doctor.add_argument("--json", action="store_true")
+    doctor.set_defaults(func=cmd_doctor)
+
     magnet = sub.add_parser("magnet", help="parse a magnet URI")
     magnet.add_argument("uri")
     magnet.add_argument("--json", action="store_true")
@@ -634,10 +691,11 @@ def build_parser() -> argparse.ArgumentParser:
     index.add_argument("--registry", default=os.environ.get("ANNA_REGISTRY_ADDRESS"))
     index.add_argument("--collections", default=os.environ.get("ANNA_COLLECTIONS_ADDRESS"))
     index.add_argument("--rpc", default=DEFAULT_RPC)
-    index.add_argument("--from-block", type=int, default=0)
+    index.add_argument("--from-block", type=int, default=None)
     index.add_argument("--to-block", type=int)
     index.add_argument("--step", type=int, default=10_000)
     index.add_argument("--out")
+    index.add_argument("--checkpoint", help="resume from and update a JSON checkpoint")
     index.add_argument("--print", dest="print_index", action="store_true")
     index.set_defaults(func=cmd_index)
 

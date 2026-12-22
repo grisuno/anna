@@ -223,3 +223,38 @@ def test_version_flag(capsys):
         main(["--version"])
     assert exc.value.code == 0
     assert capsys.readouterr().out.strip()
+
+
+def test_index_checkpoint_resumes(monkeypatch, tmp_path, capsys):
+    import importlib
+
+    main_module = importlib.import_module("anna_cli.main")
+    calls = []
+
+    class FakeRpc:
+        def __init__(self, url):
+            self.url = url
+
+        def block_number(self):
+            return 12
+
+        def get_logs(self, address, topics, start, end):
+            calls.append((start, end))
+            return []
+
+        def chain_id(self):
+            return 8453
+
+    monkeypatch.setattr(main_module, "Rpc", FakeRpc)
+    registry = "0x" + "00" * 20
+    checkpoint = tmp_path / "checkpoint.json"
+    out = tmp_path / "index.json"
+    base = ["index", "--registry", registry, "--rpc", "http://127.0.0.1:1", "--out", str(out)]
+    assert main(base + ["--checkpoint", str(checkpoint)]) == 0
+    assert calls == [(0, 12)]
+    assert json.loads(checkpoint.read_text())["next_block"] == 13
+    calls.clear()
+    assert main(base + ["--checkpoint", str(checkpoint)]) == 0
+    assert calls == []
+    assert main(["index", "--registry", "0x" + "11" * 20, "--rpc", "http://127.0.0.1:1", "--out", str(out), "--checkpoint", str(checkpoint)]) == 1
+    assert "different contracts" in capsys.readouterr().err

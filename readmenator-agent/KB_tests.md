@@ -60,6 +60,9 @@
   - `test_rejects_unsupported_types` (function, line 21) `def test_rejects_unsupported_types()`
   - `test_decode_reports_truncated_input` (function, line 27) `def test_decode_reports_truncated_input()`
   - `test_decode_rejects_malformed_input` (function, line 32) `def test_decode_rejects_malformed_input()`
+  - `_random_value` (function, line 41) `def _random_value(rng, depth)`
+  - `test_roundtrip_deterministic_fuzz` (function, line 58) `def test_roundtrip_deterministic_fuzz()`
+  - `test_decode_only_raises_bencode_error_on_garbage` (function, line 65) `def test_decode_only_raises_bencode_error_on_garbage()`
 - Depends on: `cli/src/anna_cli/bencode.py`
 
 ## cli/tests/test_bridge.py
@@ -113,6 +116,12 @@
   - `test_publish_dry_run_embeds_md5` (function, line 165) `def test_publish_dry_run_embeds_md5(capsys)`
   - `test_catalog_torrents_sync` (function, line 196) `def test_catalog_torrents_sync(capsys, monkeypatch, tmp_path)`
   - `test_version_flag` (function, line 221) `def test_version_flag(capsys)`
+  - `test_index_checkpoint_resumes` (function, line 228) `def test_index_checkpoint_resumes(monkeypatch, tmp_path, capsys)`
+  - `FakeRpc` (class, line 234) `class FakeRpc`
+  - `__init__` (method, line 235) `def __init__(self, url)`
+  - `block_number` (method, line 238) `def block_number(self)`
+  - `get_logs` (method, line 241) `def get_logs(self, address, topics, start, end)`
+  - `chain_id` (method, line 245) `def chain_id(self)`
 
 ## cli/tests/test_crypto.py
 - Layer: testing
@@ -125,6 +134,21 @@
   - `test_tampered_payload_rejected` (function, line 42) `def test_tampered_payload_rejected(identity)`
   - `test_tampered_recipient_list_rejected` (function, line 51) `def test_tampered_recipient_list_rejected(identity)`
   - `test_requires_recipient` (function, line 58) `def test_requires_recipient(identity)`
+
+## cli/tests/test_doctor.py
+- Layer: testing
+- Language: py
+- Symbols:
+  - `test_python_check` (function, line 13) `def test_python_check()`
+  - `test_secret_permissions` (function, line 17) `def test_secret_permissions(tmp_path)`
+  - `test_cache_check` (function, line 27) `def test_cache_check(tmp_path, monkeypatch)`
+  - `test_rpc_check` (function, line 39) `def test_rpc_check()`
+  - `test_run_checks_with_rpc` (function, line 52) `def test_run_checks_with_rpc(tmp_path, monkeypatch)`
+  - `Good` (class, line 40) `class Good`
+  - `Bad` (class, line 44) `class Bad`
+  - `block_number` (method, line 41) `def block_number(self)`
+  - `block_number` (method, line 45) `def block_number(self)`
+- Depends on: `cli/src/anna_cli/doctor.py`
 
 ## cli/tests/test_encryption_bdd.py
 - Layer: testing
@@ -164,6 +188,7 @@
   - `test_member_roles_and_export` (function, line 100) `def test_member_roles_and_export()`
   - `test_reputation_counts` (function, line 110) `def test_reputation_counts()`
   - `test_archive_flag` (function, line 116) `def test_archive_flag()`
+  - `test_dedupe_events_by_tx_and_log_index` (function, line 124) `def test_dedupe_events_by_tx_and_log_index()`
 
 ## cli/tests/test_ipfs.py
 - Layer: testing

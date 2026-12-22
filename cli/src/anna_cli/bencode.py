@@ -42,7 +42,10 @@ def _decode(data: bytes, offset: int) -> tuple[object, int]:
         end = data.find(b"e", offset)
         if end < 0:
             raise BencodeError("unterminated integer")
-        return int(data[offset + 1 : end]), end + 1
+        try:
+            return int(data[offset + 1 : end]), end + 1
+        except ValueError as exc:
+            raise BencodeError("invalid integer") from exc
     if token == b"l":
         items = []
         offset += 1
@@ -55,6 +58,8 @@ def _decode(data: bytes, offset: int) -> tuple[object, int]:
         offset += 1
         while data[offset : offset + 1] != b"e":
             key, offset = _decode(data, offset)
+            if not isinstance(key, bytes):
+                raise BencodeError("dictionary keys must be strings")
             value, offset = _decode(data, offset)
             result[key] = value
         return result, offset + 1
@@ -62,7 +67,10 @@ def _decode(data: bytes, offset: int) -> tuple[object, int]:
         colon = data.find(b":", offset)
         if colon < 0:
             raise BencodeError("missing string separator")
-        length = int(data[offset:colon])
+        try:
+            length = int(data[offset:colon])
+        except ValueError as exc:
+            raise BencodeError("invalid string length") from exc
         start = colon + 1
         if start + length > len(data):
             raise BencodeError("string exceeds input")

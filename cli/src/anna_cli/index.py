@@ -98,6 +98,25 @@ def apply_event(index: Index, event: dict) -> bool:
     return False
 
 
+def dedupe_events(events: Iterable[dict]) -> list[dict]:
+    """Drop repeated logs by (tx, logIndex), keeping the first occurrence.
+
+    Events without a transaction hash are never deduped: they cannot be told
+    apart safely.
+    """
+    seen: set[tuple[str, int]] = set()
+    result: list[dict] = []
+    for event in events:
+        tx = event.get("tx") or ""
+        if tx:
+            key = (tx, int(event.get("log_index") or 0))
+            if key in seen:
+                continue
+            seen.add(key)
+        result.append(event)
+    return result
+
+
 def merge_events(events: Iterable[dict]) -> Index:
     index = Index()
     for event in events:

@@ -3,6 +3,35 @@ Previous: [SYMBOLS.md](SYMBOLS.md)
 
 | Symbol | Kind | File:Line | Signature |
 |--------|------|-----------|-----------|
+| `magnetFor` | function | `gateway/src/ui.ts:111` | `` |
+| `short` | function | `gateway/src/ui.ts:120` | `` |
+| `FakeSocket` | class | `gateway/test/tracker.test.ts:5` | `` |
+| `announce` | function | `gateway/test/tracker.test.ts:33` | `` |
+| `asSocket` | function | `gateway/test/tracker.test.ts:48` | `` |
+| `deserializeAttachment` | method | `gateway/test/tracker.test.ts:17` | `` |
+| `makeRoom` | function | `gateway/test/tracker.test.ts:25` | `` |
+| `send` | method | `gateway/test/tracker.test.ts:9` | `` |
+| `serializeAttachment` | method | `gateway/test/tracker.test.ts:13` | `` |
+| `IndexBuilder` | class | `indexer/src/events.ts:213` | `` |
+| `apply` | method | `indexer/src/events.ts:233` | `` |
+| `base` | function | `indexer/src/events.ts:49` | `` |
+| `bucket` | function | `indexer/src/events.ts:329` | `` |
+| `decodeCollectionsLog` | function | `indexer/src/events.ts:110` | `` |
+| `decodeRegistryLog` | function | `indexer/src/events.ts:58` | `` |
+| `fromDocument` | method | `indexer/src/events.ts:220` | `` |
+| `toDocument` | method | `indexer/src/events.ts:325` | `` |
+| `previous` | function | `indexer/src/scan.ts:55` | `` |
+| `scanOnce` | function | `indexer/src/scan.ts:42` | `` |
+| `viemScanClient` | function | `indexer/src/scan.ts:26` | `` |
+| `fetch` | method | `indexer/src/worker.ts:20` | `` |
+| `scheduled` | method | `indexer/src/worker.ts:6` | `` |
+| `ALICE` | function | `indexer/test/events.test.ts:12` | `` |
+| `BOB` | function | `indexer/test/events.test.ts:13` | `` |
+| `COLLECTION` | function | `indexer/test/events.test.ts:11` | `` |
+| `INFOHASH` | function | `indexer/test/events.test.ts:10` | `` |
+| `event` | function | `indexer/test/events.test.ts:98` | `` |
+| `log` | function | `indexer/test/events.test.ts:15` | `` |
+| `populated` | function | `indexer/test/events.test.ts:105` | `` |
 | `COLLECTIONS` | function | `indexer/test/scan.test.ts:6` | `` |
 | `FakeKV` | class | `indexer/test/scan.test.ts:8` | `` |
 | `REGISTRY` | function | `indexer/test/scan.test.ts:5` | `` |

@@ -1,6 +1,6 @@
 # indexer/src
 
-*Community 4 | 5 files | cohesion 1.00*
+*Community 5 | 5 files | cohesion 1.00*
 
 ## Definition
 
@@ -56,10 +56,11 @@ This community groups 5 file(s) rooted at `indexer/src` with dominant language t
 
 ## Connections
 
-- [INFERRED] shares_context community 1 <-> 4 (strength 0.5): Inferred shared context (language ts) with no import path between community 1 (web/src/lib: gateway) and community 4 (indexer/src).
-- [INFERRED] shares_context community 2 <-> 4 (strength 0.5): Inferred shared context (language ts) with no import path between community 2 (gateway/src) and community 4 (indexer/src).
-- [INFERRED] shares_context community 3 <-> 4 (strength 0.5): Inferred shared context (language ts) with no import path between community 3 (web/src/lib: crypto) and community 4 (indexer/src).
-- [INFERRED] shares_context community 4 <-> 6 (strength 0.5): Inferred shared context (language ts) with no import path between community 4 (indexer/src) and community 6 (gateway/test).
+- [INFERRED] shares_context community 0 <-> 5 (strength 0.5): Inferred shared context (language ts and layer utility) with no import path between community 0 (gateway/src) and community 5 (indexer/src).
+- [INFERRED] shares_context community 1 <-> 5 (strength 0.5): Inferred shared context (layer utility) with no import path between community 1 (cli/src/anna_cli: main) and community 5 (indexer/src).
+- [INFERRED] shares_context community 2 <-> 5 (strength 0.5): Inferred shared context (language ts) with no import path between community 2 (web/src/lib: gateway) and community 5 (indexer/src).
+- [INFERRED] shares_context community 3 <-> 5 (strength 0.5): Inferred shared context (language ts) with no import path between community 3 (web/src/lib: crypto) and community 5 (indexer/src).
+- [INFERRED] shares_context community 4 <-> 5 (strength 0.5): Inferred shared context (layer utility) with no import path between community 4 (cli/src/anna_cli: node) and community 5 (indexer/src).
 
 ## Risks
 

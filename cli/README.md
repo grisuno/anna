@@ -37,6 +37,8 @@ commits and creates the release.
 - `anna collections create|grant|archive` manage signed collections and roles.
 - `anna node init --quota 200GB`, `anna node assign`, `anna node status` plan a
   quota-based storage share with weighted rendezvous hashing and a local manifest.
+- `anna doctor [--rpc URL] [--json]` checks optional dependencies, identity permissions,
+  cache space and RPC reachability.
 - `anna catalog search "<query>" [--limit N] [--offset N] [--json]` searches the public
   Anna's Archive metadata index remotely (Hugging Face datasets-server);
   `anna catalog show <md5>` looks one record up, and `anna catalog locate <md5>` finds the

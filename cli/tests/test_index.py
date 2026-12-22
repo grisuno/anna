@@ -119,3 +119,16 @@ def test_archive_flag():
         + [base("collections", "CollectionArchived", collection_id=COLLECTION, archived_by=ALICE)]
     )
     assert index.collections[COLLECTION]["archived"] is True
+
+
+def test_dedupe_events_by_tx_and_log_index():
+    from anna_cli.index import dedupe_events
+
+    events = [
+        {"tx": "0xaa", "log_index": 1, "block": 1},
+        {"tx": "0xaa", "log_index": 1, "block": 1},
+        {"tx": "0xaa", "log_index": 2, "block": 1},
+        {"tx": "", "log_index": 0, "block": 2},
+        {"tx": "", "log_index": 0, "block": 2},
+    ]
+    assert len(dedupe_events(events)) == 4

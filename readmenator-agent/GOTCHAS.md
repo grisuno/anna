@@ -4,13 +4,13 @@
 
 These files have the most connections. Changes here have high blast radius.
 
-- `cli/src/anna_cli/main.py` (score: 36.80)
+- `cli/src/anna_cli/main.py` (score: 39.00)
 - `web/src/lib/config.ts` (score: 18.50, imported by 8 files)
 - `web/src/App.tsx` (score: 18.20)
 - `gateway/src/index.ts` (score: 16.00)
+- `cli/src/anna_cli/aa_torrents.py` (score: 13.30, imported by 5 files)
 - `web/src/components/DownloadPanel.tsx` (score: 12.50, imported by 1 files)
 - `web/src/components/SeedPanel.tsx` (score: 12.30, imported by 1 files)
-- `cli/src/anna_cli/aa_torrents.py` (score: 11.30, imported by 4 files)
 - `web/src/lib/crypto.ts` (score: 11.30, imported by 5 files)
 - `web/src/lib/gateway.ts` (score: 10.60, imported by 4 files)
 - `web/src/components/CollectionsPanel.tsx` (score: 10.50, imported by 1 files)
@@ -21,14 +21,14 @@ Editing these files can break the listed number of dependents. Run their tests a
 
 - `web/src/lib/magnet.ts` -- 5 direct, 13 total dependents
 - `web/src/lib/config.ts` -- 8 direct, 10 total dependents
+- `cli/src/anna_cli/bridge.py` -- 2 direct, 7 total dependents
+- `cli/src/anna_cli/aa_torrents.py` -- 5 direct, 6 total dependents
 - `web/src/lib/crypto.ts` -- 5 direct, 6 total dependents
 - `web/src/lib/files.ts` -- 4 direct, 6 total dependents
-- `cli/src/anna_cli/bridge.py` -- 2 direct, 5 total dependents
 - `cli/src/anna_cli/keccak.py` -- 4 direct, 5 total dependents
 - `cli/src/anna_cli/seed.py` -- 2 direct, 5 total dependents
 - `gateway/src/abi.ts` -- 3 direct, 5 total dependents
 - `web/src/lib/gateway.ts` -- 4 direct, 5 total dependents
-- `web/src/lib/wallet.ts` -- 4 direct, 5 total dependents
 
 ## Hotspots (complexity + centrality)
 

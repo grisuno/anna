@@ -22,7 +22,7 @@
   - `lookup` (function, line 270) `def lookup(md5)`
   - `print_matches` (function, line 310) `def print_matches(matches, out)`
 - Depends on: `cli/src/anna_cli/bridge.py`
-- Imported by: `cli/src/anna_cli/main.py`, `cli/src/anna_cli/node.py`, `cli/tests/test_aa_torrents.py`, `cli/tests/test_node.py`
+- Imported by: `cli/src/anna_cli/doctor.py`, `cli/src/anna_cli/main.py`, `cli/src/anna_cli/node.py`, `cli/tests/test_aa_torrents.py`, `cli/tests/test_node.py`
 
 ## cli/src/anna_cli/abi.py
 - Layer: utility
@@ -143,6 +143,20 @@
   - `decrypt` (function, line 101) `def decrypt(envelope, secret_key)`
 - Imported by: `cli/src/anna_cli/main.py`
 
+## cli/src/anna_cli/doctor.py
+- Layer: utility
+- Language: py
+- Symbols:
+  - `Check` (class, line 20) `class Check`
+  - `check_python` (function, line 26) `def check_python(minimum)`
+  - `check_optional` (function, line 32) `def check_optional(module, extra)`
+  - `check_secret` (function, line 38) `def check_secret(path)`
+  - `check_cache` (function, line 46) `def check_cache(path)`
+  - `check_rpc` (function, line 55) `def check_rpc(url, rpc_factory)`
+  - `run_checks` (function, line 63) `def run_checks(rpc_url, rpc_factory)`
+- Depends on: `cli/src/anna_cli/aa_torrents.py`, `cli/src/anna_cli/node.py`
+- Imported by: `cli/src/anna_cli/main.py`, `cli/tests/test_doctor.py`
+
 ## cli/src/anna_cli/events.py
 - Layer: infrastructure
 - Language: py
@@ -159,15 +173,17 @@
 - Imported by: `cli/src/anna_cli/main.py`
 
 ## cli/src/anna_cli/index.py
+- Doc: dedupe_events: Drop repeated logs by (tx, logIndex), keeping the first occurrence.
 - Layer: utility
 - Language: py
 - Symbols:
   - `Index` (class, line 10) `class Index`
   - `apply_event` (function, line 22) `def apply_event(index, event)`
-  - `merge_events` (function, line 101) `def merge_events(events)`
-  - `reputation` (function, line 109) `def reputation(index)`
-  - `to_json` (function, line 125) `def to_json(index)`
-  - `bucket` (function, line 112) `def bucket(address)`
+  - `dedupe_events` (function, line 101) `def dedupe_events(events)`
+  - `merge_events` (function, line 120) `def merge_events(events)`
+  - `reputation` (function, line 128) `def reputation(index)`
+  - `to_json` (function, line 144) `def to_json(index)`
+  - `bucket` (function, line 131) `def bucket(address)`
 - Depends on: `cli/src/anna_cli/pure.py`
 - Imported by: `cli/src/anna_cli/main.py`
 
@@ -203,35 +219,37 @@
 - Layer: utility
 - Language: py
 - Symbols:
-  - `_write_secret` (function, line 88) `def _write_secret(path, text)`
-  - `_require_address` (function, line 93) `def _require_address(value, env_name, label)`
-  - `cmd_magnet` (function, line 100) `def cmd_magnet(args)`
-  - `cmd_publish` (function, line 121) `def cmd_publish(args)`
-  - `cmd_index` (function, line 218) `def cmd_index(args)`
-  - `cmd_catalog_search` (function, line 251) `def cmd_catalog_search(args)`
-  - `cmd_catalog_show` (function, line 276) `def cmd_catalog_show(args)`
-  - `cmd_catalog_locate` (function, line 293) `def cmd_catalog_locate(args)`
-  - `cmd_node_init` (function, line 356) `def cmd_node_init(args)`
-  - `cmd_node_assign` (function, line 375) `def cmd_node_assign(args)`
-  - `cmd_node_status` (function, line 409) `def cmd_node_status(args)`
-  - `cmd_catalog_torrents_sync` (function, line 433) `def cmd_catalog_torrents_sync(args)`
-  - `cmd_catalog_torrents_index` (function, line 440) `def cmd_catalog_torrents_index(args)`
-  - `cmd_keys_generate` (function, line 455) `def cmd_keys_generate(args)`
-  - `cmd_encrypt` (function, line 465) `def cmd_encrypt(args)`
-  - `cmd_decrypt` (function, line 476) `def cmd_decrypt(args)`
-  - `cmd_decrypt_cap` (function, line 484) `def cmd_decrypt_cap(args)`
-  - `cmd_ipfs_add` (function, line 496) `def cmd_ipfs_add(args)`
-  - `cmd_torrent_create` (function, line 501) `def cmd_torrent_create(args)`
-  - `cmd_seed` (function, line 546) `def cmd_seed(args)`
-  - `cmd_collections_create` (function, line 558) `def cmd_collections_create(args)`
-  - `cmd_collections_grant` (function, line 572) `def cmd_collections_grant(args)`
-  - `cmd_collections_archive` (function, line 583) `def cmd_collections_archive(args)`
-  - `cmd_moderate_withdraw` (function, line 591) `def cmd_moderate_withdraw(args)`
-  - `cmd_moderate_restore` (function, line 599) `def cmd_moderate_restore(args)`
-  - `build_parser` (function, line 607) `def build_parser()`
-  - `main` (function, line 801) `def main(argv)`
-  - `progress` (function, line 441) `def progress(count)`
-- Depends on: `cli/src/anna_cli/aa_torrents.py`, `cli/src/anna_cli/abi.py`, `cli/src/anna_cli/ann1.py`, `cli/src/anna_cli/bridge.py`, `cli/src/anna_cli/catalog.py`, `cli/src/anna_cli/chain.py`, `cli/src/anna_cli/crypto.py`, `cli/src/anna_cli/events.py`, `cli/src/anna_cli/index.py`, `cli/src/anna_cli/ipfs.py`, `cli/src/anna_cli/keccak.py`, `cli/src/anna_cli/magnet.py`, `cli/src/anna_cli/node.py`, `cli/src/anna_cli/pure.py`, `cli/src/anna_cli/rpc.py`, `cli/src/anna_cli/seed.py`, `cli/src/anna_cli/torrent.py`
+  - `_write_secret` (function, line 89) `def _write_secret(path, text)`
+  - `_require_address` (function, line 94) `def _require_address(value, env_name, label)`
+  - `cmd_magnet` (function, line 101) `def cmd_magnet(args)`
+  - `cmd_publish` (function, line 122) `def cmd_publish(args)`
+  - `_load_checkpoint` (function, line 219) `def _load_checkpoint(path, registry, collections)`
+  - `cmd_index` (function, line 230) `def cmd_index(args)`
+  - `cmd_catalog_search` (function, line 286) `def cmd_catalog_search(args)`
+  - `cmd_catalog_show` (function, line 311) `def cmd_catalog_show(args)`
+  - `cmd_catalog_locate` (function, line 328) `def cmd_catalog_locate(args)`
+  - `cmd_doctor` (function, line 391) `def cmd_doctor(args)`
+  - `cmd_node_init` (function, line 408) `def cmd_node_init(args)`
+  - `cmd_node_assign` (function, line 427) `def cmd_node_assign(args)`
+  - `cmd_node_status` (function, line 461) `def cmd_node_status(args)`
+  - `cmd_catalog_torrents_sync` (function, line 485) `def cmd_catalog_torrents_sync(args)`
+  - `cmd_catalog_torrents_index` (function, line 492) `def cmd_catalog_torrents_index(args)`
+  - `cmd_keys_generate` (function, line 507) `def cmd_keys_generate(args)`
+  - `cmd_encrypt` (function, line 517) `def cmd_encrypt(args)`
+  - `cmd_decrypt` (function, line 528) `def cmd_decrypt(args)`
+  - `cmd_decrypt_cap` (function, line 536) `def cmd_decrypt_cap(args)`
+  - `cmd_ipfs_add` (function, line 548) `def cmd_ipfs_add(args)`
+  - `cmd_torrent_create` (function, line 553) `def cmd_torrent_create(args)`
+  - `cmd_seed` (function, line 598) `def cmd_seed(args)`
+  - `cmd_collections_create` (function, line 610) `def cmd_collections_create(args)`
+  - `cmd_collections_grant` (function, line 624) `def cmd_collections_grant(args)`
+  - `cmd_collections_archive` (function, line 635) `def cmd_collections_archive(args)`
+  - `cmd_moderate_withdraw` (function, line 643) `def cmd_moderate_withdraw(args)`
+  - `cmd_moderate_restore` (function, line 651) `def cmd_moderate_restore(args)`
+  - `build_parser` (function, line 659) `def build_parser()`
+  - `main` (function, line 859) `def main(argv)`
+  - `progress` (function, line 493) `def progress(count)`
+- Depends on: `cli/src/anna_cli/aa_torrents.py`, `cli/src/anna_cli/abi.py`, `cli/src/anna_cli/ann1.py`, `cli/src/anna_cli/bridge.py`, `cli/src/anna_cli/catalog.py`, `cli/src/anna_cli/chain.py`, `cli/src/anna_cli/crypto.py`, `cli/src/anna_cli/doctor.py`, `cli/src/anna_cli/events.py`, `cli/src/anna_cli/index.py`, `cli/src/anna_cli/ipfs.py`, `cli/src/anna_cli/keccak.py`, `cli/src/anna_cli/magnet.py`, `cli/src/anna_cli/node.py`, `cli/src/anna_cli/pure.py`, `cli/src/anna_cli/rpc.py`, `cli/src/anna_cli/seed.py`, `cli/src/anna_cli/torrent.py`
 
 ## cli/src/anna_cli/node.py
 - Layer: utility
@@ -260,7 +278,7 @@
   - `load_manifest` (function, line 271) `def load_manifest(directory)`
   - `load_universe` (function, line 284) `def load_universe(path, limit)`
 - Depends on: `cli/src/anna_cli/aa_torrents.py`
-- Imported by: `cli/src/anna_cli/main.py`, `cli/tests/test_node.py`
+- Imported by: `cli/src/anna_cli/doctor.py`, `cli/src/anna_cli/main.py`, `cli/tests/test_node.py`
 
 ## cli/src/anna_cli/pure.py
 - Layer: utility

@@ -1,10 +1,10 @@
 # cli/src/anna_cli: torrent
 
-*Community 5 | 4 files | cohesion 0.75*
+*Community 6 | 4 files | cohesion 0.75*
 
 ## Definition
 
-This community groups 4 file(s) rooted at `cli/src/anna_cli` with dominant language py (cohesion 0.75). Central symbols: `BencodeError`, `CreatedTorrent`, `TorrentError`, `TorrentFile`, `_decode`, `_hash_pieces`, `build_magnet`, `choose_piece_length`. Core file: `cli/tests/test_torrent.py` (12 symbols).
+This community groups 4 file(s) rooted at `cli/src/anna_cli` with dominant language py (cohesion 0.75). Central symbols: `BencodeError`, `CreatedTorrent`, `TorrentError`, `TorrentFile`, `_decode`, `_hash_pieces`, `_random_value`, `build_magnet`. Core file: `cli/tests/test_torrent.py` (12 symbols).
 
 ## Files
 
@@ -12,7 +12,7 @@ This community groups 4 file(s) rooted at `cli/src/anna_cli` with dominant langu
 |------|----------|-------|---------|-----|
 | `cli/src/anna_cli/bencode.py` | py | utility | 4 | no |
 | `cli/src/anna_cli/torrent.py` | py | utility | 9 | no |
-| `cli/tests/test_bencode.py` | py | testing | 5 | no |
+| `cli/tests/test_bencode.py` | py | testing | 8 | no |
 | `cli/tests/test_torrent.py` | py | testing | 12 | no |
 
 ## Key Symbols
@@ -35,6 +35,9 @@ This community groups 4 file(s) rooted at `cli/src/anna_cli` with dominant langu
 - `test_rejects_unsupported_types` (function, `cli/tests/test_bencode.py:21`) `def test_rejects_unsupported_types()`
 - `test_decode_reports_truncated_input` (function, `cli/tests/test_bencode.py:27`) `def test_decode_reports_truncated_input()`
 - `test_decode_rejects_malformed_input` (function, `cli/tests/test_bencode.py:32`) `def test_decode_rejects_malformed_input()`
+- `_random_value` (function, `cli/tests/test_bencode.py:41`) `def _random_value(rng, depth)`
+- `test_roundtrip_deterministic_fuzz` (function, `cli/tests/test_bencode.py:58`) `def test_roundtrip_deterministic_fuzz()`
+- `test_decode_only_raises_bencode_error_on_garbage` (function, `cli/tests/test_bencode.py:65`) `def test_decode_only_raises_bencode_error_on_garbage()`
 - `test_single_file_torrent` (function, `cli/tests/test_torrent.py:18`) `def test_single_file_torrent(tmp_path)`
 - `encode_info` (function, `cli/tests/test_torrent.py:38`) `def encode_info(info)`
 - `test_folder_torrent_sorts_and_spans_files` (function, `cli/tests/test_torrent.py:44`) `def test_folder_torrent_sorts_and_spans_files(tmp_path)`
@@ -44,9 +47,6 @@ This community groups 4 file(s) rooted at `cli/src/anna_cli` with dominant langu
 - `test_private_flag` (function, `cli/tests/test_torrent.py:87`) `def test_private_flag(tmp_path)`
 - `test_rejects_invalid_inputs` (function, `cli/tests/test_torrent.py:94`) `def test_rejects_invalid_inputs(tmp_path)`
 - `test_symlinks_are_not_shared` (function, `cli/tests/test_torrent.py:108`) `def test_symlinks_are_not_shared(tmp_path)`
-- `test_choose_piece_length_scales` (function, `cli/tests/test_torrent.py:123`) `def test_choose_piece_length_scales()`
-- `test_build_magnet_validates_hash` (function, `cli/tests/test_torrent.py:131`) `def test_build_magnet_validates_hash()`
-- `test_is_local_url` (function, `cli/tests/test_torrent.py:138`) `def test_is_local_url()`
 
 ## Internal vs External Edges
 
@@ -55,7 +55,9 @@ This community groups 4 file(s) rooted at `cli/src/anna_cli` with dominant langu
 
 ## Connections
 
-- [EXTRACTED] depends_on community 0 <-> 5 (strength 0.9): Extracted import edge crosses communities: cli/src/anna_cli/main.py imports cli/src/anna_cli/torrent.py.
+- [EXTRACTED] depends_on community 1 <-> 6 (strength 0.9): Extracted import edge crosses communities: cli/src/anna_cli/main.py imports cli/src/anna_cli/torrent.py.
+- [INFERRED] shares_context community 3 <-> 6 (strength 0.5): Inferred shared context (layer testing) with no import path between community 3 (web/src/lib: crypto) and community 6 (cli/src/anna_cli: torrent).
+- [INFERRED] shares_context community 4 <-> 6 (strength 0.5): Inferred shared context (language py) with no import path between community 4 (cli/src/anna_cli: node) and community 6 (cli/src/anna_cli: torrent).
 
 ## Risks
 
