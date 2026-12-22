@@ -49,6 +49,23 @@ from .index import merge_events, to_json
 from .ipfs import IpfsError, add_file
 from .keccak import keccak256
 from .magnet import MagnetError, parse_magnet
+from .node import (
+    DEFAULT_REPLICATION,
+    MAX_TORRENTS,
+    NodeError,
+    NodeSpec,
+    default_dir,
+    fill,
+    format_size,
+    init_node,
+    load_identity,
+    load_manifest,
+    load_nodes,
+    load_universe,
+    parse_size,
+    plan,
+    write_manifest,
+)
 from .pure import clamp
 from .rpc import Rpc, RpcError
 from .seed import SeedUnavailable, create_torrent as create_libtorrent_torrent, seed_forever
@@ -333,6 +350,83 @@ def cmd_catalog_locate(args: argparse.Namespace) -> int:
                 print("tip: anna catalog torrents index <offsets.jsonl>")
             else:
                 print("tip: anna catalog torrents sync && anna catalog torrents index <offsets.jsonl>")
+    return 0
+
+
+def cmd_node_init(args: argparse.Namespace) -> int:
+    directory = Path(args.dir) if args.dir else default_dir()
+    quota = parse_size(args.quota)
+    identity = init_node(directory, quota, force=args.force)
+    print(
+        json.dumps(
+            {
+                "dir": str(directory),
+                "node_id": identity.node_id,
+                "quota": format_size(quota),
+                "quota_bytes": quota,
+            },
+            indent=2,
+            sort_keys=True,
+        )
+    )
+    return 0
+
+
+def cmd_node_assign(args: argparse.Namespace) -> int:
+    directory = Path(args.dir) if args.dir else default_dir()
+    identity = load_identity(directory)
+    quota = parse_size(args.quota) if args.quota else identity.quota_bytes
+    nodes = load_nodes(args.nodes) if args.nodes else [NodeSpec(identity.node_id, identity.quota_bytes)]
+    if all(item.node_id != identity.node_id for item in nodes):
+        raise NodeError("local node id is not present in --nodes")
+    replication = max(1, args.replication)
+    universe = load_universe(args.torrents, limit=args.max_torrents)
+    assignments = plan(universe, nodes, replication=replication)
+    selected, used = fill(assignments, identity.node_id, quota)
+    path = write_manifest(
+        directory,
+        identity,
+        selected,
+        used,
+        nodes=nodes,
+        replication=replication,
+        source=args.torrents or str(torrents_json_path()),
+    )
+    if args.json:
+        print(json.dumps(load_manifest(directory), indent=2, sort_keys=True))
+        return 0
+    print(f"node        {identity.node_id[:16]}...")
+    print(f"quota       {format_size(quota)}")
+    print(f"assigned    {len(selected)} torrents, {format_size(used)}")
+    print(f"replication {replication} of {len(nodes)} nodes")
+    print(f"manifest    {path}")
+    for item in selected[: max(0, args.limit)]:
+        seeders = "?" if item.seeders is None else str(item.seeders)
+        print(f"  {item.btih}  {item.name}  {format_size(item.data_size)}  seeders={seeders}")
+    return 0
+
+
+def cmd_node_status(args: argparse.Namespace) -> int:
+    directory = Path(args.dir) if args.dir else default_dir()
+    identity = load_identity(directory)
+    manifest = load_manifest(directory)
+    if args.json:
+        payload = {
+            "node_id": identity.node_id,
+            "quota_bytes": identity.quota_bytes,
+            "manifest": manifest,
+        }
+        print(json.dumps(payload, indent=2, sort_keys=True))
+        return 0
+    print(f"node     {identity.node_id}")
+    print(f"quota    {format_size(identity.quota_bytes)}")
+    if manifest:
+        count = len(manifest.get("assignment") or [])
+        used = int(manifest.get("used_bytes") or 0)
+        print(f"assigned {count} torrents, {format_size(used)}")
+        print(f"manifest v{manifest.get('v')} generated {manifest.get('generated_at')}")
+    else:
+        print("manifest none (run anna node assign)")
     return 0
 
 
@@ -666,6 +760,28 @@ def build_parser() -> argparse.ArgumentParser:
     archive.add_argument("--key-env", default="ANNA_PRIVATE_KEY")
     archive.set_defaults(func=cmd_collections_archive)
 
+    node = sub.add_parser("node", help="plan quota-based storage without a coordinator")
+    node_sub = node.add_subparsers(dest="node_command", required=True)
+    node_init = node_sub.add_parser("init", help="create the node identity and quota")
+    node_init.add_argument("--quota", required=True, help="e.g. 200GB, 500GiB, 2TB")
+    node_init.add_argument("--dir", default=None)
+    node_init.add_argument("--force", action="store_true")
+    node_init.set_defaults(func=cmd_node_init)
+    node_assign = node_sub.add_parser("assign", help="plan which torrents this node keeps")
+    node_assign.add_argument("--dir", default=None)
+    node_assign.add_argument("--torrents", default=None, help="torrents json(.gz) from catalog torrents sync")
+    node_assign.add_argument("--nodes", default=None, help="json list of {node_id, weight}")
+    node_assign.add_argument("--replication", type=int, default=DEFAULT_REPLICATION)
+    node_assign.add_argument("--quota", default=None, help="override the stored quota")
+    node_assign.add_argument("--max-torrents", type=int, default=MAX_TORRENTS)
+    node_assign.add_argument("--limit", type=int, default=20)
+    node_assign.add_argument("--json", action="store_true")
+    node_assign.set_defaults(func=cmd_node_assign)
+    node_status = node_sub.add_parser("status", help="show identity, quota and manifest")
+    node_status.add_argument("--dir", default=None)
+    node_status.add_argument("--json", action="store_true")
+    node_status.set_defaults(func=cmd_node_status)
+
     moderate = sub.add_parser("moderate", help="moderate registry entries")
     moderate_sub = moderate.add_subparsers(dest="moderate_command", required=True)
     for name, handler, help_text in (
@@ -696,6 +812,7 @@ def main(argv: list[str] | None = None) -> int:
         IpfsError,
         CatalogError,
         TorrentsError,
+        NodeError,
         ValueError,
         FileNotFoundError,
         json.JSONDecodeError,

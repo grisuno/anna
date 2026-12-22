@@ -3,7 +3,7 @@
 | File | Purpose | Subsystem | Symbols | Used by |
 |------|---------|-----------|---------|---------|
 | `cli/src/anna_cli/__init__.py` | - | anna_cli | 0 | 0 |
-| `cli/src/anna_cli/aa_torrents.py` | - | anna_cli | 13 | 2 |
+| `cli/src/anna_cli/aa_torrents.py` | - | anna_cli | 13 | 4 |
 | `cli/src/anna_cli/abi.py` | - | anna_cli | 8 | 3 |
 | `cli/src/anna_cli/ann1.py` | ANN1 capability envelopes: chunked AES-256-GCM with a per-blob HKDF key. | anna_cli | 11 | 2 |
 | `cli/src/anna_cli/bencode.py` | - | anna_cli | 4 | 3 |
@@ -16,7 +16,8 @@
 | `cli/src/anna_cli/ipfs.py` | - | anna_cli | 2 | 2 |
 | `cli/src/anna_cli/keccak.py` | - | anna_cli | 3 | 4 |
 | `cli/src/anna_cli/magnet.py` | - | anna_cli | 5 | 1 |
-| `cli/src/anna_cli/main.py` | - | anna_cli | 25 | 0 |
+| `cli/src/anna_cli/main.py` | - | anna_cli | 28 | 0 |
+| `cli/src/anna_cli/node.py` | - | anna_cli | 22 | 2 |
 | `cli/src/anna_cli/pure.py` | - | anna_cli | 2 | 2 |
 | `cli/src/anna_cli/rpc.py` | - | anna_cli | 8 | 2 |
 | `cli/src/anna_cli/seed.py` | - | anna_cli | 4 | 2 |
@@ -36,6 +37,7 @@
 | `cli/tests/test_keccak.py` | - | tests | 3 | 0 |
 | `cli/tests/test_laws.py` | - | tests | 6 | 0 |
 | `cli/tests/test_magnet.py` | - | tests | 6 | 0 |
+| `cli/tests/test_node.py` | - | tests | 14 | 0 |
 | `cli/tests/test_publish_bdd.py` | - | tests | 9 | 0 |
 | `cli/tests/test_torrent.py` | - | tests | 12 | 0 |
 | `cli/tests/test_vectors.py` | - | tests | 4 | 0 |

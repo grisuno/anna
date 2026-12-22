@@ -3,16 +3,16 @@ Pages: [API.md](API.md), [API_p2.md](API_p2.md)
 
 ## cli/src/anna_cli/aa_torrents.py
 Depends on: `cli/src/anna_cli/bridge.py`
-Imported by: `cli/src/anna_cli/main.py`, `cli/tests/test_aa_torrents.py`
-- `cache_dir` (function) `cli/src/anna_cli/aa_torrents.py:70` `def cache_dir()`
-- `torrents_json_path` (function) `cli/src/anna_cli/aa_torrents.py:78` `def torrents_json_path()`
-- `offsets_index_path` (function) `cli/src/anna_cli/aa_torrents.py:82` `def offsets_index_path()`
-- `sync_torrents` (function) `cli/src/anna_cli/aa_torrents.py:86` `def sync_torrents()`
-- `load_torrents` (function) `cli/src/anna_cli/aa_torrents.py:116` `def load_torrents(path)`
-- `parse_record` (function) `cli/src/anna_cli/aa_torrents.py:170` `def parse_record(payload)`
-- `build_index` (function) `cli/src/anna_cli/aa_torrents.py:193` `def build_index(source, db_path)`
-- `lookup` (function) `cli/src/anna_cli/aa_torrents.py:268` `def lookup(md5)`
-- `print_matches` (function) `cli/src/anna_cli/aa_torrents.py:308` `def print_matches(matches, out)`
+Imported by: `cli/src/anna_cli/main.py`, `cli/src/anna_cli/node.py`, `cli/tests/test_aa_torrents.py`, `cli/tests/test_node.py`
+- `cache_dir` (function) `cli/src/anna_cli/aa_torrents.py:71` `def cache_dir()`
+- `torrents_json_path` (function) `cli/src/anna_cli/aa_torrents.py:79` `def torrents_json_path()`
+- `offsets_index_path` (function) `cli/src/anna_cli/aa_torrents.py:83` `def offsets_index_path()`
+- `sync_torrents` (function) `cli/src/anna_cli/aa_torrents.py:87` `def sync_torrents()`
+- `load_torrents` (function) `cli/src/anna_cli/aa_torrents.py:117` `def load_torrents(path)`
+- `parse_record` (function) `cli/src/anna_cli/aa_torrents.py:172` `def parse_record(payload)`
+- `build_index` (function) `cli/src/anna_cli/aa_torrents.py:195` `def build_index(source, db_path)`
+- `lookup` (function) `cli/src/anna_cli/aa_torrents.py:270` `def lookup(md5)`
+- `print_matches` (function) `cli/src/anna_cli/aa_torrents.py:310` `def print_matches(matches, out)`
 
 ## cli/src/anna_cli/abi.py
 Depends on: `cli/src/anna_cli/keccak.py`
@@ -116,30 +116,52 @@ Imported by: `cli/src/anna_cli/main.py`
 - `parse_magnet` (function) `cli/src/anna_cli/magnet.py:53` `def parse_magnet(uri)`
 
 ## cli/src/anna_cli/main.py
-Depends on: `cli/src/anna_cli/aa_torrents.py`, `cli/src/anna_cli/abi.py`, `cli/src/anna_cli/ann1.py`, `cli/src/anna_cli/bridge.py`, `cli/src/anna_cli/catalog.py`, `cli/src/anna_cli/chain.py`, `cli/src/anna_cli/crypto.py`, `cli/src/anna_cli/events.py`, `cli/src/anna_cli/index.py`, `cli/src/anna_cli/ipfs.py`, `cli/src/anna_cli/keccak.py`, `cli/src/anna_cli/magnet.py`, `cli/src/anna_cli/pure.py`, `cli/src/anna_cli/rpc.py`, `cli/src/anna_cli/seed.py`, `cli/src/anna_cli/torrent.py`
-- `cmd_magnet` (function) `cli/src/anna_cli/main.py:83` `def cmd_magnet(args)`
-- `cmd_publish` (function) `cli/src/anna_cli/main.py:104` `def cmd_publish(args)`
-- `cmd_index` (function) `cli/src/anna_cli/main.py:201` `def cmd_index(args)`
-- `cmd_catalog_search` (function) `cli/src/anna_cli/main.py:234` `def cmd_catalog_search(args)`
-- `cmd_catalog_show` (function) `cli/src/anna_cli/main.py:259` `def cmd_catalog_show(args)`
-- `cmd_catalog_locate` (function) `cli/src/anna_cli/main.py:276` `def cmd_catalog_locate(args)`
-- `cmd_catalog_torrents_sync` (function) `cli/src/anna_cli/main.py:339` `def cmd_catalog_torrents_sync(args)`
-- `cmd_catalog_torrents_index` (function) `cli/src/anna_cli/main.py:346` `def cmd_catalog_torrents_index(args)`
-- `progress` (function) `cli/src/anna_cli/main.py:347` `def progress(count)`
-- `cmd_keys_generate` (function) `cli/src/anna_cli/main.py:361` `def cmd_keys_generate(args)`
-- `cmd_encrypt` (function) `cli/src/anna_cli/main.py:371` `def cmd_encrypt(args)`
-- `cmd_decrypt` (function) `cli/src/anna_cli/main.py:382` `def cmd_decrypt(args)`
-- `cmd_decrypt_cap` (function) `cli/src/anna_cli/main.py:390` `def cmd_decrypt_cap(args)`
-- `cmd_ipfs_add` (function) `cli/src/anna_cli/main.py:402` `def cmd_ipfs_add(args)`
-- `cmd_torrent_create` (function) `cli/src/anna_cli/main.py:407` `def cmd_torrent_create(args)`
-- `cmd_seed` (function) `cli/src/anna_cli/main.py:452` `def cmd_seed(args)`
-- `cmd_collections_create` (function) `cli/src/anna_cli/main.py:464` `def cmd_collections_create(args)`
-- `cmd_collections_grant` (function) `cli/src/anna_cli/main.py:478` `def cmd_collections_grant(args)`
-- `cmd_collections_archive` (function) `cli/src/anna_cli/main.py:489` `def cmd_collections_archive(args)`
-- `cmd_moderate_withdraw` (function) `cli/src/anna_cli/main.py:497` `def cmd_moderate_withdraw(args)`
-- `cmd_moderate_restore` (function) `cli/src/anna_cli/main.py:505` `def cmd_moderate_restore(args)`
-- `build_parser` (function) `cli/src/anna_cli/main.py:513` `def build_parser()`
-- `main` (function) `cli/src/anna_cli/main.py:685` `def main(argv)`
+Depends on: `cli/src/anna_cli/aa_torrents.py`, `cli/src/anna_cli/abi.py`, `cli/src/anna_cli/ann1.py`, `cli/src/anna_cli/bridge.py`, `cli/src/anna_cli/catalog.py`, `cli/src/anna_cli/chain.py`, `cli/src/anna_cli/crypto.py`, `cli/src/anna_cli/events.py`, `cli/src/anna_cli/index.py`, `cli/src/anna_cli/ipfs.py`, `cli/src/anna_cli/keccak.py`, `cli/src/anna_cli/magnet.py`, `cli/src/anna_cli/node.py`, `cli/src/anna_cli/pure.py`, `cli/src/anna_cli/rpc.py`, `cli/src/anna_cli/seed.py`, `cli/src/anna_cli/torrent.py`
+- `cmd_magnet` (function) `cli/src/anna_cli/main.py:100` `def cmd_magnet(args)`
+- `cmd_publish` (function) `cli/src/anna_cli/main.py:121` `def cmd_publish(args)`
+- `cmd_index` (function) `cli/src/anna_cli/main.py:218` `def cmd_index(args)`
+- `cmd_catalog_search` (function) `cli/src/anna_cli/main.py:251` `def cmd_catalog_search(args)`
+- `cmd_catalog_show` (function) `cli/src/anna_cli/main.py:276` `def cmd_catalog_show(args)`
+- `cmd_catalog_locate` (function) `cli/src/anna_cli/main.py:293` `def cmd_catalog_locate(args)`
+- `cmd_node_init` (function) `cli/src/anna_cli/main.py:356` `def cmd_node_init(args)`
+- `cmd_node_assign` (function) `cli/src/anna_cli/main.py:375` `def cmd_node_assign(args)`
+- `cmd_node_status` (function) `cli/src/anna_cli/main.py:409` `def cmd_node_status(args)`
+- `cmd_catalog_torrents_sync` (function) `cli/src/anna_cli/main.py:433` `def cmd_catalog_torrents_sync(args)`
+- `cmd_catalog_torrents_index` (function) `cli/src/anna_cli/main.py:440` `def cmd_catalog_torrents_index(args)`
+- `progress` (function) `cli/src/anna_cli/main.py:441` `def progress(count)`
+- `cmd_keys_generate` (function) `cli/src/anna_cli/main.py:455` `def cmd_keys_generate(args)`
+- `cmd_encrypt` (function) `cli/src/anna_cli/main.py:465` `def cmd_encrypt(args)`
+- `cmd_decrypt` (function) `cli/src/anna_cli/main.py:476` `def cmd_decrypt(args)`
+- `cmd_decrypt_cap` (function) `cli/src/anna_cli/main.py:484` `def cmd_decrypt_cap(args)`
+- `cmd_ipfs_add` (function) `cli/src/anna_cli/main.py:496` `def cmd_ipfs_add(args)`
+- `cmd_torrent_create` (function) `cli/src/anna_cli/main.py:501` `def cmd_torrent_create(args)`
+- `cmd_seed` (function) `cli/src/anna_cli/main.py:546` `def cmd_seed(args)`
+- `cmd_collections_create` (function) `cli/src/anna_cli/main.py:558` `def cmd_collections_create(args)`
+- `cmd_collections_grant` (function) `cli/src/anna_cli/main.py:572` `def cmd_collections_grant(args)`
+- `cmd_collections_archive` (function) `cli/src/anna_cli/main.py:583` `def cmd_collections_archive(args)`
+- `cmd_moderate_withdraw` (function) `cli/src/anna_cli/main.py:591` `def cmd_moderate_withdraw(args)`
+- `cmd_moderate_restore` (function) `cli/src/anna_cli/main.py:599` `def cmd_moderate_restore(args)`
+- `build_parser` (function) `cli/src/anna_cli/main.py:607` `def build_parser()`
+- `main` (function) `cli/src/anna_cli/main.py:801` `def main(argv)`
+
+## cli/src/anna_cli/node.py
+Depends on: `cli/src/anna_cli/aa_torrents.py`
+Imported by: `cli/src/anna_cli/main.py`, `cli/tests/test_node.py`
+- `parse_size` (function) `cli/src/anna_cli/node.py:41` `def parse_size(value)`
+- `format_size` (function) `cli/src/anna_cli/node.py:60` `def format_size(value)`
+- `default_dir` (function) `cli/src/anna_cli/node.py:68` `def default_dir()`
+- `identity_path` (function) `cli/src/anna_cli/node.py:102` `def identity_path(directory)`
+- `manifest_path` (function) `cli/src/anna_cli/node.py:106` `def manifest_path(directory)`
+- `init_node` (function) `cli/src/anna_cli/node.py:110` `def init_node(directory, quota)`
+- `load_identity` (function) `cli/src/anna_cli/node.py:129` `def load_identity(directory)`
+- `load_nodes` (function) `cli/src/anna_cli/node.py:150` `def load_nodes(path)`
+- `rendezvous_score` (function) `cli/src/anna_cli/node.py:179` `def rendezvous_score(node_id, key, weight)`
+- `rank_nodes` (function) `cli/src/anna_cli/node.py:185` `def rank_nodes(key, nodes, replication)`
+- `plan` (function) `cli/src/anna_cli/node.py:193` `def plan(torrents, nodes, replication)`
+- `fill` (function) `cli/src/anna_cli/node.py:219` `def fill(assignments, node_id, quota)`
+- `write_manifest` (function) `cli/src/anna_cli/node.py:236` `def write_manifest(directory, identity, selected, used)`
+- `load_manifest` (function) `cli/src/anna_cli/node.py:271` `def load_manifest(directory)`
+- `load_universe` (function) `cli/src/anna_cli/node.py:284` `def load_universe(path, limit)`
 
 ## cli/src/anna_cli/pure.py
 Imported by: `cli/src/anna_cli/index.py`, `cli/src/anna_cli/main.py`
@@ -468,23 +490,6 @@ Imported by: `web/src/components/DownloadPanel.tsx`, `web/src/components/Identit
 Imported by: `web/src/components/DownloadPanel.tsx`, `web/src/components/IdentityPanel.tsx`, `web/src/lib/torrent.ts`, `web/test/files.test.ts`
 - `safeFileName` (function) `web/src/lib/files.ts:1`
 - `downloadBlob` (function) `web/src/lib/files.ts:8`
-
-## web/src/lib/gateway.ts
-Depends on: `web/src/lib/config.ts`
-Imported by: `web/src/components/CatalogPanel.tsx`, `web/src/components/CollectionsPanel.tsx`, `web/src/components/IndexBrowser.tsx`, `web/test/gateway.test.ts`
-- `getJson` (function) `web/src/lib/gateway.ts:55`
-- `getEntries` (function) `web/src/lib/gateway.ts:61`
-- `getCollections` (function) `web/src/lib/gateway.ts:67`
-- `getMembers` (function) `web/src/lib/gateway.ts:72`
-- `searchCatalog` (function) `web/src/lib/gateway.ts:77`
-- `checkAvailability` (function) `web/src/lib/gateway.ts:90`
-
-## web/src/lib/magnet.ts
-Imported by: `web/src/components/CatalogPanel.tsx`, `web/src/components/IndexBrowser.tsx`, `web/src/lib/config.ts`, `web/src/lib/torrent.ts`, `web/test/magnet.test.ts`
-- `registryInfohash` (function) `web/src/lib/magnet.ts:1`
-- `magnetFromInfohash` (function) `web/src/lib/magnet.ts:8`
-- `infohashFromMagnet` (function) `web/src/lib/magnet.ts:25`
-- `trackerUrlFor` (function) `web/src/lib/magnet.ts:43`
 
 
 Next: [API_p2.md](API_p2.md)
