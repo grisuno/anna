@@ -20,7 +20,7 @@ jobs:
           python -m pip install --upgrade build twine
           python -m build cli
           twine check cli/dist/*
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: dist
           path: cli/dist/*
