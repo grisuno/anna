@@ -1,6 +1,6 @@
 # Second Brain
 
-*Last synthesized: 2026-12-22 | 115 files | 9 concept pages | offline, zero tokens*
+*Last synthesized: 2026-12-22 | 116 files | 9 concept pages | offline, zero tokens*
 
 > Raw sources -> readmenator wiki -> links (Karpathy LLM Wiki Pattern, deterministic).
 > Start here, then open one community page. Prefer grep over full reads.
@@ -17,14 +17,14 @@ Open work clusters around documentation (8% file coverage), 0 security findings,
 
 | Metric | Value |
 |--------|-------|
-| Files | 115 |
-| Symbols | 627 |
+| Files | 116 |
+| Symbols | 635 |
 | Resolved imports | 103 |
 | Languages | js, py, sh, ts, tsx |
 | Communities | 9 |
-| Doc coverage | 8% (9/115 files) |
+| Doc coverage | 8% (9/116 files) |
 | Security findings | 0 |
-| Estimated read cost | ~4559 tokens (chars/4, offline so $0) |
+| Estimated read cost | ~4597 tokens (chars/4, offline so $0) |
 
 ## Reading Order
 
@@ -47,7 +47,7 @@ readmenator query "<question>" --target anna
 - [cli/src/anna_cli: torrent (4 files, cohesion 0.75)](./community_5_cli_src_anna_cli_torrent.md)
 - [gateway/test (4 files, cohesion 0.75)](./community_6_gateway_test.md)
 - [web/src/lib: private-fetch (3 files, cohesion 0.67)](./community_7_web_src_lib_private_fetch.md)
-- [orphans (42 files, cohesion 0.00)](./community_8_orphans.md)
+- [orphans (43 files, cohesion 0.00)](./community_8_orphans.md)
 
 ## God Nodes
 
@@ -67,10 +67,10 @@ readmenator query "<question>" --target anna
 - 1 -> 3: depends_on (strength 0.9, EXTRACTED)
 - 1 -> 7: depends_on (strength 0.9, EXTRACTED)
 - 0 -> 2: shares_context (strength 0.5, INFERRED)
+- 0 -> 4: shares_context (strength 0.5, INFERRED)
+- 0 -> 6: shares_context (strength 0.5, INFERRED)
 - 0 -> 7: shares_context (strength 0.5, INFERRED)
 - 0 -> 8: shares_context (strength 0.5, INFERRED)
-- 1 -> 2: shares_context (strength 0.5, INFERRED)
-- 1 -> 4: shares_context (strength 0.5, INFERRED)
 
 ## Navigation Tips
 

@@ -112,6 +112,7 @@
   - `test_catalog_search_prints_records` (function, line 135) `def test_catalog_search_prints_records(capsys, monkeypatch)`
   - `test_publish_dry_run_embeds_md5` (function, line 165) `def test_publish_dry_run_embeds_md5(capsys)`
   - `test_catalog_torrents_sync` (function, line 196) `def test_catalog_torrents_sync(capsys, monkeypatch, tmp_path)`
+  - `test_version_flag` (function, line 221) `def test_version_flag(capsys)`
 
 ## cli/tests/test_crypto.py
 - Layer: testing
@@ -237,3 +238,12 @@
   - `test_build_magnet_validates_hash` (function, line 131) `def test_build_magnet_validates_hash()`
   - `test_is_local_url` (function, line 138) `def test_is_local_url()`
 - Depends on: `cli/src/anna_cli/bencode.py`
+
+## cli/tests/test_vectors.py
+- Layer: testing
+- Language: py
+- Symbols:
+  - `load` (function, line 13) `def load(name)`
+  - `test_hkdf_sha256_rfc5869` (function, line 17) `def test_hkdf_sha256_rfc5869()`
+  - `test_aes_256_gcm_nist` (function, line 28) `def test_aes_256_gcm_nist()`
+  - `test_mlkem768_cctv` (function, line 39) `def test_mlkem768_cctv()`

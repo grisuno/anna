@@ -3,6 +3,14 @@ Previous: [SYMBOLS.md](SYMBOLS.md)
 
 | Symbol | Kind | File:Line | Signature |
 |--------|------|-----------|-----------|
+| `cleanup` | function | `scripts/resilient_tracker.sh:18` | `` |
+| `publish` | function | `scripts/resilient_tracker.sh:24` | `` |
+| `cleanup` | function | `scripts/share_local.sh:51` | `` |
+| `deploy` | function | `scripts/share_local.sh:77` | `` |
+| `publish_entry` | function | `scripts/share_local.sh:243` | `` |
+| `write_metadata` | function | `scripts/share_local.sh:220` | `` |
+| `write_private_artifacts` | function | `scripts/share_local.sh:268` | `` |
+| `write_share_json` | function | `scripts/share_local.sh:254` | `` |
 | `freePort` | function | `web/e2e/daemon.spec.ts:13` | `` |
 | `run` | function | `web/e2e/daemon.spec.ts:30` | `` |
 | `parseRange` | function | `web/e2e/private.spec.ts:14` | `` |

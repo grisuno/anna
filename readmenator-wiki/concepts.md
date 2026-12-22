@@ -4,7 +4,7 @@ Second-brain semantic layer: nouns map atomically to file sets (EXTRACTED); verb
 
 | Concept | Files | Mentions | Top Files |
 |---------|-------|----------|-----------|
-| `cli` | 37 | 59 | `cli/src/anna_cli/__init__.py`, `cli/src/anna_cli/aa_torrents.py`, `cli/src/anna_cli/abi.py`, `cli/src/anna_cli/ann1.py`, `cli/src/anna_cli/bencode.py` |
+| `cli` | 38 | 60 | `cli/src/anna_cli/__init__.py`, `cli/src/anna_cli/aa_torrents.py`, `cli/src/anna_cli/abi.py`, `cli/src/anna_cli/ann1.py`, `cli/src/anna_cli/bencode.py` |
 | `web` | 36 | 40 | `gateway/src/tracker.ts`, `web/e2e/daemon.spec.ts`, `web/e2e/private.spec.ts`, `web/e2e/transfer.spec.ts`, `web/playwright.config.ts` |
 | `gateway` | 22 | 26 | `gateway/src/abi.ts`, `gateway/src/bridge.ts`, `gateway/src/catalog.ts`, `gateway/src/chain.ts`, `gateway/src/ens.ts` |
 | `anna` | 21 | 24 | `cli/src/anna_cli/__init__.py`, `cli/src/anna_cli/aa_torrents.py`, `cli/src/anna_cli/abi.py`, `cli/src/anna_cli/ann1.py`, `cli/src/anna_cli/bencode.py` |
@@ -23,7 +23,7 @@ Second-brain semantic layer: nouns map atomically to file sets (EXTRACTED); verb
 | `parse` | 10 | 13 | `cli/src/anna_cli/aa_torrents.py`, `cli/src/anna_cli/catalog.py`, `cli/src/anna_cli/magnet.py`, `cli/tests/test_aa_torrents.py`, `cli/tests/test_magnet.py` |
 | `cleanup` | 10 | 10 | `deploy/cloudflared_tunnel.sh`, `scripts/demo_f0.sh`, `scripts/e2e_bootstrap_index.sh`, `scripts/e2e_browser.sh`, `scripts/e2e_local.sh` |
 | `catalog` | 9 | 36 | `cli/src/anna_cli/bridge.py`, `cli/src/anna_cli/catalog.py`, `cli/src/anna_cli/main.py`, `cli/tests/test_catalog.py`, `cli/tests/test_cli.py` |
-| `decrypt` | 9 | 21 | `cli/src/anna_cli/ann1.py`, `cli/src/anna_cli/crypto.py`, `cli/src/anna_cli/main.py`, `cli/tests/test_ann1.py`, `cli/tests/test_cli.py` |
+| `decrypt` | 9 | 22 | `cli/src/anna_cli/ann1.py`, `cli/src/anna_cli/crypto.py`, `cli/src/anna_cli/main.py`, `cli/tests/test_ann1.py`, `cli/tests/test_cli.py` |
 | `normalize` | 9 | 13 | `cli/src/anna_cli/bridge.py`, `cli/src/anna_cli/catalog.py`, `cli/tests/test_bridge.py`, `gateway/src/bridge.ts`, `gateway/src/catalog.ts` |
 | `json` | 9 | 10 | `cli/src/anna_cli/aa_torrents.py`, `cli/src/anna_cli/catalog.py`, `cli/src/anna_cli/index.py`, `cli/tests/test_catalog.py`, `cli/tests/test_cli.py` |
 | `decode` | 8 | 18 | `cli/src/anna_cli/abi.py`, `cli/src/anna_cli/bencode.py`, `cli/src/anna_cli/events.py`, `cli/tests/test_abi.py`, `cli/tests/test_bencode.py` |
@@ -37,6 +37,7 @@ Second-brain semantic layer: nouns map atomically to file sets (EXTRACTED); verb
 | `webseed` | 7 | 14 | `scripts/e2e_bootstrap_index.sh`, `scripts/e2e_ipfs_mirror_local.sh`, `scripts/e2e_webseed_retry_local.sh`, `scripts/e2e_webseed_rotation.sh`, `scripts/e2e_webseed_swap_local.sh` |
 | `collections` | 7 | 11 | `cli/src/anna_cli/events.py`, `cli/src/anna_cli/main.py`, `indexer/src/events.ts`, `indexer/test/scan.test.ts`, `web/src/components/CollectionsPanel.tsx` |
 | `events` | 7 | 11 | `cli/src/anna_cli/events.py`, `cli/src/anna_cli/index.py`, `cli/tests/test_events.py`, `cli/tests/test_index.py`, `contracts/lib/forge-std/scripts/vm.py` |
+| `load` | 7 | 9 | `cli/src/anna_cli/aa_torrents.py`, `cli/src/anna_cli/chain.py`, `cli/tests/test_aa_torrents.py`, `cli/tests/test_vectors.py`, `gateway/src/ui.ts` |
 | `metadata` | 7 | 8 | `cli/src/anna_cli/bridge.py`, `cli/src/anna_cli/catalog.py`, `cli/tests/test_bridge.py`, `cli/tests/test_cli.py`, `cli/tests/test_events.py` |
 | `client` | 7 | 7 | `cli/src/anna_cli/ann1.py`, `cli/src/anna_cli/bridge.py`, `gateway/src/chain.ts`, `indexer/src/scan.ts`, `indexer/test/scan.test.ts` |
 | `md5` | 6 | 21 | `cli/src/anna_cli/bridge.py`, `cli/src/anna_cli/catalog.py`, `cli/tests/test_bridge.py`, `cli/tests/test_catalog.py`, `cli/tests/test_cli.py` |
@@ -46,10 +47,9 @@ Second-brain semantic layer: nouns map atomically to file sets (EXTRACTED); verb
 | `run` | 6 | 12 | `cli/tests/test_cli.py`, `cli/tests/test_publish_bdd.py`, `scripts/mutants.py`, `web/e2e/daemon.spec.ts`, `web/src/components/CollectionsPanel.tsx` |
 | `get` | 6 | 10 | `cli/src/anna_cli/rpc.py`, `contracts/lib/forge-std/scripts/vm.py`, `indexer/test/scan.test.ts`, `indexer/test/worker.test.ts`, `web/src/lib/gateway.ts` |
 | `chain` | 6 | 9 | `cli/src/anna_cli/bridge.py`, `cli/src/anna_cli/chain.py`, `cli/src/anna_cli/rpc.py`, `gateway/src/chain.ts`, `scripts/e2e_bootstrap_index.sh` |
+| `encrypt` | 6 | 9 | `cli/src/anna_cli/crypto.py`, `cli/src/anna_cli/main.py`, `cli/tests/test_ann1.py`, `cli/tests/test_cli.py`, `cli/tests/test_encryption_bdd.py` |
 | `log` | 6 | 9 | `cli/src/anna_cli/events.py`, `cli/tests/test_events.py`, `cli/tests/test_ipfs.py`, `indexer/src/events.ts`, `indexer/test/events.test.ts` |
 | `address` | 6 | 8 | `cli/src/anna_cli/abi.py`, `cli/src/anna_cli/chain.py`, `cli/src/anna_cli/main.py`, `cli/tests/test_abi.py`, `cli/tests/test_events.py` |
-| `encrypt` | 6 | 8 | `cli/src/anna_cli/crypto.py`, `cli/src/anna_cli/main.py`, `cli/tests/test_ann1.py`, `cli/tests/test_cli.py`, `cli/tests/test_encryption_bdd.py` |
-| `load` | 6 | 8 | `cli/src/anna_cli/aa_torrents.py`, `cli/src/anna_cli/chain.py`, `cli/tests/test_aa_torrents.py`, `gateway/src/ui.ts`, `web/src/components/CatalogPanel.tsx` |
 | `build` | 6 | 7 | `cli/src/anna_cli/aa_torrents.py`, `cli/src/anna_cli/main.py`, `cli/src/anna_cli/torrent.py`, `cli/tests/test_aa_torrents.py`, `cli/tests/test_ann1.py` |
 | `indexer` | 6 | 6 | `indexer/src/events.ts`, `indexer/src/scan.ts`, `indexer/src/worker.ts`, `indexer/test/events.test.ts`, `indexer/test/scan.test.ts` |
 | `ipfs` | 5 | 13 | `cli/src/anna_cli/ipfs.py`, `cli/src/anna_cli/main.py`, `cli/tests/test_ipfs.py`, `deploy/ipfs_mirror.sh`, `scripts/e2e_ipfs_mirror_local.sh` |
@@ -112,7 +112,7 @@ Second-brain semantic layer: nouns map atomically to file sets (EXTRACTED); verb
 
 ## Dialectic Prompts
 
-- Thesis: `anna` centralizes 21 files; Antithesis: `cli` pulls 37 files with 19 shared (Jaccard 0.49); Synthesis: should they merge, split by layer, or keep `depends_on` explicit?
+- Thesis: `anna` centralizes 21 files; Antithesis: `cli` pulls 38 files with 19 shared (Jaccard 0.47); Synthesis: should they merge, split by layer, or keep `depends_on` explicit?
 - Thesis: `anna` centralizes 21 files; Antithesis: `error` pulls 14 files with 10 shared (Jaccard 0.40); Synthesis: should they merge, split by layer, or keep `depends_on` explicit?
 - Thesis: `bridge` centralizes 5 files; Antithesis: `md5` pulls 6 files with 4 shared (Jaccard 0.57); Synthesis: should they merge, split by layer, or keep `bridges` explicit?
 - Thesis: `bridge` centralizes 5 files; Antithesis: `metadata` pulls 7 files with 3 shared (Jaccard 0.33); Synthesis: should they merge, split by layer, or keep `bridges` explicit?

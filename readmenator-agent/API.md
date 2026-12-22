@@ -4,15 +4,15 @@ Pages: [API.md](API.md), [API_p2.md](API_p2.md)
 ## cli/src/anna_cli/aa_torrents.py
 Depends on: `cli/src/anna_cli/bridge.py`
 Imported by: `cli/src/anna_cli/main.py`, `cli/tests/test_aa_torrents.py`
-- `cache_dir` (function) `cli/src/anna_cli/aa_torrents.py:69` `def cache_dir()`
-- `torrents_json_path` (function) `cli/src/anna_cli/aa_torrents.py:77` `def torrents_json_path()`
-- `offsets_index_path` (function) `cli/src/anna_cli/aa_torrents.py:81` `def offsets_index_path()`
-- `sync_torrents` (function) `cli/src/anna_cli/aa_torrents.py:85` `def sync_torrents()`
-- `load_torrents` (function) `cli/src/anna_cli/aa_torrents.py:115` `def load_torrents(path)`
-- `parse_record` (function) `cli/src/anna_cli/aa_torrents.py:169` `def parse_record(payload)`
-- `build_index` (function) `cli/src/anna_cli/aa_torrents.py:192` `def build_index(source, db_path)`
-- `lookup` (function) `cli/src/anna_cli/aa_torrents.py:265` `def lookup(md5)`
-- `print_matches` (function) `cli/src/anna_cli/aa_torrents.py:305` `def print_matches(matches, out)`
+- `cache_dir` (function) `cli/src/anna_cli/aa_torrents.py:70` `def cache_dir()`
+- `torrents_json_path` (function) `cli/src/anna_cli/aa_torrents.py:78` `def torrents_json_path()`
+- `offsets_index_path` (function) `cli/src/anna_cli/aa_torrents.py:82` `def offsets_index_path()`
+- `sync_torrents` (function) `cli/src/anna_cli/aa_torrents.py:86` `def sync_torrents()`
+- `load_torrents` (function) `cli/src/anna_cli/aa_torrents.py:116` `def load_torrents(path)`
+- `parse_record` (function) `cli/src/anna_cli/aa_torrents.py:170` `def parse_record(payload)`
+- `build_index` (function) `cli/src/anna_cli/aa_torrents.py:193` `def build_index(source, db_path)`
+- `lookup` (function) `cli/src/anna_cli/aa_torrents.py:268` `def lookup(md5)`
+- `print_matches` (function) `cli/src/anna_cli/aa_torrents.py:308` `def print_matches(matches, out)`
 
 ## cli/src/anna_cli/abi.py
 Depends on: `cli/src/anna_cli/keccak.py`
@@ -80,8 +80,11 @@ Imported by: `cli/src/anna_cli/main.py`
 - `generate_identity` (function) `cli/src/anna_cli/crypto.py:35` `def generate_identity()`
 - `public_key_of` (function) `cli/src/anna_cli/crypto.py:46` `def public_key_of(identity)`
 - `secret_key_of` (function) `cli/src/anna_cli/crypto.py:50` `def secret_key_of(identity)`
-- `encrypt` (function) `cli/src/anna_cli/crypto.py:67` `def encrypt(plaintext, public_keys)`
-- `decrypt` (function) `cli/src/anna_cli/crypto.py:89` `def decrypt(envelope, secret_key)`
+- `hkdf_sha256` (function) `cli/src/anna_cli/crypto.py:54` `def hkdf_sha256(ikm, salt, info, length)`
+- `aes_gcm_encrypt` (function) `cli/src/anna_cli/crypto.py:59` `def aes_gcm_encrypt(key, nonce, data, aad)`
+- `aes_gcm_decrypt` (function) `cli/src/anna_cli/crypto.py:64` `def aes_gcm_decrypt(key, nonce, data, aad)`
+- `encrypt` (function) `cli/src/anna_cli/crypto.py:79` `def encrypt(plaintext, public_keys)`
+- `decrypt` (function) `cli/src/anna_cli/crypto.py:101` `def decrypt(envelope, secret_key)`
 
 ## cli/src/anna_cli/events.py
 Depends on: `cli/src/anna_cli/abi.py`, `cli/src/anna_cli/keccak.py`

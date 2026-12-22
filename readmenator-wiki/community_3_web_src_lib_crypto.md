@@ -63,10 +63,10 @@ This community groups 10 file(s) rooted at `web/src/lib` with dominant language 
 
 - [EXTRACTED] depends_on community 0 <-> 3 (strength 0.9): Extracted import edge crosses communities: cli/src/anna_cli/main.py imports cli/src/anna_cli/seed.py.
 - [EXTRACTED] depends_on community 1 <-> 3 (strength 0.9): Extracted import edge crosses communities: web/src/App.tsx imports web/src/components/DownloadPanel.tsx.
-- [INFERRED] shares_context community 2 <-> 3 (strength 0.5): Inferred shared context (language ts) with no import path between community 2 (gateway/src) and community 3 (web/src/lib: crypto).
-- [INFERRED] shares_context community 3 <-> 4 (strength 0.5): Inferred shared context (language ts) with no import path between community 3 (web/src/lib: crypto) and community 4 (indexer/src).
-- [INFERRED] shares_context community 3 <-> 5 (strength 0.5): Inferred shared context (layer testing) with no import path between community 3 (web/src/lib: crypto) and community 5 (cli/src/anna_cli: torrent).
-- [INFERRED] shares_context community 3 <-> 6 (strength 0.5): Inferred shared context (language ts and layer testing) with no import path between community 3 (web/src/lib: crypto) and community 6 (gateway/test).
+- [INFERRED] shares_context community 2 <-> 3 (strength 0.5): Inferred shared context (language ts and layer utility) with no import path between community 2 (gateway/src) and community 3 (web/src/lib: crypto).
+- [INFERRED] shares_context community 3 <-> 4 (strength 0.5): Inferred shared context (language ts and layer utility) with no import path between community 3 (web/src/lib: crypto) and community 4 (indexer/src).
+- [INFERRED] shares_context community 3 <-> 6 (strength 0.5): Inferred shared context (language ts and layer utility) with no import path between community 3 (web/src/lib: crypto) and community 6 (gateway/test).
+- [INFERRED] shares_context community 3 <-> 7 (strength 0.5): Inferred shared context (layer utility) with no import path between community 3 (web/src/lib: crypto) and community 7 (web/src/lib: private-fetch).
 
 ## Risks
 

@@ -11,6 +11,14 @@ pip install -e "cli[chain,crypto,test]"
 anna --help
 ```
 
+## Releasing
+
+The `release` GitHub workflow publishes tagged releases with PyPI Trusted
+Publishing (OIDC) and attestations. One-time setup: on PyPI, add a trusted
+publisher for `grisuno/anna`, workflow `release.yml`, and set the repository
+variable `PYPI_PUBLISH=true`. `deploynator release` bumps `cli/pyproject.toml`,
+commits and creates the release.
+
 ## Commands
 
 - `anna magnet <uri>` parses a magnet URI into a bytes32 registry infohash (BitTorrent v2 preferred).

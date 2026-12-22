@@ -51,11 +51,23 @@ def secret_key_of(identity: dict) -> bytes:
     return b64d(identity["secret_key"])
 
 
-def _derive(shared_secret: bytes, kem_ciphertext: bytes) -> bytes:
+def hkdf_sha256(ikm: bytes, salt: bytes, info: bytes, length: int = 32) -> bytes:
     _, _, hkdf, hashes = _require()
-    return hkdf(algorithm=hashes.SHA256(), length=32, salt=kem_ciphertext, info=b"anna-e2e-v1").derive(
-        shared_secret
-    )
+    return hkdf(algorithm=hashes.SHA256(), length=length, salt=salt, info=info).derive(ikm)
+
+
+def aes_gcm_encrypt(key: bytes, nonce: bytes, data: bytes, aad: bytes = b"") -> bytes:
+    _, aesgcm, _, _ = _require()
+    return aesgcm(key).encrypt(nonce, data, aad)
+
+
+def aes_gcm_decrypt(key: bytes, nonce: bytes, data: bytes, aad: bytes = b"") -> bytes:
+    _, aesgcm, _, _ = _require()
+    return aesgcm(key).decrypt(nonce, data, aad)
+
+
+def _derive(shared_secret: bytes, kem_ciphertext: bytes) -> bytes:
+    return hkdf_sha256(shared_secret, kem_ciphertext, b"anna-e2e-v1", 32)
 
 
 def _aad(alg: str, recipients: list[dict]) -> bytes:
@@ -74,10 +86,10 @@ def encrypt(plaintext: bytes, public_keys: list[bytes]) -> dict:
         shared_secret, kem_ciphertext = ml_kem.encaps(public_key)
         wrap_key = _derive(shared_secret, kem_ciphertext)
         nonce = os.urandom(12)
-        wrapped = aesgcm(wrap_key).encrypt(nonce, content_key, kem_ciphertext)
+        wrapped = aes_gcm_encrypt(wrap_key, nonce, content_key, kem_ciphertext)
         recipients.append({"kem_ct": b64e(kem_ciphertext), "nonce": b64e(nonce), "data": b64e(wrapped)})
     nonce = os.urandom(12)
-    ciphertext = aesgcm(content_key).encrypt(nonce, plaintext, _aad(ALG, recipients))
+    ciphertext = aes_gcm_encrypt(content_key, nonce, plaintext, _aad(ALG, recipients))
     return {
         "v": VERSION,
         "alg": ALG,
@@ -96,8 +108,11 @@ def decrypt(envelope: dict, secret_key: bytes) -> bytes:
         kem_ciphertext = b64d(recipient["kem_ct"])
         shared_secret = ml_kem.decaps(secret_key, kem_ciphertext)
         try:
-            content_key = aesgcm(_derive(shared_secret, kem_ciphertext)).decrypt(
-                b64d(recipient["nonce"]), b64d(recipient["data"]), kem_ciphertext
+            content_key = aes_gcm_decrypt(
+                _derive(shared_secret, kem_ciphertext),
+                b64d(recipient["nonce"]),
+                b64d(recipient["data"]),
+                kem_ciphertext,
             )
             break
         except Exception:
@@ -105,6 +120,9 @@ def decrypt(envelope: dict, secret_key: bytes) -> bytes:
     if content_key is None:
         raise ValueError("no recipient key in this envelope matches the identity")
     payload = envelope["payload"]
-    return aesgcm(content_key).decrypt(
-        b64d(payload["nonce"]), b64d(payload["data"]), _aad(envelope["alg"], recipients)
+    return aes_gcm_decrypt(
+        content_key,
+        b64d(payload["nonce"]),
+        b64d(payload["data"]),
+        _aad(envelope["alg"], recipients),
     )

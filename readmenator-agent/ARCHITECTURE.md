@@ -106,6 +106,7 @@
 
 ## External Imports
 
+- `cli/src/anna_cli/__init__.py` -> importlib.metadata
 - `cli/src/anna_cli/aa_torrents.py` -> __future__, compression, dataclasses, gzip, io, json, os, pathlib, sqlite3, sys, typing, urllib.error, urllib.request
 - `cli/src/anna_cli/abi.py` -> __future__
 - `cli/src/anna_cli/ann1.py` -> __future__, base64, cryptography.hazmat.primitives, cryptography.hazmat.primitives.ciphers.aead, cryptography.hazmat.primitives.kdf.hkdf, json, pathlib
@@ -139,6 +140,7 @@
 - `cli/tests/test_magnet.py` -> anna_cli.magnet, base64, pytest
 - `cli/tests/test_publish_bdd.py` -> anna_cli.main, pytest, pytest_bdd
 - `cli/tests/test_torrent.py` -> anna_cli.magnet, anna_cli.torrent, hashlib, math, os, pytest
+- `cli/tests/test_vectors.py` -> anna_cli.crypto, json, kyber_py.ml_kem, pathlib, pytest
 - `contracts/lib/forge-std/scripts/vm.py` -> argparse, copy, enum, json, pathlib, re, subprocess, typing, urllib
 - `gateway/src/abi.ts` -> viem
 - `gateway/src/chain.ts` -> viem

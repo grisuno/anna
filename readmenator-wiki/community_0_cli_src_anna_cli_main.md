@@ -16,7 +16,7 @@ This community groups 19 file(s) rooted at `cli/src/anna_cli` with dominant lang
 | `cli/src/anna_cli/bridge.py` | py | utility | 4 | no |
 | `cli/src/anna_cli/catalog.py` | py | utility | 24 | no |
 | `cli/src/anna_cli/chain.py` | py | utility | 8 | no |
-| `cli/src/anna_cli/crypto.py` | py | utility | 11 | no |
+| `cli/src/anna_cli/crypto.py` | py | utility | 14 | no |
 | `cli/src/anna_cli/events.py` | py | infrastructure | 8 | no |
 | `cli/src/anna_cli/index.py` | py | utility | 6 | no |
 | `cli/src/anna_cli/ipfs.py` | py | utility | 2 | no |
@@ -32,19 +32,19 @@ This community groups 19 file(s) rooted at `cli/src/anna_cli` with dominant lang
 
 ## Key Symbols
 
-- `TorrentsError` (class, `cli/src/anna_cli/aa_torrents.py:44`) `class TorrentsError(ValueError)`
-- `TorrentInfo` (class, `cli/src/anna_cli/aa_torrents.py:49`) `class TorrentInfo`
-- `TorrentMatch` (class, `cli/src/anna_cli/aa_torrents.py:59`) `class TorrentMatch`
-- `cache_dir` (function, `cli/src/anna_cli/aa_torrents.py:69`) `def cache_dir()`
-- `torrents_json_path` (function, `cli/src/anna_cli/aa_torrents.py:77`) `def torrents_json_path()`
-- `offsets_index_path` (function, `cli/src/anna_cli/aa_torrents.py:81`) `def offsets_index_path()`
-- `sync_torrents` (function, `cli/src/anna_cli/aa_torrents.py:85`) `def sync_torrents()`
-- `load_torrents` (function, `cli/src/anna_cli/aa_torrents.py:115`) `def load_torrents(path)`
-- `_iter_lines` (function, `cli/src/anna_cli/aa_torrents.py:151`) `def _iter_lines(source)`
-- `parse_record` (function, `cli/src/anna_cli/aa_torrents.py:169`) `def parse_record(payload)`
-- `build_index` (function, `cli/src/anna_cli/aa_torrents.py:192`) `def build_index(source, db_path)`
-- `lookup` (function, `cli/src/anna_cli/aa_torrents.py:265`) `def lookup(md5)`
-- `print_matches` (function, `cli/src/anna_cli/aa_torrents.py:305`) `def print_matches(matches, out)`
+- `TorrentsError` (class, `cli/src/anna_cli/aa_torrents.py:45`) `class TorrentsError(ValueError)`
+- `TorrentInfo` (class, `cli/src/anna_cli/aa_torrents.py:50`) `class TorrentInfo`
+- `TorrentMatch` (class, `cli/src/anna_cli/aa_torrents.py:60`) `class TorrentMatch`
+- `cache_dir` (function, `cli/src/anna_cli/aa_torrents.py:70`) `def cache_dir()`
+- `torrents_json_path` (function, `cli/src/anna_cli/aa_torrents.py:78`) `def torrents_json_path()`
+- `offsets_index_path` (function, `cli/src/anna_cli/aa_torrents.py:82`) `def offsets_index_path()`
+- `sync_torrents` (function, `cli/src/anna_cli/aa_torrents.py:86`) `def sync_torrents()`
+- `load_torrents` (function, `cli/src/anna_cli/aa_torrents.py:116`) `def load_torrents(path)`
+- `_iter_lines` (function, `cli/src/anna_cli/aa_torrents.py:152`) `def _iter_lines(source)`
+- `parse_record` (function, `cli/src/anna_cli/aa_torrents.py:170`) `def parse_record(payload)`
+- `build_index` (function, `cli/src/anna_cli/aa_torrents.py:193`) `def build_index(source, db_path)`
+- `lookup` (function, `cli/src/anna_cli/aa_torrents.py:268`) `def lookup(md5)`
+- `print_matches` (function, `cli/src/anna_cli/aa_torrents.py:308`) `def print_matches(matches, out)`
 - `word` (function, `cli/src/anna_cli/abi.py:8`) `def word(value)`
 - `as_word` (function, `cli/src/anna_cli/abi.py:12`) `def as_word(value)`
 - `encode_string` (function, `cli/src/anna_cli/abi.py:27`) `def encode_string(value)`
@@ -73,6 +73,8 @@ This community groups 19 file(s) rooted at `cli/src/anna_cli` with dominant lang
 - [EXTRACTED] depends_on community 0 <-> 3 (strength 0.9): Extracted import edge crosses communities: cli/src/anna_cli/main.py imports cli/src/anna_cli/seed.py.
 - [EXTRACTED] depends_on community 0 <-> 5 (strength 0.9): Extracted import edge crosses communities: cli/src/anna_cli/main.py imports cli/src/anna_cli/torrent.py.
 - [INFERRED] shares_context community 0 <-> 2 (strength 0.5): Inferred shared context (layer utility) with no import path between community 0 (cli/src/anna_cli: main) and community 2 (gateway/src).
+- [INFERRED] shares_context community 0 <-> 4 (strength 0.5): Inferred shared context (layer utility) with no import path between community 0 (cli/src/anna_cli: main) and community 4 (indexer/src).
+- [INFERRED] shares_context community 0 <-> 6 (strength 0.5): Inferred shared context (layer utility) with no import path between community 0 (cli/src/anna_cli: main) and community 6 (gateway/test).
 - [INFERRED] shares_context community 0 <-> 7 (strength 0.5): Inferred shared context (layer utility) with no import path between community 0 (cli/src/anna_cli: main) and community 7 (web/src/lib: private-fetch).
 - [INFERRED] shares_context community 0 <-> 8 (strength 0.5): Inferred shared context (layer utility) with no import path between community 0 (cli/src/anna_cli: main) and community 8 (orphans).
 

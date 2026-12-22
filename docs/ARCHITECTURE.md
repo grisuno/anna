@@ -9,7 +9,9 @@
 2. **Registry**: `Registry.sol` on an L2. An entry is
    `{infohash, metadataCID, submitter, timestamp, license, collectionId, withdrawn}`.
    Full metadata lives off-chain (IPFS/Arweave), addressed by CID. Events are the
-   source of truth; any indexer can replay them.
+   source of truth; any indexer can replay them. The registry infohash is always
+   32 bytes: v2 magnets use the SHA-256 multihash digest directly, and v1 magnets
+   are left-padded with 12 zero bytes (so a v1 SHA-1 is `0x` + 24 zeros + 40 hex).
 3. **Collections**: `Collections.sol` stores workspaces `{id, creator, name,
    metadataCID, createdAt, archived}` and per-member roles. Creation can be
    signed (EIP-712) for relayers.

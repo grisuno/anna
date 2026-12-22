@@ -39,9 +39,10 @@
         "cli/tests/test_magnet.py",
         "cli/tests/test_publish_bdd.py",
         "cli/tests/test_torrent.py",
+        "cli/tests/test_vectors.py",
         "web/src/lib/private-fetch-node.js"
       ],
-      "mentions": 59,
+      "mentions": 60,
       "confidence": "EXTRACTED"
     },
     {
@@ -437,7 +438,7 @@
         "web/src/lib/crypto.ts",
         "web/src/lib/private-fetch.js"
       ],
-      "mentions": 21,
+      "mentions": 22,
       "confidence": "EXTRACTED"
     },
     {
@@ -633,6 +634,20 @@
       "confidence": "EXTRACTED"
     },
     {
+      "name": "load",
+      "files": [
+        "cli/src/anna_cli/aa_torrents.py",
+        "cli/src/anna_cli/chain.py",
+        "cli/tests/test_aa_torrents.py",
+        "cli/tests/test_vectors.py",
+        "gateway/src/ui.ts",
+        "web/src/components/CatalogPanel.tsx",
+        "web/src/lib/storage.ts"
+      ],
+      "mentions": 9,
+      "confidence": "EXTRACTED"
+    },
+    {
       "name": "metadata",
       "files": [
         "cli/src/anna_cli/bridge.py",
@@ -752,6 +767,19 @@
       "confidence": "EXTRACTED"
     },
     {
+      "name": "encrypt",
+      "files": [
+        "cli/src/anna_cli/crypto.py",
+        "cli/src/anna_cli/main.py",
+        "cli/tests/test_ann1.py",
+        "cli/tests/test_cli.py",
+        "cli/tests/test_encryption_bdd.py",
+        "web/src/lib/crypto.ts"
+      ],
+      "mentions": 9,
+      "confidence": "EXTRACTED"
+    },
+    {
       "name": "log",
       "files": [
         "cli/src/anna_cli/events.py",
@@ -773,32 +801,6 @@
         "cli/tests/test_abi.py",
         "cli/tests/test_events.py",
         "web/src/lib/config.ts"
-      ],
-      "mentions": 8,
-      "confidence": "EXTRACTED"
-    },
-    {
-      "name": "encrypt",
-      "files": [
-        "cli/src/anna_cli/crypto.py",
-        "cli/src/anna_cli/main.py",
-        "cli/tests/test_ann1.py",
-        "cli/tests/test_cli.py",
-        "cli/tests/test_encryption_bdd.py",
-        "web/src/lib/crypto.ts"
-      ],
-      "mentions": 8,
-      "confidence": "EXTRACTED"
-    },
-    {
-      "name": "load",
-      "files": [
-        "cli/src/anna_cli/aa_torrents.py",
-        "cli/src/anna_cli/chain.py",
-        "cli/tests/test_aa_torrents.py",
-        "gateway/src/ui.ts",
-        "web/src/components/CatalogPanel.tsx",
-        "web/src/lib/storage.ts"
       ],
       "mentions": 8,
       "confidence": "EXTRACTED"
@@ -2590,7 +2592,7 @@
     }
   ],
   "dialectic": [
-    "Thesis: `anna` centralizes 21 files; Antithesis: `cli` pulls 37 files with 19 shared (Jaccard 0.49); Synthesis: should they merge, split by layer, or keep `depends_on` explicit?",
+    "Thesis: `anna` centralizes 21 files; Antithesis: `cli` pulls 38 files with 19 shared (Jaccard 0.47); Synthesis: should they merge, split by layer, or keep `depends_on` explicit?",
     "Thesis: `anna` centralizes 21 files; Antithesis: `error` pulls 14 files with 10 shared (Jaccard 0.40); Synthesis: should they merge, split by layer, or keep `depends_on` explicit?",
     "Thesis: `bridge` centralizes 5 files; Antithesis: `md5` pulls 6 files with 4 shared (Jaccard 0.57); Synthesis: should they merge, split by layer, or keep `bridges` explicit?",
     "Thesis: `bridge` centralizes 5 files; Antithesis: `metadata` pulls 7 files with 3 shared (Jaccard 0.33); Synthesis: should they merge, split by layer, or keep `bridges` explicit?",

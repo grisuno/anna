@@ -37,8 +37,9 @@ CREATE TABLE offsets (
     compressed INTEGER NOT NULL DEFAULT 0,
     compress_size INTEGER
 );
-CREATE INDEX offsets_md5 ON offsets(md5);
 """
+# The same md5 can live in several torrents, so the lookup index is not unique.
+LOOKUP_INDEX = "CREATE INDEX offsets_md5 ON offsets(md5)"
 
 
 class TorrentsError(ValueError):
@@ -208,8 +209,8 @@ def build_index(
     connection = sqlite3.connect(target)
     total = 0
     try:
-        connection.execute("PRAGMA journal_mode=OFF")
-        connection.execute("PRAGMA synchronous=OFF")
+        connection.execute("PRAGMA journal_mode=WAL")
+        connection.execute("PRAGMA synchronous=NORMAL")
         connection.executescript(SCHEMA)
         torrent_ids: dict[str, int] = {}
         batch: list[tuple[bytes, int, int, int, int | None]] = []
@@ -256,7 +257,9 @@ def build_index(
                 batch,
             )
             total += len(batch)
+        connection.execute(LOOKUP_INDEX)
         connection.commit()
+        connection.execute("PRAGMA wal_checkpoint(TRUNCATE)")
     finally:
         connection.close()
     return total

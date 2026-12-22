@@ -1,15 +1,36 @@
 [build-system]
-requires = ["setuptools>=68"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "anna-p2p"
-version = "0.2.0"
+version = "0.3.0"
 description = "anna: anti-censorship null-trust network archiving CLI"
 readme = "README.md"
 requires-python = ">=3.11"
-license = { text = "MIT" }
+license = "MIT"
+license-files = ["LICENSE"]
+keywords = ["bittorrent", "p2p", "archiving", "catalog", "webseed", "privacy"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
+  "Topic :: System :: Archiving",
+  "Topic :: System :: Distributed Computing",
+]
 dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/grisuno/anna"
+Repository = "https://github.com/grisuno/anna"
+Issues = "https://github.com/grisuno/anna/issues"
+Changelog = "https://github.com/grisuno/anna/blob/master/CHANGELOG.md"
 
 [project.optional-dependencies]
 chain = ["eth-account>=0.13"]

@@ -56,8 +56,6 @@ This community groups 4 file(s) rooted at `cli/src/anna_cli` with dominant langu
 ## Connections
 
 - [EXTRACTED] depends_on community 0 <-> 5 (strength 0.9): Extracted import edge crosses communities: cli/src/anna_cli/main.py imports cli/src/anna_cli/torrent.py.
-- [INFERRED] shares_context community 3 <-> 5 (strength 0.5): Inferred shared context (layer testing) with no import path between community 3 (web/src/lib: crypto) and community 5 (cli/src/anna_cli: torrent).
-- [INFERRED] shares_context community 5 <-> 6 (strength 0.5): Inferred shared context (layer testing) with no import path between community 5 (cli/src/anna_cli: torrent) and community 6 (gateway/test).
 
 ## Risks
 

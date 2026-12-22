@@ -3,19 +3,19 @@ Pages: [SYMBOLS.md](SYMBOLS.md), [SYMBOLS_p2.md](SYMBOLS_p2.md)
 
 | Symbol | Kind | File:Line | Signature |
 |--------|------|-----------|-----------|
-| `TorrentInfo` | class | `cli/src/anna_cli/aa_torrents.py:49` | `class TorrentInfo` |
-| `TorrentMatch` | class | `cli/src/anna_cli/aa_torrents.py:59` | `class TorrentMatch` |
-| `TorrentsError` | class | `cli/src/anna_cli/aa_torrents.py:44` | `class TorrentsError(ValueError)` |
-| `_iter_lines` | function | `cli/src/anna_cli/aa_torrents.py:151` | `def _iter_lines(source)` |
-| `build_index` | function | `cli/src/anna_cli/aa_torrents.py:192` | `def build_index(source, db_path)` |
-| `cache_dir` | function | `cli/src/anna_cli/aa_torrents.py:69` | `def cache_dir()` |
-| `load_torrents` | function | `cli/src/anna_cli/aa_torrents.py:115` | `def load_torrents(path)` |
-| `lookup` | function | `cli/src/anna_cli/aa_torrents.py:265` | `def lookup(md5)` |
-| `offsets_index_path` | function | `cli/src/anna_cli/aa_torrents.py:81` | `def offsets_index_path()` |
-| `parse_record` | function | `cli/src/anna_cli/aa_torrents.py:169` | `def parse_record(payload)` |
-| `print_matches` | function | `cli/src/anna_cli/aa_torrents.py:305` | `def print_matches(matches, out)` |
-| `sync_torrents` | function | `cli/src/anna_cli/aa_torrents.py:85` | `def sync_torrents()` |
-| `torrents_json_path` | function | `cli/src/anna_cli/aa_torrents.py:77` | `def torrents_json_path()` |
+| `TorrentInfo` | class | `cli/src/anna_cli/aa_torrents.py:50` | `class TorrentInfo` |
+| `TorrentMatch` | class | `cli/src/anna_cli/aa_torrents.py:60` | `class TorrentMatch` |
+| `TorrentsError` | class | `cli/src/anna_cli/aa_torrents.py:45` | `class TorrentsError(ValueError)` |
+| `_iter_lines` | function | `cli/src/anna_cli/aa_torrents.py:152` | `def _iter_lines(source)` |
+| `build_index` | function | `cli/src/anna_cli/aa_torrents.py:193` | `def build_index(source, db_path)` |
+| `cache_dir` | function | `cli/src/anna_cli/aa_torrents.py:70` | `def cache_dir()` |
+| `load_torrents` | function | `cli/src/anna_cli/aa_torrents.py:116` | `def load_torrents(path)` |
+| `lookup` | function | `cli/src/anna_cli/aa_torrents.py:268` | `def lookup(md5)` |
+| `offsets_index_path` | function | `cli/src/anna_cli/aa_torrents.py:82` | `def offsets_index_path()` |
+| `parse_record` | function | `cli/src/anna_cli/aa_torrents.py:170` | `def parse_record(payload)` |
+| `print_matches` | function | `cli/src/anna_cli/aa_torrents.py:308` | `def print_matches(matches, out)` |
+| `sync_torrents` | function | `cli/src/anna_cli/aa_torrents.py:86` | `def sync_torrents()` |
+| `torrents_json_path` | function | `cli/src/anna_cli/aa_torrents.py:78` | `def torrents_json_path()` |
 | `as_word` | function | `cli/src/anna_cli/abi.py:12` | `def as_word(value)` |
 | `decode_address` | function | `cli/src/anna_cli/abi.py:70` | `def decode_address(topic)` |
 | `decode_string` | function | `cli/src/anna_cli/abi.py:65` | `def decode_string(data, offset)` |
@@ -76,14 +76,17 @@ Pages: [SYMBOLS.md](SYMBOLS.md), [SYMBOLS_p2.md](SYMBOLS_p2.md)
 | `send_value` | function | `cli/src/anna_cli/chain.py:86` | `def send_value(rpc, private_key, to, amount_wei, confirm)` |
 | `wait_receipt` | function | `cli/src/anna_cli/chain.py:29` | `def wait_receipt(rpc, tx_hash, timeout)` |
 | `CryptoUnavailable` | class | `cli/src/anna_cli/crypto.py:12` | `class CryptoUnavailable(RuntimeError)` |
-| `_aad` | function | `cli/src/anna_cli/crypto.py:61` | `def _aad(alg, recipients)` |
-| `_derive` | function | `cli/src/anna_cli/crypto.py:54` | `def _derive(shared_secret, kem_ciphertext)` |
+| `_aad` | function | `cli/src/anna_cli/crypto.py:73` | `def _aad(alg, recipients)` |
+| `_derive` | function | `cli/src/anna_cli/crypto.py:69` | `def _derive(shared_secret, kem_ciphertext)` |
 | `_require` | function | `cli/src/anna_cli/crypto.py:16` | `def _require()` |
+| `aes_gcm_decrypt` | function | `cli/src/anna_cli/crypto.py:64` | `def aes_gcm_decrypt(key, nonce, data, aad)` |
+| `aes_gcm_encrypt` | function | `cli/src/anna_cli/crypto.py:59` | `def aes_gcm_encrypt(key, nonce, data, aad)` |
 | `b64d` | function | `cli/src/anna_cli/crypto.py:31` | `def b64d(text)` |
 | `b64e` | function | `cli/src/anna_cli/crypto.py:27` | `def b64e(raw)` |
-| `decrypt` | function | `cli/src/anna_cli/crypto.py:89` | `def decrypt(envelope, secret_key)` |
-| `encrypt` | function | `cli/src/anna_cli/crypto.py:67` | `def encrypt(plaintext, public_keys)` |
+| `decrypt` | function | `cli/src/anna_cli/crypto.py:101` | `def decrypt(envelope, secret_key)` |
+| `encrypt` | function | `cli/src/anna_cli/crypto.py:79` | `def encrypt(plaintext, public_keys)` |
 | `generate_identity` | function | `cli/src/anna_cli/crypto.py:35` | `def generate_identity()` |
+| `hkdf_sha256` | function | `cli/src/anna_cli/crypto.py:54` | `def hkdf_sha256(ikm, salt, info, length)` |
 | `public_key_of` | function | `cli/src/anna_cli/crypto.py:46` | `def public_key_of(identity)` |
 | `secret_key_of` | function | `cli/src/anna_cli/crypto.py:50` | `def secret_key_of(identity)` |
 | `_base` | function | `cli/src/anna_cli/events.py:48` | `def _base(log, kind, name)` |
@@ -233,6 +236,7 @@ Pages: [SYMBOLS.md](SYMBOLS.md), [SYMBOLS_p2.md](SYMBOLS_p2.md)
 | `test_publish_update_dry_run_uses_update_metadata` | function | `cli/tests/test_cli.py:121` | `def test_publish_update_dry_run_uses_update_metadata(capsys)` |
 | `test_torrent_create_warns_on_local_tracker` | function | `cli/tests/test_cli.py:102` | `def test_torrent_create_warns_on_local_tracker(tmp_path, capsys)` |
 | `test_torrent_create_writes_outputs` | function | `cli/tests/test_cli.py:74` | `def test_torrent_create_writes_outputs(tmp_path, capsys)` |
+| `test_version_flag` | function | `cli/tests/test_cli.py:221` | `def test_version_flag(capsys)` |
 | `identity` | function | `cli/tests/test_crypto.py:18` | `def identity()` |
 | `test_multi_recipient` | function | `cli/tests/test_crypto.py:28` | `def test_multi_recipient(identity)` |
 | `test_requires_recipient` | function | `cli/tests/test_crypto.py:58` | `def test_requires_recipient(identity)` |
@@ -305,6 +309,10 @@ Pages: [SYMBOLS.md](SYMBOLS.md), [SYMBOLS_p2.md](SYMBOLS_p2.md)
 | `test_single_file_torrent` | function | `cli/tests/test_torrent.py:18` | `def test_single_file_torrent(tmp_path)` |
 | `test_symlinks_are_not_shared` | function | `cli/tests/test_torrent.py:108` | `def test_symlinks_are_not_shared(tmp_path)` |
 | `test_webseeds_land_in_metainfo_and_magnet` | function | `cli/tests/test_torrent.py:68` | `def test_webseeds_land_in_metainfo_and_magnet(tmp_path)` |
+| `load` | function | `cli/tests/test_vectors.py:13` | `def load(name)` |
+| `test_aes_256_gcm_nist` | function | `cli/tests/test_vectors.py:28` | `def test_aes_256_gcm_nist()` |
+| `test_hkdf_sha256_rfc5869` | function | `cli/tests/test_vectors.py:17` | `def test_hkdf_sha256_rfc5869()` |
+| `test_mlkem768_cctv` | function | `cli/tests/test_vectors.py:39` | `def test_mlkem768_cctv()` |
 | `Cheatcode` | class | `contracts/lib/forge-std/scripts/vm.py:243` | `class Cheatcode` |
 | `Cheatcodes` | class | `contracts/lib/forge-std/scripts/vm.py:353` | `class Cheatcodes` |
 | `CheatcodesPrinter` | class | `contracts/lib/forge-std/scripts/vm.py:427` | `class CheatcodesPrinter` |
@@ -488,13 +496,5 @@ Pages: [SYMBOLS.md](SYMBOLS.md), [SYMBOLS_p2.md](SYMBOLS_p2.md)
 | `run_forge` | function | `scripts/mutants.py:66` | `def run_forge(project)` |
 | `run_python` | function | `scripts/mutants.py:48` | `def run_python(project, test_file)` |
 | `solidity_mutants` | function | `scripts/mutants.py:111` | `def solidity_mutants()` |
-| `cleanup` | function | `scripts/resilient_tracker.sh:18` | `` |
-| `publish` | function | `scripts/resilient_tracker.sh:24` | `` |
-| `cleanup` | function | `scripts/share_local.sh:51` | `` |
-| `deploy` | function | `scripts/share_local.sh:77` | `` |
-| `publish_entry` | function | `scripts/share_local.sh:243` | `` |
-| `write_metadata` | function | `scripts/share_local.sh:220` | `` |
-| `write_private_artifacts` | function | `scripts/share_local.sh:268` | `` |
-| `write_share_json` | function | `scripts/share_local.sh:254` | `` |
 
 Next: [SYMBOLS_p2.md](SYMBOLS_p2.md)

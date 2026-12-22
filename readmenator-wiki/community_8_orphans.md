@@ -1,10 +1,10 @@
 # orphans
 
-*Community 8 | 42 files | cohesion 0.00*
+*Community 8 | 43 files | cohesion 0.00*
 
 ## Definition
 
-This community groups 42 file(s) rooted at `scripts` with dominant language sh (cohesion 0.00). Central symbols: `Cheatcode`, `Cheatcodes`, `CheatcodesPrinter`, `CmpCheatcode`, `Enum`, `EnumVariant`, `Error`, `Event`. Core file: `contracts/lib/forge-std/scripts/vm.py` (75 symbols). Documented purpose: Bootstraps a download from the real on-chain index: publishes an entry with anna publish against a local Registry (bytes32 infohash), reads it back from the gat.
+This community groups 43 file(s) rooted at `scripts` with dominant language sh (cohesion 0.00). Central symbols: `Cheatcode`, `Cheatcodes`, `CheatcodesPrinter`, `CmpCheatcode`, `Enum`, `EnumVariant`, `Error`, `Event`. Core file: `contracts/lib/forge-std/scripts/vm.py` (75 symbols). Documented purpose: Bootstraps a download from the real on-chain index: publishes an entry with anna publish against a local Registry (bytes32 infohash), reads it back from the gat.
 
 ## Files
 
@@ -16,7 +16,7 @@ This community groups 42 file(s) rooted at `scripts` with dominant language sh (
 | `scripts/demo_f0.sh` | sh | utility | 2 | no |
 | `scripts/e2e_bootstrap_index.sh` | sh | infrastructure | 1 | yes |
 
-### `cli/tests` (11 files)
+### `cli/tests` (12 files)
 
 | File | Language | Layer | Symbols | Doc |
 |------|----------|-------|---------|-----|
@@ -78,7 +78,7 @@ This community groups 42 file(s) rooted at `scripts` with dominant language sh (
 |------|----------|-------|---------|-----|
 | `web/src/main.tsx` | tsx | presentation | 0 | no |
 
-*... and 22 more files in this community.*
+*... and 23 more files in this community.*
 
 
 ## Key Symbols
@@ -138,7 +138,7 @@ This community groups 42 file(s) rooted at `scripts` with dominant language sh (
 
 ## Open Questions
 
-- Why do 36 file(s) lack file-level docs (e.g. `cli/src/anna_cli/__init__.py`)? What purpose do they serve?
+- Why do 37 file(s) lack file-level docs (e.g. `cli/src/anna_cli/__init__.py`)? What purpose do they serve?
 - Is the dangerous import `subprocess` in `contracts/lib/forge-std/scripts/vm.py` still required, or can it be isolated?
 - What would break if the most connected file in orphans changed?
 - Should orphans be split, given cohesion 0.00?
@@ -157,6 +157,7 @@ This community groups 42 file(s) rooted at `scripts` with dominant language sh (
 - `cli/tests/test_laws.py`
 - `cli/tests/test_magnet.py`
 - `cli/tests/test_publish_bdd.py`
+- `cli/tests/test_vectors.py`
 - `contracts/lib/forge-std/scripts/vm.py`
 - `deploy/cloudflared_tunnel.sh`
 - `deploy/install_cloudflared.sh`
@@ -164,5 +165,4 @@ This community groups 42 file(s) rooted at `scripts` with dominant language sh (
 - `deploy/ipfs_mirror.sh`
 - `indexer/test/worker.test.ts`
 - `scripts/check_no_rce.py`
-- `scripts/demo_f0.sh`
-- *... and 22 more*
+- *... and 23 more*

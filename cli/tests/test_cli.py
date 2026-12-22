@@ -216,3 +216,10 @@ def test_catalog_torrents_sync(capsys, monkeypatch, tmp_path):
     assert main(["catalog", "torrents", "sync", "--out", str(out)]) == 0
     assert "synced 1 torrents" in capsys.readouterr().out
     assert aa_torrents.load_torrents(out)["a.torrent"].btih == "1" * 40
+
+
+def test_version_flag(capsys):
+    with pytest.raises(SystemExit) as exc:
+        main(["--version"])
+    assert exc.value.code == 0
+    assert capsys.readouterr().out.strip()

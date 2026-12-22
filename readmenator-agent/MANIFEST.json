@@ -1,23 +1,23 @@
 {
   "tool": "readmenator",
   "schema_version": 2,
-  "generated_at": "2026-12-22T05:11:11Z",
+  "generated_at": "2026-12-22T21:10:12Z",
   "project_root": ".",
   "project_name": "anna",
-  "git_commit": "f95e67d6cd24f281cf64d2d160ba7bdd08f36127",
+  "git_commit": "6d1a0b504d7cdb9db5212468e50971d3979fc998",
   "git_branch": "master",
-  "source_fingerprint": "8728273dbaa47d0d39b74b1aefca012263577d24b51a374772a1fe9cba0fa7eb",
+  "source_fingerprint": "9a35a73f7a533619423bdf88e683151eb3bb84c3767b0c87b54ec1de9f2a2ad7",
   "freshness_check": "readmenator . fresh  # exit 0 = docs match sources, exit 1 = run: readmenator . --rebuild",
-  "files": 115,
-  "symbols": 627,
-  "imports": 331,
-  "calls": 3843,
+  "files": 116,
+  "symbols": 635,
+  "imports": 337,
+  "calls": 3881,
   "inherits": 16,
   "resolved_imports": 103,
   "security_findings": 0,
   "languages": {
     "js": 3,
-    "py": 39,
+    "py": 40,
     "sh": 18,
     "ts": 45,
     "tsx": 10
@@ -34,7 +34,7 @@
     "scripts": 16,
     "src": 10,
     "test": 7,
-    "tests": 17,
+    "tests": 18,
     "web": 2,
     "web_src": 2,
     "web_test": 5
@@ -61,8 +61,8 @@
   "documents": [
     {
       "path": "API.md",
-      "lines": 487,
-      "approx_tokens": 7664
+      "lines": 490,
+      "approx_tokens": 7744
     },
     {
       "path": "API_p2.md",
@@ -71,13 +71,13 @@
     },
     {
       "path": "ARCHITECTURE.md",
-      "lines": 184,
-      "approx_tokens": 2789
+      "lines": 186,
+      "approx_tokens": 2825
     },
     {
       "path": "CONCEPTS.md",
       "lines": 120,
-      "approx_tokens": 4592
+      "approx_tokens": 4599
     },
     {
       "path": "GOTCHAS.md",
@@ -86,13 +86,13 @@
     },
     {
       "path": "INDEX.md",
-      "lines": 119,
-      "approx_tokens": 1767
+      "lines": 120,
+      "approx_tokens": 1780
     },
     {
       "path": "KB_anna_cli.md",
-      "lines": 276,
-      "approx_tokens": 3474
+      "lines": 279,
+      "approx_tokens": 3538
     },
     {
       "path": "KB_components.md",
@@ -146,8 +146,8 @@
     },
     {
       "path": "KB_tests.md",
-      "lines": 239,
-      "approx_tokens": 3733
+      "lines": 249,
+      "approx_tokens": 3841
     },
     {
       "path": "KB_web.md",
@@ -167,7 +167,7 @@
     {
       "path": "MEMORY.md",
       "lines": 94,
-      "approx_tokens": 1438
+      "approx_tokens": 1406
     },
     {
       "path": "SECURITY.md",
@@ -177,12 +177,12 @@
     {
       "path": "SYMBOLS.md",
       "lines": 500,
-      "approx_tokens": 11792
+      "approx_tokens": 11865
     },
     {
       "path": "SYMBOLS_p2.md",
-      "lines": 140,
-      "approx_tokens": 2311
+      "lines": 148,
+      "approx_tokens": 2444
     },
     {
       "path": "recipes/add-function.md",

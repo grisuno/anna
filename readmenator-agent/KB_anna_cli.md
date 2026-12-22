@@ -8,19 +8,19 @@
 - Layer: utility
 - Language: py
 - Symbols:
-  - `TorrentsError` (class, line 44) `class TorrentsError(ValueError)`
-  - `TorrentInfo` (class, line 49) `class TorrentInfo`
-  - `TorrentMatch` (class, line 59) `class TorrentMatch`
-  - `cache_dir` (function, line 69) `def cache_dir()`
-  - `torrents_json_path` (function, line 77) `def torrents_json_path()`
-  - `offsets_index_path` (function, line 81) `def offsets_index_path()`
-  - `sync_torrents` (function, line 85) `def sync_torrents()`
-  - `load_torrents` (function, line 115) `def load_torrents(path)`
-  - `_iter_lines` (function, line 151) `def _iter_lines(source)`
-  - `parse_record` (function, line 169) `def parse_record(payload)`
-  - `build_index` (function, line 192) `def build_index(source, db_path)`
-  - `lookup` (function, line 265) `def lookup(md5)`
-  - `print_matches` (function, line 305) `def print_matches(matches, out)`
+  - `TorrentsError` (class, line 45) `class TorrentsError(ValueError)`
+  - `TorrentInfo` (class, line 50) `class TorrentInfo`
+  - `TorrentMatch` (class, line 60) `class TorrentMatch`
+  - `cache_dir` (function, line 70) `def cache_dir()`
+  - `torrents_json_path` (function, line 78) `def torrents_json_path()`
+  - `offsets_index_path` (function, line 82) `def offsets_index_path()`
+  - `sync_torrents` (function, line 86) `def sync_torrents()`
+  - `load_torrents` (function, line 116) `def load_torrents(path)`
+  - `_iter_lines` (function, line 152) `def _iter_lines(source)`
+  - `parse_record` (function, line 170) `def parse_record(payload)`
+  - `build_index` (function, line 193) `def build_index(source, db_path)`
+  - `lookup` (function, line 268) `def lookup(md5)`
+  - `print_matches` (function, line 308) `def print_matches(matches, out)`
 - Depends on: `cli/src/anna_cli/bridge.py`
 - Imported by: `cli/src/anna_cli/main.py`, `cli/tests/test_aa_torrents.py`
 
@@ -134,10 +134,13 @@
   - `generate_identity` (function, line 35) `def generate_identity()`
   - `public_key_of` (function, line 46) `def public_key_of(identity)`
   - `secret_key_of` (function, line 50) `def secret_key_of(identity)`
-  - `_derive` (function, line 54) `def _derive(shared_secret, kem_ciphertext)`
-  - `_aad` (function, line 61) `def _aad(alg, recipients)`
-  - `encrypt` (function, line 67) `def encrypt(plaintext, public_keys)`
-  - `decrypt` (function, line 89) `def decrypt(envelope, secret_key)`
+  - `hkdf_sha256` (function, line 54) `def hkdf_sha256(ikm, salt, info, length)`
+  - `aes_gcm_encrypt` (function, line 59) `def aes_gcm_encrypt(key, nonce, data, aad)`
+  - `aes_gcm_decrypt` (function, line 64) `def aes_gcm_decrypt(key, nonce, data, aad)`
+  - `_derive` (function, line 69) `def _derive(shared_secret, kem_ciphertext)`
+  - `_aad` (function, line 73) `def _aad(alg, recipients)`
+  - `encrypt` (function, line 79) `def encrypt(plaintext, public_keys)`
+  - `decrypt` (function, line 101) `def decrypt(envelope, secret_key)`
 - Imported by: `cli/src/anna_cli/main.py`
 
 ## cli/src/anna_cli/events.py

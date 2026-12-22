@@ -10,7 +10,7 @@
 | `cli/src/anna_cli/bridge.py` | with_md5: Attach the catalog md5 to a metadata URI as a query-style fragment. | anna_cli | 4 | 2 |
 | `cli/src/anna_cli/catalog.py` | - | anna_cli | 24 | 1 |
 | `cli/src/anna_cli/chain.py` | - | anna_cli | 8 | 1 |
-| `cli/src/anna_cli/crypto.py` | - | anna_cli | 11 | 1 |
+| `cli/src/anna_cli/crypto.py` | - | anna_cli | 14 | 1 |
 | `cli/src/anna_cli/events.py` | - | anna_cli | 8 | 1 |
 | `cli/src/anna_cli/index.py` | - | anna_cli | 6 | 1 |
 | `cli/src/anna_cli/ipfs.py` | - | anna_cli | 2 | 2 |
@@ -27,7 +27,7 @@
 | `cli/tests/test_bencode.py` | - | tests | 5 | 0 |
 | `cli/tests/test_bridge.py` | - | tests | 6 | 0 |
 | `cli/tests/test_catalog.py` | - | tests | 17 | 0 |
-| `cli/tests/test_cli.py` | - | tests | 13 | 0 |
+| `cli/tests/test_cli.py` | - | tests | 14 | 0 |
 | `cli/tests/test_crypto.py` | - | tests | 7 | 0 |
 | `cli/tests/test_encryption_bdd.py` | - | tests | 8 | 0 |
 | `cli/tests/test_events.py` | - | tests | 9 | 0 |
@@ -38,6 +38,7 @@
 | `cli/tests/test_magnet.py` | - | tests | 6 | 0 |
 | `cli/tests/test_publish_bdd.py` | - | tests | 9 | 0 |
 | `cli/tests/test_torrent.py` | - | tests | 12 | 0 |
+| `cli/tests/test_vectors.py` | - | tests | 4 | 0 |
 | `contracts/lib/forge-std/scripts/vm.py` | - | misc | 75 | 0 |
 | `deploy/cloudflared_tunnel.sh` | - | deploy | 1 | 0 |
 | `deploy/install_cloudflared.sh` | - | deploy | 0 | 0 |
