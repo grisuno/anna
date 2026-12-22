@@ -3,6 +3,45 @@ Previous: [SYMBOLS.md](SYMBOLS.md)
 
 | Symbol | Kind | File:Line | Signature |
 |--------|------|-----------|-----------|
+| `COLLECTIONS` | function | `indexer/test/scan.test.ts:6` | `` |
+| `FakeKV` | class | `indexer/test/scan.test.ts:8` | `` |
+| `REGISTRY` | function | `indexer/test/scan.test.ts:5` | `` |
+| `document` | function | `indexer/test/scan.test.ts:95` | `` |
+| `document` | function | `indexer/test/scan.test.ts:120` | `` |
+| `env` | function | `indexer/test/scan.test.ts:71` | `` |
+| `fakeClient` | function | `indexer/test/scan.test.ts:52` | `` |
+| `get` | method | `indexer/test/scan.test.ts:11` | `` |
+| `publishedLog` | function | `indexer/test/scan.test.ts:22` | `` |
+| `put` | method | `indexer/test/scan.test.ts:17` | `` |
+| `FakeKV` | class | `indexer/test/worker.test.ts:4` | `` |
+| `get` | method | `indexer/test/worker.test.ts:7` | `` |
+| `makeEnv` | function | `indexer/test/worker.test.ts:16` | `` |
+| `put` | method | `indexer/test/worker.test.ts:11` | `` |
+| `main` | function | `scripts/check_no_rce.py:27` | `def main()` |
+| `cleanup` | function | `scripts/demo_f0.sh:13` | `` |
+| `deploy` | function | `scripts/demo_f0.sh:27` | `` |
+| `cleanup` | function | `scripts/e2e_bootstrap_index.sh:27` | `` |
+| `cleanup` | function | `scripts/e2e_browser.sh:16` | `` |
+| `deploy` | function | `scripts/e2e_browser.sh:30` | `` |
+| `wait_rpc` | function | `scripts/e2e_browser.sh:21` | `` |
+| `free_port` | function | `scripts/e2e_ipfs_mirror_local.sh:9` | `` |
+| `rewrite` | function | `scripts/e2e_ipfs_mirror_local.sh:61` | `` |
+| `cleanup` | function | `scripts/e2e_local.sh:15` | `` |
+| `deploy` | function | `scripts/e2e_local.sh:29` | `` |
+| `wait_for_rpc` | function | `scripts/e2e_local.sh:20` | `` |
+| `cleanup` | function | `scripts/e2e_webseed_retry_local.sh:21` | `` |
+| `cleanup` | function | `scripts/e2e_webseed_rotation.sh:17` | `` |
+| `decode_ws` | function | `scripts/e2e_webseed_rotation.sh:63` | `` |
+| `rpc` | function | `scripts/e2e_webseed_rotation.sh:47` | `` |
+| `wait_ws` | function | `scripts/e2e_webseed_rotation.sh:64` | `` |
+| `cleanup` | function | `scripts/e2e_webseed_swap_local.sh:20` | `` |
+| `rpc` | function | `scripts/e2e_webseed_swap_local.sh:73` | `` |
+| `main` | function | `scripts/mutants.py:144` | `def main()` |
+| `mutate` | function | `scripts/mutants.py:36` | `def mutate(source)` |
+| `python_mutants` | function | `scripts/mutants.py:80` | `def python_mutants()` |
+| `run_forge` | function | `scripts/mutants.py:66` | `def run_forge(project)` |
+| `run_python` | function | `scripts/mutants.py:48` | `def run_python(project, test_file)` |
+| `solidity_mutants` | function | `scripts/mutants.py:111` | `def solidity_mutants()` |
 | `cleanup` | function | `scripts/resilient_tracker.sh:18` | `` |
 | `publish` | function | `scripts/resilient_tracker.sh:24` | `` |
 | `cleanup` | function | `scripts/share_local.sh:51` | `` |

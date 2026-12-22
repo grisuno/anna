@@ -34,6 +34,10 @@
    fetched on demand from the published parquet index. Registry entries published
    with `#md5=<md5>` in their metadata URI are joined back to catalog rows, so a
    metadata index maps to seedable magnets.
+9. **Node planner**: quota-based, coordinator-free storage assignment. Weighted
+   rendezvous hashing over the torrent list decides replicas, then each node fills
+   its declared quota rarest-first and writes a local manifest. No data is moved
+   by the planner itself.
 
 ## Data flow: publish
 

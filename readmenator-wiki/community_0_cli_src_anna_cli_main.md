@@ -1,12 +1,14 @@
 # cli/src/anna_cli: main
 
-*Community 0 | 19 files | cohesion 0.93*
+*Community 0 | 21 files | cohesion 0.94*
 
 ## Definition
 
-This community groups 19 file(s) rooted at `cli/src/anna_cli` with dominant language py (cohesion 0.93). Central symbols: `Ann1Error`, `ArchiveMatch`, `BridgeError`, `CatalogError`, `CatalogRecord`, `ChainError`, `CryptoUnavailable`, `Index`. Core file: `cli/src/anna_cli/main.py` (25 symbols). Documented purpose: ANN1 capability envelopes: chunked AES-256-GCM with a per-blob HKDF key.  Mirror of scripts/anna_crypto.mjs so native-client downloads (KTorrent and friends) ca.
+This community groups 21 file(s) rooted at `cli/src/anna_cli` with dominant language py (cohesion 0.94). Central symbols: `Ann1Error`, `ArchiveMatch`, `Assignment`, `BridgeError`, `CatalogError`, `CatalogRecord`, `ChainError`, `CryptoUnavailable`. Core file: `cli/src/anna_cli/main.py` (28 symbols). Documented purpose: ANN1 capability envelopes: chunked AES-256-GCM with a per-blob HKDF key.  Mirror of scripts/anna_crypto.mjs so native-client downloads (KTorrent and friends) ca.
 
 ## Files
+
+### `cli/src/anna_cli` (16 files)
 
 | File | Language | Layer | Symbols | Doc |
 |------|----------|-------|---------|-----|
@@ -22,29 +24,38 @@ This community groups 19 file(s) rooted at `cli/src/anna_cli` with dominant lang
 | `cli/src/anna_cli/ipfs.py` | py | utility | 2 | no |
 | `cli/src/anna_cli/keccak.py` | py | utility | 3 | no |
 | `cli/src/anna_cli/magnet.py` | py | utility | 5 | no |
-| `cli/src/anna_cli/main.py` | py | utility | 25 | no |
+| `cli/src/anna_cli/main.py` | py | utility | 28 | no |
+| `cli/src/anna_cli/node.py` | py | utility | 22 | no |
 | `cli/src/anna_cli/pure.py` | py | utility | 2 | no |
-| `cli/src/anna_cli/rpc.py` | py | utility | 8 | no |
+
+### `cli/tests` (5 files)
+
+| File | Language | Layer | Symbols | Doc |
+|------|----------|-------|---------|-----|
 | `cli/tests/test_aa_torrents.py` | py | testing | 12 | no |
 | `cli/tests/test_ann1.py` | py | testing | 14 | no |
 | `cli/tests/test_ipfs.py` | py | testing | 5 | no |
 | `cli/tests/test_keccak.py` | py | testing | 3 | no |
+| `cli/tests/test_node.py` | py | testing | 14 | no |
+
+*... and 1 more files in this community.*
+
 
 ## Key Symbols
 
 - `TorrentsError` (class, `cli/src/anna_cli/aa_torrents.py:45`) `class TorrentsError(ValueError)`
 - `TorrentInfo` (class, `cli/src/anna_cli/aa_torrents.py:50`) `class TorrentInfo`
-- `TorrentMatch` (class, `cli/src/anna_cli/aa_torrents.py:60`) `class TorrentMatch`
-- `cache_dir` (function, `cli/src/anna_cli/aa_torrents.py:70`) `def cache_dir()`
-- `torrents_json_path` (function, `cli/src/anna_cli/aa_torrents.py:78`) `def torrents_json_path()`
-- `offsets_index_path` (function, `cli/src/anna_cli/aa_torrents.py:82`) `def offsets_index_path()`
-- `sync_torrents` (function, `cli/src/anna_cli/aa_torrents.py:86`) `def sync_torrents()`
-- `load_torrents` (function, `cli/src/anna_cli/aa_torrents.py:116`) `def load_torrents(path)`
-- `_iter_lines` (function, `cli/src/anna_cli/aa_torrents.py:152`) `def _iter_lines(source)`
-- `parse_record` (function, `cli/src/anna_cli/aa_torrents.py:170`) `def parse_record(payload)`
-- `build_index` (function, `cli/src/anna_cli/aa_torrents.py:193`) `def build_index(source, db_path)`
-- `lookup` (function, `cli/src/anna_cli/aa_torrents.py:268`) `def lookup(md5)`
-- `print_matches` (function, `cli/src/anna_cli/aa_torrents.py:308`) `def print_matches(matches, out)`
+- `TorrentMatch` (class, `cli/src/anna_cli/aa_torrents.py:61`) `class TorrentMatch`
+- `cache_dir` (function, `cli/src/anna_cli/aa_torrents.py:71`) `def cache_dir()`
+- `torrents_json_path` (function, `cli/src/anna_cli/aa_torrents.py:79`) `def torrents_json_path()`
+- `offsets_index_path` (function, `cli/src/anna_cli/aa_torrents.py:83`) `def offsets_index_path()`
+- `sync_torrents` (function, `cli/src/anna_cli/aa_torrents.py:87`) `def sync_torrents()`
+- `load_torrents` (function, `cli/src/anna_cli/aa_torrents.py:117`) `def load_torrents(path)`
+- `_iter_lines` (function, `cli/src/anna_cli/aa_torrents.py:154`) `def _iter_lines(source)`
+- `parse_record` (function, `cli/src/anna_cli/aa_torrents.py:172`) `def parse_record(payload)`
+- `build_index` (function, `cli/src/anna_cli/aa_torrents.py:195`) `def build_index(source, db_path)`
+- `lookup` (function, `cli/src/anna_cli/aa_torrents.py:270`) `def lookup(md5)`
+- `print_matches` (function, `cli/src/anna_cli/aa_torrents.py:310`) `def print_matches(matches, out)`
 - `word` (function, `cli/src/anna_cli/abi.py:8`) `def word(value)`
 - `as_word` (function, `cli/src/anna_cli/abi.py:12`) `def as_word(value)`
 - `encode_string` (function, `cli/src/anna_cli/abi.py:27`) `def encode_string(value)`
@@ -65,7 +76,7 @@ This community groups 19 file(s) rooted at `cli/src/anna_cli` with dominant lang
 
 ## Internal vs External Edges
 
-- Internal resolved imports (EXTRACTED): 25
+- Internal resolved imports (EXTRACTED): 29
 - Cross-boundary resolved imports (EXTRACTED): 2
 
 ## Connections
@@ -73,8 +84,6 @@ This community groups 19 file(s) rooted at `cli/src/anna_cli` with dominant lang
 - [EXTRACTED] depends_on community 0 <-> 3 (strength 0.9): Extracted import edge crosses communities: cli/src/anna_cli/main.py imports cli/src/anna_cli/seed.py.
 - [EXTRACTED] depends_on community 0 <-> 5 (strength 0.9): Extracted import edge crosses communities: cli/src/anna_cli/main.py imports cli/src/anna_cli/torrent.py.
 - [INFERRED] shares_context community 0 <-> 2 (strength 0.5): Inferred shared context (layer utility) with no import path between community 0 (cli/src/anna_cli: main) and community 2 (gateway/src).
-- [INFERRED] shares_context community 0 <-> 4 (strength 0.5): Inferred shared context (layer utility) with no import path between community 0 (cli/src/anna_cli: main) and community 4 (indexer/src).
-- [INFERRED] shares_context community 0 <-> 6 (strength 0.5): Inferred shared context (layer utility) with no import path between community 0 (cli/src/anna_cli: main) and community 6 (gateway/test).
 - [INFERRED] shares_context community 0 <-> 7 (strength 0.5): Inferred shared context (layer utility) with no import path between community 0 (cli/src/anna_cli: main) and community 7 (web/src/lib: private-fetch).
 - [INFERRED] shares_context community 0 <-> 8 (strength 0.5): Inferred shared context (layer utility) with no import path between community 0 (cli/src/anna_cli: main) and community 8 (orphans).
 
@@ -88,10 +97,10 @@ This community groups 19 file(s) rooted at `cli/src/anna_cli` with dominant lang
 
 ## Open Questions
 
-- Why do 18 file(s) lack file-level docs (e.g. `cli/src/anna_cli/aa_torrents.py`)? What purpose do they serve?
+- Why do 20 file(s) lack file-level docs (e.g. `cli/src/anna_cli/aa_torrents.py`)? What purpose do they serve?
 - Is the dangerous import `urllib.request` in `cli/src/anna_cli/aa_torrents.py` still required, or can it be isolated?
 - What would break if the most connected file in cli/src/anna_cli: main changed?
-- Should cli/src/anna_cli: main be split, given cohesion 0.93?
+- Should cli/src/anna_cli: main be split, given cohesion 0.94?
 
 ## Sources
 
@@ -108,9 +117,11 @@ This community groups 19 file(s) rooted at `cli/src/anna_cli` with dominant lang
 - `cli/src/anna_cli/keccak.py`
 - `cli/src/anna_cli/magnet.py`
 - `cli/src/anna_cli/main.py`
+- `cli/src/anna_cli/node.py`
 - `cli/src/anna_cli/pure.py`
 - `cli/src/anna_cli/rpc.py`
 - `cli/tests/test_aa_torrents.py`
 - `cli/tests/test_ann1.py`
 - `cli/tests/test_ipfs.py`
 - `cli/tests/test_keccak.py`
+- *... and 1 more*

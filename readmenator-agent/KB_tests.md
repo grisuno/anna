@@ -207,6 +207,26 @@
   - `test_multiple_trackers_and_webseeds` (function, line 40) `def test_multiple_trackers_and_webseeds()`
   - `test_invalid_magnets` (function, line 63) `def test_invalid_magnets(uri)`
 
+## cli/tests/test_node.py
+- Layer: testing
+- Language: py
+- Symbols:
+  - `universe` (function, line 29) `def universe(count)`
+  - `test_parse_size` (function, line 44) `def test_parse_size()`
+  - `test_format_size` (function, line 55) `def test_format_size()`
+  - `test_init_and_load_identity` (function, line 60) `def test_init_and_load_identity(tmp_path)`
+  - `test_load_identity_missing` (function, line 71) `def test_load_identity_missing(tmp_path)`
+  - `test_load_nodes` (function, line 76) `def test_load_nodes(tmp_path)`
+  - `test_rank_nodes_is_deterministic_and_distinct` (function, line 92) `def test_rank_nodes_is_deterministic_and_distinct()`
+  - `test_weight_influences_top_choice` (function, line 100) `def test_weight_influences_top_choice()`
+  - `test_plan_assigns_replicas` (function, line 107) `def test_plan_assigns_replicas()`
+  - `test_plan_replication_clamped_to_nodes` (function, line 113) `def test_plan_replication_clamped_to_nodes()`
+  - `test_fill_respects_quota_and_rarity` (function, line 118) `def test_fill_respects_quota_and_rarity()`
+  - `test_fill_skips_items_that_do_not_fit` (function, line 127) `def test_fill_skips_items_that_do_not_fit()`
+  - `test_manifest_roundtrip` (function, line 134) `def test_manifest_roundtrip(tmp_path)`
+  - `test_cli_init_assign_status` (function, line 153) `def test_cli_init_assign_status(tmp_path, capsys)`
+- Depends on: `cli/src/anna_cli/aa_torrents.py`, `cli/src/anna_cli/node.py`
+
 ## cli/tests/test_publish_bdd.py
 - Layer: testing
 - Language: py
