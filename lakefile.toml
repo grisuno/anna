@@ -1,2 +1,6 @@
 name = "anna"
 version = "0.1.0"
+
+[[require]]
+name = "Testme"
+path = "../testme/Lean"

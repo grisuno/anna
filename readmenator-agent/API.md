@@ -1,4 +1,18 @@
-# API
+# API (page 1 of 2)
+Pages: [API.md](API.md), [API_p2.md](API_p2.md)
+
+## cli/src/anna_cli/aa_torrents.py
+Depends on: `cli/src/anna_cli/bridge.py`
+Imported by: `cli/src/anna_cli/main.py`, `cli/tests/test_aa_torrents.py`
+- `cache_dir` (function) `cli/src/anna_cli/aa_torrents.py:69` `def cache_dir()`
+- `torrents_json_path` (function) `cli/src/anna_cli/aa_torrents.py:77` `def torrents_json_path()`
+- `offsets_index_path` (function) `cli/src/anna_cli/aa_torrents.py:81` `def offsets_index_path()`
+- `sync_torrents` (function) `cli/src/anna_cli/aa_torrents.py:85` `def sync_torrents()`
+- `load_torrents` (function) `cli/src/anna_cli/aa_torrents.py:115` `def load_torrents(path)`
+- `parse_record` (function) `cli/src/anna_cli/aa_torrents.py:169` `def parse_record(payload)`
+- `build_index` (function) `cli/src/anna_cli/aa_torrents.py:192` `def build_index(source, db_path)`
+- `lookup` (function) `cli/src/anna_cli/aa_torrents.py:265` `def lookup(md5)`
+- `print_matches` (function) `cli/src/anna_cli/aa_torrents.py:305` `def print_matches(matches, out)`
 
 ## cli/src/anna_cli/abi.py
 Depends on: `cli/src/anna_cli/keccak.py`
@@ -12,10 +26,42 @@ Imported by: `cli/src/anna_cli/chain.py`, `cli/src/anna_cli/events.py`, `cli/src
 - `decode_string` (function) `cli/src/anna_cli/abi.py:65` `def decode_string(data, offset)`
 - `decode_address` (function) `cli/src/anna_cli/abi.py:70` `def decode_address(topic)`
 
+## cli/src/anna_cli/ann1.py
+Imported by: `cli/src/anna_cli/main.py`, `cli/tests/test_ann1.py`
+- `key_from_b64url` (function) `cli/src/anna_cli/ann1.py:41` `def key_from_b64url(value)`
+- `derive_key` (function) `cli/src/anna_cli/ann1.py:52` `def derive_key(master, label)`
+- `decrypt_bytes` (function) `cli/src/anna_cli/ann1.py:61` `def decrypt_bytes(data, key)`
+- `decrypt_file` (function) `cli/src/anna_cli/ann1.py:83` `def decrypt_file(src, dst, master, label)`
+- `decrypt_share` (function) `cli/src/anna_cli/ann1.py:125` `def decrypt_share(in_dir, out_dir, master, keep_blobs)`
+
 ## cli/src/anna_cli/bencode.py
 Imported by: `cli/src/anna_cli/torrent.py`, `cli/tests/test_bencode.py`, `cli/tests/test_torrent.py`
 - `encode` (function) `cli/src/anna_cli/bencode.py:8` `def encode(value)`
 - `decode` (function) `cli/src/anna_cli/bencode.py:30` `def decode(data)`
+
+## cli/src/anna_cli/bridge.py
+Imported by: `cli/src/anna_cli/aa_torrents.py`, `cli/src/anna_cli/main.py`
+- `normalize_md5` (function) `cli/src/anna_cli/bridge.py:13` `def normalize_md5(value)`
+- `with_md5` (function) `cli/src/anna_cli/bridge.py:20` `def with_md5(metadata_cid, md5)` -- Attach the catalog md5 to a metadata URI as a query-style fragment.
+- `md5_from_metadata_cid` (function) `cli/src/anna_cli/bridge.py:36` `def md5_from_metadata_cid(metadata_cid)`
+
+## cli/src/anna_cli/catalog.py
+Imported by: `cli/src/anna_cli/main.py`
+- `CatalogRecord.to_dict` (method) `cli/src/anna_cli/catalog.py:46` `def to_dict(self)`
+- `normalize_query` (function) `cli/src/anna_cli/catalog.py:61` `def normalize_query(query)`
+- `normalize_limit` (function) `cli/src/anna_cli/catalog.py:65` `def normalize_limit(limit)`
+- `normalize_offset` (function) `cli/src/anna_cli/catalog.py:69` `def normalize_offset(offset)`
+- `catalog_url` (function) `cli/src/anna_cli/catalog.py:77` `def catalog_url(query)`
+- `md5_filter_url` (function) `cli/src/anna_cli/catalog.py:97` `def md5_filter_url(md5)`
+- `record_from_row` (function) `cli/src/anna_cli/catalog.py:166` `def record_from_row(row)`
+- `parse_payload` (function) `cli/src/anna_cli/catalog.py:185` `def parse_payload(payload)`
+- `fetch_catalog` (function) `cli/src/anna_cli/catalog.py:200` `def fetch_catalog(query)`
+- `lookup_md5` (function) `cli/src/anna_cli/catalog.py:224` `def lookup_md5(md5)`
+- `archive_metadata_url` (function) `cli/src/anna_cli/catalog.py:239` `def archive_metadata_url(ocaid)`
+- `archive_item_url` (function) `cli/src/anna_cli/catalog.py:243` `def archive_item_url(ocaid)`
+- `locate_archive` (function) `cli/src/anna_cli/catalog.py:247` `def locate_archive(record)`
+- `format_record` (function) `cli/src/anna_cli/catalog.py:289` `def format_record(record)`
+- `format_detail` (function) `cli/src/anna_cli/catalog.py:298` `def format_detail(record)`
 
 ## cli/src/anna_cli/chain.py
 Depends on: `cli/src/anna_cli/abi.py`, `cli/src/anna_cli/rpc.py`
@@ -67,23 +113,30 @@ Imported by: `cli/src/anna_cli/main.py`
 - `parse_magnet` (function) `cli/src/anna_cli/magnet.py:53` `def parse_magnet(uri)`
 
 ## cli/src/anna_cli/main.py
-Depends on: `cli/src/anna_cli/abi.py`, `cli/src/anna_cli/chain.py`, `cli/src/anna_cli/crypto.py`, `cli/src/anna_cli/events.py`, `cli/src/anna_cli/index.py`, `cli/src/anna_cli/ipfs.py`, `cli/src/anna_cli/keccak.py`, `cli/src/anna_cli/magnet.py`, `cli/src/anna_cli/pure.py`, `cli/src/anna_cli/rpc.py`, `cli/src/anna_cli/seed.py`, `cli/src/anna_cli/torrent.py`
-- `cmd_magnet` (function) `cli/src/anna_cli/main.py:59` `def cmd_magnet(args)`
-- `cmd_publish` (function) `cli/src/anna_cli/main.py:80` `def cmd_publish(args)`
-- `cmd_index` (function) `cli/src/anna_cli/main.py:155` `def cmd_index(args)`
-- `cmd_keys_generate` (function) `cli/src/anna_cli/main.py:188` `def cmd_keys_generate(args)`
-- `cmd_encrypt` (function) `cli/src/anna_cli/main.py:198` `def cmd_encrypt(args)`
-- `cmd_decrypt` (function) `cli/src/anna_cli/main.py:209` `def cmd_decrypt(args)`
-- `cmd_ipfs_add` (function) `cli/src/anna_cli/main.py:217` `def cmd_ipfs_add(args)`
-- `cmd_torrent_create` (function) `cli/src/anna_cli/main.py:222` `def cmd_torrent_create(args)`
-- `cmd_seed` (function) `cli/src/anna_cli/main.py:255` `def cmd_seed(args)`
-- `cmd_collections_create` (function) `cli/src/anna_cli/main.py:267` `def cmd_collections_create(args)`
-- `cmd_collections_grant` (function) `cli/src/anna_cli/main.py:281` `def cmd_collections_grant(args)`
-- `cmd_collections_archive` (function) `cli/src/anna_cli/main.py:292` `def cmd_collections_archive(args)`
-- `cmd_moderate_withdraw` (function) `cli/src/anna_cli/main.py:300` `def cmd_moderate_withdraw(args)`
-- `cmd_moderate_restore` (function) `cli/src/anna_cli/main.py:308` `def cmd_moderate_restore(args)`
-- `build_parser` (function) `cli/src/anna_cli/main.py:316` `def build_parser()`
-- `main` (function) `cli/src/anna_cli/main.py:441` `def main(argv)`
+Depends on: `cli/src/anna_cli/aa_torrents.py`, `cli/src/anna_cli/abi.py`, `cli/src/anna_cli/ann1.py`, `cli/src/anna_cli/bridge.py`, `cli/src/anna_cli/catalog.py`, `cli/src/anna_cli/chain.py`, `cli/src/anna_cli/crypto.py`, `cli/src/anna_cli/events.py`, `cli/src/anna_cli/index.py`, `cli/src/anna_cli/ipfs.py`, `cli/src/anna_cli/keccak.py`, `cli/src/anna_cli/magnet.py`, `cli/src/anna_cli/pure.py`, `cli/src/anna_cli/rpc.py`, `cli/src/anna_cli/seed.py`, `cli/src/anna_cli/torrent.py`
+- `cmd_magnet` (function) `cli/src/anna_cli/main.py:83` `def cmd_magnet(args)`
+- `cmd_publish` (function) `cli/src/anna_cli/main.py:104` `def cmd_publish(args)`
+- `cmd_index` (function) `cli/src/anna_cli/main.py:201` `def cmd_index(args)`
+- `cmd_catalog_search` (function) `cli/src/anna_cli/main.py:234` `def cmd_catalog_search(args)`
+- `cmd_catalog_show` (function) `cli/src/anna_cli/main.py:259` `def cmd_catalog_show(args)`
+- `cmd_catalog_locate` (function) `cli/src/anna_cli/main.py:276` `def cmd_catalog_locate(args)`
+- `cmd_catalog_torrents_sync` (function) `cli/src/anna_cli/main.py:339` `def cmd_catalog_torrents_sync(args)`
+- `cmd_catalog_torrents_index` (function) `cli/src/anna_cli/main.py:346` `def cmd_catalog_torrents_index(args)`
+- `progress` (function) `cli/src/anna_cli/main.py:347` `def progress(count)`
+- `cmd_keys_generate` (function) `cli/src/anna_cli/main.py:361` `def cmd_keys_generate(args)`
+- `cmd_encrypt` (function) `cli/src/anna_cli/main.py:371` `def cmd_encrypt(args)`
+- `cmd_decrypt` (function) `cli/src/anna_cli/main.py:382` `def cmd_decrypt(args)`
+- `cmd_decrypt_cap` (function) `cli/src/anna_cli/main.py:390` `def cmd_decrypt_cap(args)`
+- `cmd_ipfs_add` (function) `cli/src/anna_cli/main.py:402` `def cmd_ipfs_add(args)`
+- `cmd_torrent_create` (function) `cli/src/anna_cli/main.py:407` `def cmd_torrent_create(args)`
+- `cmd_seed` (function) `cli/src/anna_cli/main.py:452` `def cmd_seed(args)`
+- `cmd_collections_create` (function) `cli/src/anna_cli/main.py:464` `def cmd_collections_create(args)`
+- `cmd_collections_grant` (function) `cli/src/anna_cli/main.py:478` `def cmd_collections_grant(args)`
+- `cmd_collections_archive` (function) `cli/src/anna_cli/main.py:489` `def cmd_collections_archive(args)`
+- `cmd_moderate_withdraw` (function) `cli/src/anna_cli/main.py:497` `def cmd_moderate_withdraw(args)`
+- `cmd_moderate_restore` (function) `cli/src/anna_cli/main.py:505` `def cmd_moderate_restore(args)`
+- `build_parser` (function) `cli/src/anna_cli/main.py:513` `def build_parser()`
+- `main` (function) `cli/src/anna_cli/main.py:685` `def main(argv)`
 
 ## cli/src/anna_cli/pure.py
 Imported by: `cli/src/anna_cli/index.py`, `cli/src/anna_cli/main.py`
@@ -107,10 +160,11 @@ Imported by: `cli/src/anna_cli/main.py`, `web/src/lib/torrent.ts`
 ## cli/src/anna_cli/torrent.py
 Depends on: `cli/src/anna_cli/bencode.py`
 Imported by: `cli/src/anna_cli/main.py`
-- `build_magnet` (function) `cli/src/anna_cli/torrent.py:36` `def build_magnet(info_hash, name, trackers)`
-- `choose_piece_length` (function) `cli/src/anna_cli/torrent.py:47` `def choose_piece_length(total)`
-- `collect_files` (function) `cli/src/anna_cli/torrent.py:56` `def collect_files(root)`
-- `create_torrent` (function) `cli/src/anna_cli/torrent.py:102` `def create_torrent(path)`
+- `is_local_url` (function) `cli/src/anna_cli/torrent.py:36` `def is_local_url(url)`
+- `build_magnet` (function) `cli/src/anna_cli/torrent.py:55` `def build_magnet(info_hash, name, trackers, webseeds)`
+- `choose_piece_length` (function) `cli/src/anna_cli/torrent.py:73` `def choose_piece_length(total)`
+- `collect_files` (function) `cli/src/anna_cli/torrent.py:82` `def collect_files(root)`
+- `create_torrent` (function) `cli/src/anna_cli/torrent.py:128` `def create_torrent(path)`
 
 ## contracts/lib/forge-std/scripts/vm.py
 - `main` (function) `contracts/lib/forge-std/scripts/vm.py:31` `def main()`
@@ -159,10 +213,36 @@ Imported by: `cli/src/anna_cli/main.py`
 - `CheatcodesPrinter.p_functions` (method) `contracts/lib/forge-std/scripts/vm.py:580` `def p_functions(self, cheatcodes)`
 - `CheatcodesPrinter.p_function` (method) `contracts/lib/forge-std/scripts/vm.py:584` `def p_function(self, func)`
 
+## deploy/cloudflared_tunnel.sh
+- `cleanup` (function) `deploy/cloudflared_tunnel.sh:21`
+
+## gateway/src/bridge.ts
+Depends on: `gateway/src/abi.ts`, `gateway/src/entries.ts`
+Imported by: `gateway/src/index.ts`, `gateway/test/bridge.test.ts`
+- `normalizeMd5` (function) `gateway/src/bridge.ts:15`
+- `value` (function) `gateway/src/bridge.ts:16`
+- `md5FromMetadataCid` (function) `gateway/src/bridge.ts:20`
+- `parseMd5List` (function) `gateway/src/bridge.ts:29`
+- `groupEntriesByMd5` (function) `gateway/src/bridge.ts:39`
+- `availabilityFor` (function) `gateway/src/bridge.ts:49`
+- `registrySnapshot` (function) `gateway/src/bridge.ts:60`
+
+## gateway/src/catalog.ts
+Imported by: `gateway/src/index.ts`, `gateway/test/catalog.test.ts`
+- `normalizeCatalogQuery` (function) `gateway/src/catalog.ts:36`
+- `normalizeCatalogLimit` (function) `gateway/src/catalog.ts:40`
+- `normalizeCatalogOffset` (function) `gateway/src/catalog.ts:46`
+- `catalogUrl` (function) `gateway/src/catalog.ts:52`
+- `text` (function) `gateway/src/catalog.ts:70`
+- `integer` (function) `gateway/src/catalog.ts:74`
+- `parseCatalog` (function) `gateway/src/catalog.ts:78`
+- `fetchCatalog` (function) `gateway/src/catalog.ts:114`
+- `catalogTtl` (function) `gateway/src/catalog.ts:128`
+
 ## gateway/src/chain.ts
 Imported by: `gateway/src/index.ts`
-- `publicClient` (function) `gateway/src/chain.ts:15`
-- `cacheTtl` (function) `gateway/src/chain.ts:19`
+- `publicClient` (function) `gateway/src/chain.ts:18`
+- `cacheTtl` (function) `gateway/src/chain.ts:22`
 
 ## gateway/src/ens.ts
 Imported by: `gateway/src/index.ts`, `gateway/test/ens.test.ts`
@@ -171,17 +251,18 @@ Imported by: `gateway/src/index.ts`, `gateway/test/ens.test.ts`
 
 ## gateway/src/entries.ts
 Depends on: `gateway/src/abi.ts`
-Imported by: `gateway/src/index.ts`, `gateway/test/entries.test.ts`
+Imported by: `gateway/src/bridge.ts`, `gateway/src/index.ts`, `gateway/test/entries.test.ts`
 - `normalizeLimit` (function) `gateway/src/entries.ts:17`
 - `filterEntries` (function) `gateway/src/entries.ts:23`
 - `fetchEntries` (function) `gateway/src/entries.ts:33`
 
 ## gateway/src/tracker-protocol.ts
-Imported by: `gateway/src/tracker.ts`, `gateway/test/tracker-protocol.test.ts`
+Imported by: `gateway/src/index.ts`, `gateway/src/tracker.ts`, `gateway/test/tracker-protocol.test.ts`
 - `text` (function) `gateway/src/tracker-protocol.ts:30`
 - `signal` (function) `gateway/src/tracker-protocol.ts:34`
 - `parseTrackerMessage` (function) `gateway/src/tracker-protocol.ts:49`
 - `chooseTargets` (function) `gateway/src/tracker-protocol.ts:88`
+- `isOriginAllowed` (function) `gateway/src/tracker-protocol.ts:103`
 
 ## gateway/src/tracker.ts
 Depends on: `gateway/src/tracker-protocol.ts`
@@ -198,8 +279,9 @@ Imported by: `gateway/test/tracker.test.ts`
 ## gateway/src/ui.ts
 Imported by: `gateway/src/index.ts`, `gateway/test/ui.test.ts`
 - `cell` (function) `gateway/src/ui.ts:104`
-- `short` (function) `gateway/src/ui.ts:111`
-- `load` (function) `gateway/src/ui.ts:117`
+- `magnetFor` (function) `gateway/src/ui.ts:111`
+- `short` (function) `gateway/src/ui.ts:120`
+- `load` (function) `gateway/src/ui.ts:126`
 
 ## indexer/src/events.ts
 Imported by: `indexer/src/scan.ts`, `indexer/test/events.test.ts`
@@ -240,15 +322,35 @@ Depends on: `indexer/src/events.ts`
 - `cleanup` (function) `scripts/demo_f0.sh:13`
 - `deploy` (function) `scripts/demo_f0.sh:27`
 
+## scripts/e2e_bootstrap_index.sh
+- `cleanup` (function) `scripts/e2e_bootstrap_index.sh:27`
+
 ## scripts/e2e_browser.sh
 - `cleanup` (function) `scripts/e2e_browser.sh:16`
 - `wait_rpc` (function) `scripts/e2e_browser.sh:21`
 - `deploy` (function) `scripts/e2e_browser.sh:30`
 
+## scripts/e2e_ipfs_mirror_local.sh
+- `free_port` (function) `scripts/e2e_ipfs_mirror_local.sh:9`
+- `rewrite` (function) `scripts/e2e_ipfs_mirror_local.sh:61`
+
 ## scripts/e2e_local.sh
 - `cleanup` (function) `scripts/e2e_local.sh:15`
 - `wait_for_rpc` (function) `scripts/e2e_local.sh:20`
 - `deploy` (function) `scripts/e2e_local.sh:29`
+
+## scripts/e2e_webseed_retry_local.sh
+- `cleanup` (function) `scripts/e2e_webseed_retry_local.sh:21`
+
+## scripts/e2e_webseed_rotation.sh
+- `cleanup` (function) `scripts/e2e_webseed_rotation.sh:17`
+- `rpc` (function) `scripts/e2e_webseed_rotation.sh:47`
+- `decode_ws` (function) `scripts/e2e_webseed_rotation.sh:63`
+- `wait_ws` (function) `scripts/e2e_webseed_rotation.sh:64`
+
+## scripts/e2e_webseed_swap_local.sh
+- `cleanup` (function) `scripts/e2e_webseed_swap_local.sh:20`
+- `rpc` (function) `scripts/e2e_webseed_swap_local.sh:73`
 
 ## scripts/mutants.py
 - `mutate` (function) `scripts/mutants.py:36` `def mutate(source)`
@@ -258,10 +360,29 @@ Depends on: `indexer/src/events.ts`
 - `solidity_mutants` (function) `scripts/mutants.py:111` `def solidity_mutants()`
 - `main` (function) `scripts/mutants.py:144` `def main()`
 
+## scripts/resilient_tracker.sh
+- `cleanup` (function) `scripts/resilient_tracker.sh:18`
+- `publish` (function) `scripts/resilient_tracker.sh:24`
+
+## scripts/share_local.sh
+- `cleanup` (function) `scripts/share_local.sh:51`
+- `deploy` (function) `scripts/share_local.sh:77`
+- `write_metadata` (function) `scripts/share_local.sh:220`
+- `publish_entry` (function) `scripts/share_local.sh:243`
+- `write_share_json` (function) `scripts/share_local.sh:254`
+- `write_private_artifacts` (function) `scripts/share_local.sh:268`
+
 ## web/src/App.tsx
-Depends on: `web/src/components/CollectionsPanel.tsx`, `web/src/components/DownloadPanel.tsx`, `web/src/components/IdentityPanel.tsx`, `web/src/components/IndexBrowser.tsx`, `web/src/components/SeedPanel.tsx`, `web/src/components/WalletBar.tsx`, `web/src/lib/useWallet.ts`
-- `App` (function) `web/src/App.tsx:13`
-- `openDownload` (function) `web/src/App.tsx:18`
+Depends on: `web/src/components/CatalogPanel.tsx`, `web/src/components/CollectionsPanel.tsx`, `web/src/components/DownloadPanel.tsx`, `web/src/components/IdentityPanel.tsx`, `web/src/components/IndexBrowser.tsx`, `web/src/components/PrivatePanel.tsx`, `web/src/components/SeedPanel.tsx`, `web/src/components/WalletBar.tsx`, `web/src/lib/useWallet.ts`
+- `App` (function) `web/src/App.tsx:15`
+- `openDownload` (function) `web/src/App.tsx:20`
+
+## web/src/components/CatalogPanel.tsx
+Depends on: `web/src/lib/config.ts`, `web/src/lib/gateway.ts`, `web/src/lib/magnet.ts`
+Imported by: `web/src/App.tsx`
+- `sizeLabel` (function) `web/src/components/CatalogPanel.tsx:8`
+- `CatalogPanel` (function) `web/src/components/CatalogPanel.tsx:15`
+- `load` (function) `web/src/components/CatalogPanel.tsx:27`
 
 ## web/src/components/CollectionsPanel.tsx
 Depends on: `web/src/lib/config.ts`, `web/src/lib/contracts.ts`, `web/src/lib/gateway.ts`, `web/src/lib/wallet.ts`
@@ -273,12 +394,13 @@ Imported by: `web/src/App.tsx`
 - `archive` (function) `web/src/components/CollectionsPanel.tsx:82`
 
 ## web/src/components/DownloadPanel.tsx
-Depends on: `web/src/lib/crypto.ts`, `web/src/lib/files.ts`, `web/src/lib/storage.ts`, `web/src/lib/torrent.ts`
+Depends on: `web/src/lib/config.ts`, `web/src/lib/crypto.ts`, `web/src/lib/files.ts`, `web/src/lib/storage.ts`, `web/src/lib/torrent.ts`
 Imported by: `web/src/App.tsx`
-- `DownloadPanel` (function) `web/src/components/DownloadPanel.tsx:8`
-- `start` (function) `web/src/components/DownloadPanel.tsx:25`
-- `save` (function) `web/src/components/DownloadPanel.tsx:34`
-- `decryptFile` (function) `web/src/components/DownloadPanel.tsx:43`
+- `DownloadPanel` (function) `web/src/components/DownloadPanel.tsx:9`
+- `start` (function) `web/src/components/DownloadPanel.tsx:26`
+- `addTorrentFile` (function) `web/src/components/DownloadPanel.tsx:35`
+- `save` (function) `web/src/components/DownloadPanel.tsx:46`
+- `decryptFile` (function) `web/src/components/DownloadPanel.tsx:55`
 
 ## web/src/components/IdentityPanel.tsx
 Depends on: `web/src/lib/crypto.ts`, `web/src/lib/files.ts`, `web/src/lib/storage.ts`
@@ -294,12 +416,20 @@ Depends on: `web/src/lib/config.ts`, `web/src/lib/gateway.ts`, `web/src/lib/magn
 Imported by: `web/src/App.tsx`
 - `IndexBrowser` (function) `web/src/components/IndexBrowser.tsx:6`
 
-## web/src/components/SeedPanel.tsx
-Depends on: `web/src/lib/config.ts`, `web/src/lib/contracts.ts`, `web/src/lib/crypto.ts`, `web/src/lib/magnet.ts`, `web/src/lib/torrent.ts`, `web/src/lib/wallet.ts`
+## web/src/components/PrivatePanel.tsx
+Depends on: `web/src/lib/private-fetch-opfs.js`, `web/src/lib/private-fetch.js`
 Imported by: `web/src/App.tsx`
-- `SeedPanel` (function) `web/src/components/SeedPanel.tsx:11`
-- `start` (function) `web/src/components/SeedPanel.tsx:21`
-- `publish` (function) `web/src/components/SeedPanel.tsx:49`
+- `PrivatePanel` (function) `web/src/components/PrivatePanel.tsx:5`
+- `append` (function) `web/src/components/PrivatePanel.tsx:13`
+- `run` (function) `web/src/components/PrivatePanel.tsx:15`
+- `onProgress` (function) `web/src/components/PrivatePanel.tsx:22`
+
+## web/src/components/SeedPanel.tsx
+Depends on: `web/src/lib/config.ts`, `web/src/lib/contracts.ts`, `web/src/lib/crypto.ts`, `web/src/lib/torrent.ts`, `web/src/lib/wallet.ts`
+Imported by: `web/src/App.tsx`
+- `SeedPanel` (function) `web/src/components/SeedPanel.tsx:10`
+- `start` (function) `web/src/components/SeedPanel.tsx:20`
+- `publish` (function) `web/src/components/SeedPanel.tsx:48`
 
 ## web/src/components/WalletBar.tsx
 Depends on: `web/src/lib/config.ts`, `web/src/lib/wallet.ts`
@@ -307,12 +437,13 @@ Imported by: `web/src/App.tsx`
 - `WalletBar` (function) `web/src/components/WalletBar.tsx:5`
 
 ## web/src/lib/config.ts
-Imported by: `web/src/components/CollectionsPanel.tsx`, `web/src/components/IndexBrowser.tsx`, `web/src/components/SeedPanel.tsx`, `web/src/components/WalletBar.tsx`, `web/src/lib/gateway.ts`, `web/vite.config.ts`
-- `defaultGateway` (function) `web/src/lib/config.ts:13`
-- `GATEWAY_URL` (function) `web/src/lib/config.ts:19`
-- `REGISTRY_ADDRESS` (function) `web/src/lib/config.ts:23`
-- `COLLECTIONS_ADDRESS` (function) `web/src/lib/config.ts:26`
-- `ZERO_COLLECTION` (function) `web/src/lib/config.ts:32`
+Depends on: `web/src/lib/magnet.ts`
+Imported by: `web/src/components/CatalogPanel.tsx`, `web/src/components/CollectionsPanel.tsx`, `web/src/components/DownloadPanel.tsx`, `web/src/components/IndexBrowser.tsx`, `web/src/components/SeedPanel.tsx`, `web/src/components/WalletBar.tsx`, `web/src/lib/gateway.ts`, `web/vite.config.ts`
+- `defaultGateway` (function) `web/src/lib/config.ts:15`
+- `GATEWAY_URL` (function) `web/src/lib/config.ts:21`
+- `REGISTRY_ADDRESS` (function) `web/src/lib/config.ts:25`
+- `COLLECTIONS_ADDRESS` (function) `web/src/lib/config.ts:28`
+- `ZERO_COLLECTION` (function) `web/src/lib/config.ts:42`
 
 ## web/src/lib/crypto.ts
 Imported by: `web/src/components/DownloadPanel.tsx`, `web/src/components/IdentityPanel.tsx`, `web/src/components/SeedPanel.tsx`, `web/test/crypto.test.ts`, `web/test/interop.test.ts`
@@ -337,44 +468,20 @@ Imported by: `web/src/components/DownloadPanel.tsx`, `web/src/components/Identit
 
 ## web/src/lib/gateway.ts
 Depends on: `web/src/lib/config.ts`
-Imported by: `web/src/components/CollectionsPanel.tsx`, `web/src/components/IndexBrowser.tsx`, `web/test/gateway.test.ts`
-- `getJson` (function) `web/src/lib/gateway.ts:27`
-- `getEntries` (function) `web/src/lib/gateway.ts:33`
-- `getCollections` (function) `web/src/lib/gateway.ts:39`
-- `getMembers` (function) `web/src/lib/gateway.ts:44`
+Imported by: `web/src/components/CatalogPanel.tsx`, `web/src/components/CollectionsPanel.tsx`, `web/src/components/IndexBrowser.tsx`, `web/test/gateway.test.ts`
+- `getJson` (function) `web/src/lib/gateway.ts:55`
+- `getEntries` (function) `web/src/lib/gateway.ts:61`
+- `getCollections` (function) `web/src/lib/gateway.ts:67`
+- `getMembers` (function) `web/src/lib/gateway.ts:72`
+- `searchCatalog` (function) `web/src/lib/gateway.ts:77`
+- `checkAvailability` (function) `web/src/lib/gateway.ts:90`
 
 ## web/src/lib/magnet.ts
-Imported by: `web/src/components/IndexBrowser.tsx`, `web/src/components/SeedPanel.tsx`, `web/test/magnet.test.ts`
+Imported by: `web/src/components/CatalogPanel.tsx`, `web/src/components/IndexBrowser.tsx`, `web/src/lib/config.ts`, `web/src/lib/torrent.ts`, `web/test/magnet.test.ts`
 - `registryInfohash` (function) `web/src/lib/magnet.ts:1`
 - `magnetFromInfohash` (function) `web/src/lib/magnet.ts:8`
 - `infohashFromMagnet` (function) `web/src/lib/magnet.ts:25`
 - `trackerUrlFor` (function) `web/src/lib/magnet.ts:43`
 
-## web/src/lib/storage.ts
-Imported by: `web/src/components/DownloadPanel.tsx`, `web/src/components/IdentityPanel.tsx`
-- `loadIdentity` (function) `web/src/lib/storage.ts:5`
-- `saveIdentity` (function) `web/src/lib/storage.ts:15`
-- `clearIdentity` (function) `web/src/lib/storage.ts:19`
 
-## web/src/lib/torrent.ts
-Depends on: `cli/src/anna_cli/seed.py`, `web/src/lib/files.ts`
-Imported by: `web/src/components/DownloadPanel.tsx`, `web/src/components/SeedPanel.tsx`
-- `torrentClient` (function) `web/src/lib/torrent.ts:7`
-- `seedFile` (function) `web/src/lib/torrent.ts:20`
-- `snapshot` (function) `web/src/lib/torrent.ts:38`
-- `addMagnet` (function) `web/src/lib/torrent.ts:49`
-- `saveTorrentFile` (function) `web/src/lib/torrent.ts:53`
-
-## web/src/lib/useWallet.ts
-Depends on: `web/src/lib/wallet.ts`
-Imported by: `web/src/App.tsx`
-- `useWallet` (function) `web/src/lib/useWallet.ts:12`
-
-## web/src/lib/wallet.ts
-Imported by: `web/src/components/CollectionsPanel.tsx`, `web/src/components/SeedPanel.tsx`, `web/src/components/WalletBar.tsx`, `web/src/lib/useWallet.ts`
-- `injectedProvider` (function) `web/src/lib/wallet.ts:12`
-- `provider` (function) `web/src/lib/wallet.ts:13`
-- `connectWallet` (function) `web/src/lib/wallet.ts:18`
-- `accounts` (function) `web/src/lib/wallet.ts:20`
-- `sendTransaction` (function) `web/src/lib/wallet.ts:25`
-- `switchChain` (function) `web/src/lib/wallet.ts:30`
+Next: [API_p2.md](API_p2.md)

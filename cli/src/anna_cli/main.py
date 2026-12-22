@@ -9,8 +9,31 @@ import time
 from pathlib import Path
 
 from . import __version__
+from .aa_torrents import (
+    TorrentsError,
+    build_index as build_torrents_index,
+    load_torrents,
+    lookup as lookup_torrent_offsets,
+    offsets_index_path,
+    print_matches as print_torrent_matches,
+    sync_torrents,
+    torrents_json_path,
+    TORRENTS_JSON_URL,
+)
 from .abi import encode_abi, encode_call
 from .ann1 import Ann1Error, decrypt_share, key_from_b64url
+from .bridge import with_md5
+from .catalog import (
+    DEFAULT_CONFIG,
+    DEFAULT_DATASET,
+    DEFAULT_SPLIT,
+    CatalogError,
+    fetch_catalog,
+    format_detail,
+    format_record,
+    locate_archive,
+    lookup_md5,
+)
 from .chain import ChainError, address_of, call_uint, load_key, send_call, send_value
 from .crypto import (
     CryptoUnavailable,
@@ -82,18 +105,19 @@ def cmd_publish(args: argparse.Namespace) -> int:
     magnet = parse_magnet(args.magnet)
     registry = _require_address(args.registry, "ANNA_REGISTRY_ADDRESS", "registry")
     license_id = LICENSES[args.license]
+    metadata_cid = with_md5(args.metadata_cid, args.md5) if args.md5 else args.metadata_cid
     if args.dry_run:
         if args.update:
             calldata = encode_call(
                 "updateMetadata(bytes32,string,uint16)",
                 magnet.infohash_hex,
-                args.metadata_cid,
+                metadata_cid,
                 license_id,
             )
             payload = {
                 "registry": registry,
                 "infohash": magnet.infohash_hex,
-                "metadata_cid": args.metadata_cid,
+                "metadata_cid": metadata_cid,
                 "license": args.license,
                 "calldata": "0x" + calldata.hex(),
             }
@@ -101,14 +125,14 @@ def cmd_publish(args: argparse.Namespace) -> int:
             calldata = encode_call(
                 "publish(bytes32,string,uint16,bytes32)",
                 magnet.infohash_hex,
-                args.metadata_cid,
+                metadata_cid,
                 license_id,
                 args.collection,
             )
             payload = {
                 "registry": registry,
                 "infohash": magnet.infohash_hex,
-                "metadata_cid": args.metadata_cid,
+                "metadata_cid": metadata_cid,
                 "license": args.license,
                 "collection": args.collection,
                 "calldata": "0x" + calldata.hex(),
@@ -156,7 +180,7 @@ def cmd_publish(args: argparse.Namespace) -> int:
             registry,
             "updateMetadata(bytes32,string,uint16)",
             magnet.infohash_hex,
-            args.metadata_cid,
+            metadata_cid,
             license_id,
         )
     else:
@@ -166,7 +190,7 @@ def cmd_publish(args: argparse.Namespace) -> int:
             registry,
             "publish(bytes32,string,uint16,bytes32)",
             magnet.infohash_hex,
-            args.metadata_cid,
+            metadata_cid,
             license_id,
             args.collection,
         )
@@ -204,6 +228,133 @@ def cmd_index(args: argparse.Namespace) -> int:
         print(f"indexed {len(events)} events -> {args.out}", file=sys.stderr)
     if args.print_index or not args.out:
         print(text, end="")
+    return 0
+
+
+def cmd_catalog_search(args: argparse.Namespace) -> int:
+    records, total = fetch_catalog(
+        args.query,
+        offset=args.offset,
+        limit=args.limit,
+        dataset=args.dataset,
+        config=args.config,
+        split=args.split,
+    )
+    if args.json:
+        payload = {
+            "records": [record.to_dict() for record in records],
+            "total": total,
+            "offset": args.offset,
+            "limit": args.limit,
+            "dataset": args.dataset,
+        }
+        print(json.dumps(payload, indent=2, sort_keys=True))
+        return 0
+    for record in records:
+        print(format_record(record))
+    print(f"-- {len(records)} of {total}")
+    return 0
+
+
+def cmd_catalog_show(args: argparse.Namespace) -> int:
+    records = lookup_md5(
+        args.md5,
+        dataset=args.dataset,
+        config=args.config,
+        split=args.split,
+    )
+    if args.json:
+        print(json.dumps([record.to_dict() for record in records], indent=2, sort_keys=True))
+        return 0
+    if not records:
+        print(f"anna: no catalog record for {args.md5}", file=sys.stderr)
+        return 1
+    print("\n\n".join(format_detail(record) for record in records))
+    return 0
+
+
+def cmd_catalog_locate(args: argparse.Namespace) -> int:
+    records = lookup_md5(
+        args.md5,
+        dataset=args.dataset,
+        config=args.config,
+        split=args.split,
+    )
+    if not records:
+        print(f"anna: no catalog record for {args.md5}", file=sys.stderr)
+        return 1
+    record = records[0]
+    matches = locate_archive(record)
+    torrent_matches = (
+        lookup_torrent_offsets(record.md5, db_path=args.torrent_db) if record.md5 else []
+    )
+    if args.json:
+        payload = {
+            "record": record.to_dict(),
+            "archive": [
+                {
+                    "ocaid": match.ocaid,
+                    "item_url": match.item_url,
+                    "file": match.file,
+                    "url": match.url,
+                    "size": match.size,
+                    "private": match.private,
+                    "exact": match.exact,
+                }
+                for match in matches
+            ],
+            "torrents": [
+                {
+                    "torrent": match.torrent,
+                    "btih": match.btih,
+                    "magnet": match.magnet,
+                    "byte_start": match.byte_start,
+                    "compressed": match.compressed,
+                    "compress_size": match.compress_size,
+                }
+                for match in torrent_matches
+            ],
+        }
+        print(json.dumps(payload, indent=2, sort_keys=True))
+        return 0
+    print(format_detail(record))
+    print()
+    for match in matches:
+        state = "restricted" if match.private else "public"
+        kind = "exact" if match.exact else "name"
+        print(f"[{kind}/{state}] {match.url}")
+        print(f"  item: {match.item_url}")
+    print_torrent_matches(torrent_matches)
+    if not matches and not torrent_matches:
+        print("no archive.org copy found")
+        print("try z-lib / libgen mirrors with the title, author or isbn13 above")
+        if not args.torrent_db and not offsets_index_path().exists():
+            if torrents_json_path().exists():
+                print("tip: anna catalog torrents index <offsets.jsonl>")
+            else:
+                print("tip: anna catalog torrents sync && anna catalog torrents index <offsets.jsonl>")
+    return 0
+
+
+def cmd_catalog_torrents_sync(args: argparse.Namespace) -> int:
+    path = sync_torrents(url=args.url or TORRENTS_JSON_URL, out=args.out)
+    torrents = load_torrents(path)
+    print(f"synced {len(torrents)} torrents -> {path}")
+    return 0
+
+
+def cmd_catalog_torrents_index(args: argparse.Namespace) -> int:
+    def progress(count: int) -> None:
+        print(f"indexed {count} records", file=sys.stderr)
+
+    total = build_torrents_index(
+        Path(args.file),
+        Path(args.db) if args.db else None,
+        force=args.force,
+        progress=progress,
+    )
+    target = args.db or offsets_index_path()
+    print(f"indexed {total} offset records -> {target}")
     return 0
 
 
@@ -372,6 +523,7 @@ def build_parser() -> argparse.ArgumentParser:
     publish = sub.add_parser("publish", help="publish a magnet in the on-chain registry")
     publish.add_argument("magnet")
     publish.add_argument("--metadata-cid", required=True)
+    publish.add_argument("--md5", help="catalog md5 to embed in the metadata URI fragment")
     publish.add_argument("--license", choices=sorted(LICENSES), default="unknown")
     publish.add_argument("--collection", default=ZERO_COLLECTION)
     publish.add_argument("--update", action="store_true", help="update an existing entry instead of registering")
@@ -394,6 +546,44 @@ def build_parser() -> argparse.ArgumentParser:
     index.add_argument("--out")
     index.add_argument("--print", dest="print_index", action="store_true")
     index.set_defaults(func=cmd_index)
+
+    catalog = sub.add_parser("catalog", help="search the public book catalog remotely")
+    catalog_sub = catalog.add_subparsers(dest="catalog_command", required=True)
+    catalog_search = catalog_sub.add_parser("search", help="search titles, authors, publishers")
+    catalog_search.add_argument("query", nargs="?", default="")
+    catalog_search.add_argument("--limit", type=int, default=10)
+    catalog_search.add_argument("--offset", type=int, default=0)
+    catalog_search.add_argument("--dataset", default=DEFAULT_DATASET)
+    catalog_search.add_argument("--config", default=DEFAULT_CONFIG)
+    catalog_search.add_argument("--split", default=DEFAULT_SPLIT)
+    catalog_search.add_argument("--json", action="store_true")
+    catalog_search.set_defaults(func=cmd_catalog_search)
+    catalog_show = catalog_sub.add_parser("show", help="look up a record by md5")
+    catalog_show.add_argument("md5")
+    catalog_show.add_argument("--dataset", default=DEFAULT_DATASET)
+    catalog_show.add_argument("--config", default=DEFAULT_CONFIG)
+    catalog_show.add_argument("--split", default=DEFAULT_SPLIT)
+    catalog_show.add_argument("--json", action="store_true")
+    catalog_show.set_defaults(func=cmd_catalog_show)
+    catalog_locate = catalog_sub.add_parser("locate", help="find a record's file on archive.org")
+    catalog_locate.add_argument("md5")
+    catalog_locate.add_argument("--dataset", default=DEFAULT_DATASET)
+    catalog_locate.add_argument("--config", default=DEFAULT_CONFIG)
+    catalog_locate.add_argument("--split", default=DEFAULT_SPLIT)
+    catalog_locate.add_argument("--json", action="store_true")
+    catalog_locate.add_argument("--torrent-db", help="sqlite index built by catalog torrents index")
+    catalog_locate.set_defaults(func=cmd_catalog_locate)
+    catalog_torrents = catalog_sub.add_parser("torrents", help="manage the remote torrent index")
+    torrents_sub = catalog_torrents.add_subparsers(dest="torrents_command", required=True)
+    torrents_sync = torrents_sub.add_parser("sync", help="download Anna's Archive torrent list")
+    torrents_sync.add_argument("--url", default=None)
+    torrents_sync.add_argument("--out", default=None)
+    torrents_sync.set_defaults(func=cmd_catalog_torrents_sync)
+    torrents_index = torrents_sub.add_parser("index", help="index torrents_byteoffsets_records jsonl")
+    torrents_index.add_argument("file")
+    torrents_index.add_argument("--db", default=None)
+    torrents_index.add_argument("--force", action="store_true")
+    torrents_index.set_defaults(func=cmd_catalog_torrents_index)
 
     keys = sub.add_parser("keys", help="manage ML-KEM identities")
     keys_sub = keys.add_subparsers(dest="keys_command", required=True)
@@ -504,6 +694,8 @@ def main(argv: list[str] | None = None) -> int:
         CryptoUnavailable,
         SeedUnavailable,
         IpfsError,
+        CatalogError,
+        TorrentsError,
         ValueError,
         FileNotFoundError,
         json.JSONDecodeError,

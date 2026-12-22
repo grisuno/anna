@@ -1,16 +1,20 @@
 # cli/src/anna_cli: main
 
-*Community 0 | 13 files | cohesion 0.90*
+*Community 0 | 19 files | cohesion 0.93*
 
 ## Definition
 
-This community groups 13 file(s) rooted at `cli/src/anna_cli` with dominant language py (cohesion 0.90). Central symbols: `ChainError`, `CryptoUnavailable`, `Index`, `IpfsError`, `Magnet`, `MagnetError`, `Rpc`, `RpcError`. Core file: `cli/src/anna_cli/main.py` (18 symbols).
+This community groups 19 file(s) rooted at `cli/src/anna_cli` with dominant language py (cohesion 0.93). Central symbols: `Ann1Error`, `ArchiveMatch`, `BridgeError`, `CatalogError`, `CatalogRecord`, `ChainError`, `CryptoUnavailable`, `Index`. Core file: `cli/src/anna_cli/main.py` (25 symbols). Documented purpose: ANN1 capability envelopes: chunked AES-256-GCM with a per-blob HKDF key.  Mirror of scripts/anna_crypto.mjs so native-client downloads (KTorrent and friends) ca.
 
 ## Files
 
 | File | Language | Layer | Symbols | Doc |
 |------|----------|-------|---------|-----|
+| `cli/src/anna_cli/aa_torrents.py` | py | utility | 13 | no |
 | `cli/src/anna_cli/abi.py` | py | utility | 8 | no |
+| `cli/src/anna_cli/ann1.py` | py | utility | 11 | yes |
+| `cli/src/anna_cli/bridge.py` | py | utility | 4 | no |
+| `cli/src/anna_cli/catalog.py` | py | utility | 24 | no |
 | `cli/src/anna_cli/chain.py` | py | utility | 8 | no |
 | `cli/src/anna_cli/crypto.py` | py | utility | 11 | no |
 | `cli/src/anna_cli/events.py` | py | infrastructure | 8 | no |
@@ -18,14 +22,29 @@ This community groups 13 file(s) rooted at `cli/src/anna_cli` with dominant lang
 | `cli/src/anna_cli/ipfs.py` | py | utility | 2 | no |
 | `cli/src/anna_cli/keccak.py` | py | utility | 3 | no |
 | `cli/src/anna_cli/magnet.py` | py | utility | 5 | no |
-| `cli/src/anna_cli/main.py` | py | utility | 18 | no |
+| `cli/src/anna_cli/main.py` | py | utility | 25 | no |
 | `cli/src/anna_cli/pure.py` | py | utility | 2 | no |
 | `cli/src/anna_cli/rpc.py` | py | utility | 8 | no |
+| `cli/tests/test_aa_torrents.py` | py | testing | 12 | no |
+| `cli/tests/test_ann1.py` | py | testing | 14 | no |
 | `cli/tests/test_ipfs.py` | py | testing | 5 | no |
 | `cli/tests/test_keccak.py` | py | testing | 3 | no |
 
 ## Key Symbols
 
+- `TorrentsError` (class, `cli/src/anna_cli/aa_torrents.py:44`) `class TorrentsError(ValueError)`
+- `TorrentInfo` (class, `cli/src/anna_cli/aa_torrents.py:49`) `class TorrentInfo`
+- `TorrentMatch` (class, `cli/src/anna_cli/aa_torrents.py:59`) `class TorrentMatch`
+- `cache_dir` (function, `cli/src/anna_cli/aa_torrents.py:69`) `def cache_dir()`
+- `torrents_json_path` (function, `cli/src/anna_cli/aa_torrents.py:77`) `def torrents_json_path()`
+- `offsets_index_path` (function, `cli/src/anna_cli/aa_torrents.py:81`) `def offsets_index_path()`
+- `sync_torrents` (function, `cli/src/anna_cli/aa_torrents.py:85`) `def sync_torrents()`
+- `load_torrents` (function, `cli/src/anna_cli/aa_torrents.py:115`) `def load_torrents(path)`
+- `_iter_lines` (function, `cli/src/anna_cli/aa_torrents.py:151`) `def _iter_lines(source)`
+- `parse_record` (function, `cli/src/anna_cli/aa_torrents.py:169`) `def parse_record(payload)`
+- `build_index` (function, `cli/src/anna_cli/aa_torrents.py:192`) `def build_index(source, db_path)`
+- `lookup` (function, `cli/src/anna_cli/aa_torrents.py:265`) `def lookup(md5)`
+- `print_matches` (function, `cli/src/anna_cli/aa_torrents.py:305`) `def print_matches(matches, out)`
 - `word` (function, `cli/src/anna_cli/abi.py:8`) `def word(value)`
 - `as_word` (function, `cli/src/anna_cli/abi.py:12`) `def as_word(value)`
 - `encode_string` (function, `cli/src/anna_cli/abi.py:27`) `def encode_string(value)`
@@ -34,58 +53,51 @@ This community groups 13 file(s) rooted at `cli/src/anna_cli` with dominant lang
 - `read_word` (function, `cli/src/anna_cli/abi.py:61`) `def read_word(data, index)`
 - `decode_string` (function, `cli/src/anna_cli/abi.py:65`) `def decode_string(data, offset)`
 - `decode_address` (function, `cli/src/anna_cli/abi.py:70`) `def decode_address(topic)`
-- `ChainError` (class, `cli/src/anna_cli/chain.py:12`) `class ChainError(RuntimeError)`
-- `load_key` (function, `cli/src/anna_cli/chain.py:16`) `def load_key(env)`
-- `address_of` (function, `cli/src/anna_cli/chain.py:23`) `def address_of(private_key)`
-- `wait_receipt` (function, `cli/src/anna_cli/chain.py:29`) `def wait_receipt(rpc, tx_hash, timeout)`
-- `_send` (function, `cli/src/anna_cli/chain.py:41`) `def _send(rpc, private_key, to, data, value, confirm)`
-- `send_call` (function, `cli/src/anna_cli/chain.py:74`) `def send_call(rpc, private_key, to, signature)`
-- `send_value` (function, `cli/src/anna_cli/chain.py:86`) `def send_value(rpc, private_key, to, amount_wei, confirm)`
-- `call_uint` (function, `cli/src/anna_cli/chain.py:90`) `def call_uint(rpc, to, signature)`
-- `CryptoUnavailable` (class, `cli/src/anna_cli/crypto.py:12`) `class CryptoUnavailable(RuntimeError)`
-- `_require` (function, `cli/src/anna_cli/crypto.py:16`) `def _require()`
-- `b64e` (function, `cli/src/anna_cli/crypto.py:27`) `def b64e(raw)`
-- `b64d` (function, `cli/src/anna_cli/crypto.py:31`) `def b64d(text)`
-- `generate_identity` (function, `cli/src/anna_cli/crypto.py:35`) `def generate_identity()`
-- `public_key_of` (function, `cli/src/anna_cli/crypto.py:46`) `def public_key_of(identity)`
-- `secret_key_of` (function, `cli/src/anna_cli/crypto.py:50`) `def secret_key_of(identity)`
-- `_derive` (function, `cli/src/anna_cli/crypto.py:54`) `def _derive(shared_secret, kem_ciphertext)`
-- `_aad` (function, `cli/src/anna_cli/crypto.py:61`) `def _aad(alg, recipients)`
-- `encrypt` (function, `cli/src/anna_cli/crypto.py:67`) `def encrypt(plaintext, public_keys)`
-- `decrypt` (function, `cli/src/anna_cli/crypto.py:89`) `def decrypt(envelope, secret_key)`
-- `_topics` (function, `cli/src/anna_cli/events.py:27`) `def _topics(log)`
-- `_data` (function, `cli/src/anna_cli/events.py:31`) `def _data(log)`
-- `_hex` (function, `cli/src/anna_cli/events.py:36`) `def _hex(raw)`
+- `Ann1Error` (class, `cli/src/anna_cli/ann1.py:20`) `class Ann1Error(RuntimeError)`
+- `_aesgcm` (function, `cli/src/anna_cli/ann1.py:24`) `def _aesgcm()`
+- `_hkdf` (function, `cli/src/anna_cli/ann1.py:32`) `def _hkdf()`
+- `key_from_b64url` (function, `cli/src/anna_cli/ann1.py:41`) `def key_from_b64url(value)`
+- `derive_key` (function, `cli/src/anna_cli/ann1.py:52`) `def derive_key(master, label)`
+- `_nonce` (function, `cli/src/anna_cli/ann1.py:57`) `def _nonce(base, index)`
+- `decrypt_bytes` (function, `cli/src/anna_cli/ann1.py:61`) `def decrypt_bytes(data, key)`
+- `decrypt_file` (function, `cli/src/anna_cli/ann1.py:83`) `def decrypt_file(src, dst, master, label)`
+- `_decrypt_file_into` (function, `cli/src/anna_cli/ann1.py:93`) `def _decrypt_file_into(src, dst, key)`
 
 ## Internal vs External Edges
 
-- Internal resolved imports (EXTRACTED): 18
+- Internal resolved imports (EXTRACTED): 25
 - Cross-boundary resolved imports (EXTRACTED): 2
 
 ## Connections
 
-- [EXTRACTED] depends_on community 0 <-> 2 (strength 0.9): Extracted import edge crosses communities: cli/src/anna_cli/main.py imports cli/src/anna_cli/seed.py.
+- [EXTRACTED] depends_on community 0 <-> 3 (strength 0.9): Extracted import edge crosses communities: cli/src/anna_cli/main.py imports cli/src/anna_cli/seed.py.
 - [EXTRACTED] depends_on community 0 <-> 5 (strength 0.9): Extracted import edge crosses communities: cli/src/anna_cli/main.py imports cli/src/anna_cli/torrent.py.
-- [INFERRED] shares_context community 0 <-> 3 (strength 0.5): Inferred shared context (layer utility) with no import path between community 0 (cli/src/anna_cli: main) and community 3 (gateway/src).
-- [INFERRED] shares_context community 0 <-> 4 (strength 0.5): Inferred shared context (layer utility) with no import path between community 0 (cli/src/anna_cli: main) and community 4 (indexer/src).
-- [INFERRED] shares_context community 0 <-> 6 (strength 0.5): Inferred shared context (layer utility) with no import path between community 0 (cli/src/anna_cli: main) and community 6 (gateway/test).
-- [INFERRED] shares_context community 0 <-> 7 (strength 0.5): Inferred shared context (language py and layer utility) with no import path between community 0 (cli/src/anna_cli: main) and community 7 (orphans).
+- [INFERRED] shares_context community 0 <-> 2 (strength 0.5): Inferred shared context (layer utility) with no import path between community 0 (cli/src/anna_cli: main) and community 2 (gateway/src).
+- [INFERRED] shares_context community 0 <-> 7 (strength 0.5): Inferred shared context (layer utility) with no import path between community 0 (cli/src/anna_cli: main) and community 7 (web/src/lib: private-fetch).
+- [INFERRED] shares_context community 0 <-> 8 (strength 0.5): Inferred shared context (layer utility) with no import path between community 0 (cli/src/anna_cli: main) and community 8 (orphans).
 
 ## Risks
 
+- [taint medium] `cli/src/anna_cli/aa_torrents.py` -> `cli/src/anna_cli/aa_torrents.py` via `urllib.request` (0 hops)
+- [taint medium] `cli/src/anna_cli/aa_torrents.py` -> `cli/src/anna_cli/bridge.py` via `urllib.request` (1 hops)
+- [taint medium] `cli/src/anna_cli/catalog.py` -> `cli/src/anna_cli/catalog.py` via `urllib.request` (0 hops)
 - [taint medium] `cli/src/anna_cli/ipfs.py` -> `cli/src/anna_cli/ipfs.py` via `urllib.request` (0 hops)
 - [taint medium] `cli/src/anna_cli/rpc.py` -> `cli/src/anna_cli/rpc.py` via `urllib.request` (0 hops)
 
 ## Open Questions
 
-- Why do 13 file(s) lack file-level docs (e.g. `cli/src/anna_cli/abi.py`)? What purpose do they serve?
-- Is the dangerous import `urllib.request` in `cli/src/anna_cli/ipfs.py` still required, or can it be isolated?
+- Why do 18 file(s) lack file-level docs (e.g. `cli/src/anna_cli/aa_torrents.py`)? What purpose do they serve?
+- Is the dangerous import `urllib.request` in `cli/src/anna_cli/aa_torrents.py` still required, or can it be isolated?
 - What would break if the most connected file in cli/src/anna_cli: main changed?
-- Should cli/src/anna_cli: main be split, given cohesion 0.90?
+- Should cli/src/anna_cli: main be split, given cohesion 0.93?
 
 ## Sources
 
+- `cli/src/anna_cli/aa_torrents.py`
 - `cli/src/anna_cli/abi.py`
+- `cli/src/anna_cli/ann1.py`
+- `cli/src/anna_cli/bridge.py`
+- `cli/src/anna_cli/catalog.py`
 - `cli/src/anna_cli/chain.py`
 - `cli/src/anna_cli/crypto.py`
 - `cli/src/anna_cli/events.py`
@@ -96,5 +108,7 @@ This community groups 13 file(s) rooted at `cli/src/anna_cli` with dominant lang
 - `cli/src/anna_cli/main.py`
 - `cli/src/anna_cli/pure.py`
 - `cli/src/anna_cli/rpc.py`
+- `cli/tests/test_aa_torrents.py`
+- `cli/tests/test_ann1.py`
 - `cli/tests/test_ipfs.py`
 - `cli/tests/test_keccak.py`

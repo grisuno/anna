@@ -1,30 +1,30 @@
 # Second Brain
 
-*Last synthesized: 2026-12-17 | 84 files | 8 concept pages | offline, zero tokens*
+*Last synthesized: 2026-12-22 | 115 files | 9 concept pages | offline, zero tokens*
 
 > Raw sources -> readmenator wiki -> links (Karpathy LLM Wiki Pattern, deterministic).
 > Start here, then open one community page. Prefer grep over full reads.
 
 ## Vault Overview
 
-The codebase centres on `main.py`, `SeedPanel.tsx`, `App.tsx`. Architecturally it is 5 layers, dominant utility (40 files) across 8 import-based communities. Recorded risk surface: 0 security findings and 0 dependency cycles.
+The codebase centres on `main.py`, `config.ts`, `App.tsx`. Architecturally it is 5 layers, dominant utility (60 files) across 9 import-based communities. Recorded risk surface: 0 security findings and 0 dependency cycles.
 
-Surprising tissue lives between cli/src/anna_cli: main, web/src/lib: wallet, web/src/lib: crypto: 3 extracted cross-community imports and 17 inferred bridges. Follow `connections.json` sorted by strength before refactoring.
+Surprising tissue lives between cli/src/anna_cli: main, web/src/lib: gateway, gateway/src: 5 extracted cross-community imports and 15 inferred bridges. Follow `connections.json` sorted by strength before refactoring.
 
-Open work clusters around documentation (0% file coverage), 0 security findings, 4 taint paths, and 5 suggested exploration questions in `queries.md`.
+Open work clusters around documentation (8% file coverage), 0 security findings, 7 taint paths, and 5 suggested exploration questions in `queries.md`.
 
 ## Stats
 
 | Metric | Value |
 |--------|-------|
-| Files | 84 |
-| Symbols | 406 |
-| Resolved imports | 80 |
-| Languages | py, sh, ts, tsx |
-| Communities | 8 |
-| Doc coverage | 0% (0/84 files) |
+| Files | 115 |
+| Symbols | 627 |
+| Resolved imports | 103 |
+| Languages | js, py, sh, ts, tsx |
+| Communities | 9 |
+| Doc coverage | 8% (9/115 files) |
 | Security findings | 0 |
-| Estimated read cost | ~2903 tokens (chars/4, offline so $0) |
+| Estimated read cost | ~4559 tokens (chars/4, offline so $0) |
 
 ## Reading Order
 
@@ -39,37 +39,38 @@ readmenator query "<question>" --target anna
 
 ## Concept Wiki
 
-- [cli/src/anna_cli: main (13 files, cohesion 0.90)](./community_0_cli_src_anna_cli_main.md)
-- [web/src/lib: wallet (13 files, cohesion 0.72)](./community_1_web_src_lib_wallet.md)
-- [web/src/lib: crypto (11 files, cohesion 0.64)](./community_2_web_src_lib_crypto.md)
-- [gateway/src (9 files, cohesion 1.00)](./community_3_gateway_src.md)
+- [cli/src/anna_cli: main (19 files, cohesion 0.93)](./community_0_cli_src_anna_cli_main.md)
+- [web/src/lib: gateway (15 files, cohesion 0.79)](./community_1_web_src_lib_gateway.md)
+- [gateway/src (13 files, cohesion 0.94)](./community_2_gateway_src.md)
+- [web/src/lib: crypto (10 files, cohesion 0.63)](./community_3_web_src_lib_crypto.md)
 - [indexer/src (5 files, cohesion 1.00)](./community_4_indexer_src.md)
 - [cli/src/anna_cli: torrent (4 files, cohesion 0.75)](./community_5_cli_src_anna_cli_torrent.md)
-- [gateway/test (4 files, cohesion 1.00)](./community_6_gateway_test.md)
-- [orphans (25 files, cohesion 0.00)](./community_7_orphans.md)
+- [gateway/test (4 files, cohesion 0.75)](./community_6_gateway_test.md)
+- [web/src/lib: private-fetch (3 files, cohesion 0.67)](./community_7_web_src_lib_private_fetch.md)
+- [orphans (42 files, cohesion 0.00)](./community_8_orphans.md)
 
 ## God Nodes
 
 | File | Score |
 |------|-------|
-| `cli/src/anna_cli/main.py` | 25.8 |
-| `web/src/components/SeedPanel.tsx` | 14.3 |
-| `web/src/App.tsx` | 14.2 |
-| `web/src/lib/config.ts` | 12.5 |
-| `web/src/lib/crypto.ts` | 11.3 |
+| `cli/src/anna_cli/main.py` | 34.5 |
+| `web/src/lib/config.ts` | 18.5 |
+| `web/src/App.tsx` | 18.2 |
+| `gateway/src/index.ts` | 16.0 |
+| `web/src/components/DownloadPanel.tsx` | 12.5 |
 
 ## Strongest Connections
 
-- 0 -> 2: depends_on (strength 0.9, EXTRACTED)
+- 0 -> 3: depends_on (strength 0.9, EXTRACTED)
 - 0 -> 5: depends_on (strength 0.9, EXTRACTED)
-- 1 -> 2: depends_on (strength 0.9, EXTRACTED)
-- 0 -> 3: shares_context (strength 0.5, INFERRED)
-- 0 -> 4: shares_context (strength 0.5, INFERRED)
-- 0 -> 6: shares_context (strength 0.5, INFERRED)
+- 2 -> 6: depends_on (strength 0.9, EXTRACTED)
+- 1 -> 3: depends_on (strength 0.9, EXTRACTED)
+- 1 -> 7: depends_on (strength 0.9, EXTRACTED)
+- 0 -> 2: shares_context (strength 0.5, INFERRED)
 - 0 -> 7: shares_context (strength 0.5, INFERRED)
-- 1 -> 3: shares_context (strength 0.5, INFERRED)
+- 0 -> 8: shares_context (strength 0.5, INFERRED)
+- 1 -> 2: shares_context (strength 0.5, INFERRED)
 - 1 -> 4: shares_context (strength 0.5, INFERRED)
-- 1 -> 6: shares_context (strength 0.5, INFERRED)
 
 ## Navigation Tips
 

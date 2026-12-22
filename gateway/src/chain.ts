@@ -10,6 +10,9 @@ export interface Env {
   GATEWAY_NAME?: string;
   CACHE_TTL_SECONDS?: string;
   ALLOWED_ORIGIN?: string;
+  CATALOG_DATASET?: string;
+  CATALOG_CACHE_TTL_SECONDS?: string;
+  HF_TOKEN?: string;
 }
 
 export function publicClient(env: Env): PublicClient {

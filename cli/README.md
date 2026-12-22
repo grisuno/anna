@@ -14,7 +14,8 @@ anna --help
 ## Commands
 
 - `anna magnet <uri>` parses a magnet URI into a bytes32 registry infohash (BitTorrent v2 preferred).
-- `anna publish <magnet> --registry 0x.. --metadata-cid ipfs://.. [--license mit]` publishes to `Registry`.
+- `anna publish <magnet> --registry 0x.. --metadata-cid ipfs://.. [--license mit] [--md5 ..]` publishes to `Registry`.
+  `--md5` appends `#md5=<md5>` to the metadata URI so gateways can join it with the book catalog.
   Without `ANNA_PRIVATE_KEY` it publishes from a fresh ephemeral address and stores the key with `0600`
   permissions (`--anonymous` for explicit ephemeral use, `--fund` to top it up from your wallet).
 - `anna index --rpc http://127.0.0.1:8545 --registry 0x.. --collections 0x.. --out index.json`
@@ -26,6 +27,15 @@ anna --help
 - `anna ipfs add <file>` pins a file through a local IPFS HTTP API.
 - `anna seed <file> --tracker wss://..` creates a BitTorrent v2 torrent and seeds it (needs `libtorrent`).
 - `anna collections create|grant|archive` manage signed collections and roles.
+- `anna catalog search "<query>" [--limit N] [--offset N] [--json]` searches the public
+  Anna's Archive metadata index remotely (Hugging Face datasets-server);
+  `anna catalog show <md5>` looks one record up, and `anna catalog locate <md5>` finds the
+  file on archive.org when the record has an `ocaid`, plus torrent matches (magnet and
+  byte offset) when the local torrent index is built. Nothing is downloaded or mirrored.
+- `anna catalog torrents sync` downloads Anna's Archive's torrent list (2 MB, cached in
+  `~/.cache/anna`); `anna catalog torrents index <torrents_byteoffsets_records.jsonl[.zst]>`
+  indexes the official `md5 -> torrent_filename + byte_start` records into a local sqlite
+  cache. Combined, `locate` resolves a catalog md5 to the torrent that contains it.
 
 Private keys are read from the environment (`ANNA_PRIVATE_KEY`), never from argv.
 Metadata can be encrypted client-side before pinning: the chain only ever sees a CID.

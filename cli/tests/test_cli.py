@@ -130,3 +130,89 @@ def test_publish_update_dry_run_uses_update_metadata(capsys):
         0,
     ).hex()
     assert payload["calldata"] == expected
+
+
+def test_catalog_search_prints_records(capsys, monkeypatch):
+    import io
+
+    from anna_cli import catalog
+
+    payload = {
+        "num_rows_total": 1,
+        "rows": [
+            {
+                "row": {
+                    "md5": "a" * 32,
+                    "title": "Don Quijote",
+                    "author": "Cervantes",
+                    "year": 1605,
+                    "extension": "epub",
+                }
+            }
+        ],
+    }
+    monkeypatch.setattr(
+        catalog,
+        "urlopen",
+        lambda request, timeout=0: io.BytesIO(json.dumps(payload).encode()),
+    )
+    assert main(["catalog", "search", "cervantes", "--limit", "2"]) == 0
+    out = capsys.readouterr().out
+    assert "Don Quijote" in out
+    assert "-- 1 of 1" in out
+
+
+def test_publish_dry_run_embeds_md5(capsys):
+    md5 = "0c32068adef42521e257df1358dace57"
+    magnet = "magnet:?xt=urn:btih:" + "11" * 20
+    assert (
+        main(
+            [
+                "publish",
+                magnet,
+                "--registry",
+                "0x" + "00" * 20,
+                "--metadata-cid",
+                "ipfs://meta",
+                "--md5",
+                md5,
+                "--dry-run",
+            ]
+        )
+        == 0
+    )
+    payload = json.loads(capsys.readouterr().out)
+    assert payload["metadata_cid"] == f"ipfs://meta#md5={md5}"
+    expected = "0x" + encode_call(
+        "publish(bytes32,string,uint16,bytes32)",
+        "0x" + "00" * 12 + "11" * 20,
+        f"ipfs://meta#md5={md5}",
+        0,
+        "0x" + "00" * 32,
+    ).hex()
+    assert payload["calldata"] == expected
+
+
+def test_catalog_torrents_sync(capsys, monkeypatch, tmp_path):
+    import gzip
+    import io
+
+    from anna_cli import aa_torrents
+
+    torrents = [
+        {
+            "url": "https://example/files/zlib/a.torrent",
+            "btih": "1" * 40,
+            "magnet_link": "magnet:?xt=urn:btih:" + "1" * 40,
+        }
+    ]
+    body = gzip.compress(json.dumps(torrents).encode())
+    monkeypatch.setattr(
+        aa_torrents,
+        "urlopen",
+        lambda request, timeout=0: io.BytesIO(body),
+    )
+    out = tmp_path / "torrents.json"
+    assert main(["catalog", "torrents", "sync", "--out", str(out)]) == 0
+    assert "synced 1 torrents" in capsys.readouterr().out
+    assert aa_torrents.load_torrents(out)["a.torrent"].btih == "1" * 40

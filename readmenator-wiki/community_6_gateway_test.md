@@ -1,16 +1,16 @@
 # gateway/test
 
-*Community 6 | 4 files | cohesion 1.00*
+*Community 6 | 4 files | cohesion 0.75*
 
 ## Definition
 
-This community groups 4 file(s) rooted at `gateway/test` with dominant language ts (cohesion 1.00). Central symbols: `FakeSocket`, `TrackerRoom`, `announce`, `asSocket`, `attachmentOf`, `chooseTargets`, `constructor`, `deserializeAttachment`. Core file: `gateway/src/tracker.ts` (9 symbols).
+This community groups 4 file(s) rooted at `gateway/test` with dominant language ts (cohesion 0.75). Central symbols: `FakeSocket`, `TrackerRoom`, `announce`, `asSocket`, `attachmentOf`, `chooseTargets`, `constructor`, `deserializeAttachment`. Core file: `gateway/src/tracker.ts` (9 symbols).
 
 ## Files
 
 | File | Language | Layer | Symbols | Doc |
 |------|----------|-------|---------|-----|
-| `gateway/src/tracker-protocol.ts` | ts | utility | 4 | no |
+| `gateway/src/tracker-protocol.ts` | ts | utility | 5 | no |
 | `gateway/src/tracker.ts` | ts | utility | 9 | no |
 | `gateway/test/tracker-protocol.test.ts` | ts | testing | 0 | no |
 | `gateway/test/tracker.test.ts` | ts | testing | 7 | no |
@@ -21,6 +21,7 @@ This community groups 4 file(s) rooted at `gateway/test` with dominant language 
 - `signal` (function, `gateway/src/tracker-protocol.ts:34`)
 - `parseTrackerMessage` (function, `gateway/src/tracker-protocol.ts:49`)
 - `chooseTargets` (function, `gateway/src/tracker-protocol.ts:88`)
+- `isOriginAllowed` (function, `gateway/src/tracker-protocol.ts:103`)
 - `TrackerRoom` (class, `gateway/src/tracker.ts:11`)
 - `constructor` (method, `gateway/src/tracker.ts:12`)
 - `fetch` (method, `gateway/src/tracker.ts:17`)
@@ -41,15 +42,15 @@ This community groups 4 file(s) rooted at `gateway/test` with dominant language 
 ## Internal vs External Edges
 
 - Internal resolved imports (EXTRACTED): 3
-- Cross-boundary resolved imports (EXTRACTED): 0
+- Cross-boundary resolved imports (EXTRACTED): 1
 
 ## Connections
 
-- [INFERRED] shares_context community 0 <-> 6 (strength 0.5): Inferred shared context (layer utility) with no import path between community 0 (cli/src/anna_cli: main) and community 6 (gateway/test).
-- [INFERRED] shares_context community 1 <-> 6 (strength 0.5): Inferred shared context (language ts) with no import path between community 1 (web/src/lib: wallet) and community 6 (gateway/test).
-- [INFERRED] shares_context community 2 <-> 6 (strength 0.5): Inferred shared context (language ts) with no import path between community 2 (web/src/lib: crypto) and community 6 (gateway/test).
-- [INFERRED] shares_context community 3 <-> 6 (strength 0.5): Inferred shared context (language ts and layer utility) with no import path between community 3 (gateway/src) and community 6 (gateway/test).
-- [INFERRED] shares_context community 4 <-> 6 (strength 0.5): Inferred shared context (language ts and layer utility) with no import path between community 4 (indexer/src) and community 6 (gateway/test).
+- [EXTRACTED] depends_on community 2 <-> 6 (strength 0.9): Extracted import edge crosses communities: gateway/src/index.ts imports gateway/src/tracker-protocol.ts.
+- [INFERRED] shares_context community 1 <-> 6 (strength 0.5): Inferred shared context (language ts) with no import path between community 1 (web/src/lib: gateway) and community 6 (gateway/test).
+- [INFERRED] shares_context community 3 <-> 6 (strength 0.5): Inferred shared context (language ts and layer testing) with no import path between community 3 (web/src/lib: crypto) and community 6 (gateway/test).
+- [INFERRED] shares_context community 4 <-> 6 (strength 0.5): Inferred shared context (language ts) with no import path between community 4 (indexer/src) and community 6 (gateway/test).
+- [INFERRED] shares_context community 5 <-> 6 (strength 0.5): Inferred shared context (layer testing) with no import path between community 5 (cli/src/anna_cli: torrent) and community 6 (gateway/test).
 
 ## Risks
 
@@ -59,7 +60,7 @@ This community groups 4 file(s) rooted at `gateway/test` with dominant language 
 
 - Why do 4 file(s) lack file-level docs (e.g. `gateway/src/tracker-protocol.ts`)? What purpose do they serve?
 - What would break if the most connected file in gateway/test changed?
-- Should gateway/test be split, given cohesion 1.00?
+- Should gateway/test be split, given cohesion 0.75?
 
 ## Sources
 

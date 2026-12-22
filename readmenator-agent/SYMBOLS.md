@@ -1,7 +1,21 @@
-# Symbols
+# Symbols (page 1 of 2)
+Pages: [SYMBOLS.md](SYMBOLS.md), [SYMBOLS_p2.md](SYMBOLS_p2.md)
 
 | Symbol | Kind | File:Line | Signature |
 |--------|------|-----------|-----------|
+| `TorrentInfo` | class | `cli/src/anna_cli/aa_torrents.py:49` | `class TorrentInfo` |
+| `TorrentMatch` | class | `cli/src/anna_cli/aa_torrents.py:59` | `class TorrentMatch` |
+| `TorrentsError` | class | `cli/src/anna_cli/aa_torrents.py:44` | `class TorrentsError(ValueError)` |
+| `_iter_lines` | function | `cli/src/anna_cli/aa_torrents.py:151` | `def _iter_lines(source)` |
+| `build_index` | function | `cli/src/anna_cli/aa_torrents.py:192` | `def build_index(source, db_path)` |
+| `cache_dir` | function | `cli/src/anna_cli/aa_torrents.py:69` | `def cache_dir()` |
+| `load_torrents` | function | `cli/src/anna_cli/aa_torrents.py:115` | `def load_torrents(path)` |
+| `lookup` | function | `cli/src/anna_cli/aa_torrents.py:265` | `def lookup(md5)` |
+| `offsets_index_path` | function | `cli/src/anna_cli/aa_torrents.py:81` | `def offsets_index_path()` |
+| `parse_record` | function | `cli/src/anna_cli/aa_torrents.py:169` | `def parse_record(payload)` |
+| `print_matches` | function | `cli/src/anna_cli/aa_torrents.py:305` | `def print_matches(matches, out)` |
+| `sync_torrents` | function | `cli/src/anna_cli/aa_torrents.py:85` | `def sync_torrents()` |
+| `torrents_json_path` | function | `cli/src/anna_cli/aa_torrents.py:77` | `def torrents_json_path()` |
 | `as_word` | function | `cli/src/anna_cli/abi.py:12` | `def as_word(value)` |
 | `decode_address` | function | `cli/src/anna_cli/abi.py:70` | `def decode_address(topic)` |
 | `decode_string` | function | `cli/src/anna_cli/abi.py:65` | `def decode_string(data, offset)` |
@@ -10,10 +24,49 @@
 | `encode_string` | function | `cli/src/anna_cli/abi.py:27` | `def encode_string(value)` |
 | `read_word` | function | `cli/src/anna_cli/abi.py:61` | `def read_word(data, index)` |
 | `word` | function | `cli/src/anna_cli/abi.py:8` | `def word(value)` |
+| `Ann1Error` | class | `cli/src/anna_cli/ann1.py:20` | `class Ann1Error(RuntimeError)` |
+| `_aesgcm` | function | `cli/src/anna_cli/ann1.py:24` | `def _aesgcm()` |
+| `_decrypt_file_into` | function | `cli/src/anna_cli/ann1.py:93` | `def _decrypt_file_into(src, dst, key)` |
+| `_hkdf` | function | `cli/src/anna_cli/ann1.py:32` | `def _hkdf()` |
+| `_nonce` | function | `cli/src/anna_cli/ann1.py:57` | `def _nonce(base, index)` |
+| `_safe_component` | function | `cli/src/anna_cli/ann1.py:119` | `def _safe_component(part)` |
+| `decrypt_bytes` | function | `cli/src/anna_cli/ann1.py:61` | `def decrypt_bytes(data, key)` |
+| `decrypt_file` | function | `cli/src/anna_cli/ann1.py:83` | `def decrypt_file(src, dst, master, label)` |
+| `decrypt_share` | function | `cli/src/anna_cli/ann1.py:125` | `def decrypt_share(in_dir, out_dir, master, keep_blobs)` |
+| `derive_key` | function | `cli/src/anna_cli/ann1.py:52` | `def derive_key(master, label)` |
+| `key_from_b64url` | function | `cli/src/anna_cli/ann1.py:41` | `def key_from_b64url(value)` |
 | `BencodeError` | class | `cli/src/anna_cli/bencode.py:4` | `class BencodeError(ValueError)` |
 | `_decode` | function | `cli/src/anna_cli/bencode.py:37` | `def _decode(data, offset)` |
 | `decode` | function | `cli/src/anna_cli/bencode.py:30` | `def decode(data)` |
 | `encode` | function | `cli/src/anna_cli/bencode.py:8` | `def encode(value)` |
+| `BridgeError` | class | `cli/src/anna_cli/bridge.py:9` | `class BridgeError(ValueError)` |
+| `md5_from_metadata_cid` | function | `cli/src/anna_cli/bridge.py:36` | `def md5_from_metadata_cid(metadata_cid)` |
+| `normalize_md5` | function | `cli/src/anna_cli/bridge.py:13` | `def normalize_md5(value)` |
+| `with_md5` | function | `cli/src/anna_cli/bridge.py:20` | `def with_md5(metadata_cid, md5)` |
+| `ArchiveMatch` | class | `cli/src/anna_cli/catalog.py:51` | `class ArchiveMatch` |
+| `CatalogError` | class | `cli/src/anna_cli/catalog.py:25` | `class CatalogError(Exception)` |
+| `CatalogRecord` | class | `cli/src/anna_cli/catalog.py:30` | `class CatalogRecord` |
+| `_as_int` | function | `cli/src/anna_cli/catalog.py:148` | `def _as_int(value)` |
+| `_base_params` | function | `cli/src/anna_cli/catalog.py:73` | `def _base_params(dataset, config, split)` |
+| `_integer` | function | `cli/src/anna_cli/catalog.py:143` | `def _integer(row, name)` |
+| `_ocaids` | function | `cli/src/anna_cli/catalog.py:155` | `def _ocaids(row)` |
+| `_request_json` | function | `cli/src/anna_cli/catalog.py:115` | `def _request_json(url)` |
+| `_text` | function | `cli/src/anna_cli/catalog.py:138` | `def _text(row, name)` |
+| `archive_item_url` | function | `cli/src/anna_cli/catalog.py:243` | `def archive_item_url(ocaid)` |
+| `archive_metadata_url` | function | `cli/src/anna_cli/catalog.py:239` | `def archive_metadata_url(ocaid)` |
+| `catalog_url` | function | `cli/src/anna_cli/catalog.py:77` | `def catalog_url(query)` |
+| `fetch_catalog` | function | `cli/src/anna_cli/catalog.py:200` | `def fetch_catalog(query)` |
+| `format_detail` | function | `cli/src/anna_cli/catalog.py:298` | `def format_detail(record)` |
+| `format_record` | function | `cli/src/anna_cli/catalog.py:289` | `def format_record(record)` |
+| `locate_archive` | function | `cli/src/anna_cli/catalog.py:247` | `def locate_archive(record)` |
+| `lookup_md5` | function | `cli/src/anna_cli/catalog.py:224` | `def lookup_md5(md5)` |
+| `md5_filter_url` | function | `cli/src/anna_cli/catalog.py:97` | `def md5_filter_url(md5)` |
+| `normalize_limit` | function | `cli/src/anna_cli/catalog.py:65` | `def normalize_limit(limit)` |
+| `normalize_offset` | function | `cli/src/anna_cli/catalog.py:69` | `def normalize_offset(offset)` |
+| `normalize_query` | function | `cli/src/anna_cli/catalog.py:61` | `def normalize_query(query)` |
+| `parse_payload` | function | `cli/src/anna_cli/catalog.py:185` | `def parse_payload(payload)` |
+| `record_from_row` | function | `cli/src/anna_cli/catalog.py:166` | `def record_from_row(row)` |
+| `to_dict` | method | `cli/src/anna_cli/catalog.py:46` | `def to_dict(self)` |
 | `ChainError` | class | `cli/src/anna_cli/chain.py:12` | `class ChainError(RuntimeError)` |
 | `_send` | function | `cli/src/anna_cli/chain.py:41` | `def _send(rpc, private_key, to, data, value, confirm)` |
 | `address_of` | function | `cli/src/anna_cli/chain.py:23` | `def address_of(private_key)` |
@@ -57,24 +110,31 @@
 | `_parse_xt` | function | `cli/src/anna_cli/magnet.py:26` | `def _parse_xt(value)` |
 | `infohash_hex` | method | `cli/src/anna_cli/magnet.py:22` | `def infohash_hex(self)` |
 | `parse_magnet` | function | `cli/src/anna_cli/magnet.py:53` | `def parse_magnet(uri)` |
-| `_require_address` | function | `cli/src/anna_cli/main.py:52` | `def _require_address(value, env_name, label)` |
-| `_write_secret` | function | `cli/src/anna_cli/main.py:47` | `def _write_secret(path, text)` |
-| `build_parser` | function | `cli/src/anna_cli/main.py:316` | `def build_parser()` |
-| `cmd_collections_archive` | function | `cli/src/anna_cli/main.py:292` | `def cmd_collections_archive(args)` |
-| `cmd_collections_create` | function | `cli/src/anna_cli/main.py:267` | `def cmd_collections_create(args)` |
-| `cmd_collections_grant` | function | `cli/src/anna_cli/main.py:281` | `def cmd_collections_grant(args)` |
-| `cmd_decrypt` | function | `cli/src/anna_cli/main.py:209` | `def cmd_decrypt(args)` |
-| `cmd_encrypt` | function | `cli/src/anna_cli/main.py:198` | `def cmd_encrypt(args)` |
-| `cmd_index` | function | `cli/src/anna_cli/main.py:155` | `def cmd_index(args)` |
-| `cmd_ipfs_add` | function | `cli/src/anna_cli/main.py:217` | `def cmd_ipfs_add(args)` |
-| `cmd_keys_generate` | function | `cli/src/anna_cli/main.py:188` | `def cmd_keys_generate(args)` |
-| `cmd_magnet` | function | `cli/src/anna_cli/main.py:59` | `def cmd_magnet(args)` |
-| `cmd_moderate_restore` | function | `cli/src/anna_cli/main.py:308` | `def cmd_moderate_restore(args)` |
-| `cmd_moderate_withdraw` | function | `cli/src/anna_cli/main.py:300` | `def cmd_moderate_withdraw(args)` |
-| `cmd_publish` | function | `cli/src/anna_cli/main.py:80` | `def cmd_publish(args)` |
-| `cmd_seed` | function | `cli/src/anna_cli/main.py:255` | `def cmd_seed(args)` |
-| `cmd_torrent_create` | function | `cli/src/anna_cli/main.py:222` | `def cmd_torrent_create(args)` |
-| `main` | function | `cli/src/anna_cli/main.py:441` | `def main(argv)` |
+| `_require_address` | function | `cli/src/anna_cli/main.py:76` | `def _require_address(value, env_name, label)` |
+| `_write_secret` | function | `cli/src/anna_cli/main.py:71` | `def _write_secret(path, text)` |
+| `build_parser` | function | `cli/src/anna_cli/main.py:513` | `def build_parser()` |
+| `cmd_catalog_locate` | function | `cli/src/anna_cli/main.py:276` | `def cmd_catalog_locate(args)` |
+| `cmd_catalog_search` | function | `cli/src/anna_cli/main.py:234` | `def cmd_catalog_search(args)` |
+| `cmd_catalog_show` | function | `cli/src/anna_cli/main.py:259` | `def cmd_catalog_show(args)` |
+| `cmd_catalog_torrents_index` | function | `cli/src/anna_cli/main.py:346` | `def cmd_catalog_torrents_index(args)` |
+| `cmd_catalog_torrents_sync` | function | `cli/src/anna_cli/main.py:339` | `def cmd_catalog_torrents_sync(args)` |
+| `cmd_collections_archive` | function | `cli/src/anna_cli/main.py:489` | `def cmd_collections_archive(args)` |
+| `cmd_collections_create` | function | `cli/src/anna_cli/main.py:464` | `def cmd_collections_create(args)` |
+| `cmd_collections_grant` | function | `cli/src/anna_cli/main.py:478` | `def cmd_collections_grant(args)` |
+| `cmd_decrypt` | function | `cli/src/anna_cli/main.py:382` | `def cmd_decrypt(args)` |
+| `cmd_decrypt_cap` | function | `cli/src/anna_cli/main.py:390` | `def cmd_decrypt_cap(args)` |
+| `cmd_encrypt` | function | `cli/src/anna_cli/main.py:371` | `def cmd_encrypt(args)` |
+| `cmd_index` | function | `cli/src/anna_cli/main.py:201` | `def cmd_index(args)` |
+| `cmd_ipfs_add` | function | `cli/src/anna_cli/main.py:402` | `def cmd_ipfs_add(args)` |
+| `cmd_keys_generate` | function | `cli/src/anna_cli/main.py:361` | `def cmd_keys_generate(args)` |
+| `cmd_magnet` | function | `cli/src/anna_cli/main.py:83` | `def cmd_magnet(args)` |
+| `cmd_moderate_restore` | function | `cli/src/anna_cli/main.py:505` | `def cmd_moderate_restore(args)` |
+| `cmd_moderate_withdraw` | function | `cli/src/anna_cli/main.py:497` | `def cmd_moderate_withdraw(args)` |
+| `cmd_publish` | function | `cli/src/anna_cli/main.py:104` | `def cmd_publish(args)` |
+| `cmd_seed` | function | `cli/src/anna_cli/main.py:452` | `def cmd_seed(args)` |
+| `cmd_torrent_create` | function | `cli/src/anna_cli/main.py:407` | `def cmd_torrent_create(args)` |
+| `main` | function | `cli/src/anna_cli/main.py:685` | `def main(argv)` |
+| `progress` | function | `cli/src/anna_cli/main.py:347` | `def progress(count)` |
 | `clamp` | function | `cli/src/anna_cli/pure.py:11` | `def clamp(value, low, high)` |
 | `role_name` | function | `cli/src/anna_cli/pure.py:1` | `def role_name(role)` |
 | `Rpc` | class | `cli/src/anna_cli/rpc.py:13` | `class Rpc` |
@@ -92,11 +152,24 @@
 | `CreatedTorrent` | class | `cli/src/anna_cli/torrent.py:26` | `class CreatedTorrent` |
 | `TorrentError` | class | `cli/src/anna_cli/torrent.py:15` | `class TorrentError(ValueError)` |
 | `TorrentFile` | class | `cli/src/anna_cli/torrent.py:20` | `class TorrentFile` |
-| `_hash_pieces` | function | `cli/src/anna_cli/torrent.py:80` | `def _hash_pieces(root, files, piece_length)` |
-| `build_magnet` | function | `cli/src/anna_cli/torrent.py:36` | `def build_magnet(info_hash, name, trackers)` |
-| `choose_piece_length` | function | `cli/src/anna_cli/torrent.py:47` | `def choose_piece_length(total)` |
-| `collect_files` | function | `cli/src/anna_cli/torrent.py:56` | `def collect_files(root)` |
-| `create_torrent` | function | `cli/src/anna_cli/torrent.py:102` | `def create_torrent(path)` |
+| `_hash_pieces` | function | `cli/src/anna_cli/torrent.py:106` | `def _hash_pieces(root, files, piece_length)` |
+| `build_magnet` | function | `cli/src/anna_cli/torrent.py:55` | `def build_magnet(info_hash, name, trackers, webseeds)` |
+| `choose_piece_length` | function | `cli/src/anna_cli/torrent.py:73` | `def choose_piece_length(total)` |
+| `collect_files` | function | `cli/src/anna_cli/torrent.py:82` | `def collect_files(root)` |
+| `create_torrent` | function | `cli/src/anna_cli/torrent.py:128` | `def create_torrent(path)` |
+| `is_local_url` | function | `cli/src/anna_cli/torrent.py:36` | `def is_local_url(url)` |
+| `opener` | function | `cli/tests/test_aa_torrents.py:127` | `def opener(request, timeout)` |
+| `test_build_and_lookup` | function | `cli/tests/test_aa_torrents.py:85` | `def test_build_and_lookup(tmp_path)` |
+| `test_build_refuses_existing_without_force` | function | `cli/tests/test_aa_torrents.py:100` | `def test_build_refuses_existing_without_force(tmp_path)` |
+| `test_load_torrents_keys_by_url_basename` | function | `cli/tests/test_aa_torrents.py:66` | `def test_load_torrents_keys_by_url_basename(tmp_path)` |
+| `test_load_torrents_missing_file` | function | `cli/tests/test_aa_torrents.py:80` | `def test_load_torrents_missing_file(tmp_path)` |
+| `test_load_torrents_reads_gzip` | function | `cli/tests/test_aa_torrents.py:74` | `def test_load_torrents_reads_gzip(tmp_path)` |
+| `test_lookup_unresolved_torrent_has_no_magnet` | function | `cli/tests/test_aa_torrents.py:114` | `def test_lookup_unresolved_torrent_has_no_magnet(tmp_path)` |
+| `test_lookup_without_index` | function | `cli/tests/test_aa_torrents.py:110` | `def test_lookup_without_index(tmp_path)` |
+| `test_parse_record_wrapped_and_raw` | function | `cli/tests/test_aa_torrents.py:59` | `def test_parse_record_wrapped_and_raw()` |
+| `test_sync_torrents` | function | `cli/tests/test_aa_torrents.py:124` | `def test_sync_torrents(tmp_path)` |
+| `write_jsonl` | function | `cli/tests/test_aa_torrents.py:51` | `def write_jsonl(path)` |
+| `write_torrents` | function | `cli/tests/test_aa_torrents.py:55` | `def write_torrents(path)` |
 | `test_address_masks_to_160_bits` | function | `cli/tests/test_abi.py:56` | `def test_address_masks_to_160_bits()` |
 | `test_create_collection_selector_matches_foundry` | function | `cli/tests/test_abi.py:22` | `def test_create_collection_selector_matches_foundry()` |
 | `test_decode_address_from_topic` | function | `cli/tests/test_abi.py:51` | `def test_decode_address_from_topic()` |
@@ -105,19 +178,61 @@
 | `test_publish_selector_matches_foundry` | function | `cli/tests/test_abi.py:11` | `def test_publish_selector_matches_foundry()` |
 | `test_set_role_selector_matches_foundry` | function | `cli/tests/test_abi.py:26` | `def test_set_role_selector_matches_foundry()` |
 | `test_string_roundtrip` | function | `cli/tests/test_abi.py:32` | `def test_string_roundtrip()` |
+| `_aesgcm` | function | `cli/tests/test_ann1.py:22` | `def _aesgcm()` |
+| `_build_share` | function | `cli/tests/test_ann1.py:57` | `def _build_share(root)` |
+| `encrypt_bytes` | function | `cli/tests/test_ann1.py:28` | `def encrypt_bytes(data, master, label, base)` |
+| `test_cli_decrypt_cap` | function | `cli/tests/test_ann1.py:92` | `def test_cli_decrypt_cap(tmp_path, capsys)` |
+| `test_decrypt_share_keeps_blobs_when_asked` | function | `cli/tests/test_ann1.py:79` | `def test_decrypt_share_keeps_blobs_when_asked(tmp_path)` |
+| `test_decrypt_share_rebuilds_the_tree` | function | `cli/tests/test_ann1.py:69` | `def test_decrypt_share_rebuilds_the_tree(tmp_path)` |
+| `test_decrypt_share_rejects_a_wrong_key` | function | `cli/tests/test_ann1.py:86` | `def test_decrypt_share_rejects_a_wrong_key(tmp_path)` |
+| `test_decrypt_share_rejects_an_ambiguous_blob` | function | `cli/tests/test_ann1.py:121` | `def test_decrypt_share_rejects_an_ambiguous_blob(tmp_path)` |
+| `test_decrypts_the_node_vector` | function | `cli/tests/test_ann1.py:37` | `def test_decrypts_the_node_vector()` |
+| `test_exact_chunk_boundary_and_empty_file` | function | `cli/tests/test_ann1.py:111` | `def test_exact_chunk_boundary_and_empty_file(tmp_path)` |
+| `test_rejects_a_bad_header` | function | `cli/tests/test_ann1.py:52` | `def test_rejects_a_bad_header()` |
+| `test_rejects_a_wrong_key` | function | `cli/tests/test_ann1.py:47` | `def test_rejects_a_wrong_key()` |
+| `test_roundtrips_multi_chunk` | function | `cli/tests/test_ann1.py:41` | `def test_roundtrips_multi_chunk()` |
+| `test_truncated_envelope_leaves_no_partial_file` | function | `cli/tests/test_ann1.py:100` | `def test_truncated_envelope_leaves_no_partial_file(tmp_path)` |
 | `test_decode_rejects_malformed_input` | function | `cli/tests/test_bencode.py:32` | `def test_decode_rejects_malformed_input()` |
 | `test_decode_reports_truncated_input` | function | `cli/tests/test_bencode.py:27` | `def test_decode_reports_truncated_input()` |
 | `test_known_vectors` | function | `cli/tests/test_bencode.py:6` | `def test_known_vectors()` |
 | `test_rejects_unsupported_types` | function | `cli/tests/test_bencode.py:21` | `def test_rejects_unsupported_types()` |
 | `test_roundtrip` | function | `cli/tests/test_bencode.py:15` | `def test_roundtrip()` |
-| `test_index_without_addresses_fails` | function | `cli/tests/test_cli.py:44` | `def test_index_without_addresses_fails(capsys)` |
-| `test_invalid_magnet_returns_error` | function | `cli/tests/test_cli.py:21` | `def test_invalid_magnet_returns_error(capsys)` |
-| `test_keys_encrypt_decrypt_roundtrip` | function | `cli/tests/test_cli.py:49` | `def test_keys_encrypt_decrypt_roundtrip(tmp_path)` |
-| `test_keys_generate_refuses_overwrite` | function | `cli/tests/test_cli.py:67` | `def test_keys_generate_refuses_overwrite(tmp_path)` |
-| `test_magnet_command` | function | `cli/tests/test_cli.py:8` | `def test_magnet_command(capsys)` |
-| `test_magnet_json` | function | `cli/tests/test_cli.py:14` | `def test_magnet_json(capsys)` |
-| `test_publish_dry_run_prints_calldata` | function | `cli/tests/test_cli.py:26` | `def test_publish_dry_run_prints_calldata(capsys)` |
-| `test_torrent_create_writes_outputs` | function | `cli/tests/test_cli.py:73` | `def test_torrent_create_writes_outputs(tmp_path, capsys)` |
+| `test_md5_from_metadata_cid` | function | `cli/tests/test_bridge.py:32` | `def test_md5_from_metadata_cid()` |
+| `test_normalize_md5` | function | `cli/tests/test_bridge.py:8` | `def test_normalize_md5()` |
+| `test_with_md5_appends_fragment` | function | `cli/tests/test_bridge.py:14` | `def test_with_md5_appends_fragment()` |
+| `test_with_md5_keeps_other_fragment_params` | function | `cli/tests/test_bridge.py:18` | `def test_with_md5_keeps_other_fragment_params()` |
+| `test_with_md5_rejects_empty_cid` | function | `cli/tests/test_bridge.py:27` | `def test_with_md5_rejects_empty_cid()` |
+| `test_with_md5_replaces_existing_value` | function | `cli/tests/test_bridge.py:22` | `def test_with_md5_replaces_existing_value()` |
+| `fake_opener` | function | `cli/tests/test_catalog.py:43` | `def fake_opener(payload, captured)` |
+| `opener` | function | `cli/tests/test_catalog.py:46` | `def opener(request, timeout)` |
+| `opener` | function | `cli/tests/test_catalog.py:96` | `def opener(request, timeout)` |
+| `opener` | function | `cli/tests/test_catalog.py:169` | `def opener(request, timeout)` |
+| `test_catalog_url_search_encodes_query` | function | `cli/tests/test_catalog.py:54` | `def test_catalog_url_search_encodes_query()` |
+| `test_catalog_url_uses_rows_without_query` | function | `cli/tests/test_catalog.py:63` | `def test_catalog_url_uses_rows_without_query()` |
+| `test_fetch_catalog_http_error` | function | `cli/tests/test_catalog.py:95` | `def test_fetch_catalog_http_error()` |
+| `test_fetch_catalog_invalid_json` | function | `cli/tests/test_catalog.py:103` | `def test_fetch_catalog_invalid_json()` |
+| `test_fetch_catalog_parses_rows` | function | `cli/tests/test_catalog.py:84` | `def test_fetch_catalog_parses_rows()` |
+| `test_format_record` | function | `cli/tests/test_catalog.py:115` | `def test_format_record()` |
+| `test_limits_are_clamped` | function | `cli/tests/test_catalog.py:67` | `def test_limits_are_clamped()` |
+| `test_locate_archive_ranks_exact_and_flags_private` | function | `cli/tests/test_catalog.py:141` | `def test_locate_archive_ranks_exact_and_flags_private()` |
+| `test_locate_archive_without_ocaid_skips_network` | function | `cli/tests/test_catalog.py:168` | `def test_locate_archive_without_ocaid_skips_network()` |
+| `test_lookup_md5_uses_filter` | function | `cli/tests/test_catalog.py:108` | `def test_lookup_md5_uses_filter()` |
+| `test_md5_filter_rejects_bad_value` | function | `cli/tests/test_catalog.py:79` | `def test_md5_filter_rejects_bad_value()` |
+| `test_md5_filter_url` | function | `cli/tests/test_catalog.py:73` | `def test_md5_filter_url()` |
+| `test_record_includes_bridge_fields` | function | `cli/tests/test_catalog.py:122` | `def test_record_includes_bridge_fields()` |
+| `test_catalog_search_prints_records` | function | `cli/tests/test_cli.py:135` | `def test_catalog_search_prints_records(capsys, monkeypatch)` |
+| `test_catalog_torrents_sync` | function | `cli/tests/test_cli.py:196` | `def test_catalog_torrents_sync(capsys, monkeypatch, tmp_path)` |
+| `test_index_without_addresses_fails` | function | `cli/tests/test_cli.py:45` | `def test_index_without_addresses_fails(capsys)` |
+| `test_invalid_magnet_returns_error` | function | `cli/tests/test_cli.py:22` | `def test_invalid_magnet_returns_error(capsys)` |
+| `test_keys_encrypt_decrypt_roundtrip` | function | `cli/tests/test_cli.py:50` | `def test_keys_encrypt_decrypt_roundtrip(tmp_path)` |
+| `test_keys_generate_refuses_overwrite` | function | `cli/tests/test_cli.py:68` | `def test_keys_generate_refuses_overwrite(tmp_path)` |
+| `test_magnet_command` | function | `cli/tests/test_cli.py:9` | `def test_magnet_command(capsys)` |
+| `test_magnet_json` | function | `cli/tests/test_cli.py:15` | `def test_magnet_json(capsys)` |
+| `test_publish_dry_run_embeds_md5` | function | `cli/tests/test_cli.py:165` | `def test_publish_dry_run_embeds_md5(capsys)` |
+| `test_publish_dry_run_prints_calldata` | function | `cli/tests/test_cli.py:27` | `def test_publish_dry_run_prints_calldata(capsys)` |
+| `test_publish_update_dry_run_uses_update_metadata` | function | `cli/tests/test_cli.py:121` | `def test_publish_update_dry_run_uses_update_metadata(capsys)` |
+| `test_torrent_create_warns_on_local_tracker` | function | `cli/tests/test_cli.py:102` | `def test_torrent_create_warns_on_local_tracker(tmp_path, capsys)` |
+| `test_torrent_create_writes_outputs` | function | `cli/tests/test_cli.py:74` | `def test_torrent_create_writes_outputs(tmp_path, capsys)` |
 | `identity` | function | `cli/tests/test_crypto.py:18` | `def identity()` |
 | `test_multi_recipient` | function | `cli/tests/test_crypto.py:28` | `def test_multi_recipient(identity)` |
 | `test_requires_recipient` | function | `cli/tests/test_crypto.py:58` | `def test_requires_recipient(identity)` |
@@ -178,16 +293,18 @@
 | `run_publish_invalid` | function | `cli/tests/test_publish_bdd.py:46` | `def run_publish_invalid(context, capsys)` |
 | `test_publish_dry_run` | function | `cli/tests/test_publish_bdd.py:18` | `def test_publish_dry_run()` |
 | `test_publish_invalid_magnet` | function | `cli/tests/test_publish_bdd.py:23` | `def test_publish_invalid_magnet()` |
-| `encode_info` | function | `cli/tests/test_torrent.py:32` | `def encode_info(info)` |
-| `test_build_magnet_validates_hash` | function | `cli/tests/test_torrent.py:115` | `def test_build_magnet_validates_hash()` |
-| `test_choose_piece_length_scales` | function | `cli/tests/test_torrent.py:107` | `def test_choose_piece_length_scales()` |
-| `test_deterministic_for_same_content` | function | `cli/tests/test_torrent.py:62` | `def test_deterministic_for_same_content(tmp_path)` |
-| `test_folder_torrent_sorts_and_spans_files` | function | `cli/tests/test_torrent.py:38` | `def test_folder_torrent_sorts_and_spans_files(tmp_path)` |
-| `test_magnet_roundtrips_through_registry_parser` | function | `cli/tests/test_torrent.py:53` | `def test_magnet_roundtrips_through_registry_parser(tmp_path)` |
-| `test_private_flag` | function | `cli/tests/test_torrent.py:71` | `def test_private_flag(tmp_path)` |
-| `test_rejects_invalid_inputs` | function | `cli/tests/test_torrent.py:78` | `def test_rejects_invalid_inputs(tmp_path)` |
-| `test_single_file_torrent` | function | `cli/tests/test_torrent.py:12` | `def test_single_file_torrent(tmp_path)` |
-| `test_symlinks_are_not_shared` | function | `cli/tests/test_torrent.py:92` | `def test_symlinks_are_not_shared(tmp_path)` |
+| `encode_info` | function | `cli/tests/test_torrent.py:38` | `def encode_info(info)` |
+| `test_build_magnet_validates_hash` | function | `cli/tests/test_torrent.py:131` | `def test_build_magnet_validates_hash()` |
+| `test_choose_piece_length_scales` | function | `cli/tests/test_torrent.py:123` | `def test_choose_piece_length_scales()` |
+| `test_deterministic_for_same_content` | function | `cli/tests/test_torrent.py:78` | `def test_deterministic_for_same_content(tmp_path)` |
+| `test_folder_torrent_sorts_and_spans_files` | function | `cli/tests/test_torrent.py:44` | `def test_folder_torrent_sorts_and_spans_files(tmp_path)` |
+| `test_is_local_url` | function | `cli/tests/test_torrent.py:138` | `def test_is_local_url()` |
+| `test_magnet_roundtrips_through_registry_parser` | function | `cli/tests/test_torrent.py:59` | `def test_magnet_roundtrips_through_registry_parser(tmp_path)` |
+| `test_private_flag` | function | `cli/tests/test_torrent.py:87` | `def test_private_flag(tmp_path)` |
+| `test_rejects_invalid_inputs` | function | `cli/tests/test_torrent.py:94` | `def test_rejects_invalid_inputs(tmp_path)` |
+| `test_single_file_torrent` | function | `cli/tests/test_torrent.py:18` | `def test_single_file_torrent(tmp_path)` |
+| `test_symlinks_are_not_shared` | function | `cli/tests/test_torrent.py:108` | `def test_symlinks_are_not_shared(tmp_path)` |
+| `test_webseeds_land_in_metainfo_and_magnet` | function | `cli/tests/test_torrent.py:68` | `def test_webseeds_land_in_metainfo_and_magnet(tmp_path)` |
 | `Cheatcode` | class | `contracts/lib/forge-std/scripts/vm.py:243` | `class Cheatcode` |
 | `Cheatcodes` | class | `contracts/lib/forge-std/scripts/vm.py:353` | `class Cheatcodes` |
 | `CheatcodesPrinter` | class | `contracts/lib/forge-std/scripts/vm.py:427` | `class CheatcodesPrinter` |
@@ -263,14 +380,32 @@
 | `p_structs` | method | `contracts/lib/forge-std/scripts/vm.py:562` | `def p_structs(self, structs)` |
 | `prefix_with_group_headers` | function | `contracts/lib/forge-std/scripts/vm.py:157` | `def prefix_with_group_headers(cheats)` |
 | `update_interface_ids` | function | `contracts/lib/forge-std/scripts/vm.py:112` | `def update_interface_ids(safe, unsafe)` |
-| `cacheTtl` | function | `gateway/src/chain.ts:19` | `` |
-| `publicClient` | function | `gateway/src/chain.ts:15` | `` |
+| `cleanup` | function | `deploy/cloudflared_tunnel.sh:21` | `` |
+| `availabilityFor` | function | `gateway/src/bridge.ts:49` | `` |
+| `groupEntriesByMd5` | function | `gateway/src/bridge.ts:39` | `` |
+| `md5FromMetadataCid` | function | `gateway/src/bridge.ts:20` | `` |
+| `normalizeMd5` | function | `gateway/src/bridge.ts:15` | `` |
+| `parseMd5List` | function | `gateway/src/bridge.ts:29` | `` |
+| `registrySnapshot` | function | `gateway/src/bridge.ts:60` | `` |
+| `value` | function | `gateway/src/bridge.ts:16` | `` |
+| `catalogTtl` | function | `gateway/src/catalog.ts:128` | `` |
+| `catalogUrl` | function | `gateway/src/catalog.ts:52` | `` |
+| `fetchCatalog` | function | `gateway/src/catalog.ts:114` | `` |
+| `integer` | function | `gateway/src/catalog.ts:74` | `` |
+| `normalizeCatalogLimit` | function | `gateway/src/catalog.ts:40` | `` |
+| `normalizeCatalogOffset` | function | `gateway/src/catalog.ts:46` | `` |
+| `normalizeCatalogQuery` | function | `gateway/src/catalog.ts:36` | `` |
+| `parseCatalog` | function | `gateway/src/catalog.ts:78` | `` |
+| `text` | function | `gateway/src/catalog.ts:70` | `` |
+| `cacheTtl` | function | `gateway/src/chain.ts:22` | `` |
+| `publicClient` | function | `gateway/src/chain.ts:18` | `` |
 | `normalizeEnsName` | function | `gateway/src/ens.ts:8` | `` |
 | `resolveGatewayUrl` | function | `gateway/src/ens.ts:17` | `` |
 | `fetchEntries` | function | `gateway/src/entries.ts:33` | `` |
 | `filterEntries` | function | `gateway/src/entries.ts:23` | `` |
 | `normalizeLimit` | function | `gateway/src/entries.ts:17` | `` |
 | `chooseTargets` | function | `gateway/src/tracker-protocol.ts:88` | `` |
+| `isOriginAllowed` | function | `gateway/src/tracker-protocol.ts:103` | `` |
 | `parseTrackerMessage` | function | `gateway/src/tracker-protocol.ts:49` | `` |
 | `signal` | function | `gateway/src/tracker-protocol.ts:34` | `` |
 | `text` | function | `gateway/src/tracker-protocol.ts:30` | `` |
@@ -284,8 +419,9 @@
 | `webSocketClose` | method | `gateway/src/tracker.ts:85` | `` |
 | `webSocketMessage` | method | `gateway/src/tracker.ts:30` | `` |
 | `cell` | function | `gateway/src/ui.ts:104` | `` |
-| `load` | function | `gateway/src/ui.ts:117` | `` |
-| `short` | function | `gateway/src/ui.ts:111` | `` |
+| `load` | function | `gateway/src/ui.ts:126` | `` |
+| `magnetFor` | function | `gateway/src/ui.ts:111` | `` |
+| `short` | function | `gateway/src/ui.ts:120` | `` |
 | `FakeSocket` | class | `gateway/test/tracker.test.ts:5` | `` |
 | `announce` | function | `gateway/test/tracker.test.ts:33` | `` |
 | `asSocket` | function | `gateway/test/tracker.test.ts:48` | `` |
@@ -330,81 +466,35 @@
 | `main` | function | `scripts/check_no_rce.py:27` | `def main()` |
 | `cleanup` | function | `scripts/demo_f0.sh:13` | `` |
 | `deploy` | function | `scripts/demo_f0.sh:27` | `` |
+| `cleanup` | function | `scripts/e2e_bootstrap_index.sh:27` | `` |
 | `cleanup` | function | `scripts/e2e_browser.sh:16` | `` |
 | `deploy` | function | `scripts/e2e_browser.sh:30` | `` |
 | `wait_rpc` | function | `scripts/e2e_browser.sh:21` | `` |
+| `free_port` | function | `scripts/e2e_ipfs_mirror_local.sh:9` | `` |
+| `rewrite` | function | `scripts/e2e_ipfs_mirror_local.sh:61` | `` |
 | `cleanup` | function | `scripts/e2e_local.sh:15` | `` |
 | `deploy` | function | `scripts/e2e_local.sh:29` | `` |
 | `wait_for_rpc` | function | `scripts/e2e_local.sh:20` | `` |
+| `cleanup` | function | `scripts/e2e_webseed_retry_local.sh:21` | `` |
+| `cleanup` | function | `scripts/e2e_webseed_rotation.sh:17` | `` |
+| `decode_ws` | function | `scripts/e2e_webseed_rotation.sh:63` | `` |
+| `rpc` | function | `scripts/e2e_webseed_rotation.sh:47` | `` |
+| `wait_ws` | function | `scripts/e2e_webseed_rotation.sh:64` | `` |
+| `cleanup` | function | `scripts/e2e_webseed_swap_local.sh:20` | `` |
+| `rpc` | function | `scripts/e2e_webseed_swap_local.sh:73` | `` |
 | `main` | function | `scripts/mutants.py:144` | `def main()` |
 | `mutate` | function | `scripts/mutants.py:36` | `def mutate(source)` |
 | `python_mutants` | function | `scripts/mutants.py:80` | `def python_mutants()` |
 | `run_forge` | function | `scripts/mutants.py:66` | `def run_forge(project)` |
 | `run_python` | function | `scripts/mutants.py:48` | `def run_python(project, test_file)` |
 | `solidity_mutants` | function | `scripts/mutants.py:111` | `def solidity_mutants()` |
-| `sha256` | function | `web/e2e/transfer.spec.ts:10` | `` |
-| `App` | function | `web/src/App.tsx:13` | `` |
-| `openDownload` | function | `web/src/App.tsx:18` | `` |
-| `CollectionsPanel` | function | `web/src/components/CollectionsPanel.tsx:9` | `` |
-| `archive` | function | `web/src/components/CollectionsPanel.tsx:82` | `` |
-| `create` | function | `web/src/components/CollectionsPanel.tsx:62` | `` |
-| `grant` | function | `web/src/components/CollectionsPanel.tsx:72` | `` |
-| `run` | function | `web/src/components/CollectionsPanel.tsx:48` | `` |
-| `DownloadPanel` | function | `web/src/components/DownloadPanel.tsx:8` | `` |
-| `decryptFile` | function | `web/src/components/DownloadPanel.tsx:43` | `` |
-| `save` | function | `web/src/components/DownloadPanel.tsx:34` | `` |
-| `start` | function | `web/src/components/DownloadPanel.tsx:25` | `` |
-| `IdentityPanel` | function | `web/src/components/IdentityPanel.tsx:6` | `` |
-| `create` | function | `web/src/components/IdentityPanel.tsx:10` | `` |
-| `exportIdentity` | function | `web/src/components/IdentityPanel.tsx:22` | `` |
-| `importIdentity` | function | `web/src/components/IdentityPanel.tsx:30` | `` |
-| `remove` | function | `web/src/components/IdentityPanel.tsx:17` | `` |
-| `IndexBrowser` | function | `web/src/components/IndexBrowser.tsx:6` | `` |
-| `SeedPanel` | function | `web/src/components/SeedPanel.tsx:11` | `` |
-| `publish` | function | `web/src/components/SeedPanel.tsx:49` | `` |
-| `start` | function | `web/src/components/SeedPanel.tsx:21` | `` |
-| `WalletBar` | function | `web/src/components/WalletBar.tsx:5` | `` |
-| `COLLECTIONS_ADDRESS` | function | `web/src/lib/config.ts:26` | `` |
-| `GATEWAY_URL` | function | `web/src/lib/config.ts:19` | `` |
-| `REGISTRY_ADDRESS` | function | `web/src/lib/config.ts:23` | `` |
-| `ZERO_COLLECTION` | function | `web/src/lib/config.ts:32` | `` |
-| `defaultGateway` | function | `web/src/lib/config.ts:13` | `` |
-| `aad` | function | `web/src/lib/crypto.ts:125` | `` |
-| `aesDecrypt` | function | `web/src/lib/crypto.ts:110` | `` |
-| `aesEncrypt` | function | `web/src/lib/crypto.ts:95` | `` |
-| `decrypt` | function | `web/src/lib/crypto.ts:170` | `` |
-| `deriveKey` | function | `web/src/lib/crypto.ts:77` | `` |
-| `encrypt` | function | `web/src/lib/crypto.ts:133` | `` |
-| `fromBase64` | function | `web/src/lib/crypto.ts:34` | `` |
-| `generateIdentity` | function | `web/src/lib/crypto.ts:41` | `` |
-| `parsePublicKeys` | function | `web/src/lib/crypto.ts:65` | `` |
-| `publicKeyOf` | function | `web/src/lib/crypto.ts:57` | `` |
-| `secretKeyOf` | function | `web/src/lib/crypto.ts:61` | `` |
-| `toBase64` | function | `web/src/lib/crypto.ts:28` | `` |
-| `toBytes` | function | `web/src/lib/crypto.ts:51` | `` |
-| `downloadBlob` | function | `web/src/lib/files.ts:8` | `` |
-| `safeFileName` | function | `web/src/lib/files.ts:1` | `` |
-| `getCollections` | function | `web/src/lib/gateway.ts:39` | `` |
-| `getEntries` | function | `web/src/lib/gateway.ts:33` | `` |
-| `getJson` | function | `web/src/lib/gateway.ts:27` | `` |
-| `getMembers` | function | `web/src/lib/gateway.ts:44` | `` |
-| `infohashFromMagnet` | function | `web/src/lib/magnet.ts:25` | `` |
-| `magnetFromInfohash` | function | `web/src/lib/magnet.ts:8` | `` |
-| `registryInfohash` | function | `web/src/lib/magnet.ts:1` | `` |
-| `trackerUrlFor` | function | `web/src/lib/magnet.ts:43` | `` |
-| `clearIdentity` | function | `web/src/lib/storage.ts:19` | `` |
-| `loadIdentity` | function | `web/src/lib/storage.ts:5` | `` |
-| `saveIdentity` | function | `web/src/lib/storage.ts:15` | `` |
-| `addMagnet` | function | `web/src/lib/torrent.ts:49` | `` |
-| `saveTorrentFile` | function | `web/src/lib/torrent.ts:53` | `` |
-| `seedFile` | function | `web/src/lib/torrent.ts:20` | `` |
-| `snapshot` | function | `web/src/lib/torrent.ts:38` | `` |
-| `torrentClient` | function | `web/src/lib/torrent.ts:7` | `` |
-| `useWallet` | function | `web/src/lib/useWallet.ts:12` | `` |
-| `accounts` | function | `web/src/lib/wallet.ts:20` | `` |
-| `connectWallet` | function | `web/src/lib/wallet.ts:18` | `` |
-| `injectedProvider` | function | `web/src/lib/wallet.ts:12` | `` |
-| `provider` | function | `web/src/lib/wallet.ts:13` | `` |
-| `sendTransaction` | function | `web/src/lib/wallet.ts:25` | `` |
-| `switchChain` | function | `web/src/lib/wallet.ts:30` | `` |
-| `xtOf` | function | `web/test/magnet.test.ts:12` | `` |
+| `cleanup` | function | `scripts/resilient_tracker.sh:18` | `` |
+| `publish` | function | `scripts/resilient_tracker.sh:24` | `` |
+| `cleanup` | function | `scripts/share_local.sh:51` | `` |
+| `deploy` | function | `scripts/share_local.sh:77` | `` |
+| `publish_entry` | function | `scripts/share_local.sh:243` | `` |
+| `write_metadata` | function | `scripts/share_local.sh:220` | `` |
+| `write_private_artifacts` | function | `scripts/share_local.sh:268` | `` |
+| `write_share_json` | function | `scripts/share_local.sh:254` | `` |
+
+Next: [SYMBOLS_p2.md](SYMBOLS_p2.md)

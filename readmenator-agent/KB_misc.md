@@ -79,9 +79,3 @@
   - `_p_str` (method, line 644) `def _p_str(self, txt)`
   - `_inc_indent` (method, line 647) `def _inc_indent(self)`
   - `_dec_indent` (method, line 650) `def _dec_indent(self)`
-
-## web/e2e/transfer.spec.ts
-- Layer: testing
-- Language: ts
-- Symbols:
-  - `sha256` (function, line 10)

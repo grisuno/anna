@@ -26,6 +26,12 @@
 7. **CLI**: Python tool for publishing, indexing, encryption, seeding and
    moderation. It speaks minimal JSON-RPC itself and signs transactions with
    `eth-account`; keys come from the environment, never argv.
+8. **Catalog**: optional, remote book index. The gateway proxies the public
+   Hugging Face datasets-server API behind `/api/catalog` with KV caching, the web
+   UI searches it, and the CLI queries it directly. Nothing is mirrored: rows are
+   fetched on demand from the published parquet index. Registry entries published
+   with `#md5=<md5>` in their metadata URI are joined back to catalog rows, so a
+   metadata index maps to seedable magnets.
 
 ## Data flow: publish
 

@@ -2,19 +2,20 @@
 
 > Cross-session context for agents. Sections 1-6 are regenerated from the source tree with zero LLM tokens: declared rules are quoted verbatim with `file:line`, measured baselines come from the scan. Section 7 is written by agents and humans and is preserved across rebuilds.
 
-Generated from 84 files at commit `91cff3f72a0b`. Read this first, then `readmenator-wiki/index.md`, then `readmenator . ask "<question>"` for anything specific.
+Generated from 115 files at commit `f95e67d6cd24`. Read this first, then `readmenator-wiki/index.md`, then `readmenator . ask "<question>"` for anything specific.
 
 ## 1. Purpose and domain
 
 - What it is: P2P file collaboration: BitTorrent v2 / WebTorrent content, an on-chain registry (`README.md:5`)
-- Domain vocabulary (term, files): `cli` (28), `web` (27), `gateway` (16), `anna` (15), `magnet` (10), `error` (9), `scripts` (9), `tsx` (8), `file` (8), `torrent` (7), `decode` (7), `index` (7), `collections` (7), `events` (7), `create` (7)
-- Subsystem `cli/src/anna_cli: main`: 13 files, core `cli/src/anna_cli/main.py`
-- Subsystem `web/src/lib: wallet`: 13 files, core `web/src/lib/wallet.ts`
-- Subsystem `web/src/lib: crypto`: 11 files, core `web/src/lib/crypto.ts`
-- Subsystem `gateway/src`: 9 files, core `gateway/src/entries.ts`
+- Domain vocabulary (term, files): `cli` (37), `web` (36), `gateway` (22), `anna` (21), `scripts` (18), `file` (14), `error` (14), `fetch` (13), `private` (12), `magnet` (11), `torrent` (11), `index` (11), `e2e` (11), `url` (11), `tsx` (10)
+- Subsystem `cli/src/anna_cli: main`: 19 files, core `cli/src/anna_cli/main.py`
+- Subsystem `web/src/lib: gateway`: 15 files, core `web/src/lib/gateway.ts`
+- Subsystem `gateway/src`: 13 files, core `gateway/src/catalog.ts`
+- Subsystem `web/src/lib: crypto`: 10 files, core `web/src/lib/crypto.ts`
 - Subsystem `indexer/src`: 5 files, core `indexer/src/events.ts`
 - Subsystem `cli/src/anna_cli: torrent`: 4 files, core `cli/src/anna_cli/torrent.py`
 - Subsystem `gateway/test`: 4 files, core `gateway/src/tracker.ts`
+- Subsystem `web/src/lib: private-fetch`: 3 files, core `web/src/lib/private-fetch.js`: anna private-mode fetch core: platform-agnostic (browser + Node), zero deps.
 - Business rules that the code cannot show live in section 7: record them there.
 
 ## 2. Workflow
@@ -26,12 +27,12 @@ Detected commands:
 - `npm run typecheck` (package.json scripts)
 - `make install` (Makefile)
 - `make no-rce` (Makefile)
+- `make package` (Makefile)
 - `make contracts-test` (Makefile)
 - `make cli-test` (Makefile)
 - `make node-test` (Makefile)
 - `make typecheck` (Makefile)
 - `make test` (Makefile)
-- `make build` (Makefile)
 
 Session protocol:
 1. Start: read this file, then `readmenator . fresh` (exit 1 means run `readmenator . --rebuild`).
@@ -60,11 +61,11 @@ Declared:
 - none declared in instruction files (add them to AGENTS.md or record them in section 7)
 
 Measured baseline:
-- ts: 37 files, 109 symbols; docstrings on 0% of symbols; functions camelCase (59%); types PascalCase (100%); median file 45 lines, max 350.
-- py: 31 files, 268 symbols; docstrings on 0% of symbols; functions snake_case (100%); types PascalCase (100%); median file 71 lines, max 655.
-- sh: 8 files, 8 symbols; docstrings on 0% of symbols; functions snake_case (100%); median file 44 lines, max 98.
-- tsx: 8 files, 21 symbols; docstrings on 0% of symbols; functions snake_case (48%); median file 98 lines, max 194.
-- Tests: 27 files under cli/tests, gateway/test, indexer/test; follow the existing naming (e.g. `test_abi.py`).
+- ts: 45 files, 138 symbols; docstrings on 0% of symbols; functions camelCase (63%); types PascalCase (100%); median file 64 lines, max 350.
+- py: 39 files, 384 symbols; docstrings on 0% of symbols; functions snake_case (100%); types PascalCase (100%); median file 79 lines, max 708.
+- sh: 18 files, 27 symbols; docstrings on 0% of symbols; functions snake_case (100%); median file 78 lines, max 415.
+- tsx: 10 files, 29 symbols; docstrings on 0% of symbols; functions snake_case (45%); median file 102 lines, max 194.
+- Tests: 35 files under cli/tests, gateway/test, indexer/test; follow the existing naming (e.g. `test_aa_torrents.py`).
 
 ## 5. Minimum deliverables
 
@@ -81,8 +82,8 @@ Measured baseline:
 
 ## 6. Risks to respect
 
-- God nodes (changes ripple widely): `cli/src/anna_cli/main.py`, `web/src/components/SeedPanel.tsx`, `web/src/App.tsx`, `web/src/lib/config.ts`, `web/src/lib/crypto.ts`
-- Hotspots (complex and central): `gateway/src/index.ts`, `indexer/test/scan.test.ts`, `indexer/test/events.test.ts`, `web/src/lib/crypto.ts`, `contracts/lib/forge-std/scripts/vm.py`
+- God nodes (changes ripple widely): `cli/src/anna_cli/main.py`, `web/src/lib/config.ts`, `web/src/App.tsx`, `gateway/src/index.ts`, `web/src/components/DownloadPanel.tsx`
+- Hotspots (complex and central): `web/src/lib/private-fetch.js`, `contracts/lib/forge-std/scripts/vm.py`, `web/e2e/private.spec.ts`, `gateway/src/index.ts`, `indexer/test/scan.test.ts`
 - Full blast radius: `readmenator-agent/GOTCHAS.md`; findings: `readmenator-agent/SECURITY.md`.
 
 ## 7. Session log (preserved across rebuilds)

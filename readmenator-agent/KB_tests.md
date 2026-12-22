@@ -1,5 +1,23 @@
 # Subsystem: tests
 
+## cli/tests/test_aa_torrents.py
+- Layer: testing
+- Language: py
+- Symbols:
+  - `write_jsonl` (function, line 51) `def write_jsonl(path)`
+  - `write_torrents` (function, line 55) `def write_torrents(path)`
+  - `test_parse_record_wrapped_and_raw` (function, line 59) `def test_parse_record_wrapped_and_raw()`
+  - `test_load_torrents_keys_by_url_basename` (function, line 66) `def test_load_torrents_keys_by_url_basename(tmp_path)`
+  - `test_load_torrents_reads_gzip` (function, line 74) `def test_load_torrents_reads_gzip(tmp_path)`
+  - `test_load_torrents_missing_file` (function, line 80) `def test_load_torrents_missing_file(tmp_path)`
+  - `test_build_and_lookup` (function, line 85) `def test_build_and_lookup(tmp_path)`
+  - `test_build_refuses_existing_without_force` (function, line 100) `def test_build_refuses_existing_without_force(tmp_path)`
+  - `test_lookup_without_index` (function, line 110) `def test_lookup_without_index(tmp_path)`
+  - `test_lookup_unresolved_torrent_has_no_magnet` (function, line 114) `def test_lookup_unresolved_torrent_has_no_magnet(tmp_path)`
+  - `test_sync_torrents` (function, line 124) `def test_sync_torrents(tmp_path)`
+  - `opener` (function, line 127) `def opener(request, timeout)`
+- Depends on: `cli/src/anna_cli/aa_torrents.py`
+
 ## cli/tests/test_abi.py
 - Layer: testing
 - Language: py
@@ -13,6 +31,26 @@
   - `test_decode_address_from_topic` (function, line 51) `def test_decode_address_from_topic()`
   - `test_address_masks_to_160_bits` (function, line 56) `def test_address_masks_to_160_bits()`
 
+## cli/tests/test_ann1.py
+- Layer: testing
+- Language: py
+- Symbols:
+  - `_aesgcm` (function, line 22) `def _aesgcm()`
+  - `encrypt_bytes` (function, line 28) `def encrypt_bytes(data, master, label, base)`
+  - `test_decrypts_the_node_vector` (function, line 37) `def test_decrypts_the_node_vector()`
+  - `test_roundtrips_multi_chunk` (function, line 41) `def test_roundtrips_multi_chunk()`
+  - `test_rejects_a_wrong_key` (function, line 47) `def test_rejects_a_wrong_key()`
+  - `test_rejects_a_bad_header` (function, line 52) `def test_rejects_a_bad_header()`
+  - `_build_share` (function, line 57) `def _build_share(root)`
+  - `test_decrypt_share_rebuilds_the_tree` (function, line 69) `def test_decrypt_share_rebuilds_the_tree(tmp_path)`
+  - `test_decrypt_share_keeps_blobs_when_asked` (function, line 79) `def test_decrypt_share_keeps_blobs_when_asked(tmp_path)`
+  - `test_decrypt_share_rejects_a_wrong_key` (function, line 86) `def test_decrypt_share_rejects_a_wrong_key(tmp_path)`
+  - `test_cli_decrypt_cap` (function, line 92) `def test_cli_decrypt_cap(tmp_path, capsys)`
+  - `test_truncated_envelope_leaves_no_partial_file` (function, line 100) `def test_truncated_envelope_leaves_no_partial_file(tmp_path)`
+  - `test_exact_chunk_boundary_and_empty_file` (function, line 111) `def test_exact_chunk_boundary_and_empty_file(tmp_path)`
+  - `test_decrypt_share_rejects_an_ambiguous_blob` (function, line 121) `def test_decrypt_share_rejects_an_ambiguous_blob(tmp_path)`
+- Depends on: `cli/src/anna_cli/ann1.py`
+
 ## cli/tests/test_bencode.py
 - Layer: testing
 - Language: py
@@ -24,18 +62,56 @@
   - `test_decode_rejects_malformed_input` (function, line 32) `def test_decode_rejects_malformed_input()`
 - Depends on: `cli/src/anna_cli/bencode.py`
 
+## cli/tests/test_bridge.py
+- Layer: testing
+- Language: py
+- Symbols:
+  - `test_normalize_md5` (function, line 8) `def test_normalize_md5()`
+  - `test_with_md5_appends_fragment` (function, line 14) `def test_with_md5_appends_fragment()`
+  - `test_with_md5_keeps_other_fragment_params` (function, line 18) `def test_with_md5_keeps_other_fragment_params()`
+  - `test_with_md5_replaces_existing_value` (function, line 22) `def test_with_md5_replaces_existing_value()`
+  - `test_with_md5_rejects_empty_cid` (function, line 27) `def test_with_md5_rejects_empty_cid()`
+  - `test_md5_from_metadata_cid` (function, line 32) `def test_md5_from_metadata_cid()`
+
+## cli/tests/test_catalog.py
+- Layer: testing
+- Language: py
+- Symbols:
+  - `fake_opener` (function, line 43) `def fake_opener(payload, captured)`
+  - `test_catalog_url_search_encodes_query` (function, line 54) `def test_catalog_url_search_encodes_query()`
+  - `test_catalog_url_uses_rows_without_query` (function, line 63) `def test_catalog_url_uses_rows_without_query()`
+  - `test_limits_are_clamped` (function, line 67) `def test_limits_are_clamped()`
+  - `test_md5_filter_url` (function, line 73) `def test_md5_filter_url()`
+  - `test_md5_filter_rejects_bad_value` (function, line 79) `def test_md5_filter_rejects_bad_value()`
+  - `test_fetch_catalog_parses_rows` (function, line 84) `def test_fetch_catalog_parses_rows()`
+  - `test_fetch_catalog_http_error` (function, line 95) `def test_fetch_catalog_http_error()`
+  - `test_fetch_catalog_invalid_json` (function, line 103) `def test_fetch_catalog_invalid_json()`
+  - `test_lookup_md5_uses_filter` (function, line 108) `def test_lookup_md5_uses_filter()`
+  - `test_format_record` (function, line 115) `def test_format_record()`
+  - `test_record_includes_bridge_fields` (function, line 122) `def test_record_includes_bridge_fields()`
+  - `test_locate_archive_ranks_exact_and_flags_private` (function, line 141) `def test_locate_archive_ranks_exact_and_flags_private()`
+  - `test_locate_archive_without_ocaid_skips_network` (function, line 168) `def test_locate_archive_without_ocaid_skips_network()`
+  - `opener` (function, line 46) `def opener(request, timeout)`
+  - `opener` (function, line 96) `def opener(request, timeout)`
+  - `opener` (function, line 169) `def opener(request, timeout)`
+
 ## cli/tests/test_cli.py
 - Layer: testing
 - Language: py
 - Symbols:
-  - `test_magnet_command` (function, line 8) `def test_magnet_command(capsys)`
-  - `test_magnet_json` (function, line 14) `def test_magnet_json(capsys)`
-  - `test_invalid_magnet_returns_error` (function, line 21) `def test_invalid_magnet_returns_error(capsys)`
-  - `test_publish_dry_run_prints_calldata` (function, line 26) `def test_publish_dry_run_prints_calldata(capsys)`
-  - `test_index_without_addresses_fails` (function, line 44) `def test_index_without_addresses_fails(capsys)`
-  - `test_keys_encrypt_decrypt_roundtrip` (function, line 49) `def test_keys_encrypt_decrypt_roundtrip(tmp_path)`
-  - `test_keys_generate_refuses_overwrite` (function, line 67) `def test_keys_generate_refuses_overwrite(tmp_path)`
-  - `test_torrent_create_writes_outputs` (function, line 73) `def test_torrent_create_writes_outputs(tmp_path, capsys)`
+  - `test_magnet_command` (function, line 9) `def test_magnet_command(capsys)`
+  - `test_magnet_json` (function, line 15) `def test_magnet_json(capsys)`
+  - `test_invalid_magnet_returns_error` (function, line 22) `def test_invalid_magnet_returns_error(capsys)`
+  - `test_publish_dry_run_prints_calldata` (function, line 27) `def test_publish_dry_run_prints_calldata(capsys)`
+  - `test_index_without_addresses_fails` (function, line 45) `def test_index_without_addresses_fails(capsys)`
+  - `test_keys_encrypt_decrypt_roundtrip` (function, line 50) `def test_keys_encrypt_decrypt_roundtrip(tmp_path)`
+  - `test_keys_generate_refuses_overwrite` (function, line 68) `def test_keys_generate_refuses_overwrite(tmp_path)`
+  - `test_torrent_create_writes_outputs` (function, line 74) `def test_torrent_create_writes_outputs(tmp_path, capsys)`
+  - `test_torrent_create_warns_on_local_tracker` (function, line 102) `def test_torrent_create_warns_on_local_tracker(tmp_path, capsys)`
+  - `test_publish_update_dry_run_uses_update_metadata` (function, line 121) `def test_publish_update_dry_run_uses_update_metadata(capsys)`
+  - `test_catalog_search_prints_records` (function, line 135) `def test_catalog_search_prints_records(capsys, monkeypatch)`
+  - `test_publish_dry_run_embeds_md5` (function, line 165) `def test_publish_dry_run_embeds_md5(capsys)`
+  - `test_catalog_torrents_sync` (function, line 196) `def test_catalog_torrents_sync(capsys, monkeypatch, tmp_path)`
 
 ## cli/tests/test_crypto.py
 - Layer: testing
@@ -148,14 +224,16 @@
 - Layer: testing
 - Language: py
 - Symbols:
-  - `test_single_file_torrent` (function, line 12) `def test_single_file_torrent(tmp_path)`
-  - `encode_info` (function, line 32) `def encode_info(info)`
-  - `test_folder_torrent_sorts_and_spans_files` (function, line 38) `def test_folder_torrent_sorts_and_spans_files(tmp_path)`
-  - `test_magnet_roundtrips_through_registry_parser` (function, line 53) `def test_magnet_roundtrips_through_registry_parser(tmp_path)`
-  - `test_deterministic_for_same_content` (function, line 62) `def test_deterministic_for_same_content(tmp_path)`
-  - `test_private_flag` (function, line 71) `def test_private_flag(tmp_path)`
-  - `test_rejects_invalid_inputs` (function, line 78) `def test_rejects_invalid_inputs(tmp_path)`
-  - `test_symlinks_are_not_shared` (function, line 92) `def test_symlinks_are_not_shared(tmp_path)`
-  - `test_choose_piece_length_scales` (function, line 107) `def test_choose_piece_length_scales()`
-  - `test_build_magnet_validates_hash` (function, line 115) `def test_build_magnet_validates_hash()`
+  - `test_single_file_torrent` (function, line 18) `def test_single_file_torrent(tmp_path)`
+  - `encode_info` (function, line 38) `def encode_info(info)`
+  - `test_folder_torrent_sorts_and_spans_files` (function, line 44) `def test_folder_torrent_sorts_and_spans_files(tmp_path)`
+  - `test_magnet_roundtrips_through_registry_parser` (function, line 59) `def test_magnet_roundtrips_through_registry_parser(tmp_path)`
+  - `test_webseeds_land_in_metainfo_and_magnet` (function, line 68) `def test_webseeds_land_in_metainfo_and_magnet(tmp_path)`
+  - `test_deterministic_for_same_content` (function, line 78) `def test_deterministic_for_same_content(tmp_path)`
+  - `test_private_flag` (function, line 87) `def test_private_flag(tmp_path)`
+  - `test_rejects_invalid_inputs` (function, line 94) `def test_rejects_invalid_inputs(tmp_path)`
+  - `test_symlinks_are_not_shared` (function, line 108) `def test_symlinks_are_not_shared(tmp_path)`
+  - `test_choose_piece_length_scales` (function, line 123) `def test_choose_piece_length_scales()`
+  - `test_build_magnet_validates_hash` (function, line 131) `def test_build_magnet_validates_hash()`
+  - `test_is_local_url` (function, line 138) `def test_is_local_url()`
 - Depends on: `cli/src/anna_cli/bencode.py`

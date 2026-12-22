@@ -1,5 +1,15 @@
 # Subsystem: components
 
+## web/src/components/CatalogPanel.tsx
+- Layer: presentation
+- Language: tsx
+- Symbols:
+  - `sizeLabel` (function, line 8)
+  - `CatalogPanel` (function, line 15)
+  - `load` (function, line 27)
+- Depends on: `web/src/lib/config.ts`, `web/src/lib/gateway.ts`, `web/src/lib/magnet.ts`
+- Imported by: `web/src/App.tsx`
+
 ## web/src/components/CollectionsPanel.tsx
 - Layer: presentation
 - Language: tsx
@@ -16,11 +26,12 @@
 - Layer: presentation
 - Language: tsx
 - Symbols:
-  - `DownloadPanel` (function, line 8)
-  - `start` (function, line 25)
-  - `save` (function, line 34)
-  - `decryptFile` (function, line 43)
-- Depends on: `web/src/lib/crypto.ts`, `web/src/lib/files.ts`, `web/src/lib/storage.ts`, `web/src/lib/torrent.ts`
+  - `DownloadPanel` (function, line 9)
+  - `start` (function, line 26)
+  - `addTorrentFile` (function, line 35)
+  - `save` (function, line 46)
+  - `decryptFile` (function, line 55)
+- Depends on: `web/src/lib/config.ts`, `web/src/lib/crypto.ts`, `web/src/lib/files.ts`, `web/src/lib/storage.ts`, `web/src/lib/torrent.ts`
 - Imported by: `web/src/App.tsx`
 
 ## web/src/components/IdentityPanel.tsx
@@ -43,14 +54,25 @@
 - Depends on: `web/src/lib/config.ts`, `web/src/lib/gateway.ts`, `web/src/lib/magnet.ts`
 - Imported by: `web/src/App.tsx`
 
+## web/src/components/PrivatePanel.tsx
+- Layer: presentation
+- Language: tsx
+- Symbols:
+  - `PrivatePanel` (function, line 5)
+  - `append` (function, line 13)
+  - `run` (function, line 15)
+  - `onProgress` (function, line 22)
+- Depends on: `web/src/lib/private-fetch-opfs.js`, `web/src/lib/private-fetch.js`
+- Imported by: `web/src/App.tsx`
+
 ## web/src/components/SeedPanel.tsx
 - Layer: presentation
 - Language: tsx
 - Symbols:
-  - `SeedPanel` (function, line 11)
-  - `start` (function, line 21)
-  - `publish` (function, line 49)
-- Depends on: `web/src/lib/config.ts`, `web/src/lib/contracts.ts`, `web/src/lib/crypto.ts`, `web/src/lib/magnet.ts`, `web/src/lib/torrent.ts`, `web/src/lib/wallet.ts`
+  - `SeedPanel` (function, line 10)
+  - `start` (function, line 20)
+  - `publish` (function, line 48)
+- Depends on: `web/src/lib/config.ts`, `web/src/lib/contracts.ts`, `web/src/lib/crypto.ts`, `web/src/lib/torrent.ts`, `web/src/lib/wallet.ts`
 - Imported by: `web/src/App.tsx`
 
 ## web/src/components/WalletBar.tsx

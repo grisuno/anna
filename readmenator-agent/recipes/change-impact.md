@@ -1,6 +1,6 @@
 # Recipe: Change a File Safely
 
-Riskiest file: `web/src/lib/config.ts` (8 dependents)
+Riskiest file: `web/src/lib/magnet.ts` (13 dependents)
 
 1. Who depends on it: `grep -n -- '-> `<file>`' readmenator-agent/ARCHITECTURE*.md`
 2. Its public surface: `grep -n '`<file>:' readmenator-agent/API*.md`

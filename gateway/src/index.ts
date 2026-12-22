@@ -1,7 +1,23 @@
 import { Hono } from "hono";
 import { cors } from "hono/cors";
 import { collectionsAbi, registryAbi } from "./abi";
+import {
+  availabilityFor,
+  groupEntriesByMd5,
+  MAX_BRIDGE_ENTRIES,
+  parseMd5List,
+  registrySnapshot,
+  type RegistrySnapshot,
+} from "./bridge";
 import { makeCache } from "./cache";
+import {
+  catalogTtl,
+  fetchCatalog,
+  normalizeCatalogLimit,
+  normalizeCatalogOffset,
+  normalizeCatalogQuery,
+  type CatalogPage,
+} from "./catalog";
 import { cacheTtl, publicClient, type Env } from "./chain";
 import { normalizeEnsName, resolveGatewayUrl } from "./ens";
 import { fetchEntries, filterEntries, normalizeLimit, type EntryView } from "./entries";
@@ -62,6 +78,55 @@ app.get("/api/entries/:infohash", async (c) => {
     args: [infohash as `0x${string}`],
   });
   return c.json({ entry });
+});
+
+app.get("/api/catalog", async (c) => {
+  const query = normalizeCatalogQuery(c.req.query("q"));
+  const offset = normalizeCatalogOffset(c.req.query("offset"));
+  const limit = normalizeCatalogLimit(c.req.query("limit"));
+  const cache = makeCache(c.env);
+  const key = `catalog:${query}:${offset}:${limit}`;
+  let page = await cache.get<CatalogPage>(key);
+  const cached = page !== null;
+  if (page === null) {
+    try {
+      page = await fetchCatalog(c.env, query, offset, limit);
+    } catch (error) {
+      console.error("catalog upstream error:", error instanceof Error ? error.message : error);
+      return c.json({ error: "catalog unavailable" }, 502);
+    }
+    await cache.set(key, page, catalogTtl(c.env));
+  }
+  return c.json({ ...page, cached });
+});
+
+app.get("/api/availability", async (c) => {
+  const md5s = parseMd5List(c.req.query("md5"));
+  if (md5s.length === 0) {
+    return c.json({ entries: {}, truncated: false, checked: 0, cached: false });
+  }
+  const cache = makeCache(c.env);
+  const key = `bridge:registry:${MAX_BRIDGE_ENTRIES}`;
+  let snapshot = await cache.get<RegistrySnapshot>(key);
+  const cached = snapshot !== null;
+  if (snapshot === null) {
+    try {
+      snapshot = await registrySnapshot(publicClient(c.env), c.env.REGISTRY_ADDRESS);
+    } catch (error) {
+      console.error(
+        "availability upstream error:",
+        error instanceof Error ? error.message : error,
+      );
+      return c.json({ error: "registry unavailable" }, 502);
+    }
+    await cache.set(key, snapshot, cacheTtl(c.env));
+  }
+  return c.json({
+    entries: availabilityFor(groupEntriesByMd5(snapshot.entries), md5s),
+    truncated: snapshot.count > snapshot.entries.length,
+    checked: md5s.length,
+    cached,
+  });
 });
 
 app.get("/api/collections", async (c) => {

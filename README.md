@@ -112,6 +112,38 @@ Untrusted input? Run the CLI inside the sandbox (read-only filesystem, writable
 OUT=/tmp/share scripts/sandbox.sh .venv/bin/anna torrent create ./untrusted --out /tmp/share/u.torrent
 ```
 
+## Book catalog without hosting it
+
+The public Anna's Archive metadata index (title, author, ISBN, md5, ...) can power
+discovery without mirroring a single row. anna queries it on demand:
+
+```bash
+anna catalog search "cervantes" --limit 10
+anna catalog show 0c32068adef42521e257df1358dace57
+```
+
+- CLI: talks to the Hugging Face datasets-server API directly (stdlib only).
+- Gateway: `GET /api/catalog?q=..&offset=..&limit=..` proxies the same API and caches
+  answers in KV (`CATALOG_DATASET`, `CATALOG_CACHE_TTL_SECONDS`, optional `HF_TOKEN`).
+- Web: the Catalog tab searches through the gateway and pages through results.
+- `anna catalog locate <md5>` finds the record's file on archive.org when Internet Archive
+  is the source; for other sources it prints the origin, original filename and ISBN.
+- Torrent bridge: `anna catalog torrents sync` pulls Anna's Archive's public torrent list and
+  `anna catalog torrents index <torrents_byteoffsets_records.jsonl[.zst]>` indexes the official
+  md5 -> torrent + byte offset records locally. Then `locate` also prints the magnet and byte
+  range for the torrent that contains the book. Nothing is hosted or committed: both the list
+  and the index live in `~/.cache/anna`.
+
+The dataset is metadata only: it tells you what exists, not where to get the file.
+Distribution still happens over anna's P2P layer (magnet, seeders, registry).
+
+To link a catalog record with something seedable, publish the md5 with the metadata
+URI: `anna publish ... --md5 <md5>` appends `#md5=<md5>` to the metadata CID (the
+fragment is public and client-side only, so the CID still resolves). The gateway
+joins catalog rows with registry entries by md5, and the Catalog tab shows a Get
+button when a matching entry exists (`GET /api/availability?md5=...`, capped to the
+most recent registry entries).
+
 ## Security and privacy defaults
 
 - No accounts, cookies, analytics or third-party scripts. Keys live in the client.
@@ -151,6 +183,13 @@ and [docs/DECISIONS.md](docs/DECISIONS.md) for the architecture choices.
 ## License
 
 MIT.
+<!-- deploynator-footer -->
+
+---
+
+Deployed with [deploynator](https://github.com/grisuno/deploynator)
+
+<!-- /deploynator-footer -->
 
 <!-- readmenator-kb-link -->
 ## Knowledge Base
@@ -208,10 +247,3 @@ AI agents: Read `readmenator-wiki/index.md` first for the big picture, then `rea
 Developers: Read `KNOWLEDGE_BASE.md` for full architecture reference, open `readmenator-maps/index.html` for the visual gallery.
 <!-- /readmenator-kb-link -->
 
-<!-- deploynator-footer -->
-
----
-
-Deployed with [deploynator](https://github.com/grisuno/deploynator)
-
-<!-- /deploynator-footer -->

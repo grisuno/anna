@@ -1,5 +1,15 @@
 # Subsystem: test
 
+## gateway/test/bridge.test.ts
+- Layer: testing
+- Language: ts
+- Depends on: `gateway/src/bridge.ts`
+
+## gateway/test/catalog.test.ts
+- Layer: testing
+- Language: ts
+- Depends on: `gateway/src/catalog.ts`
+
 ## gateway/test/ens.test.ts
 - Layer: testing
 - Language: ts

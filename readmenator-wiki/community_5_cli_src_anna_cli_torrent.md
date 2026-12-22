@@ -4,16 +4,16 @@
 
 ## Definition
 
-This community groups 4 file(s) rooted at `cli/src/anna_cli` with dominant language py (cohesion 0.75). Central symbols: `BencodeError`, `CreatedTorrent`, `TorrentError`, `TorrentFile`, `_decode`, `_hash_pieces`, `build_magnet`, `choose_piece_length`. Core file: `cli/tests/test_torrent.py` (10 symbols).
+This community groups 4 file(s) rooted at `cli/src/anna_cli` with dominant language py (cohesion 0.75). Central symbols: `BencodeError`, `CreatedTorrent`, `TorrentError`, `TorrentFile`, `_decode`, `_hash_pieces`, `build_magnet`, `choose_piece_length`. Core file: `cli/tests/test_torrent.py` (12 symbols).
 
 ## Files
 
 | File | Language | Layer | Symbols | Doc |
 |------|----------|-------|---------|-----|
 | `cli/src/anna_cli/bencode.py` | py | utility | 4 | no |
-| `cli/src/anna_cli/torrent.py` | py | utility | 8 | no |
+| `cli/src/anna_cli/torrent.py` | py | utility | 9 | no |
 | `cli/tests/test_bencode.py` | py | testing | 5 | no |
-| `cli/tests/test_torrent.py` | py | testing | 10 | no |
+| `cli/tests/test_torrent.py` | py | testing | 12 | no |
 
 ## Key Symbols
 
@@ -24,26 +24,29 @@ This community groups 4 file(s) rooted at `cli/src/anna_cli` with dominant langu
 - `TorrentError` (class, `cli/src/anna_cli/torrent.py:15`) `class TorrentError(ValueError)`
 - `TorrentFile` (class, `cli/src/anna_cli/torrent.py:20`) `class TorrentFile`
 - `CreatedTorrent` (class, `cli/src/anna_cli/torrent.py:26`) `class CreatedTorrent`
-- `build_magnet` (function, `cli/src/anna_cli/torrent.py:36`) `def build_magnet(info_hash, name, trackers)`
-- `choose_piece_length` (function, `cli/src/anna_cli/torrent.py:47`) `def choose_piece_length(total)`
-- `collect_files` (function, `cli/src/anna_cli/torrent.py:56`) `def collect_files(root)`
-- `_hash_pieces` (function, `cli/src/anna_cli/torrent.py:80`) `def _hash_pieces(root, files, piece_length)`
-- `create_torrent` (function, `cli/src/anna_cli/torrent.py:102`) `def create_torrent(path)`
+- `is_local_url` (function, `cli/src/anna_cli/torrent.py:36`) `def is_local_url(url)`
+- `build_magnet` (function, `cli/src/anna_cli/torrent.py:55`) `def build_magnet(info_hash, name, trackers, webseeds)`
+- `choose_piece_length` (function, `cli/src/anna_cli/torrent.py:73`) `def choose_piece_length(total)`
+- `collect_files` (function, `cli/src/anna_cli/torrent.py:82`) `def collect_files(root)`
+- `_hash_pieces` (function, `cli/src/anna_cli/torrent.py:106`) `def _hash_pieces(root, files, piece_length)`
+- `create_torrent` (function, `cli/src/anna_cli/torrent.py:128`) `def create_torrent(path)`
 - `test_known_vectors` (function, `cli/tests/test_bencode.py:6`) `def test_known_vectors()`
 - `test_roundtrip` (function, `cli/tests/test_bencode.py:15`) `def test_roundtrip()`
 - `test_rejects_unsupported_types` (function, `cli/tests/test_bencode.py:21`) `def test_rejects_unsupported_types()`
 - `test_decode_reports_truncated_input` (function, `cli/tests/test_bencode.py:27`) `def test_decode_reports_truncated_input()`
 - `test_decode_rejects_malformed_input` (function, `cli/tests/test_bencode.py:32`) `def test_decode_rejects_malformed_input()`
-- `test_single_file_torrent` (function, `cli/tests/test_torrent.py:12`) `def test_single_file_torrent(tmp_path)`
-- `encode_info` (function, `cli/tests/test_torrent.py:32`) `def encode_info(info)`
-- `test_folder_torrent_sorts_and_spans_files` (function, `cli/tests/test_torrent.py:38`) `def test_folder_torrent_sorts_and_spans_files(tmp_path)`
-- `test_magnet_roundtrips_through_registry_parser` (function, `cli/tests/test_torrent.py:53`) `def test_magnet_roundtrips_through_registry_parser(tmp_path)`
-- `test_deterministic_for_same_content` (function, `cli/tests/test_torrent.py:62`) `def test_deterministic_for_same_content(tmp_path)`
-- `test_private_flag` (function, `cli/tests/test_torrent.py:71`) `def test_private_flag(tmp_path)`
-- `test_rejects_invalid_inputs` (function, `cli/tests/test_torrent.py:78`) `def test_rejects_invalid_inputs(tmp_path)`
-- `test_symlinks_are_not_shared` (function, `cli/tests/test_torrent.py:92`) `def test_symlinks_are_not_shared(tmp_path)`
-- `test_choose_piece_length_scales` (function, `cli/tests/test_torrent.py:107`) `def test_choose_piece_length_scales()`
-- `test_build_magnet_validates_hash` (function, `cli/tests/test_torrent.py:115`) `def test_build_magnet_validates_hash()`
+- `test_single_file_torrent` (function, `cli/tests/test_torrent.py:18`) `def test_single_file_torrent(tmp_path)`
+- `encode_info` (function, `cli/tests/test_torrent.py:38`) `def encode_info(info)`
+- `test_folder_torrent_sorts_and_spans_files` (function, `cli/tests/test_torrent.py:44`) `def test_folder_torrent_sorts_and_spans_files(tmp_path)`
+- `test_magnet_roundtrips_through_registry_parser` (function, `cli/tests/test_torrent.py:59`) `def test_magnet_roundtrips_through_registry_parser(tmp_path)`
+- `test_webseeds_land_in_metainfo_and_magnet` (function, `cli/tests/test_torrent.py:68`) `def test_webseeds_land_in_metainfo_and_magnet(tmp_path)`
+- `test_deterministic_for_same_content` (function, `cli/tests/test_torrent.py:78`) `def test_deterministic_for_same_content(tmp_path)`
+- `test_private_flag` (function, `cli/tests/test_torrent.py:87`) `def test_private_flag(tmp_path)`
+- `test_rejects_invalid_inputs` (function, `cli/tests/test_torrent.py:94`) `def test_rejects_invalid_inputs(tmp_path)`
+- `test_symlinks_are_not_shared` (function, `cli/tests/test_torrent.py:108`) `def test_symlinks_are_not_shared(tmp_path)`
+- `test_choose_piece_length_scales` (function, `cli/tests/test_torrent.py:123`) `def test_choose_piece_length_scales()`
+- `test_build_magnet_validates_hash` (function, `cli/tests/test_torrent.py:131`) `def test_build_magnet_validates_hash()`
+- `test_is_local_url` (function, `cli/tests/test_torrent.py:138`) `def test_is_local_url()`
 
 ## Internal vs External Edges
 
@@ -53,8 +56,8 @@ This community groups 4 file(s) rooted at `cli/src/anna_cli` with dominant langu
 ## Connections
 
 - [EXTRACTED] depends_on community 0 <-> 5 (strength 0.9): Extracted import edge crosses communities: cli/src/anna_cli/main.py imports cli/src/anna_cli/torrent.py.
-- [INFERRED] shares_context community 3 <-> 5 (strength 0.5): Inferred shared context (layer utility) with no import path between community 3 (gateway/src) and community 5 (cli/src/anna_cli: torrent).
-- [INFERRED] shares_context community 4 <-> 5 (strength 0.5): Inferred shared context (layer utility) with no import path between community 4 (indexer/src) and community 5 (cli/src/anna_cli: torrent).
+- [INFERRED] shares_context community 3 <-> 5 (strength 0.5): Inferred shared context (layer testing) with no import path between community 3 (web/src/lib: crypto) and community 5 (cli/src/anna_cli: torrent).
+- [INFERRED] shares_context community 5 <-> 6 (strength 0.5): Inferred shared context (layer testing) with no import path between community 5 (cli/src/anna_cli: torrent) and community 6 (gateway/test).
 
 ## Risks
 

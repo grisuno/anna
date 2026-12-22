@@ -4,6 +4,26 @@
 - Layer: utility
 - Language: py
 
+## cli/src/anna_cli/aa_torrents.py
+- Layer: utility
+- Language: py
+- Symbols:
+  - `TorrentsError` (class, line 44) `class TorrentsError(ValueError)`
+  - `TorrentInfo` (class, line 49) `class TorrentInfo`
+  - `TorrentMatch` (class, line 59) `class TorrentMatch`
+  - `cache_dir` (function, line 69) `def cache_dir()`
+  - `torrents_json_path` (function, line 77) `def torrents_json_path()`
+  - `offsets_index_path` (function, line 81) `def offsets_index_path()`
+  - `sync_torrents` (function, line 85) `def sync_torrents()`
+  - `load_torrents` (function, line 115) `def load_torrents(path)`
+  - `_iter_lines` (function, line 151) `def _iter_lines(source)`
+  - `parse_record` (function, line 169) `def parse_record(payload)`
+  - `build_index` (function, line 192) `def build_index(source, db_path)`
+  - `lookup` (function, line 265) `def lookup(md5)`
+  - `print_matches` (function, line 305) `def print_matches(matches, out)`
+- Depends on: `cli/src/anna_cli/bridge.py`
+- Imported by: `cli/src/anna_cli/main.py`, `cli/tests/test_aa_torrents.py`
+
 ## cli/src/anna_cli/abi.py
 - Layer: utility
 - Language: py
@@ -19,6 +39,24 @@
 - Depends on: `cli/src/anna_cli/keccak.py`
 - Imported by: `cli/src/anna_cli/chain.py`, `cli/src/anna_cli/events.py`, `cli/src/anna_cli/main.py`
 
+## cli/src/anna_cli/ann1.py
+- Doc: ANN1 capability envelopes: chunked AES-256-GCM with a per-blob HKDF key.
+- Layer: utility
+- Language: py
+- Symbols:
+  - `Ann1Error` (class, line 20) `class Ann1Error(RuntimeError)`
+  - `_aesgcm` (function, line 24) `def _aesgcm()`
+  - `_hkdf` (function, line 32) `def _hkdf()`
+  - `key_from_b64url` (function, line 41) `def key_from_b64url(value)`
+  - `derive_key` (function, line 52) `def derive_key(master, label)`
+  - `_nonce` (function, line 57) `def _nonce(base, index)`
+  - `decrypt_bytes` (function, line 61) `def decrypt_bytes(data, key)`
+  - `decrypt_file` (function, line 83) `def decrypt_file(src, dst, master, label)`
+  - `_decrypt_file_into` (function, line 93) `def _decrypt_file_into(src, dst, key)`
+  - `_safe_component` (function, line 119) `def _safe_component(part)`
+  - `decrypt_share` (function, line 125) `def decrypt_share(in_dir, out_dir, master, keep_blobs)`
+- Imported by: `cli/src/anna_cli/main.py`, `cli/tests/test_ann1.py`
+
 ## cli/src/anna_cli/bencode.py
 - Layer: utility
 - Language: py
@@ -28,6 +66,47 @@
   - `decode` (function, line 30) `def decode(data)`
   - `_decode` (function, line 37) `def _decode(data, offset)`
 - Imported by: `cli/src/anna_cli/torrent.py`, `cli/tests/test_bencode.py`, `cli/tests/test_torrent.py`
+
+## cli/src/anna_cli/bridge.py
+- Doc: with_md5: Attach the catalog md5 to a metadata URI as a query-style fragment.
+- Layer: utility
+- Language: py
+- Symbols:
+  - `BridgeError` (class, line 9) `class BridgeError(ValueError)`
+  - `normalize_md5` (function, line 13) `def normalize_md5(value)`
+  - `with_md5` (function, line 20) `def with_md5(metadata_cid, md5)`
+  - `md5_from_metadata_cid` (function, line 36) `def md5_from_metadata_cid(metadata_cid)`
+- Imported by: `cli/src/anna_cli/aa_torrents.py`, `cli/src/anna_cli/main.py`
+
+## cli/src/anna_cli/catalog.py
+- Layer: utility
+- Language: py
+- Symbols:
+  - `CatalogError` (class, line 25) `class CatalogError(Exception)`
+  - `CatalogRecord` (class, line 30) `class CatalogRecord`
+  - `ArchiveMatch` (class, line 51) `class ArchiveMatch`
+  - `normalize_query` (function, line 61) `def normalize_query(query)`
+  - `normalize_limit` (function, line 65) `def normalize_limit(limit)`
+  - `normalize_offset` (function, line 69) `def normalize_offset(offset)`
+  - `_base_params` (function, line 73) `def _base_params(dataset, config, split)`
+  - `catalog_url` (function, line 77) `def catalog_url(query)`
+  - `md5_filter_url` (function, line 97) `def md5_filter_url(md5)`
+  - `_request_json` (function, line 115) `def _request_json(url)`
+  - `_text` (function, line 138) `def _text(row, name)`
+  - `_integer` (function, line 143) `def _integer(row, name)`
+  - `_as_int` (function, line 148) `def _as_int(value)`
+  - `_ocaids` (function, line 155) `def _ocaids(row)`
+  - `record_from_row` (function, line 166) `def record_from_row(row)`
+  - `parse_payload` (function, line 185) `def parse_payload(payload)`
+  - `fetch_catalog` (function, line 200) `def fetch_catalog(query)`
+  - `lookup_md5` (function, line 224) `def lookup_md5(md5)`
+  - `archive_metadata_url` (function, line 239) `def archive_metadata_url(ocaid)`
+  - `archive_item_url` (function, line 243) `def archive_item_url(ocaid)`
+  - `locate_archive` (function, line 247) `def locate_archive(record)`
+  - `format_record` (function, line 289) `def format_record(record)`
+  - `format_detail` (function, line 298) `def format_detail(record)`
+  - `to_dict` (method, line 46) `def to_dict(self)`
+- Imported by: `cli/src/anna_cli/main.py`
 
 ## cli/src/anna_cli/chain.py
 - Layer: utility
@@ -121,25 +200,32 @@
 - Layer: utility
 - Language: py
 - Symbols:
-  - `_write_secret` (function, line 47) `def _write_secret(path, text)`
-  - `_require_address` (function, line 52) `def _require_address(value, env_name, label)`
-  - `cmd_magnet` (function, line 59) `def cmd_magnet(args)`
-  - `cmd_publish` (function, line 80) `def cmd_publish(args)`
-  - `cmd_index` (function, line 155) `def cmd_index(args)`
-  - `cmd_keys_generate` (function, line 188) `def cmd_keys_generate(args)`
-  - `cmd_encrypt` (function, line 198) `def cmd_encrypt(args)`
-  - `cmd_decrypt` (function, line 209) `def cmd_decrypt(args)`
-  - `cmd_ipfs_add` (function, line 217) `def cmd_ipfs_add(args)`
-  - `cmd_torrent_create` (function, line 222) `def cmd_torrent_create(args)`
-  - `cmd_seed` (function, line 255) `def cmd_seed(args)`
-  - `cmd_collections_create` (function, line 267) `def cmd_collections_create(args)`
-  - `cmd_collections_grant` (function, line 281) `def cmd_collections_grant(args)`
-  - `cmd_collections_archive` (function, line 292) `def cmd_collections_archive(args)`
-  - `cmd_moderate_withdraw` (function, line 300) `def cmd_moderate_withdraw(args)`
-  - `cmd_moderate_restore` (function, line 308) `def cmd_moderate_restore(args)`
-  - `build_parser` (function, line 316) `def build_parser()`
-  - `main` (function, line 441) `def main(argv)`
-- Depends on: `cli/src/anna_cli/abi.py`, `cli/src/anna_cli/chain.py`, `cli/src/anna_cli/crypto.py`, `cli/src/anna_cli/events.py`, `cli/src/anna_cli/index.py`, `cli/src/anna_cli/ipfs.py`, `cli/src/anna_cli/keccak.py`, `cli/src/anna_cli/magnet.py`, `cli/src/anna_cli/pure.py`, `cli/src/anna_cli/rpc.py`, `cli/src/anna_cli/seed.py`, `cli/src/anna_cli/torrent.py`
+  - `_write_secret` (function, line 71) `def _write_secret(path, text)`
+  - `_require_address` (function, line 76) `def _require_address(value, env_name, label)`
+  - `cmd_magnet` (function, line 83) `def cmd_magnet(args)`
+  - `cmd_publish` (function, line 104) `def cmd_publish(args)`
+  - `cmd_index` (function, line 201) `def cmd_index(args)`
+  - `cmd_catalog_search` (function, line 234) `def cmd_catalog_search(args)`
+  - `cmd_catalog_show` (function, line 259) `def cmd_catalog_show(args)`
+  - `cmd_catalog_locate` (function, line 276) `def cmd_catalog_locate(args)`
+  - `cmd_catalog_torrents_sync` (function, line 339) `def cmd_catalog_torrents_sync(args)`
+  - `cmd_catalog_torrents_index` (function, line 346) `def cmd_catalog_torrents_index(args)`
+  - `cmd_keys_generate` (function, line 361) `def cmd_keys_generate(args)`
+  - `cmd_encrypt` (function, line 371) `def cmd_encrypt(args)`
+  - `cmd_decrypt` (function, line 382) `def cmd_decrypt(args)`
+  - `cmd_decrypt_cap` (function, line 390) `def cmd_decrypt_cap(args)`
+  - `cmd_ipfs_add` (function, line 402) `def cmd_ipfs_add(args)`
+  - `cmd_torrent_create` (function, line 407) `def cmd_torrent_create(args)`
+  - `cmd_seed` (function, line 452) `def cmd_seed(args)`
+  - `cmd_collections_create` (function, line 464) `def cmd_collections_create(args)`
+  - `cmd_collections_grant` (function, line 478) `def cmd_collections_grant(args)`
+  - `cmd_collections_archive` (function, line 489) `def cmd_collections_archive(args)`
+  - `cmd_moderate_withdraw` (function, line 497) `def cmd_moderate_withdraw(args)`
+  - `cmd_moderate_restore` (function, line 505) `def cmd_moderate_restore(args)`
+  - `build_parser` (function, line 513) `def build_parser()`
+  - `main` (function, line 685) `def main(argv)`
+  - `progress` (function, line 347) `def progress(count)`
+- Depends on: `cli/src/anna_cli/aa_torrents.py`, `cli/src/anna_cli/abi.py`, `cli/src/anna_cli/ann1.py`, `cli/src/anna_cli/bridge.py`, `cli/src/anna_cli/catalog.py`, `cli/src/anna_cli/chain.py`, `cli/src/anna_cli/crypto.py`, `cli/src/anna_cli/events.py`, `cli/src/anna_cli/index.py`, `cli/src/anna_cli/ipfs.py`, `cli/src/anna_cli/keccak.py`, `cli/src/anna_cli/magnet.py`, `cli/src/anna_cli/pure.py`, `cli/src/anna_cli/rpc.py`, `cli/src/anna_cli/seed.py`, `cli/src/anna_cli/torrent.py`
 
 ## cli/src/anna_cli/pure.py
 - Layer: utility
@@ -180,10 +266,11 @@
   - `TorrentError` (class, line 15) `class TorrentError(ValueError)`
   - `TorrentFile` (class, line 20) `class TorrentFile`
   - `CreatedTorrent` (class, line 26) `class CreatedTorrent`
-  - `build_magnet` (function, line 36) `def build_magnet(info_hash, name, trackers)`
-  - `choose_piece_length` (function, line 47) `def choose_piece_length(total)`
-  - `collect_files` (function, line 56) `def collect_files(root)`
-  - `_hash_pieces` (function, line 80) `def _hash_pieces(root, files, piece_length)`
-  - `create_torrent` (function, line 102) `def create_torrent(path)`
+  - `is_local_url` (function, line 36) `def is_local_url(url)`
+  - `build_magnet` (function, line 55) `def build_magnet(info_hash, name, trackers, webseeds)`
+  - `choose_piece_length` (function, line 73) `def choose_piece_length(total)`
+  - `collect_files` (function, line 82) `def collect_files(root)`
+  - `_hash_pieces` (function, line 106) `def _hash_pieces(root, files, piece_length)`
+  - `create_torrent` (function, line 128) `def create_torrent(path)`
 - Depends on: `cli/src/anna_cli/bencode.py`
 - Imported by: `cli/src/anna_cli/main.py`
