@@ -12,7 +12,7 @@
     "test:e2e": "playwright test"
   },
   "dependencies": {
-    "@noble/hashes": "^2.0.0",
+    "@noble/hashes": "^2.5.1",
     "@noble/post-quantum": "^0.8.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
