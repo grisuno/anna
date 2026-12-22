@@ -144,6 +144,22 @@ joins catalog rows with registry entries by md5, and the Catalog tab shows a Get
 button when a matching entry exists (`GET /api/availability?md5=...`, capped to the
 most recent registry entries).
 
+## Quota-based storage node
+
+Each node declares how much space it gives and computes its own share, with no
+coordinator:
+
+```bash
+anna node init --quota 200GB --dir ~/anna
+anna node assign --torrents ~/.cache/anna/annas-archive-torrents_20260513.json.gz
+anna node status
+```
+
+`assign` runs weighted rendezvous hashing over the torrent list (weight = declared
+quota, 5 replicas by default), then greedily fills the quota rarest-first using the
+torrent seeders. The result is a local `manifest.json`: what this node should keep.
+Adding or removing a node only moves the torrents whose top replicas changed.
+
 ## Security and privacy defaults
 
 - No accounts, cookies, analytics or third-party scripts. Keys live in the client.

@@ -1,6 +1,23 @@
 # API (page 2 of 2)
 Previous: [API.md](API.md)
 
+## web/src/lib/gateway.ts
+Depends on: `web/src/lib/config.ts`
+Imported by: `web/src/components/CatalogPanel.tsx`, `web/src/components/CollectionsPanel.tsx`, `web/src/components/IndexBrowser.tsx`, `web/test/gateway.test.ts`
+- `getJson` (function) `web/src/lib/gateway.ts:55`
+- `getEntries` (function) `web/src/lib/gateway.ts:61`
+- `getCollections` (function) `web/src/lib/gateway.ts:67`
+- `getMembers` (function) `web/src/lib/gateway.ts:72`
+- `searchCatalog` (function) `web/src/lib/gateway.ts:77`
+- `checkAvailability` (function) `web/src/lib/gateway.ts:90`
+
+## web/src/lib/magnet.ts
+Imported by: `web/src/components/CatalogPanel.tsx`, `web/src/components/IndexBrowser.tsx`, `web/src/lib/config.ts`, `web/src/lib/torrent.ts`, `web/test/magnet.test.ts`
+- `registryInfohash` (function) `web/src/lib/magnet.ts:1`
+- `magnetFromInfohash` (function) `web/src/lib/magnet.ts:8`
+- `infohashFromMagnet` (function) `web/src/lib/magnet.ts:25`
+- `trackerUrlFor` (function) `web/src/lib/magnet.ts:43`
+
 ## web/src/lib/private-fetch-node.js
 - `nodeStorage` (function) `web/src/lib/private-fetch-node.js:5`
 - `abs` (function) `web/src/lib/private-fetch-node.js:7`

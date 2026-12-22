@@ -54,6 +54,7 @@ class TorrentInfo:
     group: str
     data_size: int
     num_files: int
+    seeders: int | None = None
 
 
 @dataclass(frozen=True)
@@ -144,6 +145,7 @@ def load_torrents(path: Path | str | None = None) -> dict[str, TorrentInfo]:
                 group=str(item.get("group_name") or ""),
                 data_size=int(item.get("data_size") or 0),
                 num_files=int(item.get("num_files") or 0),
+                seeders=item.get("seeders") if isinstance(item.get("seeders"), int) else None,
             ),
         )
     return torrents
