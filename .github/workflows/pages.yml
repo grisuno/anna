@@ -34,7 +34,7 @@ jobs:
           VITE_REGISTRY_ADDRESS: ${{ vars.ANNA_REGISTRY_ADDRESS }}
           VITE_COLLECTIONS_ADDRESS: ${{ vars.ANNA_COLLECTIONS_ADDRESS }}
           VITE_CHAIN_ID: "84532"
-      - uses: actions/configure-pages@v5
+      - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v3
         with:
           path: web/dist
