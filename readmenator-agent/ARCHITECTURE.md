@@ -21,16 +21,20 @@
 - `cli/src/anna_cli/main.py` -> `cli/src/anna_cli/ipfs.py`
 - `cli/src/anna_cli/main.py` -> `cli/src/anna_cli/keccak.py`
 - `cli/src/anna_cli/main.py` -> `cli/src/anna_cli/magnet.py`
+- `cli/src/anna_cli/main.py` -> `cli/src/anna_cli/node.py`
 - `cli/src/anna_cli/main.py` -> `cli/src/anna_cli/pure.py`
 - `cli/src/anna_cli/main.py` -> `cli/src/anna_cli/rpc.py`
 - `cli/src/anna_cli/main.py` -> `cli/src/anna_cli/seed.py`
 - `cli/src/anna_cli/main.py` -> `cli/src/anna_cli/torrent.py`
+- `cli/src/anna_cli/node.py` -> `cli/src/anna_cli/aa_torrents.py`
 - `cli/src/anna_cli/torrent.py` -> `cli/src/anna_cli/bencode.py`
 - `cli/tests/test_aa_torrents.py` -> `cli/src/anna_cli/aa_torrents.py`
 - `cli/tests/test_ann1.py` -> `cli/src/anna_cli/ann1.py`
 - `cli/tests/test_bencode.py` -> `cli/src/anna_cli/bencode.py`
 - `cli/tests/test_ipfs.py` -> `cli/src/anna_cli/ipfs.py`
 - `cli/tests/test_keccak.py` -> `cli/src/anna_cli/keccak.py`
+- `cli/tests/test_node.py` -> `cli/src/anna_cli/aa_torrents.py`
+- `cli/tests/test_node.py` -> `cli/src/anna_cli/node.py`
 - `cli/tests/test_torrent.py` -> `cli/src/anna_cli/bencode.py`
 - `gateway/src/bridge.ts` -> `gateway/src/abi.ts`
 - `gateway/src/bridge.ts` -> `gateway/src/entries.ts`
@@ -121,6 +125,7 @@
 - `cli/src/anna_cli/keccak.py` -> __future__
 - `cli/src/anna_cli/magnet.py` -> __future__, base64, dataclasses, urllib.parse
 - `cli/src/anna_cli/main.py` -> __future__, argparse, eth_account, json, os, pathlib, stat, sys, time
+- `cli/src/anna_cli/node.py` -> __future__, dataclasses, hashlib, json, math, os, pathlib, time, typing
 - `cli/src/anna_cli/rpc.py` -> __future__, itertools, json, urllib.error, urllib.request
 - `cli/src/anna_cli/seed.py` -> __future__, libtorrent, pathlib, time
 - `cli/src/anna_cli/torrent.py` -> __future__, dataclasses, hashlib, os, pathlib, urllib.parse
@@ -138,6 +143,7 @@
 - `cli/tests/test_ipfs.py` -> http.server, json, pytest, threading
 - `cli/tests/test_laws.py` -> testme
 - `cli/tests/test_magnet.py` -> anna_cli.magnet, base64, pytest
+- `cli/tests/test_node.py` -> anna_cli.main, json, pytest
 - `cli/tests/test_publish_bdd.py` -> anna_cli.main, pytest, pytest_bdd
 - `cli/tests/test_torrent.py` -> anna_cli.magnet, anna_cli.torrent, hashlib, math, os, pytest
 - `cli/tests/test_vectors.py` -> anna_cli.crypto, json, kyber_py.ml_kem, pathlib, pytest

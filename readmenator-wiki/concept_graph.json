@@ -18,6 +18,7 @@
         "cli/src/anna_cli/keccak.py",
         "cli/src/anna_cli/magnet.py",
         "cli/src/anna_cli/main.py",
+        "cli/src/anna_cli/node.py",
         "cli/src/anna_cli/pure.py",
         "cli/src/anna_cli/rpc.py",
         "cli/src/anna_cli/seed.py",
@@ -37,12 +38,13 @@
         "cli/tests/test_keccak.py",
         "cli/tests/test_laws.py",
         "cli/tests/test_magnet.py",
+        "cli/tests/test_node.py",
         "cli/tests/test_publish_bdd.py",
         "cli/tests/test_torrent.py",
         "cli/tests/test_vectors.py",
         "web/src/lib/private-fetch-node.js"
       ],
-      "mentions": 60,
+      "mentions": 64,
       "confidence": "EXTRACTED"
     },
     {
@@ -135,6 +137,7 @@
         "cli/src/anna_cli/keccak.py",
         "cli/src/anna_cli/magnet.py",
         "cli/src/anna_cli/main.py",
+        "cli/src/anna_cli/node.py",
         "cli/src/anna_cli/pure.py",
         "cli/src/anna_cli/rpc.py",
         "cli/src/anna_cli/seed.py",
@@ -142,7 +145,7 @@
         "scripts/e2e_bootstrap_index.sh",
         "web/src/lib/private-fetch.js"
       ],
-      "mentions": 24,
+      "mentions": 25,
       "confidence": "EXTRACTED"
     },
     {
@@ -171,6 +174,28 @@
       "confidence": "EXTRACTED"
     },
     {
+      "name": "error",
+      "files": [
+        "cli/src/anna_cli/aa_torrents.py",
+        "cli/src/anna_cli/ann1.py",
+        "cli/src/anna_cli/bencode.py",
+        "cli/src/anna_cli/bridge.py",
+        "cli/src/anna_cli/catalog.py",
+        "cli/src/anna_cli/chain.py",
+        "cli/src/anna_cli/ipfs.py",
+        "cli/src/anna_cli/magnet.py",
+        "cli/src/anna_cli/node.py",
+        "cli/src/anna_cli/rpc.py",
+        "cli/src/anna_cli/torrent.py",
+        "cli/tests/test_catalog.py",
+        "cli/tests/test_cli.py",
+        "cli/tests/test_publish_bdd.py",
+        "contracts/lib/forge-std/scripts/vm.py"
+      ],
+      "mentions": 17,
+      "confidence": "EXTRACTED"
+    },
+    {
       "name": "file",
       "files": [
         "cli/src/anna_cli/ann1.py",
@@ -189,27 +214,6 @@
         "web/src/lib/torrent.ts"
       ],
       "mentions": 21,
-      "confidence": "EXTRACTED"
-    },
-    {
-      "name": "error",
-      "files": [
-        "cli/src/anna_cli/aa_torrents.py",
-        "cli/src/anna_cli/ann1.py",
-        "cli/src/anna_cli/bencode.py",
-        "cli/src/anna_cli/bridge.py",
-        "cli/src/anna_cli/catalog.py",
-        "cli/src/anna_cli/chain.py",
-        "cli/src/anna_cli/ipfs.py",
-        "cli/src/anna_cli/magnet.py",
-        "cli/src/anna_cli/rpc.py",
-        "cli/src/anna_cli/torrent.py",
-        "cli/tests/test_catalog.py",
-        "cli/tests/test_cli.py",
-        "cli/tests/test_publish_bdd.py",
-        "contracts/lib/forge-std/scripts/vm.py"
-      ],
-      "mentions": 16,
       "confidence": "EXTRACTED"
     },
     {
@@ -249,6 +253,25 @@
         "web/src/lib/private-fetch.js"
       ],
       "mentions": 28,
+      "confidence": "EXTRACTED"
+    },
+    {
+      "name": "parse",
+      "files": [
+        "cli/src/anna_cli/aa_torrents.py",
+        "cli/src/anna_cli/catalog.py",
+        "cli/src/anna_cli/magnet.py",
+        "cli/src/anna_cli/node.py",
+        "cli/tests/test_aa_torrents.py",
+        "cli/tests/test_magnet.py",
+        "cli/tests/test_node.py",
+        "gateway/src/bridge.ts",
+        "gateway/src/catalog.ts",
+        "gateway/src/tracker-protocol.ts",
+        "web/e2e/private.spec.ts",
+        "web/src/lib/crypto.ts"
+      ],
+      "mentions": 15,
       "confidence": "EXTRACTED"
     },
     {
@@ -376,23 +399,6 @@
       "confidence": "EXTRACTED"
     },
     {
-      "name": "parse",
-      "files": [
-        "cli/src/anna_cli/aa_torrents.py",
-        "cli/src/anna_cli/catalog.py",
-        "cli/src/anna_cli/magnet.py",
-        "cli/tests/test_aa_torrents.py",
-        "cli/tests/test_magnet.py",
-        "gateway/src/bridge.ts",
-        "gateway/src/catalog.ts",
-        "gateway/src/tracker-protocol.ts",
-        "web/e2e/private.spec.ts",
-        "web/src/lib/crypto.ts"
-      ],
-      "mentions": 13,
-      "confidence": "EXTRACTED"
-    },
-    {
       "name": "cleanup",
       "files": [
         "deploy/cloudflared_tunnel.sh",
@@ -442,6 +448,22 @@
       "confidence": "EXTRACTED"
     },
     {
+      "name": "load",
+      "files": [
+        "cli/src/anna_cli/aa_torrents.py",
+        "cli/src/anna_cli/chain.py",
+        "cli/src/anna_cli/node.py",
+        "cli/tests/test_aa_torrents.py",
+        "cli/tests/test_node.py",
+        "cli/tests/test_vectors.py",
+        "gateway/src/ui.ts",
+        "web/src/components/CatalogPanel.tsx",
+        "web/src/lib/storage.ts"
+      ],
+      "mentions": 16,
+      "confidence": "EXTRACTED"
+    },
+    {
       "name": "normalize",
       "files": [
         "cli/src/anna_cli/bridge.py",
@@ -471,6 +493,21 @@
         "web/src/lib/private-fetch.js"
       ],
       "mentions": 10,
+      "confidence": "EXTRACTED"
+    },
+    {
+      "name": "identity",
+      "files": [
+        "cli/src/anna_cli/crypto.py",
+        "cli/src/anna_cli/node.py",
+        "cli/tests/test_crypto.py",
+        "cli/tests/test_encryption_bdd.py",
+        "cli/tests/test_node.py",
+        "web/src/components/IdentityPanel.tsx",
+        "web/src/lib/crypto.ts",
+        "web/src/lib/storage.ts"
+      ],
+      "mentions": 21,
       "confidence": "EXTRACTED"
     },
     {
@@ -578,6 +615,20 @@
       "confidence": "EXTRACTED"
     },
     {
+      "name": "key",
+      "files": [
+        "cli/src/anna_cli/ann1.py",
+        "cli/src/anna_cli/chain.py",
+        "cli/src/anna_cli/crypto.py",
+        "cli/src/anna_cli/node.py",
+        "cli/tests/test_ann1.py",
+        "web/src/lib/crypto.ts",
+        "web/src/lib/private-fetch.js"
+      ],
+      "mentions": 14,
+      "confidence": "EXTRACTED"
+    },
+    {
       "name": "tracker",
       "files": [
         "cli/tests/test_cli.py",
@@ -634,20 +685,6 @@
       "confidence": "EXTRACTED"
     },
     {
-      "name": "load",
-      "files": [
-        "cli/src/anna_cli/aa_torrents.py",
-        "cli/src/anna_cli/chain.py",
-        "cli/tests/test_aa_torrents.py",
-        "cli/tests/test_vectors.py",
-        "gateway/src/ui.ts",
-        "web/src/components/CatalogPanel.tsx",
-        "web/src/lib/storage.ts"
-      ],
-      "mentions": 9,
-      "confidence": "EXTRACTED"
-    },
-    {
       "name": "metadata",
       "files": [
         "cli/src/anna_cli/bridge.py",
@@ -689,6 +726,19 @@
       "confidence": "EXTRACTED"
     },
     {
+      "name": "node",
+      "files": [
+        "cli/src/anna_cli/main.py",
+        "cli/src/anna_cli/node.py",
+        "cli/tests/test_ann1.py",
+        "cli/tests/test_node.py",
+        "web/src/lib/private-fetch-node.js",
+        "web/src/lib/private-fetch.js"
+      ],
+      "mentions": 18,
+      "confidence": "EXTRACTED"
+    },
+    {
       "name": "panel",
       "files": [
         "web/src/components/CatalogPanel.tsx",
@@ -702,32 +752,6 @@
       "confidence": "EXTRACTED"
     },
     {
-      "name": "identity",
-      "files": [
-        "cli/src/anna_cli/crypto.py",
-        "cli/tests/test_crypto.py",
-        "cli/tests/test_encryption_bdd.py",
-        "web/src/components/IdentityPanel.tsx",
-        "web/src/lib/crypto.ts",
-        "web/src/lib/storage.ts"
-      ],
-      "mentions": 16,
-      "confidence": "EXTRACTED"
-    },
-    {
-      "name": "key",
-      "files": [
-        "cli/src/anna_cli/ann1.py",
-        "cli/src/anna_cli/chain.py",
-        "cli/src/anna_cli/crypto.py",
-        "cli/tests/test_ann1.py",
-        "web/src/lib/crypto.ts",
-        "web/src/lib/private-fetch.js"
-      ],
-      "mentions": 13,
-      "confidence": "EXTRACTED"
-    },
-    {
       "name": "run",
       "files": [
         "cli/tests/test_cli.py",
@@ -738,6 +762,19 @@
         "web/src/components/PrivatePanel.tsx"
       ],
       "mentions": 12,
+      "confidence": "EXTRACTED"
+    },
+    {
+      "name": "write",
+      "files": [
+        "cli/src/anna_cli/main.py",
+        "cli/src/anna_cli/node.py",
+        "cli/tests/test_aa_torrents.py",
+        "scripts/share_local.sh",
+        "web/src/lib/private-fetch-node.js",
+        "web/src/lib/private-fetch-opfs.js"
+      ],
+      "mentions": 11,
       "confidence": "EXTRACTED"
     },
     {
@@ -830,30 +867,6 @@
       ],
       "mentions": 6,
       "confidence": "EXTRACTED"
-    },
-    {
-      "name": "ipfs",
-      "files": [
-        "cli/src/anna_cli/ipfs.py",
-        "cli/src/anna_cli/main.py",
-        "cli/tests/test_ipfs.py",
-        "deploy/ipfs_mirror.sh",
-        "scripts/e2e_ipfs_mirror_local.sh"
-      ],
-      "mentions": 13,
-      "confidence": "EXTRACTED"
-    },
-    {
-      "name": "bridge",
-      "files": [
-        "cli/src/anna_cli/bridge.py",
-        "cli/tests/test_bridge.py",
-        "cli/tests/test_catalog.py",
-        "gateway/src/bridge.ts",
-        "gateway/test/bridge.test.ts"
-      ],
-      "mentions": 10,
-      "confidence": "EXTRACTED"
     }
   ],
   "relations": [
@@ -880,7 +893,7 @@
       "source": "cli",
       "target": "anna",
       "verb": "depends_on",
-      "strength": 0.83,
+      "strength": 0.94,
       "confidence": "INFERRED",
       "evidence": [
         "cli/src/anna_cli/aa_torrents.py->cli/src/anna_cli/bridge.py",
@@ -918,7 +931,7 @@
       "source": "anna",
       "target": "cli",
       "verb": "depends_on",
-      "strength": 0.67,
+      "strength": 0.72,
       "confidence": "INFERRED",
       "evidence": [
         "cli/src/anna_cli/aa_torrents.py->cli/src/anna_cli/bridge.py",
@@ -931,6 +944,44 @@
         "cli/src/anna_cli/main.py->cli/src/anna_cli/aa_torrents.py",
         "cli/src/anna_cli/main.py->cli/src/anna_cli/abi.py",
         "cli/src/anna_cli/main.py->cli/src/anna_cli/ann1.py"
+      ]
+    },
+    {
+      "source": "build",
+      "target": "anna",
+      "verb": "depends_on",
+      "strength": 0.61,
+      "confidence": "INFERRED",
+      "evidence": [
+        "cli/src/anna_cli/aa_torrents.py->cli/src/anna_cli/bridge.py",
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/aa_torrents.py",
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/abi.py",
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/ann1.py",
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/bridge.py",
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/catalog.py",
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/chain.py",
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/crypto.py",
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/events.py",
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/index.py"
+      ]
+    },
+    {
+      "source": "build",
+      "target": "cli",
+      "verb": "depends_on",
+      "strength": 0.61,
+      "confidence": "INFERRED",
+      "evidence": [
+        "cli/src/anna_cli/aa_torrents.py->cli/src/anna_cli/bridge.py",
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/aa_torrents.py",
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/abi.py",
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/ann1.py",
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/bridge.py",
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/catalog.py",
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/chain.py",
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/crypto.py",
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/events.py",
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/index.py"
       ]
     },
     {
@@ -953,48 +1004,10 @@
       ]
     },
     {
-      "source": "build",
-      "target": "anna",
-      "verb": "depends_on",
-      "strength": 0.58,
-      "confidence": "INFERRED",
-      "evidence": [
-        "cli/src/anna_cli/aa_torrents.py->cli/src/anna_cli/bridge.py",
-        "cli/src/anna_cli/main.py->cli/src/anna_cli/aa_torrents.py",
-        "cli/src/anna_cli/main.py->cli/src/anna_cli/abi.py",
-        "cli/src/anna_cli/main.py->cli/src/anna_cli/ann1.py",
-        "cli/src/anna_cli/main.py->cli/src/anna_cli/bridge.py",
-        "cli/src/anna_cli/main.py->cli/src/anna_cli/catalog.py",
-        "cli/src/anna_cli/main.py->cli/src/anna_cli/chain.py",
-        "cli/src/anna_cli/main.py->cli/src/anna_cli/crypto.py",
-        "cli/src/anna_cli/main.py->cli/src/anna_cli/events.py",
-        "cli/src/anna_cli/main.py->cli/src/anna_cli/index.py"
-      ]
-    },
-    {
-      "source": "build",
-      "target": "cli",
-      "verb": "depends_on",
-      "strength": 0.58,
-      "confidence": "INFERRED",
-      "evidence": [
-        "cli/src/anna_cli/aa_torrents.py->cli/src/anna_cli/bridge.py",
-        "cli/src/anna_cli/main.py->cli/src/anna_cli/aa_torrents.py",
-        "cli/src/anna_cli/main.py->cli/src/anna_cli/abi.py",
-        "cli/src/anna_cli/main.py->cli/src/anna_cli/ann1.py",
-        "cli/src/anna_cli/main.py->cli/src/anna_cli/bridge.py",
-        "cli/src/anna_cli/main.py->cli/src/anna_cli/catalog.py",
-        "cli/src/anna_cli/main.py->cli/src/anna_cli/chain.py",
-        "cli/src/anna_cli/main.py->cli/src/anna_cli/crypto.py",
-        "cli/src/anna_cli/main.py->cli/src/anna_cli/events.py",
-        "cli/src/anna_cli/main.py->cli/src/anna_cli/index.py"
-      ]
-    },
-    {
       "source": "torrent",
       "target": "anna",
       "verb": "depends_on",
-      "strength": 0.58,
+      "strength": 0.61,
       "confidence": "INFERRED",
       "evidence": [
         "cli/src/anna_cli/aa_torrents.py->cli/src/anna_cli/bridge.py",
@@ -1013,7 +1026,7 @@
       "source": "torrent",
       "target": "cli",
       "verb": "depends_on",
-      "strength": 0.58,
+      "strength": 0.61,
       "confidence": "INFERRED",
       "evidence": [
         "cli/src/anna_cli/aa_torrents.py->cli/src/anna_cli/bridge.py",
@@ -1026,165 +1039,13 @@
         "cli/src/anna_cli/main.py->cli/src/anna_cli/crypto.py",
         "cli/src/anna_cli/main.py->cli/src/anna_cli/events.py",
         "cli/src/anna_cli/main.py->cli/src/anna_cli/index.py"
-      ]
-    },
-    {
-      "source": "address",
-      "target": "anna",
-      "verb": "depends_on",
-      "strength": 0.53,
-      "confidence": "INFERRED",
-      "evidence": [
-        "cli/src/anna_cli/abi.py->cli/src/anna_cli/keccak.py",
-        "cli/src/anna_cli/chain.py->cli/src/anna_cli/abi.py",
-        "cli/src/anna_cli/chain.py->cli/src/anna_cli/rpc.py",
-        "cli/src/anna_cli/main.py->cli/src/anna_cli/aa_torrents.py",
-        "cli/src/anna_cli/main.py->cli/src/anna_cli/abi.py",
-        "cli/src/anna_cli/main.py->cli/src/anna_cli/ann1.py",
-        "cli/src/anna_cli/main.py->cli/src/anna_cli/bridge.py",
-        "cli/src/anna_cli/main.py->cli/src/anna_cli/catalog.py",
-        "cli/src/anna_cli/main.py->cli/src/anna_cli/chain.py",
-        "cli/src/anna_cli/main.py->cli/src/anna_cli/crypto.py"
-      ]
-    },
-    {
-      "source": "address",
-      "target": "cli",
-      "verb": "depends_on",
-      "strength": 0.53,
-      "confidence": "INFERRED",
-      "evidence": [
-        "cli/src/anna_cli/abi.py->cli/src/anna_cli/keccak.py",
-        "cli/src/anna_cli/chain.py->cli/src/anna_cli/abi.py",
-        "cli/src/anna_cli/chain.py->cli/src/anna_cli/rpc.py",
-        "cli/src/anna_cli/main.py->cli/src/anna_cli/aa_torrents.py",
-        "cli/src/anna_cli/main.py->cli/src/anna_cli/abi.py",
-        "cli/src/anna_cli/main.py->cli/src/anna_cli/ann1.py",
-        "cli/src/anna_cli/main.py->cli/src/anna_cli/bridge.py",
-        "cli/src/anna_cli/main.py->cli/src/anna_cli/catalog.py",
-        "cli/src/anna_cli/main.py->cli/src/anna_cli/chain.py",
-        "cli/src/anna_cli/main.py->cli/src/anna_cli/crypto.py"
-      ]
-    },
-    {
-      "source": "index",
-      "target": "anna",
-      "verb": "depends_on",
-      "strength": 0.53,
-      "confidence": "INFERRED",
-      "evidence": [
-        "cli/src/anna_cli/aa_torrents.py->cli/src/anna_cli/bridge.py",
-        "cli/src/anna_cli/index.py->cli/src/anna_cli/pure.py",
-        "cli/src/anna_cli/main.py->cli/src/anna_cli/aa_torrents.py",
-        "cli/src/anna_cli/main.py->cli/src/anna_cli/abi.py",
-        "cli/src/anna_cli/main.py->cli/src/anna_cli/ann1.py",
-        "cli/src/anna_cli/main.py->cli/src/anna_cli/bridge.py",
-        "cli/src/anna_cli/main.py->cli/src/anna_cli/catalog.py",
-        "cli/src/anna_cli/main.py->cli/src/anna_cli/chain.py",
-        "cli/src/anna_cli/main.py->cli/src/anna_cli/crypto.py",
-        "cli/src/anna_cli/main.py->cli/src/anna_cli/events.py"
-      ]
-    },
-    {
-      "source": "index",
-      "target": "cli",
-      "verb": "depends_on",
-      "strength": 0.53,
-      "confidence": "INFERRED",
-      "evidence": [
-        "cli/src/anna_cli/aa_torrents.py->cli/src/anna_cli/bridge.py",
-        "cli/src/anna_cli/index.py->cli/src/anna_cli/pure.py",
-        "cli/src/anna_cli/main.py->cli/src/anna_cli/aa_torrents.py",
-        "cli/src/anna_cli/main.py->cli/src/anna_cli/abi.py",
-        "cli/src/anna_cli/main.py->cli/src/anna_cli/ann1.py",
-        "cli/src/anna_cli/main.py->cli/src/anna_cli/bridge.py",
-        "cli/src/anna_cli/main.py->cli/src/anna_cli/catalog.py",
-        "cli/src/anna_cli/main.py->cli/src/anna_cli/chain.py",
-        "cli/src/anna_cli/main.py->cli/src/anna_cli/crypto.py",
-        "cli/src/anna_cli/main.py->cli/src/anna_cli/events.py"
-      ]
-    },
-    {
-      "source": "magnet",
-      "target": "anna",
-      "verb": "depends_on",
-      "strength": 0.53,
-      "confidence": "INFERRED",
-      "evidence": [
-        "cli/src/anna_cli/main.py->cli/src/anna_cli/aa_torrents.py",
-        "cli/src/anna_cli/main.py->cli/src/anna_cli/abi.py",
-        "cli/src/anna_cli/main.py->cli/src/anna_cli/ann1.py",
-        "cli/src/anna_cli/main.py->cli/src/anna_cli/bridge.py",
-        "cli/src/anna_cli/main.py->cli/src/anna_cli/catalog.py",
-        "cli/src/anna_cli/main.py->cli/src/anna_cli/chain.py",
-        "cli/src/anna_cli/main.py->cli/src/anna_cli/crypto.py",
-        "cli/src/anna_cli/main.py->cli/src/anna_cli/events.py",
-        "cli/src/anna_cli/main.py->cli/src/anna_cli/index.py",
-        "cli/src/anna_cli/main.py->cli/src/anna_cli/ipfs.py"
-      ]
-    },
-    {
-      "source": "magnet",
-      "target": "cli",
-      "verb": "depends_on",
-      "strength": 0.53,
-      "confidence": "INFERRED",
-      "evidence": [
-        "cli/src/anna_cli/main.py->cli/src/anna_cli/aa_torrents.py",
-        "cli/src/anna_cli/main.py->cli/src/anna_cli/abi.py",
-        "cli/src/anna_cli/main.py->cli/src/anna_cli/ann1.py",
-        "cli/src/anna_cli/main.py->cli/src/anna_cli/bridge.py",
-        "cli/src/anna_cli/main.py->cli/src/anna_cli/catalog.py",
-        "cli/src/anna_cli/main.py->cli/src/anna_cli/chain.py",
-        "cli/src/anna_cli/main.py->cli/src/anna_cli/crypto.py",
-        "cli/src/anna_cli/main.py->cli/src/anna_cli/events.py",
-        "cli/src/anna_cli/main.py->cli/src/anna_cli/index.py",
-        "cli/src/anna_cli/main.py->cli/src/anna_cli/ipfs.py"
-      ]
-    },
-    {
-      "source": "collections",
-      "target": "anna",
-      "verb": "depends_on",
-      "strength": 0.5,
-      "confidence": "INFERRED",
-      "evidence": [
-        "cli/src/anna_cli/events.py->cli/src/anna_cli/abi.py",
-        "cli/src/anna_cli/events.py->cli/src/anna_cli/keccak.py",
-        "cli/src/anna_cli/main.py->cli/src/anna_cli/aa_torrents.py",
-        "cli/src/anna_cli/main.py->cli/src/anna_cli/abi.py",
-        "cli/src/anna_cli/main.py->cli/src/anna_cli/ann1.py",
-        "cli/src/anna_cli/main.py->cli/src/anna_cli/bridge.py",
-        "cli/src/anna_cli/main.py->cli/src/anna_cli/catalog.py",
-        "cli/src/anna_cli/main.py->cli/src/anna_cli/chain.py",
-        "cli/src/anna_cli/main.py->cli/src/anna_cli/crypto.py",
-        "cli/src/anna_cli/main.py->cli/src/anna_cli/events.py"
-      ]
-    },
-    {
-      "source": "collections",
-      "target": "cli",
-      "verb": "depends_on",
-      "strength": 0.5,
-      "confidence": "INFERRED",
-      "evidence": [
-        "cli/src/anna_cli/events.py->cli/src/anna_cli/abi.py",
-        "cli/src/anna_cli/events.py->cli/src/anna_cli/keccak.py",
-        "cli/src/anna_cli/main.py->cli/src/anna_cli/aa_torrents.py",
-        "cli/src/anna_cli/main.py->cli/src/anna_cli/abi.py",
-        "cli/src/anna_cli/main.py->cli/src/anna_cli/ann1.py",
-        "cli/src/anna_cli/main.py->cli/src/anna_cli/bridge.py",
-        "cli/src/anna_cli/main.py->cli/src/anna_cli/catalog.py",
-        "cli/src/anna_cli/main.py->cli/src/anna_cli/chain.py",
-        "cli/src/anna_cli/main.py->cli/src/anna_cli/crypto.py",
-        "cli/src/anna_cli/main.py->cli/src/anna_cli/events.py"
       ]
     },
     {
       "source": "cli",
       "target": "error",
       "verb": "depends_on",
-      "strength": 0.47,
+      "strength": 0.58,
       "confidence": "INFERRED",
       "evidence": [
         "cli/src/anna_cli/aa_torrents.py->cli/src/anna_cli/bridge.py",
@@ -1196,14 +1057,242 @@
         "cli/src/anna_cli/main.py->cli/src/anna_cli/chain.py",
         "cli/src/anna_cli/main.py->cli/src/anna_cli/ipfs.py",
         "cli/src/anna_cli/main.py->cli/src/anna_cli/magnet.py",
-        "cli/src/anna_cli/main.py->cli/src/anna_cli/rpc.py"
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/node.py"
+      ]
+    },
+    {
+      "source": "node",
+      "target": "anna",
+      "verb": "depends_on",
+      "strength": 0.58,
+      "confidence": "INFERRED",
+      "evidence": [
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/aa_torrents.py",
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/abi.py",
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/ann1.py",
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/bridge.py",
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/catalog.py",
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/chain.py",
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/crypto.py",
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/events.py",
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/index.py",
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/ipfs.py"
+      ]
+    },
+    {
+      "source": "node",
+      "target": "cli",
+      "verb": "depends_on",
+      "strength": 0.58,
+      "confidence": "INFERRED",
+      "evidence": [
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/aa_torrents.py",
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/abi.py",
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/ann1.py",
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/bridge.py",
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/catalog.py",
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/chain.py",
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/crypto.py",
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/events.py",
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/index.py",
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/ipfs.py"
+      ]
+    },
+    {
+      "source": "address",
+      "target": "anna",
+      "verb": "depends_on",
+      "strength": 0.56,
+      "confidence": "INFERRED",
+      "evidence": [
+        "cli/src/anna_cli/abi.py->cli/src/anna_cli/keccak.py",
+        "cli/src/anna_cli/chain.py->cli/src/anna_cli/abi.py",
+        "cli/src/anna_cli/chain.py->cli/src/anna_cli/rpc.py",
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/aa_torrents.py",
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/abi.py",
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/ann1.py",
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/bridge.py",
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/catalog.py",
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/chain.py",
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/crypto.py"
+      ]
+    },
+    {
+      "source": "address",
+      "target": "cli",
+      "verb": "depends_on",
+      "strength": 0.56,
+      "confidence": "INFERRED",
+      "evidence": [
+        "cli/src/anna_cli/abi.py->cli/src/anna_cli/keccak.py",
+        "cli/src/anna_cli/chain.py->cli/src/anna_cli/abi.py",
+        "cli/src/anna_cli/chain.py->cli/src/anna_cli/rpc.py",
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/aa_torrents.py",
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/abi.py",
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/ann1.py",
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/bridge.py",
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/catalog.py",
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/chain.py",
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/crypto.py"
+      ]
+    },
+    {
+      "source": "index",
+      "target": "anna",
+      "verb": "depends_on",
+      "strength": 0.56,
+      "confidence": "INFERRED",
+      "evidence": [
+        "cli/src/anna_cli/aa_torrents.py->cli/src/anna_cli/bridge.py",
+        "cli/src/anna_cli/index.py->cli/src/anna_cli/pure.py",
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/aa_torrents.py",
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/abi.py",
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/ann1.py",
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/bridge.py",
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/catalog.py",
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/chain.py",
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/crypto.py",
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/events.py"
+      ]
+    },
+    {
+      "source": "index",
+      "target": "cli",
+      "verb": "depends_on",
+      "strength": 0.56,
+      "confidence": "INFERRED",
+      "evidence": [
+        "cli/src/anna_cli/aa_torrents.py->cli/src/anna_cli/bridge.py",
+        "cli/src/anna_cli/index.py->cli/src/anna_cli/pure.py",
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/aa_torrents.py",
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/abi.py",
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/ann1.py",
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/bridge.py",
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/catalog.py",
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/chain.py",
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/crypto.py",
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/events.py"
+      ]
+    },
+    {
+      "source": "magnet",
+      "target": "anna",
+      "verb": "depends_on",
+      "strength": 0.56,
+      "confidence": "INFERRED",
+      "evidence": [
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/aa_torrents.py",
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/abi.py",
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/ann1.py",
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/bridge.py",
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/catalog.py",
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/chain.py",
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/crypto.py",
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/events.py",
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/index.py",
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/ipfs.py"
+      ]
+    },
+    {
+      "source": "magnet",
+      "target": "cli",
+      "verb": "depends_on",
+      "strength": 0.56,
+      "confidence": "INFERRED",
+      "evidence": [
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/aa_torrents.py",
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/abi.py",
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/ann1.py",
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/bridge.py",
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/catalog.py",
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/chain.py",
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/crypto.py",
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/events.py",
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/index.py",
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/ipfs.py"
+      ]
+    },
+    {
+      "source": "collections",
+      "target": "anna",
+      "verb": "depends_on",
+      "strength": 0.53,
+      "confidence": "INFERRED",
+      "evidence": [
+        "cli/src/anna_cli/events.py->cli/src/anna_cli/abi.py",
+        "cli/src/anna_cli/events.py->cli/src/anna_cli/keccak.py",
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/aa_torrents.py",
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/abi.py",
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/ann1.py",
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/bridge.py",
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/catalog.py",
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/chain.py",
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/crypto.py",
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/events.py"
+      ]
+    },
+    {
+      "source": "collections",
+      "target": "cli",
+      "verb": "depends_on",
+      "strength": 0.53,
+      "confidence": "INFERRED",
+      "evidence": [
+        "cli/src/anna_cli/events.py->cli/src/anna_cli/abi.py",
+        "cli/src/anna_cli/events.py->cli/src/anna_cli/keccak.py",
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/aa_torrents.py",
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/abi.py",
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/ann1.py",
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/bridge.py",
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/catalog.py",
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/chain.py",
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/crypto.py",
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/events.py"
+      ]
+    },
+    {
+      "source": "write",
+      "target": "anna",
+      "verb": "depends_on",
+      "strength": 0.53,
+      "confidence": "INFERRED",
+      "evidence": [
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/aa_torrents.py",
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/abi.py",
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/ann1.py",
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/bridge.py",
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/catalog.py",
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/chain.py",
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/crypto.py",
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/events.py",
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/index.py",
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/ipfs.py"
+      ]
+    },
+    {
+      "source": "write",
+      "target": "cli",
+      "verb": "depends_on",
+      "strength": 0.53,
+      "confidence": "INFERRED",
+      "evidence": [
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/aa_torrents.py",
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/abi.py",
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/ann1.py",
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/bridge.py",
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/catalog.py",
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/chain.py",
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/crypto.py",
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/events.py",
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/index.py",
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/ipfs.py"
       ]
     },
     {
       "source": "create",
       "target": "anna",
       "verb": "depends_on",
-      "strength": 0.47,
+      "strength": 0.5,
       "confidence": "INFERRED",
       "evidence": [
         "cli/src/anna_cli/main.py->cli/src/anna_cli/aa_torrents.py",
@@ -1222,7 +1311,7 @@
       "source": "create",
       "target": "cli",
       "verb": "depends_on",
-      "strength": 0.47,
+      "strength": 0.5,
       "confidence": "INFERRED",
       "evidence": [
         "cli/src/anna_cli/main.py->cli/src/anna_cli/aa_torrents.py",
@@ -1241,7 +1330,7 @@
       "source": "decrypt",
       "target": "anna",
       "verb": "depends_on",
-      "strength": 0.47,
+      "strength": 0.5,
       "confidence": "INFERRED",
       "evidence": [
         "cli/src/anna_cli/main.py->cli/src/anna_cli/aa_torrents.py",
@@ -1260,7 +1349,7 @@
       "source": "decrypt",
       "target": "cli",
       "verb": "depends_on",
-      "strength": 0.47,
+      "strength": 0.5,
       "confidence": "INFERRED",
       "evidence": [
         "cli/src/anna_cli/main.py->cli/src/anna_cli/aa_torrents.py",
@@ -1279,7 +1368,7 @@
       "source": "encrypt",
       "target": "anna",
       "verb": "depends_on",
-      "strength": 0.47,
+      "strength": 0.5,
       "confidence": "INFERRED",
       "evidence": [
         "cli/src/anna_cli/main.py->cli/src/anna_cli/aa_torrents.py",
@@ -1298,45 +1387,7 @@
       "source": "encrypt",
       "target": "cli",
       "verb": "depends_on",
-      "strength": 0.47,
-      "confidence": "INFERRED",
-      "evidence": [
-        "cli/src/anna_cli/main.py->cli/src/anna_cli/aa_torrents.py",
-        "cli/src/anna_cli/main.py->cli/src/anna_cli/abi.py",
-        "cli/src/anna_cli/main.py->cli/src/anna_cli/ann1.py",
-        "cli/src/anna_cli/main.py->cli/src/anna_cli/bridge.py",
-        "cli/src/anna_cli/main.py->cli/src/anna_cli/catalog.py",
-        "cli/src/anna_cli/main.py->cli/src/anna_cli/chain.py",
-        "cli/src/anna_cli/main.py->cli/src/anna_cli/crypto.py",
-        "cli/src/anna_cli/main.py->cli/src/anna_cli/events.py",
-        "cli/src/anna_cli/main.py->cli/src/anna_cli/index.py",
-        "cli/src/anna_cli/main.py->cli/src/anna_cli/ipfs.py"
-      ]
-    },
-    {
-      "source": "ipfs",
-      "target": "anna",
-      "verb": "depends_on",
-      "strength": 0.47,
-      "confidence": "INFERRED",
-      "evidence": [
-        "cli/src/anna_cli/main.py->cli/src/anna_cli/aa_torrents.py",
-        "cli/src/anna_cli/main.py->cli/src/anna_cli/abi.py",
-        "cli/src/anna_cli/main.py->cli/src/anna_cli/ann1.py",
-        "cli/src/anna_cli/main.py->cli/src/anna_cli/bridge.py",
-        "cli/src/anna_cli/main.py->cli/src/anna_cli/catalog.py",
-        "cli/src/anna_cli/main.py->cli/src/anna_cli/chain.py",
-        "cli/src/anna_cli/main.py->cli/src/anna_cli/crypto.py",
-        "cli/src/anna_cli/main.py->cli/src/anna_cli/events.py",
-        "cli/src/anna_cli/main.py->cli/src/anna_cli/index.py",
-        "cli/src/anna_cli/main.py->cli/src/anna_cli/ipfs.py"
-      ]
-    },
-    {
-      "source": "ipfs",
-      "target": "cli",
-      "verb": "depends_on",
-      "strength": 0.47,
+      "strength": 0.5,
       "confidence": "INFERRED",
       "evidence": [
         "cli/src/anna_cli/main.py->cli/src/anna_cli/aa_torrents.py",
@@ -1355,7 +1406,7 @@
       "source": "catalog",
       "target": "anna",
       "verb": "depends_on",
-      "strength": 0.44,
+      "strength": 0.47,
       "confidence": "INFERRED",
       "evidence": [
         "cli/src/anna_cli/main.py->cli/src/anna_cli/aa_torrents.py",
@@ -1374,7 +1425,7 @@
       "source": "catalog",
       "target": "cli",
       "verb": "depends_on",
-      "strength": 0.44,
+      "strength": 0.47,
       "confidence": "INFERRED",
       "evidence": [
         "cli/src/anna_cli/main.py->cli/src/anna_cli/aa_torrents.py",
@@ -1393,7 +1444,7 @@
       "source": "publish",
       "target": "anna",
       "verb": "depends_on",
-      "strength": 0.44,
+      "strength": 0.47,
       "confidence": "INFERRED",
       "evidence": [
         "cli/src/anna_cli/main.py->cli/src/anna_cli/aa_torrents.py",
@@ -1412,7 +1463,7 @@
       "source": "publish",
       "target": "cli",
       "verb": "depends_on",
-      "strength": 0.44,
+      "strength": 0.47,
       "confidence": "INFERRED",
       "evidence": [
         "cli/src/anna_cli/main.py->cli/src/anna_cli/aa_torrents.py",
@@ -1429,6 +1480,63 @@
     },
     {
       "source": "build",
+      "target": "error",
+      "verb": "depends_on",
+      "strength": 0.42,
+      "confidence": "INFERRED",
+      "evidence": [
+        "cli/src/anna_cli/aa_torrents.py->cli/src/anna_cli/bridge.py",
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/aa_torrents.py",
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/ann1.py",
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/bridge.py",
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/catalog.py",
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/chain.py",
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/ipfs.py",
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/magnet.py",
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/node.py",
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/rpc.py"
+      ]
+    },
+    {
+      "source": "anna",
+      "target": "error",
+      "verb": "depends_on",
+      "strength": 0.39,
+      "confidence": "INFERRED",
+      "evidence": [
+        "cli/src/anna_cli/aa_torrents.py->cli/src/anna_cli/bridge.py",
+        "cli/src/anna_cli/chain.py->cli/src/anna_cli/rpc.py",
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/aa_torrents.py",
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/ann1.py",
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/bridge.py",
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/catalog.py",
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/chain.py",
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/ipfs.py",
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/magnet.py",
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/node.py"
+      ]
+    },
+    {
+      "source": "node",
+      "target": "error",
+      "verb": "depends_on",
+      "strength": 0.39,
+      "confidence": "INFERRED",
+      "evidence": [
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/aa_torrents.py",
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/ann1.py",
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/bridge.py",
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/catalog.py",
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/chain.py",
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/ipfs.py",
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/magnet.py",
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/node.py",
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/rpc.py",
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/torrent.py"
+      ]
+    },
+    {
+      "source": "torrent",
       "target": "error",
       "verb": "depends_on",
       "strength": 0.39,
@@ -1442,8 +1550,8 @@
         "cli/src/anna_cli/main.py->cli/src/anna_cli/chain.py",
         "cli/src/anna_cli/main.py->cli/src/anna_cli/ipfs.py",
         "cli/src/anna_cli/main.py->cli/src/anna_cli/magnet.py",
-        "cli/src/anna_cli/main.py->cli/src/anna_cli/rpc.py",
-        "cli/src/anna_cli/main.py->cli/src/anna_cli/torrent.py"
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/node.py",
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/rpc.py"
       ]
     },
     {
@@ -1466,13 +1574,12 @@
       ]
     },
     {
-      "source": "torrent",
+      "source": "magnet",
       "target": "error",
       "verb": "depends_on",
       "strength": 0.36,
       "confidence": "INFERRED",
       "evidence": [
-        "cli/src/anna_cli/aa_torrents.py->cli/src/anna_cli/bridge.py",
         "cli/src/anna_cli/main.py->cli/src/anna_cli/aa_torrents.py",
         "cli/src/anna_cli/main.py->cli/src/anna_cli/ann1.py",
         "cli/src/anna_cli/main.py->cli/src/anna_cli/bridge.py",
@@ -1480,6 +1587,7 @@
         "cli/src/anna_cli/main.py->cli/src/anna_cli/chain.py",
         "cli/src/anna_cli/main.py->cli/src/anna_cli/ipfs.py",
         "cli/src/anna_cli/main.py->cli/src/anna_cli/magnet.py",
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/node.py",
         "cli/src/anna_cli/main.py->cli/src/anna_cli/rpc.py",
         "cli/src/anna_cli/main.py->cli/src/anna_cli/torrent.py"
       ]
@@ -1542,14 +1650,13 @@
       ]
     },
     {
-      "source": "anna",
+      "source": "index",
       "target": "error",
       "verb": "depends_on",
       "strength": 0.33,
       "confidence": "INFERRED",
       "evidence": [
         "cli/src/anna_cli/aa_torrents.py->cli/src/anna_cli/bridge.py",
-        "cli/src/anna_cli/chain.py->cli/src/anna_cli/rpc.py",
         "cli/src/anna_cli/main.py->cli/src/anna_cli/aa_torrents.py",
         "cli/src/anna_cli/main.py->cli/src/anna_cli/ann1.py",
         "cli/src/anna_cli/main.py->cli/src/anna_cli/bridge.py",
@@ -1557,11 +1664,12 @@
         "cli/src/anna_cli/main.py->cli/src/anna_cli/chain.py",
         "cli/src/anna_cli/main.py->cli/src/anna_cli/ipfs.py",
         "cli/src/anna_cli/main.py->cli/src/anna_cli/magnet.py",
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/node.py",
         "cli/src/anna_cli/main.py->cli/src/anna_cli/rpc.py"
       ]
     },
     {
-      "source": "magnet",
+      "source": "write",
       "target": "error",
       "verb": "depends_on",
       "strength": 0.33,
@@ -1574,26 +1682,7 @@
         "cli/src/anna_cli/main.py->cli/src/anna_cli/chain.py",
         "cli/src/anna_cli/main.py->cli/src/anna_cli/ipfs.py",
         "cli/src/anna_cli/main.py->cli/src/anna_cli/magnet.py",
-        "cli/src/anna_cli/main.py->cli/src/anna_cli/rpc.py",
-        "cli/src/anna_cli/main.py->cli/src/anna_cli/torrent.py",
-        "cli/src/anna_cli/torrent.py->cli/src/anna_cli/bencode.py"
-      ]
-    },
-    {
-      "source": "index",
-      "target": "error",
-      "verb": "depends_on",
-      "strength": 0.31,
-      "confidence": "INFERRED",
-      "evidence": [
-        "cli/src/anna_cli/aa_torrents.py->cli/src/anna_cli/bridge.py",
-        "cli/src/anna_cli/main.py->cli/src/anna_cli/aa_torrents.py",
-        "cli/src/anna_cli/main.py->cli/src/anna_cli/ann1.py",
-        "cli/src/anna_cli/main.py->cli/src/anna_cli/bridge.py",
-        "cli/src/anna_cli/main.py->cli/src/anna_cli/catalog.py",
-        "cli/src/anna_cli/main.py->cli/src/anna_cli/chain.py",
-        "cli/src/anna_cli/main.py->cli/src/anna_cli/ipfs.py",
-        "cli/src/anna_cli/main.py->cli/src/anna_cli/magnet.py",
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/node.py",
         "cli/src/anna_cli/main.py->cli/src/anna_cli/rpc.py",
         "cli/src/anna_cli/main.py->cli/src/anna_cli/torrent.py"
       ]
@@ -1602,7 +1691,7 @@
       "source": "address",
       "target": "error",
       "verb": "depends_on",
-      "strength": 0.28,
+      "strength": 0.31,
       "confidence": "INFERRED",
       "evidence": [
         "cli/src/anna_cli/chain.py->cli/src/anna_cli/rpc.py",
@@ -1613,15 +1702,15 @@
         "cli/src/anna_cli/main.py->cli/src/anna_cli/chain.py",
         "cli/src/anna_cli/main.py->cli/src/anna_cli/ipfs.py",
         "cli/src/anna_cli/main.py->cli/src/anna_cli/magnet.py",
-        "cli/src/anna_cli/main.py->cli/src/anna_cli/rpc.py",
-        "cli/src/anna_cli/main.py->cli/src/anna_cli/torrent.py"
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/node.py",
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/rpc.py"
       ]
     },
     {
       "source": "create",
       "target": "error",
       "verb": "depends_on",
-      "strength": 0.28,
+      "strength": 0.31,
       "confidence": "INFERRED",
       "evidence": [
         "cli/src/anna_cli/main.py->cli/src/anna_cli/aa_torrents.py",
@@ -1631,16 +1720,16 @@
         "cli/src/anna_cli/main.py->cli/src/anna_cli/chain.py",
         "cli/src/anna_cli/main.py->cli/src/anna_cli/ipfs.py",
         "cli/src/anna_cli/main.py->cli/src/anna_cli/magnet.py",
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/node.py",
         "cli/src/anna_cli/main.py->cli/src/anna_cli/rpc.py",
-        "cli/src/anna_cli/main.py->cli/src/anna_cli/torrent.py",
-        "cli/src/anna_cli/torrent.py->cli/src/anna_cli/bencode.py"
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/torrent.py"
       ]
     },
     {
       "source": "decrypt",
       "target": "error",
       "verb": "depends_on",
-      "strength": 0.28,
+      "strength": 0.31,
       "confidence": "INFERRED",
       "evidence": [
         "cli/src/anna_cli/main.py->cli/src/anna_cli/aa_torrents.py",
@@ -1650,13 +1739,32 @@
         "cli/src/anna_cli/main.py->cli/src/anna_cli/chain.py",
         "cli/src/anna_cli/main.py->cli/src/anna_cli/ipfs.py",
         "cli/src/anna_cli/main.py->cli/src/anna_cli/magnet.py",
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/node.py",
         "cli/src/anna_cli/main.py->cli/src/anna_cli/rpc.py",
-        "cli/src/anna_cli/main.py->cli/src/anna_cli/torrent.py",
-        "cli/tests/test_ann1.py->cli/src/anna_cli/ann1.py"
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/torrent.py"
       ]
     },
     {
       "source": "encrypt",
+      "target": "error",
+      "verb": "depends_on",
+      "strength": 0.31,
+      "confidence": "INFERRED",
+      "evidence": [
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/aa_torrents.py",
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/ann1.py",
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/bridge.py",
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/catalog.py",
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/chain.py",
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/ipfs.py",
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/magnet.py",
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/node.py",
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/rpc.py",
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/torrent.py"
+      ]
+    },
+    {
+      "source": "catalog",
       "target": "error",
       "verb": "depends_on",
       "strength": 0.28,
@@ -1669,9 +1777,28 @@
         "cli/src/anna_cli/main.py->cli/src/anna_cli/chain.py",
         "cli/src/anna_cli/main.py->cli/src/anna_cli/ipfs.py",
         "cli/src/anna_cli/main.py->cli/src/anna_cli/magnet.py",
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/node.py",
         "cli/src/anna_cli/main.py->cli/src/anna_cli/rpc.py",
-        "cli/src/anna_cli/main.py->cli/src/anna_cli/torrent.py",
-        "cli/tests/test_ann1.py->cli/src/anna_cli/ann1.py"
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/torrent.py"
+      ]
+    },
+    {
+      "source": "collections",
+      "target": "error",
+      "verb": "depends_on",
+      "strength": 0.28,
+      "confidence": "INFERRED",
+      "evidence": [
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/aa_torrents.py",
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/ann1.py",
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/bridge.py",
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/catalog.py",
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/chain.py",
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/ipfs.py",
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/magnet.py",
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/node.py",
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/rpc.py",
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/torrent.py"
       ]
     },
     {
@@ -1694,7 +1821,7 @@
       ]
     },
     {
-      "source": "ipfs",
+      "source": "publish",
       "target": "error",
       "verb": "depends_on",
       "strength": 0.28,
@@ -1707,9 +1834,9 @@
         "cli/src/anna_cli/main.py->cli/src/anna_cli/chain.py",
         "cli/src/anna_cli/main.py->cli/src/anna_cli/ipfs.py",
         "cli/src/anna_cli/main.py->cli/src/anna_cli/magnet.py",
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/node.py",
         "cli/src/anna_cli/main.py->cli/src/anna_cli/rpc.py",
-        "cli/src/anna_cli/main.py->cli/src/anna_cli/torrent.py",
-        "cli/tests/test_ipfs.py->cli/src/anna_cli/ipfs.py"
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/torrent.py"
       ]
     },
     {
@@ -1729,42 +1856,6 @@
         "web/src/components/IndexBrowser.tsx->web/src/lib/gateway.ts",
         "web/src/components/SeedPanel.tsx->web/src/lib/config.ts",
         "web/src/components/WalletBar.tsx->web/src/lib/config.ts"
-      ]
-    },
-    {
-      "source": "catalog",
-      "target": "error",
-      "verb": "depends_on",
-      "strength": 0.25,
-      "confidence": "INFERRED",
-      "evidence": [
-        "cli/src/anna_cli/main.py->cli/src/anna_cli/aa_torrents.py",
-        "cli/src/anna_cli/main.py->cli/src/anna_cli/ann1.py",
-        "cli/src/anna_cli/main.py->cli/src/anna_cli/bridge.py",
-        "cli/src/anna_cli/main.py->cli/src/anna_cli/catalog.py",
-        "cli/src/anna_cli/main.py->cli/src/anna_cli/chain.py",
-        "cli/src/anna_cli/main.py->cli/src/anna_cli/ipfs.py",
-        "cli/src/anna_cli/main.py->cli/src/anna_cli/magnet.py",
-        "cli/src/anna_cli/main.py->cli/src/anna_cli/rpc.py",
-        "cli/src/anna_cli/main.py->cli/src/anna_cli/torrent.py"
-      ]
-    },
-    {
-      "source": "collections",
-      "target": "error",
-      "verb": "depends_on",
-      "strength": 0.25,
-      "confidence": "INFERRED",
-      "evidence": [
-        "cli/src/anna_cli/main.py->cli/src/anna_cli/aa_torrents.py",
-        "cli/src/anna_cli/main.py->cli/src/anna_cli/ann1.py",
-        "cli/src/anna_cli/main.py->cli/src/anna_cli/bridge.py",
-        "cli/src/anna_cli/main.py->cli/src/anna_cli/catalog.py",
-        "cli/src/anna_cli/main.py->cli/src/anna_cli/chain.py",
-        "cli/src/anna_cli/main.py->cli/src/anna_cli/ipfs.py",
-        "cli/src/anna_cli/main.py->cli/src/anna_cli/magnet.py",
-        "cli/src/anna_cli/main.py->cli/src/anna_cli/rpc.py",
-        "cli/src/anna_cli/main.py->cli/src/anna_cli/torrent.py"
       ]
     },
     {
@@ -1840,24 +1931,6 @@
       ]
     },
     {
-      "source": "publish",
-      "target": "error",
-      "verb": "depends_on",
-      "strength": 0.25,
-      "confidence": "INFERRED",
-      "evidence": [
-        "cli/src/anna_cli/main.py->cli/src/anna_cli/aa_torrents.py",
-        "cli/src/anna_cli/main.py->cli/src/anna_cli/ann1.py",
-        "cli/src/anna_cli/main.py->cli/src/anna_cli/bridge.py",
-        "cli/src/anna_cli/main.py->cli/src/anna_cli/catalog.py",
-        "cli/src/anna_cli/main.py->cli/src/anna_cli/chain.py",
-        "cli/src/anna_cli/main.py->cli/src/anna_cli/ipfs.py",
-        "cli/src/anna_cli/main.py->cli/src/anna_cli/magnet.py",
-        "cli/src/anna_cli/main.py->cli/src/anna_cli/rpc.py",
-        "cli/src/anna_cli/main.py->cli/src/anna_cli/torrent.py"
-      ]
-    },
-    {
       "source": "tsx",
       "target": "gateway",
       "verb": "depends_on",
@@ -1912,6 +1985,23 @@
       ]
     },
     {
+      "source": "cli",
+      "target": "parse",
+      "verb": "depends_on",
+      "strength": 0.22,
+      "confidence": "INFERRED",
+      "evidence": [
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/aa_torrents.py",
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/catalog.py",
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/magnet.py",
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/node.py",
+        "cli/src/anna_cli/node.py->cli/src/anna_cli/aa_torrents.py",
+        "cli/tests/test_aa_torrents.py->cli/src/anna_cli/aa_torrents.py",
+        "cli/tests/test_node.py->cli/src/anna_cli/aa_torrents.py",
+        "cli/tests/test_node.py->cli/src/anna_cli/node.py"
+      ]
+    },
+    {
       "source": "components",
       "target": "registry",
       "verb": "depends_on",
@@ -1926,6 +2016,23 @@
         "web/src/components/IndexBrowser.tsx->web/src/lib/magnet.ts",
         "web/src/components/SeedPanel.tsx->web/src/lib/config.ts",
         "web/src/components/WalletBar.tsx->web/src/lib/config.ts"
+      ]
+    },
+    {
+      "source": "index",
+      "target": "parse",
+      "verb": "depends_on",
+      "strength": 0.22,
+      "confidence": "INFERRED",
+      "evidence": [
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/aa_torrents.py",
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/catalog.py",
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/magnet.py",
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/node.py",
+        "cli/tests/test_aa_torrents.py->cli/src/anna_cli/aa_torrents.py",
+        "gateway/src/index.ts->gateway/src/bridge.ts",
+        "gateway/src/index.ts->gateway/src/catalog.ts",
+        "gateway/src/index.ts->gateway/src/tracker-protocol.ts"
       ]
     },
     {
@@ -2047,6 +2154,22 @@
       ]
     },
     {
+      "source": "cli",
+      "target": "load",
+      "verb": "depends_on",
+      "strength": 0.19,
+      "confidence": "INFERRED",
+      "evidence": [
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/aa_torrents.py",
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/chain.py",
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/node.py",
+        "cli/src/anna_cli/node.py->cli/src/anna_cli/aa_torrents.py",
+        "cli/tests/test_aa_torrents.py->cli/src/anna_cli/aa_torrents.py",
+        "cli/tests/test_node.py->cli/src/anna_cli/aa_torrents.py",
+        "cli/tests/test_node.py->cli/src/anna_cli/node.py"
+      ]
+    },
+    {
       "source": "create",
       "target": "web",
       "verb": "depends_on",
@@ -2111,7 +2234,39 @@
       ]
     },
     {
-      "source": "index",
+      "source": "load",
+      "target": "anna",
+      "verb": "depends_on",
+      "strength": 0.19,
+      "confidence": "INFERRED",
+      "evidence": [
+        "cli/src/anna_cli/aa_torrents.py->cli/src/anna_cli/bridge.py",
+        "cli/src/anna_cli/chain.py->cli/src/anna_cli/abi.py",
+        "cli/src/anna_cli/chain.py->cli/src/anna_cli/rpc.py",
+        "cli/src/anna_cli/node.py->cli/src/anna_cli/aa_torrents.py",
+        "cli/tests/test_aa_torrents.py->cli/src/anna_cli/aa_torrents.py",
+        "cli/tests/test_node.py->cli/src/anna_cli/aa_torrents.py",
+        "cli/tests/test_node.py->cli/src/anna_cli/node.py"
+      ]
+    },
+    {
+      "source": "load",
+      "target": "cli",
+      "verb": "depends_on",
+      "strength": 0.19,
+      "confidence": "INFERRED",
+      "evidence": [
+        "cli/src/anna_cli/aa_torrents.py->cli/src/anna_cli/bridge.py",
+        "cli/src/anna_cli/chain.py->cli/src/anna_cli/abi.py",
+        "cli/src/anna_cli/chain.py->cli/src/anna_cli/rpc.py",
+        "cli/src/anna_cli/node.py->cli/src/anna_cli/aa_torrents.py",
+        "cli/tests/test_aa_torrents.py->cli/src/anna_cli/aa_torrents.py",
+        "cli/tests/test_node.py->cli/src/anna_cli/aa_torrents.py",
+        "cli/tests/test_node.py->cli/src/anna_cli/node.py"
+      ]
+    },
+    {
+      "source": "node",
       "target": "parse",
       "verb": "depends_on",
       "strength": 0.19,
@@ -2120,10 +2275,10 @@
         "cli/src/anna_cli/main.py->cli/src/anna_cli/aa_torrents.py",
         "cli/src/anna_cli/main.py->cli/src/anna_cli/catalog.py",
         "cli/src/anna_cli/main.py->cli/src/anna_cli/magnet.py",
-        "cli/tests/test_aa_torrents.py->cli/src/anna_cli/aa_torrents.py",
-        "gateway/src/index.ts->gateway/src/bridge.ts",
-        "gateway/src/index.ts->gateway/src/catalog.ts",
-        "gateway/src/index.ts->gateway/src/tracker-protocol.ts"
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/node.py",
+        "cli/src/anna_cli/node.py->cli/src/anna_cli/aa_torrents.py",
+        "cli/tests/test_node.py->cli/src/anna_cli/aa_torrents.py",
+        "cli/tests/test_node.py->cli/src/anna_cli/node.py"
       ]
     },
     {
@@ -2190,6 +2345,51 @@
       ]
     },
     {
+      "source": "cli",
+      "target": "json",
+      "verb": "depends_on",
+      "strength": 0.17,
+      "confidence": "INFERRED",
+      "evidence": [
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/aa_torrents.py",
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/catalog.py",
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/index.py",
+        "cli/src/anna_cli/node.py->cli/src/anna_cli/aa_torrents.py",
+        "cli/tests/test_aa_torrents.py->cli/src/anna_cli/aa_torrents.py",
+        "cli/tests/test_node.py->cli/src/anna_cli/aa_torrents.py"
+      ]
+    },
+    {
+      "source": "cli",
+      "target": "key",
+      "verb": "depends_on",
+      "strength": 0.17,
+      "confidence": "INFERRED",
+      "evidence": [
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/ann1.py",
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/chain.py",
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/crypto.py",
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/node.py",
+        "cli/tests/test_ann1.py->cli/src/anna_cli/ann1.py",
+        "cli/tests/test_node.py->cli/src/anna_cli/node.py"
+      ]
+    },
+    {
+      "source": "cli",
+      "target": "torrent",
+      "verb": "depends_on",
+      "strength": 0.17,
+      "confidence": "INFERRED",
+      "evidence": [
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/aa_torrents.py",
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/seed.py",
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/torrent.py",
+        "cli/src/anna_cli/node.py->cli/src/anna_cli/aa_torrents.py",
+        "cli/tests/test_aa_torrents.py->cli/src/anna_cli/aa_torrents.py",
+        "cli/tests/test_node.py->cli/src/anna_cli/aa_torrents.py"
+      ]
+    },
+    {
       "source": "collections",
       "target": "web",
       "verb": "depends_on",
@@ -2247,6 +2447,21 @@
         "cli/tests/test_ann1.py->cli/src/anna_cli/ann1.py",
         "web/src/components/DownloadPanel.tsx->web/src/lib/files.ts",
         "web/src/components/DownloadPanel.tsx->web/src/lib/torrent.ts"
+      ]
+    },
+    {
+      "source": "decrypt",
+      "target": "key",
+      "verb": "depends_on",
+      "strength": 0.17,
+      "confidence": "INFERRED",
+      "evidence": [
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/ann1.py",
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/chain.py",
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/crypto.py",
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/node.py",
+        "cli/tests/test_ann1.py->cli/src/anna_cli/ann1.py",
+        "web/src/components/DownloadPanel.tsx->web/src/lib/crypto.ts"
       ]
     },
     {
@@ -2325,6 +2540,51 @@
       ]
     },
     {
+      "source": "load",
+      "target": "error",
+      "verb": "depends_on",
+      "strength": 0.17,
+      "confidence": "INFERRED",
+      "evidence": [
+        "cli/src/anna_cli/aa_torrents.py->cli/src/anna_cli/bridge.py",
+        "cli/src/anna_cli/chain.py->cli/src/anna_cli/rpc.py",
+        "cli/src/anna_cli/node.py->cli/src/anna_cli/aa_torrents.py",
+        "cli/tests/test_aa_torrents.py->cli/src/anna_cli/aa_torrents.py",
+        "cli/tests/test_node.py->cli/src/anna_cli/aa_torrents.py",
+        "cli/tests/test_node.py->cli/src/anna_cli/node.py"
+      ]
+    },
+    {
+      "source": "node",
+      "target": "key",
+      "verb": "depends_on",
+      "strength": 0.17,
+      "confidence": "INFERRED",
+      "evidence": [
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/ann1.py",
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/chain.py",
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/crypto.py",
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/node.py",
+        "cli/tests/test_ann1.py->cli/src/anna_cli/ann1.py",
+        "cli/tests/test_node.py->cli/src/anna_cli/node.py"
+      ]
+    },
+    {
+      "source": "node",
+      "target": "load",
+      "verb": "depends_on",
+      "strength": 0.17,
+      "confidence": "INFERRED",
+      "evidence": [
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/aa_torrents.py",
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/chain.py",
+        "cli/src/anna_cli/main.py->cli/src/anna_cli/node.py",
+        "cli/src/anna_cli/node.py->cli/src/anna_cli/aa_torrents.py",
+        "cli/tests/test_node.py->cli/src/anna_cli/aa_torrents.py",
+        "cli/tests/test_node.py->cli/src/anna_cli/node.py"
+      ]
+    },
+    {
       "source": "panel",
       "target": "collections",
       "verb": "depends_on",
@@ -2368,239 +2628,18 @@
         "web/src/components/DownloadPanel.tsx->web/src/lib/config.ts",
         "web/src/components/SeedPanel.tsx->web/src/lib/config.ts"
       ]
-    },
-    {
-      "source": "panel",
-      "target": "url",
-      "verb": "depends_on",
-      "strength": 0.17,
-      "confidence": "INFERRED",
-      "evidence": [
-        "web/src/components/CatalogPanel.tsx->web/src/lib/config.ts",
-        "web/src/components/CatalogPanel.tsx->web/src/lib/magnet.ts",
-        "web/src/components/CollectionsPanel.tsx->web/src/lib/config.ts",
-        "web/src/components/DownloadPanel.tsx->web/src/lib/config.ts",
-        "web/src/components/PrivatePanel.tsx->web/src/lib/private-fetch.js",
-        "web/src/components/SeedPanel.tsx->web/src/lib/config.ts"
-      ]
-    },
-    {
-      "source": "run",
-      "target": "web",
-      "verb": "depends_on",
-      "strength": 0.17,
-      "confidence": "INFERRED",
-      "evidence": [
-        "web/src/components/CollectionsPanel.tsx->web/src/lib/config.ts",
-        "web/src/components/CollectionsPanel.tsx->web/src/lib/contracts.ts",
-        "web/src/components/CollectionsPanel.tsx->web/src/lib/gateway.ts",
-        "web/src/components/CollectionsPanel.tsx->web/src/lib/wallet.ts",
-        "web/src/components/PrivatePanel.tsx->web/src/lib/private-fetch-opfs.js",
-        "web/src/components/PrivatePanel.tsx->web/src/lib/private-fetch.js"
-      ]
-    },
-    {
-      "source": "torrent",
-      "target": "file",
-      "verb": "depends_on",
-      "strength": 0.17,
-      "confidence": "INFERRED",
-      "evidence": [
-        "cli/src/anna_cli/main.py->cli/src/anna_cli/ann1.py",
-        "cli/src/anna_cli/main.py->cli/src/anna_cli/ipfs.py",
-        "cli/src/anna_cli/main.py->cli/src/anna_cli/torrent.py",
-        "web/src/components/DownloadPanel.tsx->web/src/lib/files.ts",
-        "web/src/components/DownloadPanel.tsx->web/src/lib/torrent.ts",
-        "web/src/lib/torrent.ts->web/src/lib/files.ts"
-      ]
-    },
-    {
-      "source": "tsx",
-      "target": "address",
-      "verb": "depends_on",
-      "strength": 0.17,
-      "confidence": "INFERRED",
-      "evidence": [
-        "web/src/components/CatalogPanel.tsx->web/src/lib/config.ts",
-        "web/src/components/CollectionsPanel.tsx->web/src/lib/config.ts",
-        "web/src/components/DownloadPanel.tsx->web/src/lib/config.ts",
-        "web/src/components/IndexBrowser.tsx->web/src/lib/config.ts",
-        "web/src/components/SeedPanel.tsx->web/src/lib/config.ts",
-        "web/src/components/WalletBar.tsx->web/src/lib/config.ts"
-      ]
-    },
-    {
-      "source": "tsx",
-      "target": "identity",
-      "verb": "depends_on",
-      "strength": 0.17,
-      "confidence": "INFERRED",
-      "evidence": [
-        "web/src/App.tsx->web/src/components/IdentityPanel.tsx",
-        "web/src/components/DownloadPanel.tsx->web/src/lib/crypto.ts",
-        "web/src/components/DownloadPanel.tsx->web/src/lib/storage.ts",
-        "web/src/components/IdentityPanel.tsx->web/src/lib/crypto.ts",
-        "web/src/components/IdentityPanel.tsx->web/src/lib/storage.ts",
-        "web/src/components/SeedPanel.tsx->web/src/lib/crypto.ts"
-      ]
-    },
-    {
-      "source": "tsx",
-      "target": "panel",
-      "verb": "depends_on",
-      "strength": 0.17,
-      "confidence": "INFERRED",
-      "evidence": [
-        "web/src/App.tsx->web/src/components/CatalogPanel.tsx",
-        "web/src/App.tsx->web/src/components/CollectionsPanel.tsx",
-        "web/src/App.tsx->web/src/components/DownloadPanel.tsx",
-        "web/src/App.tsx->web/src/components/IdentityPanel.tsx",
-        "web/src/App.tsx->web/src/components/PrivatePanel.tsx",
-        "web/src/App.tsx->web/src/components/SeedPanel.tsx"
-      ]
-    },
-    {
-      "source": "web",
-      "target": "crypto",
-      "verb": "depends_on",
-      "strength": 0.17,
-      "confidence": "INFERRED",
-      "evidence": [
-        "web/src/components/DownloadPanel.tsx->web/src/lib/crypto.ts",
-        "web/src/components/IdentityPanel.tsx->web/src/lib/crypto.ts",
-        "web/src/components/PrivatePanel.tsx->web/src/lib/private-fetch.js",
-        "web/src/components/SeedPanel.tsx->web/src/lib/crypto.ts",
-        "web/test/crypto.test.ts->web/src/lib/crypto.ts",
-        "web/test/interop.test.ts->web/src/lib/crypto.ts"
-      ]
-    },
-    {
-      "source": "web",
-      "target": "key",
-      "verb": "depends_on",
-      "strength": 0.17,
-      "confidence": "INFERRED",
-      "evidence": [
-        "web/src/components/DownloadPanel.tsx->web/src/lib/crypto.ts",
-        "web/src/components/IdentityPanel.tsx->web/src/lib/crypto.ts",
-        "web/src/components/PrivatePanel.tsx->web/src/lib/private-fetch.js",
-        "web/src/components/SeedPanel.tsx->web/src/lib/crypto.ts",
-        "web/test/crypto.test.ts->web/src/lib/crypto.ts",
-        "web/test/interop.test.ts->web/src/lib/crypto.ts"
-      ]
-    },
-    {
-      "source": "web",
-      "target": "panel",
-      "verb": "depends_on",
-      "strength": 0.17,
-      "confidence": "INFERRED",
-      "evidence": [
-        "web/src/App.tsx->web/src/components/CatalogPanel.tsx",
-        "web/src/App.tsx->web/src/components/CollectionsPanel.tsx",
-        "web/src/App.tsx->web/src/components/DownloadPanel.tsx",
-        "web/src/App.tsx->web/src/components/IdentityPanel.tsx",
-        "web/src/App.tsx->web/src/components/PrivatePanel.tsx",
-        "web/src/App.tsx->web/src/components/SeedPanel.tsx"
-      ]
-    },
-    {
-      "source": "web",
-      "target": "parse",
-      "verb": "depends_on",
-      "strength": 0.17,
-      "confidence": "INFERRED",
-      "evidence": [
-        "gateway/src/tracker.ts->gateway/src/tracker-protocol.ts",
-        "web/src/components/DownloadPanel.tsx->web/src/lib/crypto.ts",
-        "web/src/components/IdentityPanel.tsx->web/src/lib/crypto.ts",
-        "web/src/components/SeedPanel.tsx->web/src/lib/crypto.ts",
-        "web/test/crypto.test.ts->web/src/lib/crypto.ts",
-        "web/test/interop.test.ts->web/src/lib/crypto.ts"
-      ]
-    },
-    {
-      "source": "web",
-      "target": "tracker",
-      "verb": "depends_on",
-      "strength": 0.17,
-      "confidence": "INFERRED",
-      "evidence": [
-        "gateway/src/tracker.ts->gateway/src/tracker-protocol.ts",
-        "web/src/components/CatalogPanel.tsx->web/src/lib/magnet.ts",
-        "web/src/components/IndexBrowser.tsx->web/src/lib/magnet.ts",
-        "web/src/lib/config.ts->web/src/lib/magnet.ts",
-        "web/src/lib/torrent.ts->web/src/lib/magnet.ts",
-        "web/test/magnet.test.ts->web/src/lib/magnet.ts"
-      ]
-    },
-    {
-      "source": "anna",
-      "target": "chain",
-      "verb": "depends_on",
-      "strength": 0.14,
-      "confidence": "INFERRED",
-      "evidence": [
-        "cli/src/anna_cli/aa_torrents.py->cli/src/anna_cli/bridge.py",
-        "cli/src/anna_cli/chain.py->cli/src/anna_cli/rpc.py",
-        "cli/src/anna_cli/main.py->cli/src/anna_cli/bridge.py",
-        "cli/src/anna_cli/main.py->cli/src/anna_cli/chain.py",
-        "cli/src/anna_cli/main.py->cli/src/anna_cli/rpc.py"
-      ]
-    },
-    {
-      "source": "anna",
-      "target": "decode",
-      "verb": "depends_on",
-      "strength": 0.14,
-      "confidence": "INFERRED",
-      "evidence": [
-        "cli/src/anna_cli/chain.py->cli/src/anna_cli/abi.py",
-        "cli/src/anna_cli/events.py->cli/src/anna_cli/abi.py",
-        "cli/src/anna_cli/main.py->cli/src/anna_cli/abi.py",
-        "cli/src/anna_cli/main.py->cli/src/anna_cli/events.py",
-        "cli/src/anna_cli/torrent.py->cli/src/anna_cli/bencode.py"
-      ]
-    },
-    {
-      "source": "cli",
-      "target": "chain",
-      "verb": "depends_on",
-      "strength": 0.14,
-      "confidence": "INFERRED",
-      "evidence": [
-        "cli/src/anna_cli/aa_torrents.py->cli/src/anna_cli/bridge.py",
-        "cli/src/anna_cli/chain.py->cli/src/anna_cli/rpc.py",
-        "cli/src/anna_cli/main.py->cli/src/anna_cli/bridge.py",
-        "cli/src/anna_cli/main.py->cli/src/anna_cli/chain.py",
-        "cli/src/anna_cli/main.py->cli/src/anna_cli/rpc.py"
-      ]
-    },
-    {
-      "source": "cli",
-      "target": "file",
-      "verb": "depends_on",
-      "strength": 0.14,
-      "confidence": "INFERRED",
-      "evidence": [
-        "cli/src/anna_cli/main.py->cli/src/anna_cli/ann1.py",
-        "cli/src/anna_cli/main.py->cli/src/anna_cli/ipfs.py",
-        "cli/src/anna_cli/main.py->cli/src/anna_cli/torrent.py",
-        "cli/tests/test_ann1.py->cli/src/anna_cli/ann1.py",
-        "cli/tests/test_ipfs.py->cli/src/anna_cli/ipfs.py"
-      ]
     }
   ],
   "dialectic": [
-    "Thesis: `anna` centralizes 21 files; Antithesis: `cli` pulls 38 files with 19 shared (Jaccard 0.47); Synthesis: should they merge, split by layer, or keep `depends_on` explicit?",
-    "Thesis: `anna` centralizes 21 files; Antithesis: `error` pulls 14 files with 10 shared (Jaccard 0.40); Synthesis: should they merge, split by layer, or keep `depends_on` explicit?",
-    "Thesis: `bridge` centralizes 5 files; Antithesis: `md5` pulls 6 files with 4 shared (Jaccard 0.57); Synthesis: should they merge, split by layer, or keep `bridges` explicit?",
-    "Thesis: `bridge` centralizes 5 files; Antithesis: `metadata` pulls 7 files with 3 shared (Jaccard 0.33); Synthesis: should they merge, split by layer, or keep `bridges` explicit?",
+    "Thesis: `anna` centralizes 22 files; Antithesis: `cli` pulls 40 files with 20 shared (Jaccard 0.48); Synthesis: should they merge, split by layer, or keep `depends_on` explicit?",
+    "Thesis: `anna` centralizes 22 files; Antithesis: `error` pulls 15 files with 11 shared (Jaccard 0.42); Synthesis: should they merge, split by layer, or keep `depends_on` explicit?",
     "Thesis: `build` centralizes 6 files; Antithesis: `magnet` pulls 11 files with 4 shared (Jaccard 0.31); Synthesis: should they merge, split by layer, or keep `bridges` explicit?",
     "Thesis: `build` centralizes 6 files; Antithesis: `torrent` pulls 11 files with 5 shared (Jaccard 0.42); Synthesis: should they merge, split by layer, or keep `bridges` explicit?",
     "Thesis: `catalog` centralizes 9 files; Antithesis: `md5` pulls 6 files with 4 shared (Jaccard 0.36); Synthesis: should they merge, split by layer, or keep `bridges` explicit?",
     "Thesis: `cleanup` centralizes 10 files; Antithesis: `deploy` pulls 8 files with 5 shared (Jaccard 0.38); Synthesis: should they merge, split by layer, or keep `bridges` explicit?",
     "Thesis: `cleanup` centralizes 10 files; Antithesis: `e2e` pulls 11 files with 6 shared (Jaccard 0.40); Synthesis: should they merge, split by layer, or keep `bridges` explicit?",
-    "Thesis: `cleanup` centralizes 10 files; Antithesis: `local` pulls 10 files with 5 shared (Jaccard 0.33); Synthesis: should they merge, split by layer, or keep `bridges` explicit?"
+    "Thesis: `cleanup` centralizes 10 files; Antithesis: `local` pulls 10 files with 5 shared (Jaccard 0.33); Synthesis: should they merge, split by layer, or keep `bridges` explicit?",
+    "Thesis: `cleanup` centralizes 10 files; Antithesis: `scripts` pulls 18 files with 9 shared (Jaccard 0.47); Synthesis: should they merge, split by layer, or keep `bridges` explicit?",
+    "Thesis: `cleanup` centralizes 10 files; Antithesis: `webseed` pulls 7 files with 4 shared (Jaccard 0.31); Synthesis: should they merge, split by layer, or keep `bridges` explicit?"
   ]
 }
