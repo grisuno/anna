@@ -20,7 +20,7 @@
 | `cli/src/anna_cli/main.py` | - | anna_cli | 30 | 0 |
 | `cli/src/anna_cli/node.py` | - | anna_cli | 22 | 3 |
 | `cli/src/anna_cli/pure.py` | - | anna_cli | 2 | 2 |
-| `cli/src/anna_cli/rpc.py` | - | anna_cli | 8 | 2 |
+| `cli/src/anna_cli/rpc.py` | - | anna_cli | 8 | 3 |
 | `cli/src/anna_cli/seed.py` | - | anna_cli | 4 | 2 |
 | `cli/src/anna_cli/torrent.py` | - | anna_cli | 9 | 1 |
 | `cli/tests/test_aa_torrents.py` | - | tests | 12 | 0 |
@@ -29,7 +29,7 @@
 | `cli/tests/test_bencode.py` | - | tests | 8 | 0 |
 | `cli/tests/test_bridge.py` | - | tests | 6 | 0 |
 | `cli/tests/test_catalog.py` | - | tests | 17 | 0 |
-| `cli/tests/test_cli.py` | - | tests | 20 | 0 |
+| `cli/tests/test_cli.py` | - | tests | 22 | 0 |
 | `cli/tests/test_crypto.py` | - | tests | 7 | 0 |
 | `cli/tests/test_doctor.py` | - | tests | 9 | 0 |
 | `cli/tests/test_encryption_bdd.py` | - | tests | 8 | 0 |

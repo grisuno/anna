@@ -68,7 +68,7 @@ This community groups 15 file(s) rooted at `web/src/lib` with dominant language 
 
 - [EXTRACTED] depends_on community 2 <-> 3 (strength 0.9): Extracted import edge crosses communities: web/src/App.tsx imports web/src/components/DownloadPanel.tsx.
 - [EXTRACTED] depends_on community 2 <-> 7 (strength 0.9): Extracted import edge crosses communities: web/src/App.tsx imports web/src/components/PrivatePanel.tsx.
-- [INFERRED] shares_context community 0 <-> 2 (strength 0.5): Inferred shared context (language ts) with no import path between community 0 (gateway/src) and community 2 (web/src/lib: gateway).
+- [INFERRED] shares_context community 1 <-> 2 (strength 0.5): Inferred shared context (language ts) with no import path between community 1 (gateway/src) and community 2 (web/src/lib: gateway).
 - [INFERRED] shares_context community 2 <-> 5 (strength 0.5): Inferred shared context (language ts) with no import path between community 2 (web/src/lib: gateway) and community 5 (indexer/src).
 
 ## Risks

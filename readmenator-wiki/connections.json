@@ -1,6 +1,6 @@
 [
   {
-    "community_a": 1,
+    "community_a": 0,
     "community_b": 4,
     "connection_type": "depends_on",
     "explanation": "Extracted import edge crosses communities: cli/src/anna_cli/main.py imports cli/src/anna_cli/aa_torrents.py.",
@@ -8,7 +8,7 @@
     "confidence": "EXTRACTED"
   },
   {
-    "community_a": 1,
+    "community_a": 0,
     "community_b": 3,
     "connection_type": "depends_on",
     "explanation": "Extracted import edge crosses communities: cli/src/anna_cli/main.py imports cli/src/anna_cli/seed.py.",
@@ -16,7 +16,7 @@
     "confidence": "EXTRACTED"
   },
   {
-    "community_a": 1,
+    "community_a": 0,
     "community_b": 6,
     "connection_type": "depends_on",
     "explanation": "Extracted import edge crosses communities: cli/src/anna_cli/main.py imports cli/src/anna_cli/torrent.py.",
@@ -43,55 +43,47 @@
     "community_a": 0,
     "community_b": 1,
     "connection_type": "shares_context",
-    "explanation": "Inferred shared context (layer utility) with no import path between community 0 (gateway/src) and community 1 (cli/src/anna_cli: main).",
+    "explanation": "Inferred shared context (layer utility) with no import path between community 0 (cli/src/anna_cli: main) and community 1 (gateway/src).",
     "strength": 0.5,
     "confidence": "INFERRED"
   },
   {
     "community_a": 0,
+    "community_b": 7,
+    "connection_type": "shares_context",
+    "explanation": "Inferred shared context (layer utility) with no import path between community 0 (cli/src/anna_cli: main) and community 7 (web/src/lib: private-fetch).",
+    "strength": 0.5,
+    "confidence": "INFERRED"
+  },
+  {
+    "community_a": 0,
+    "community_b": 8,
+    "connection_type": "shares_context",
+    "explanation": "Inferred shared context (layer utility) with no import path between community 0 (cli/src/anna_cli: main) and community 8 (orphans).",
+    "strength": 0.5,
+    "confidence": "INFERRED"
+  },
+  {
+    "community_a": 1,
     "community_b": 2,
     "connection_type": "shares_context",
-    "explanation": "Inferred shared context (language ts) with no import path between community 0 (gateway/src) and community 2 (web/src/lib: gateway).",
+    "explanation": "Inferred shared context (language ts) with no import path between community 1 (gateway/src) and community 2 (web/src/lib: gateway).",
     "strength": 0.5,
     "confidence": "INFERRED"
   },
   {
-    "community_a": 0,
+    "community_a": 1,
     "community_b": 3,
     "connection_type": "shares_context",
-    "explanation": "Inferred shared context (language ts) with no import path between community 0 (gateway/src) and community 3 (web/src/lib: crypto).",
+    "explanation": "Inferred shared context (language ts) with no import path between community 1 (gateway/src) and community 3 (web/src/lib: crypto).",
     "strength": 0.5,
     "confidence": "INFERRED"
   },
   {
-    "community_a": 0,
+    "community_a": 1,
     "community_b": 4,
     "connection_type": "shares_context",
-    "explanation": "Inferred shared context (layer utility) with no import path between community 0 (gateway/src) and community 4 (cli/src/anna_cli: node).",
-    "strength": 0.5,
-    "confidence": "INFERRED"
-  },
-  {
-    "community_a": 0,
-    "community_b": 5,
-    "connection_type": "shares_context",
-    "explanation": "Inferred shared context (language ts and layer utility) with no import path between community 0 (gateway/src) and community 5 (indexer/src).",
-    "strength": 0.5,
-    "confidence": "INFERRED"
-  },
-  {
-    "community_a": 0,
-    "community_b": 7,
-    "connection_type": "shares_context",
-    "explanation": "Inferred shared context (layer utility) with no import path between community 0 (gateway/src) and community 7 (web/src/lib: private-fetch).",
-    "strength": 0.5,
-    "confidence": "INFERRED"
-  },
-  {
-    "community_a": 0,
-    "community_b": 8,
-    "connection_type": "shares_context",
-    "explanation": "Inferred shared context (layer utility) with no import path between community 0 (gateway/src) and community 8 (orphans).",
+    "explanation": "Inferred shared context (layer utility) with no import path between community 1 (gateway/src) and community 4 (cli/src/anna_cli: node).",
     "strength": 0.5,
     "confidence": "INFERRED"
   },
@@ -99,7 +91,15 @@
     "community_a": 1,
     "community_b": 5,
     "connection_type": "shares_context",
-    "explanation": "Inferred shared context (layer utility) with no import path between community 1 (cli/src/anna_cli: main) and community 5 (indexer/src).",
+    "explanation": "Inferred shared context (language ts) with no import path between community 1 (gateway/src) and community 5 (indexer/src).",
+    "strength": 0.5,
+    "confidence": "INFERRED"
+  },
+  {
+    "community_a": 1,
+    "community_b": 6,
+    "connection_type": "shares_context",
+    "explanation": "Inferred shared context (layer utility) with no import path between community 1 (gateway/src) and community 6 (cli/src/anna_cli: torrent).",
     "strength": 0.5,
     "confidence": "INFERRED"
   },
@@ -107,7 +107,7 @@
     "community_a": 1,
     "community_b": 7,
     "connection_type": "shares_context",
-    "explanation": "Inferred shared context (layer utility) with no import path between community 1 (cli/src/anna_cli: main) and community 7 (web/src/lib: private-fetch).",
+    "explanation": "Inferred shared context (layer utility) with no import path between community 1 (gateway/src) and community 7 (web/src/lib: private-fetch).",
     "strength": 0.5,
     "confidence": "INFERRED"
   },
@@ -115,7 +115,7 @@
     "community_a": 1,
     "community_b": 8,
     "connection_type": "shares_context",
-    "explanation": "Inferred shared context (layer utility) with no import path between community 1 (cli/src/anna_cli: main) and community 8 (orphans).",
+    "explanation": "Inferred shared context (layer utility) with no import path between community 1 (gateway/src) and community 8 (orphans).",
     "strength": 0.5,
     "confidence": "INFERRED"
   },
@@ -136,26 +136,26 @@
     "confidence": "INFERRED"
   },
   {
-    "community_a": 3,
+    "community_a": 4,
     "community_b": 6,
     "connection_type": "shares_context",
-    "explanation": "Inferred shared context (layer testing) with no import path between community 3 (web/src/lib: crypto) and community 6 (cli/src/anna_cli: torrent).",
+    "explanation": "Inferred shared context (language py and layer utility) with no import path between community 4 (cli/src/anna_cli: node) and community 6 (cli/src/anna_cli: torrent).",
     "strength": 0.5,
     "confidence": "INFERRED"
   },
   {
     "community_a": 4,
-    "community_b": 5,
+    "community_b": 7,
     "connection_type": "shares_context",
-    "explanation": "Inferred shared context (layer utility) with no import path between community 4 (cli/src/anna_cli: node) and community 5 (indexer/src).",
+    "explanation": "Inferred shared context (layer utility) with no import path between community 4 (cli/src/anna_cli: node) and community 7 (web/src/lib: private-fetch).",
     "strength": 0.5,
     "confidence": "INFERRED"
   },
   {
     "community_a": 4,
-    "community_b": 6,
+    "community_b": 8,
     "connection_type": "shares_context",
-    "explanation": "Inferred shared context (language py) with no import path between community 4 (cli/src/anna_cli: node) and community 6 (cli/src/anna_cli: torrent).",
+    "explanation": "Inferred shared context (layer utility) with no import path between community 4 (cli/src/anna_cli: node) and community 8 (orphans).",
     "strength": 0.5,
     "confidence": "INFERRED"
   }

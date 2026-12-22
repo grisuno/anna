@@ -1,6 +1,6 @@
 # gateway/src
 
-*Community 0 | 17 files | cohesion 1.00*
+*Community 1 | 17 files | cohesion 1.00*
 
 ## Definition
 
@@ -68,13 +68,14 @@ This community groups 17 file(s) rooted at `gateway/src` with dominant language 
 
 ## Connections
 
-- [INFERRED] shares_context community 0 <-> 1 (strength 0.5): Inferred shared context (layer utility) with no import path between community 0 (gateway/src) and community 1 (cli/src/anna_cli: main).
-- [INFERRED] shares_context community 0 <-> 2 (strength 0.5): Inferred shared context (language ts) with no import path between community 0 (gateway/src) and community 2 (web/src/lib: gateway).
-- [INFERRED] shares_context community 0 <-> 3 (strength 0.5): Inferred shared context (language ts) with no import path between community 0 (gateway/src) and community 3 (web/src/lib: crypto).
-- [INFERRED] shares_context community 0 <-> 4 (strength 0.5): Inferred shared context (layer utility) with no import path between community 0 (gateway/src) and community 4 (cli/src/anna_cli: node).
-- [INFERRED] shares_context community 0 <-> 5 (strength 0.5): Inferred shared context (language ts and layer utility) with no import path between community 0 (gateway/src) and community 5 (indexer/src).
-- [INFERRED] shares_context community 0 <-> 7 (strength 0.5): Inferred shared context (layer utility) with no import path between community 0 (gateway/src) and community 7 (web/src/lib: private-fetch).
-- [INFERRED] shares_context community 0 <-> 8 (strength 0.5): Inferred shared context (layer utility) with no import path between community 0 (gateway/src) and community 8 (orphans).
+- [INFERRED] shares_context community 0 <-> 1 (strength 0.5): Inferred shared context (layer utility) with no import path between community 0 (cli/src/anna_cli: main) and community 1 (gateway/src).
+- [INFERRED] shares_context community 1 <-> 2 (strength 0.5): Inferred shared context (language ts) with no import path between community 1 (gateway/src) and community 2 (web/src/lib: gateway).
+- [INFERRED] shares_context community 1 <-> 3 (strength 0.5): Inferred shared context (language ts) with no import path between community 1 (gateway/src) and community 3 (web/src/lib: crypto).
+- [INFERRED] shares_context community 1 <-> 4 (strength 0.5): Inferred shared context (layer utility) with no import path between community 1 (gateway/src) and community 4 (cli/src/anna_cli: node).
+- [INFERRED] shares_context community 1 <-> 5 (strength 0.5): Inferred shared context (language ts) with no import path between community 1 (gateway/src) and community 5 (indexer/src).
+- [INFERRED] shares_context community 1 <-> 6 (strength 0.5): Inferred shared context (layer utility) with no import path between community 1 (gateway/src) and community 6 (cli/src/anna_cli: torrent).
+- [INFERRED] shares_context community 1 <-> 7 (strength 0.5): Inferred shared context (layer utility) with no import path between community 1 (gateway/src) and community 7 (web/src/lib: private-fetch).
+- [INFERRED] shares_context community 1 <-> 8 (strength 0.5): Inferred shared context (layer utility) with no import path between community 1 (gateway/src) and community 8 (orphans).
 
 ## Risks
 

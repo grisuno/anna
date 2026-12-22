@@ -219,36 +219,36 @@
 - Layer: utility
 - Language: py
 - Symbols:
-  - `_write_secret` (function, line 89) `def _write_secret(path, text)`
-  - `_require_address` (function, line 94) `def _require_address(value, env_name, label)`
-  - `cmd_magnet` (function, line 101) `def cmd_magnet(args)`
-  - `cmd_publish` (function, line 122) `def cmd_publish(args)`
-  - `_load_checkpoint` (function, line 219) `def _load_checkpoint(path, registry, collections)`
-  - `cmd_index` (function, line 230) `def cmd_index(args)`
-  - `cmd_catalog_search` (function, line 286) `def cmd_catalog_search(args)`
-  - `cmd_catalog_show` (function, line 311) `def cmd_catalog_show(args)`
-  - `cmd_catalog_locate` (function, line 328) `def cmd_catalog_locate(args)`
-  - `cmd_doctor` (function, line 391) `def cmd_doctor(args)`
-  - `cmd_node_init` (function, line 408) `def cmd_node_init(args)`
-  - `cmd_node_assign` (function, line 427) `def cmd_node_assign(args)`
-  - `cmd_node_status` (function, line 461) `def cmd_node_status(args)`
-  - `cmd_catalog_torrents_sync` (function, line 485) `def cmd_catalog_torrents_sync(args)`
-  - `cmd_catalog_torrents_index` (function, line 492) `def cmd_catalog_torrents_index(args)`
-  - `cmd_keys_generate` (function, line 507) `def cmd_keys_generate(args)`
-  - `cmd_encrypt` (function, line 517) `def cmd_encrypt(args)`
-  - `cmd_decrypt` (function, line 528) `def cmd_decrypt(args)`
-  - `cmd_decrypt_cap` (function, line 536) `def cmd_decrypt_cap(args)`
-  - `cmd_ipfs_add` (function, line 548) `def cmd_ipfs_add(args)`
-  - `cmd_torrent_create` (function, line 553) `def cmd_torrent_create(args)`
-  - `cmd_seed` (function, line 598) `def cmd_seed(args)`
-  - `cmd_collections_create` (function, line 610) `def cmd_collections_create(args)`
-  - `cmd_collections_grant` (function, line 624) `def cmd_collections_grant(args)`
-  - `cmd_collections_archive` (function, line 635) `def cmd_collections_archive(args)`
-  - `cmd_moderate_withdraw` (function, line 643) `def cmd_moderate_withdraw(args)`
-  - `cmd_moderate_restore` (function, line 651) `def cmd_moderate_restore(args)`
-  - `build_parser` (function, line 659) `def build_parser()`
-  - `main` (function, line 859) `def main(argv)`
-  - `progress` (function, line 493) `def progress(count)`
+  - `_write_secret` (function, line 94) `def _write_secret(path, text)`
+  - `_require_address` (function, line 99) `def _require_address(value, env_name, label)`
+  - `cmd_magnet` (function, line 106) `def cmd_magnet(args)`
+  - `cmd_publish` (function, line 127) `def cmd_publish(args)`
+  - `_load_checkpoint` (function, line 224) `def _load_checkpoint(path, registry, collections)`
+  - `cmd_index` (function, line 235) `def cmd_index(args)`
+  - `cmd_catalog_search` (function, line 291) `def cmd_catalog_search(args)`
+  - `cmd_catalog_show` (function, line 316) `def cmd_catalog_show(args)`
+  - `cmd_catalog_locate` (function, line 333) `def cmd_catalog_locate(args)`
+  - `cmd_doctor` (function, line 396) `def cmd_doctor(args)`
+  - `cmd_node_init` (function, line 413) `def cmd_node_init(args)`
+  - `cmd_node_assign` (function, line 432) `def cmd_node_assign(args)`
+  - `cmd_node_status` (function, line 466) `def cmd_node_status(args)`
+  - `cmd_catalog_torrents_sync` (function, line 490) `def cmd_catalog_torrents_sync(args)`
+  - `cmd_catalog_torrents_index` (function, line 497) `def cmd_catalog_torrents_index(args)`
+  - `cmd_keys_generate` (function, line 512) `def cmd_keys_generate(args)`
+  - `cmd_encrypt` (function, line 522) `def cmd_encrypt(args)`
+  - `cmd_decrypt` (function, line 533) `def cmd_decrypt(args)`
+  - `cmd_decrypt_cap` (function, line 541) `def cmd_decrypt_cap(args)`
+  - `cmd_ipfs_add` (function, line 553) `def cmd_ipfs_add(args)`
+  - `cmd_torrent_create` (function, line 558) `def cmd_torrent_create(args)`
+  - `cmd_seed` (function, line 603) `def cmd_seed(args)`
+  - `cmd_collections_create` (function, line 615) `def cmd_collections_create(args)`
+  - `cmd_collections_grant` (function, line 629) `def cmd_collections_grant(args)`
+  - `cmd_collections_archive` (function, line 640) `def cmd_collections_archive(args)`
+  - `cmd_moderate_withdraw` (function, line 648) `def cmd_moderate_withdraw(args)`
+  - `cmd_moderate_restore` (function, line 656) `def cmd_moderate_restore(args)`
+  - `build_parser` (function, line 664) `def build_parser()`
+  - `main` (function, line 864) `def main(argv)`
+  - `progress` (function, line 498) `def progress(count)`
 - Depends on: `cli/src/anna_cli/aa_torrents.py`, `cli/src/anna_cli/abi.py`, `cli/src/anna_cli/ann1.py`, `cli/src/anna_cli/bridge.py`, `cli/src/anna_cli/catalog.py`, `cli/src/anna_cli/chain.py`, `cli/src/anna_cli/crypto.py`, `cli/src/anna_cli/doctor.py`, `cli/src/anna_cli/events.py`, `cli/src/anna_cli/index.py`, `cli/src/anna_cli/ipfs.py`, `cli/src/anna_cli/keccak.py`, `cli/src/anna_cli/magnet.py`, `cli/src/anna_cli/node.py`, `cli/src/anna_cli/pure.py`, `cli/src/anna_cli/rpc.py`, `cli/src/anna_cli/seed.py`, `cli/src/anna_cli/torrent.py`
 
 ## cli/src/anna_cli/node.py
@@ -300,7 +300,7 @@
   - `chain_id` (method, line 39) `def chain_id(self)`
   - `get_logs` (method, line 42) `def get_logs(self, address, topics, from_block, to_block)`
   - `get_code` (method, line 55) `def get_code(self, address)`
-- Imported by: `cli/src/anna_cli/chain.py`, `cli/src/anna_cli/main.py`
+- Imported by: `cli/src/anna_cli/chain.py`, `cli/src/anna_cli/main.py`, `cli/tests/test_cli.py`
 
 ## cli/src/anna_cli/seed.py
 - Layer: data_access

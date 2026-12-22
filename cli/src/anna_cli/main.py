@@ -83,6 +83,11 @@ LICENSES = {
 }
 ROLES = {"none": 0, "viewer": 1, "editor": 2, "owner": 3}
 ZERO_COLLECTION = "0x" + "00" * 32
+EXIT_OK = 0
+EXIT_USAGE = 1
+EXIT_NETWORK = 2
+EXIT_CRYPTO = 3
+EXIT_CHAIN = 4
 DEFAULT_RPC = os.environ.get("ANNA_RPC_URL", "http://127.0.0.1:8545")
 
 
@@ -861,22 +866,25 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     try:
         return args.func(args) or 0
+    except CryptoUnavailable as exc:
+        print(f"anna: {exc}", file=sys.stderr)
+        return EXIT_CRYPTO
+    except ChainError as exc:
+        print(f"anna: {exc}", file=sys.stderr)
+        return EXIT_CHAIN
+    except (RpcError, CatalogError, TorrentsError, IpfsError) as exc:
+        print(f"anna: {exc}", file=sys.stderr)
+        return EXIT_NETWORK
     except (
         MagnetError,
-        RpcError,
-        ChainError,
-        CryptoUnavailable,
         SeedUnavailable,
-        IpfsError,
-        CatalogError,
-        TorrentsError,
         NodeError,
         ValueError,
         FileNotFoundError,
         json.JSONDecodeError,
     ) as exc:
         print(f"anna: {exc}", file=sys.stderr)
-        return 1
+        return EXIT_USAGE
 
 
 if __name__ == "__main__":

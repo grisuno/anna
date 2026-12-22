@@ -117,11 +117,14 @@
   - `test_catalog_torrents_sync` (function, line 196) `def test_catalog_torrents_sync(capsys, monkeypatch, tmp_path)`
   - `test_version_flag` (function, line 221) `def test_version_flag(capsys)`
   - `test_index_checkpoint_resumes` (function, line 228) `def test_index_checkpoint_resumes(monkeypatch, tmp_path, capsys)`
+  - `test_exit_codes` (function, line 263) `def test_exit_codes(monkeypatch)`
   - `FakeRpc` (class, line 234) `class FakeRpc`
   - `__init__` (method, line 235) `def __init__(self, url)`
   - `block_number` (method, line 238) `def block_number(self)`
   - `get_logs` (method, line 241) `def get_logs(self, address, topics, start, end)`
   - `chain_id` (method, line 245) `def chain_id(self)`
+  - `handler` (function, line 276) `def handler(args, error)`
+- Depends on: `cli/src/anna_cli/rpc.py`
 
 ## cli/tests/test_crypto.py
 - Layer: testing

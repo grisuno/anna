@@ -3,6 +3,8 @@ Previous: [SYMBOLS.md](SYMBOLS.md)
 
 | Symbol | Kind | File:Line | Signature |
 |--------|------|-----------|-----------|
+| `cell` | function | `gateway/src/ui.ts:104` | `` |
+| `load` | function | `gateway/src/ui.ts:126` | `` |
 | `magnetFor` | function | `gateway/src/ui.ts:111` | `` |
 | `short` | function | `gateway/src/ui.ts:120` | `` |
 | `FakeSocket` | class | `gateway/test/tracker.test.ts:5` | `` |

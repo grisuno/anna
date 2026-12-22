@@ -121,36 +121,36 @@ Pages: [SYMBOLS.md](SYMBOLS.md), [SYMBOLS_p2.md](SYMBOLS_p2.md)
 | `_parse_xt` | function | `cli/src/anna_cli/magnet.py:26` | `def _parse_xt(value)` |
 | `infohash_hex` | method | `cli/src/anna_cli/magnet.py:22` | `def infohash_hex(self)` |
 | `parse_magnet` | function | `cli/src/anna_cli/magnet.py:53` | `def parse_magnet(uri)` |
-| `_load_checkpoint` | function | `cli/src/anna_cli/main.py:219` | `def _load_checkpoint(path, registry, collections)` |
-| `_require_address` | function | `cli/src/anna_cli/main.py:94` | `def _require_address(value, env_name, label)` |
-| `_write_secret` | function | `cli/src/anna_cli/main.py:89` | `def _write_secret(path, text)` |
-| `build_parser` | function | `cli/src/anna_cli/main.py:659` | `def build_parser()` |
-| `cmd_catalog_locate` | function | `cli/src/anna_cli/main.py:328` | `def cmd_catalog_locate(args)` |
-| `cmd_catalog_search` | function | `cli/src/anna_cli/main.py:286` | `def cmd_catalog_search(args)` |
-| `cmd_catalog_show` | function | `cli/src/anna_cli/main.py:311` | `def cmd_catalog_show(args)` |
-| `cmd_catalog_torrents_index` | function | `cli/src/anna_cli/main.py:492` | `def cmd_catalog_torrents_index(args)` |
-| `cmd_catalog_torrents_sync` | function | `cli/src/anna_cli/main.py:485` | `def cmd_catalog_torrents_sync(args)` |
-| `cmd_collections_archive` | function | `cli/src/anna_cli/main.py:635` | `def cmd_collections_archive(args)` |
-| `cmd_collections_create` | function | `cli/src/anna_cli/main.py:610` | `def cmd_collections_create(args)` |
-| `cmd_collections_grant` | function | `cli/src/anna_cli/main.py:624` | `def cmd_collections_grant(args)` |
-| `cmd_decrypt` | function | `cli/src/anna_cli/main.py:528` | `def cmd_decrypt(args)` |
-| `cmd_decrypt_cap` | function | `cli/src/anna_cli/main.py:536` | `def cmd_decrypt_cap(args)` |
-| `cmd_doctor` | function | `cli/src/anna_cli/main.py:391` | `def cmd_doctor(args)` |
-| `cmd_encrypt` | function | `cli/src/anna_cli/main.py:517` | `def cmd_encrypt(args)` |
-| `cmd_index` | function | `cli/src/anna_cli/main.py:230` | `def cmd_index(args)` |
-| `cmd_ipfs_add` | function | `cli/src/anna_cli/main.py:548` | `def cmd_ipfs_add(args)` |
-| `cmd_keys_generate` | function | `cli/src/anna_cli/main.py:507` | `def cmd_keys_generate(args)` |
-| `cmd_magnet` | function | `cli/src/anna_cli/main.py:101` | `def cmd_magnet(args)` |
-| `cmd_moderate_restore` | function | `cli/src/anna_cli/main.py:651` | `def cmd_moderate_restore(args)` |
-| `cmd_moderate_withdraw` | function | `cli/src/anna_cli/main.py:643` | `def cmd_moderate_withdraw(args)` |
-| `cmd_node_assign` | function | `cli/src/anna_cli/main.py:427` | `def cmd_node_assign(args)` |
-| `cmd_node_init` | function | `cli/src/anna_cli/main.py:408` | `def cmd_node_init(args)` |
-| `cmd_node_status` | function | `cli/src/anna_cli/main.py:461` | `def cmd_node_status(args)` |
-| `cmd_publish` | function | `cli/src/anna_cli/main.py:122` | `def cmd_publish(args)` |
-| `cmd_seed` | function | `cli/src/anna_cli/main.py:598` | `def cmd_seed(args)` |
-| `cmd_torrent_create` | function | `cli/src/anna_cli/main.py:553` | `def cmd_torrent_create(args)` |
-| `main` | function | `cli/src/anna_cli/main.py:859` | `def main(argv)` |
-| `progress` | function | `cli/src/anna_cli/main.py:493` | `def progress(count)` |
+| `_load_checkpoint` | function | `cli/src/anna_cli/main.py:224` | `def _load_checkpoint(path, registry, collections)` |
+| `_require_address` | function | `cli/src/anna_cli/main.py:99` | `def _require_address(value, env_name, label)` |
+| `_write_secret` | function | `cli/src/anna_cli/main.py:94` | `def _write_secret(path, text)` |
+| `build_parser` | function | `cli/src/anna_cli/main.py:664` | `def build_parser()` |
+| `cmd_catalog_locate` | function | `cli/src/anna_cli/main.py:333` | `def cmd_catalog_locate(args)` |
+| `cmd_catalog_search` | function | `cli/src/anna_cli/main.py:291` | `def cmd_catalog_search(args)` |
+| `cmd_catalog_show` | function | `cli/src/anna_cli/main.py:316` | `def cmd_catalog_show(args)` |
+| `cmd_catalog_torrents_index` | function | `cli/src/anna_cli/main.py:497` | `def cmd_catalog_torrents_index(args)` |
+| `cmd_catalog_torrents_sync` | function | `cli/src/anna_cli/main.py:490` | `def cmd_catalog_torrents_sync(args)` |
+| `cmd_collections_archive` | function | `cli/src/anna_cli/main.py:640` | `def cmd_collections_archive(args)` |
+| `cmd_collections_create` | function | `cli/src/anna_cli/main.py:615` | `def cmd_collections_create(args)` |
+| `cmd_collections_grant` | function | `cli/src/anna_cli/main.py:629` | `def cmd_collections_grant(args)` |
+| `cmd_decrypt` | function | `cli/src/anna_cli/main.py:533` | `def cmd_decrypt(args)` |
+| `cmd_decrypt_cap` | function | `cli/src/anna_cli/main.py:541` | `def cmd_decrypt_cap(args)` |
+| `cmd_doctor` | function | `cli/src/anna_cli/main.py:396` | `def cmd_doctor(args)` |
+| `cmd_encrypt` | function | `cli/src/anna_cli/main.py:522` | `def cmd_encrypt(args)` |
+| `cmd_index` | function | `cli/src/anna_cli/main.py:235` | `def cmd_index(args)` |
+| `cmd_ipfs_add` | function | `cli/src/anna_cli/main.py:553` | `def cmd_ipfs_add(args)` |
+| `cmd_keys_generate` | function | `cli/src/anna_cli/main.py:512` | `def cmd_keys_generate(args)` |
+| `cmd_magnet` | function | `cli/src/anna_cli/main.py:106` | `def cmd_magnet(args)` |
+| `cmd_moderate_restore` | function | `cli/src/anna_cli/main.py:656` | `def cmd_moderate_restore(args)` |
+| `cmd_moderate_withdraw` | function | `cli/src/anna_cli/main.py:648` | `def cmd_moderate_withdraw(args)` |
+| `cmd_node_assign` | function | `cli/src/anna_cli/main.py:432` | `def cmd_node_assign(args)` |
+| `cmd_node_init` | function | `cli/src/anna_cli/main.py:413` | `def cmd_node_init(args)` |
+| `cmd_node_status` | function | `cli/src/anna_cli/main.py:466` | `def cmd_node_status(args)` |
+| `cmd_publish` | function | `cli/src/anna_cli/main.py:127` | `def cmd_publish(args)` |
+| `cmd_seed` | function | `cli/src/anna_cli/main.py:603` | `def cmd_seed(args)` |
+| `cmd_torrent_create` | function | `cli/src/anna_cli/main.py:558` | `def cmd_torrent_create(args)` |
+| `main` | function | `cli/src/anna_cli/main.py:864` | `def main(argv)` |
+| `progress` | function | `cli/src/anna_cli/main.py:498` | `def progress(count)` |
 | `Assignment` | class | `cli/src/anna_cli/node.py:87` | `class Assignment` |
 | `NodeError` | class | `cli/src/anna_cli/node.py:37` | `class NodeError(ValueError)` |
 | `NodeIdentity` | class | `cli/src/anna_cli/node.py:74` | `class NodeIdentity` |
@@ -266,8 +266,10 @@ Pages: [SYMBOLS.md](SYMBOLS.md), [SYMBOLS_p2.md](SYMBOLS_p2.md)
 | `block_number` | method | `cli/tests/test_cli.py:238` | `def block_number(self)` |
 | `chain_id` | method | `cli/tests/test_cli.py:245` | `def chain_id(self)` |
 | `get_logs` | method | `cli/tests/test_cli.py:241` | `def get_logs(self, address, topics, start, end)` |
+| `handler` | function | `cli/tests/test_cli.py:276` | `def handler(args, error)` |
 | `test_catalog_search_prints_records` | function | `cli/tests/test_cli.py:135` | `def test_catalog_search_prints_records(capsys, monkeypatch)` |
 | `test_catalog_torrents_sync` | function | `cli/tests/test_cli.py:196` | `def test_catalog_torrents_sync(capsys, monkeypatch, tmp_path)` |
+| `test_exit_codes` | function | `cli/tests/test_cli.py:263` | `def test_exit_codes(monkeypatch)` |
 | `test_index_checkpoint_resumes` | function | `cli/tests/test_cli.py:228` | `def test_index_checkpoint_resumes(monkeypatch, tmp_path, capsys)` |
 | `test_index_without_addresses_fails` | function | `cli/tests/test_cli.py:45` | `def test_index_without_addresses_fails(capsys)` |
 | `test_invalid_magnet_returns_error` | function | `cli/tests/test_cli.py:22` | `def test_invalid_magnet_returns_error(capsys)` |
@@ -494,7 +496,5 @@ Pages: [SYMBOLS.md](SYMBOLS.md), [SYMBOLS_p2.md](SYMBOLS_p2.md)
 | `send` | method | `gateway/src/tracker.ts:103` | `` |
 | `webSocketClose` | method | `gateway/src/tracker.ts:85` | `` |
 | `webSocketMessage` | method | `gateway/src/tracker.ts:30` | `` |
-| `cell` | function | `gateway/src/ui.ts:104` | `` |
-| `load` | function | `gateway/src/ui.ts:126` | `` |
 
 Next: [SYMBOLS_p2.md](SYMBOLS_p2.md)

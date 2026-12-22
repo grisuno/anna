@@ -258,3 +258,23 @@ def test_index_checkpoint_resumes(monkeypatch, tmp_path, capsys):
     assert calls == []
     assert main(["index", "--registry", "0x" + "11" * 20, "--rpc", "http://127.0.0.1:1", "--out", str(out), "--checkpoint", str(checkpoint)]) == 1
     assert "different contracts" in capsys.readouterr().err
+
+
+def test_exit_codes(monkeypatch):
+    import anna_cli.main as main_module
+    from anna_cli.chain import ChainError
+    from anna_cli.crypto import CryptoUnavailable
+    from anna_cli.rpc import RpcError
+
+    magnet = "magnet:?xt=urn:btih:" + "11" * 20
+    for error, code in (
+        (RpcError("down"), 2),
+        (ChainError("reverted"), 4),
+        (CryptoUnavailable("missing"), 3),
+        (ValueError("bad"), 1),
+    ):
+        def handler(args, error=error):
+            raise error
+
+        monkeypatch.setattr(main_module, "cmd_magnet", handler)
+        assert main(["magnet", magnet]) == code

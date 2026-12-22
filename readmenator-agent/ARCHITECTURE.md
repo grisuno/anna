@@ -34,6 +34,7 @@
 - `cli/tests/test_aa_torrents.py` -> `cli/src/anna_cli/aa_torrents.py`
 - `cli/tests/test_ann1.py` -> `cli/src/anna_cli/ann1.py`
 - `cli/tests/test_bencode.py` -> `cli/src/anna_cli/bencode.py`
+- `cli/tests/test_cli.py` -> `cli/src/anna_cli/rpc.py`
 - `cli/tests/test_doctor.py` -> `cli/src/anna_cli/doctor.py`
 - `cli/tests/test_ipfs.py` -> `cli/src/anna_cli/ipfs.py`
 - `cli/tests/test_keccak.py` -> `cli/src/anna_cli/keccak.py`
@@ -140,7 +141,7 @@
 - `cli/tests/test_bencode.py` -> pytest, random
 - `cli/tests/test_bridge.py` -> anna_cli.bridge, pytest
 - `cli/tests/test_catalog.py` -> anna_cli.catalog, io, json, pytest, urllib.error
-- `cli/tests/test_cli.py` -> anna_cli, anna_cli.abi, anna_cli.main, gzip, importlib, io, json, pytest
+- `cli/tests/test_cli.py` -> anna_cli, anna_cli.abi, anna_cli.chain, anna_cli.crypto, anna_cli.main, gzip, importlib, io, json, pytest
 - `cli/tests/test_crypto.py` -> anna_cli.crypto, pytest
 - `cli/tests/test_encryption_bdd.py` -> anna_cli.crypto, pytest, pytest_bdd
 - `cli/tests/test_events.py` -> anna_cli.abi, anna_cli.events

@@ -58,10 +58,11 @@ This community groups 7 file(s) rooted at `cli/src/anna_cli` with dominant langu
 
 ## Connections
 
-- [EXTRACTED] depends_on community 1 <-> 4 (strength 0.9): Extracted import edge crosses communities: cli/src/anna_cli/main.py imports cli/src/anna_cli/aa_torrents.py.
-- [INFERRED] shares_context community 0 <-> 4 (strength 0.5): Inferred shared context (layer utility) with no import path between community 0 (gateway/src) and community 4 (cli/src/anna_cli: node).
-- [INFERRED] shares_context community 4 <-> 5 (strength 0.5): Inferred shared context (layer utility) with no import path between community 4 (cli/src/anna_cli: node) and community 5 (indexer/src).
-- [INFERRED] shares_context community 4 <-> 6 (strength 0.5): Inferred shared context (language py) with no import path between community 4 (cli/src/anna_cli: node) and community 6 (cli/src/anna_cli: torrent).
+- [EXTRACTED] depends_on community 0 <-> 4 (strength 0.9): Extracted import edge crosses communities: cli/src/anna_cli/main.py imports cli/src/anna_cli/aa_torrents.py.
+- [INFERRED] shares_context community 1 <-> 4 (strength 0.5): Inferred shared context (layer utility) with no import path between community 1 (gateway/src) and community 4 (cli/src/anna_cli: node).
+- [INFERRED] shares_context community 4 <-> 6 (strength 0.5): Inferred shared context (language py and layer utility) with no import path between community 4 (cli/src/anna_cli: node) and community 6 (cli/src/anna_cli: torrent).
+- [INFERRED] shares_context community 4 <-> 7 (strength 0.5): Inferred shared context (layer utility) with no import path between community 4 (cli/src/anna_cli: node) and community 7 (web/src/lib: private-fetch).
+- [INFERRED] shares_context community 4 <-> 8 (strength 0.5): Inferred shared context (layer utility) with no import path between community 4 (cli/src/anna_cli: node) and community 8 (orphans).
 
 ## Risks
 

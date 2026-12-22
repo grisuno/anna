@@ -11,6 +11,11 @@ pip install -e "cli[chain,crypto,test]"
 anna --help
 ```
 
+## Exit codes
+
+`0` ok · `1` usage or local validation · `2` network (RPC, catalog, torrents, IPFS) ·
+`3` crypto extras unavailable · `4` chain transaction error.
+
 ## Releasing
 
 The `release` GitHub workflow publishes tagged releases with PyPI Trusted

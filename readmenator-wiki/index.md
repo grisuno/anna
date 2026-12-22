@@ -9,7 +9,7 @@
 
 The codebase centres on `main.py`, `config.ts`, `App.tsx`. Architecturally it is 5 layers, dominant utility (62 files) across 9 import-based communities. Recorded risk surface: 0 security findings and 0 dependency cycles.
 
-Surprising tissue lives between gateway/src, cli/src/anna_cli: main, web/src/lib: gateway: 5 extracted cross-community imports and 15 inferred bridges. Follow `connections.json` sorted by strength before refactoring.
+Surprising tissue lives between cli/src/anna_cli: main, gateway/src, web/src/lib: gateway: 5 extracted cross-community imports and 15 inferred bridges. Follow `connections.json` sorted by strength before refactoring.
 
 Open work clusters around documentation (8% file coverage), 0 security findings, 7 taint paths, and 5 suggested exploration questions in `queries.md`.
 
@@ -18,13 +18,13 @@ Open work clusters around documentation (8% file coverage), 0 security findings,
 | Metric | Value |
 |--------|-------|
 | Files | 120 |
-| Symbols | 703 |
-| Resolved imports | 111 |
+| Symbols | 705 |
+| Resolved imports | 112 |
 | Languages | js, py, sh, ts, tsx |
 | Communities | 9 |
 | Doc coverage | 8% (9/120 files) |
 | Security findings | 0 |
-| Estimated read cost | ~4932 tokens (chars/4, offline so $0) |
+| Estimated read cost | ~4938 tokens (chars/4, offline so $0) |
 
 ## Reading Order
 
@@ -39,15 +39,15 @@ readmenator query "<question>" --target anna
 
 ## Concept Wiki
 
-- [gateway/src (17 files, cohesion 1.00)](./community_0_gateway_src.md)
-- [cli/src/anna_cli: main (16 files, cohesion 0.78)](./community_1_cli_src_anna_cli_main.md)
+- [cli/src/anna_cli: main (17 files, cohesion 0.79)](./community_0_cli_src_anna_cli_main.md)
+- [gateway/src (17 files, cohesion 1.00)](./community_1_gateway_src.md)
 - [web/src/lib: gateway (15 files, cohesion 0.79)](./community_2_web_src_lib_gateway.md)
 - [web/src/lib: crypto (10 files, cohesion 0.63)](./community_3_web_src_lib_crypto.md)
 - [cli/src/anna_cli: node (7 files, cohesion 0.67)](./community_4_cli_src_anna_cli_node.md)
 - [indexer/src (5 files, cohesion 1.00)](./community_5_indexer_src.md)
 - [cli/src/anna_cli: torrent (4 files, cohesion 0.75)](./community_6_cli_src_anna_cli_torrent.md)
 - [web/src/lib: private-fetch (3 files, cohesion 0.67)](./community_7_web_src_lib_private_fetch.md)
-- [orphans (43 files, cohesion 0.00)](./community_8_orphans.md)
+- [orphans (42 files, cohesion 0.00)](./community_8_orphans.md)
 
 ## God Nodes
 
@@ -61,16 +61,16 @@ readmenator query "<question>" --target anna
 
 ## Strongest Connections
 
-- 1 -> 4: depends_on (strength 0.9, EXTRACTED)
-- 1 -> 3: depends_on (strength 0.9, EXTRACTED)
-- 1 -> 6: depends_on (strength 0.9, EXTRACTED)
+- 0 -> 4: depends_on (strength 0.9, EXTRACTED)
+- 0 -> 3: depends_on (strength 0.9, EXTRACTED)
+- 0 -> 6: depends_on (strength 0.9, EXTRACTED)
 - 2 -> 3: depends_on (strength 0.9, EXTRACTED)
 - 2 -> 7: depends_on (strength 0.9, EXTRACTED)
 - 0 -> 1: shares_context (strength 0.5, INFERRED)
-- 0 -> 2: shares_context (strength 0.5, INFERRED)
-- 0 -> 3: shares_context (strength 0.5, INFERRED)
-- 0 -> 4: shares_context (strength 0.5, INFERRED)
-- 0 -> 5: shares_context (strength 0.5, INFERRED)
+- 0 -> 7: shares_context (strength 0.5, INFERRED)
+- 0 -> 8: shares_context (strength 0.5, INFERRED)
+- 1 -> 2: shares_context (strength 0.5, INFERRED)
+- 1 -> 3: shares_context (strength 0.5, INFERRED)
 
 ## Navigation Tips
 

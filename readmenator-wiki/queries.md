@@ -16,7 +16,7 @@ Log each answered question here so the wiki compounds. Format: question, answer,
 
 - Status: unanswered
 
-### Q: How are the 17 files in 'gateway/src' related to each other?
+### Q: How are the 17 files in 'cli/src/anna_cli: main' related to each other?
 
 - Status: unanswered
 
