@@ -3,6 +3,39 @@ Previous: [SYMBOLS.md](SYMBOLS.md)
 
 | Symbol | Kind | File:Line | Signature |
 |--------|------|-----------|-----------|
+| `p_function` | method | `contracts/lib/forge-std/scripts/vm.py:584` | `def p_function(self, func)` |
+| `p_functions` | method | `contracts/lib/forge-std/scripts/vm.py:580` | `def p_functions(self, cheatcodes)` |
+| `p_prelude` | method | `contracts/lib/forge-std/scripts/vm.py:512` | `def p_prelude(self, contract)` |
+| `p_struct` | method | `contracts/lib/forge-std/scripts/vm.py:566` | `def p_struct(self, struct)` |
+| `p_struct_field` | method | `contracts/lib/forge-std/scripts/vm.py:576` | `def p_struct_field(self, field)` |
+| `p_struct_fields` | method | `contracts/lib/forge-std/scripts/vm.py:572` | `def p_struct_fields(self, fields)` |
+| `p_structs` | method | `contracts/lib/forge-std/scripts/vm.py:562` | `def p_structs(self, structs)` |
+| `prefix_with_group_headers` | function | `contracts/lib/forge-std/scripts/vm.py:157` | `def prefix_with_group_headers(cheats)` |
+| `update_interface_ids` | function | `contracts/lib/forge-std/scripts/vm.py:112` | `def update_interface_ids(safe, unsafe)` |
+| `cleanup` | function | `deploy/cloudflared_tunnel.sh:21` | `` |
+| `availabilityFor` | function | `gateway/src/bridge.ts:49` | `` |
+| `groupEntriesByMd5` | function | `gateway/src/bridge.ts:39` | `` |
+| `md5FromMetadataCid` | function | `gateway/src/bridge.ts:20` | `` |
+| `normalizeMd5` | function | `gateway/src/bridge.ts:15` | `` |
+| `parseMd5List` | function | `gateway/src/bridge.ts:29` | `` |
+| `registrySnapshot` | function | `gateway/src/bridge.ts:60` | `` |
+| `value` | function | `gateway/src/bridge.ts:16` | `` |
+| `catalogTtl` | function | `gateway/src/catalog.ts:128` | `` |
+| `catalogUrl` | function | `gateway/src/catalog.ts:52` | `` |
+| `fetchCatalog` | function | `gateway/src/catalog.ts:114` | `` |
+| `integer` | function | `gateway/src/catalog.ts:74` | `` |
+| `normalizeCatalogLimit` | function | `gateway/src/catalog.ts:40` | `` |
+| `normalizeCatalogOffset` | function | `gateway/src/catalog.ts:46` | `` |
+| `normalizeCatalogQuery` | function | `gateway/src/catalog.ts:36` | `` |
+| `parseCatalog` | function | `gateway/src/catalog.ts:78` | `` |
+| `text` | function | `gateway/src/catalog.ts:70` | `` |
+| `cacheTtl` | function | `gateway/src/chain.ts:22` | `` |
+| `publicClient` | function | `gateway/src/chain.ts:18` | `` |
+| `normalizeEnsName` | function | `gateway/src/ens.ts:8` | `` |
+| `resolveGatewayUrl` | function | `gateway/src/ens.ts:17` | `` |
+| `fetchEntries` | function | `gateway/src/entries.ts:33` | `` |
+| `filterEntries` | function | `gateway/src/entries.ts:23` | `` |
+| `normalizeLimit` | function | `gateway/src/entries.ts:17` | `` |
 | `chooseTargets` | function | `gateway/src/tracker-protocol.ts:88` | `` |
 | `isOriginAllowed` | function | `gateway/src/tracker-protocol.ts:103` | `` |
 | `parseTrackerMessage` | function | `gateway/src/tracker-protocol.ts:49` | `` |

@@ -278,3 +278,64 @@ def test_exit_codes(monkeypatch):
 
         monkeypatch.setattr(main_module, "cmd_magnet", handler)
         assert main(["magnet", magnet]) == code
+
+
+def test_broadcast_cli(monkeypatch, capsys):
+    import anna_cli.main as main_module
+
+    sent = []
+
+    class FakeRpc:
+        def __init__(self, url):
+            pass
+
+        def call(self, method, params):
+            sent.append((method, params))
+            return "0xabc"
+
+    monkeypatch.setattr(main_module, "Rpc", FakeRpc)
+    assert main(["broadcast", "--raw-tx", "0x1234", "--no-confirm"]) == 0
+    assert sent == [("eth_sendRawTransaction", ["0x1234"])]
+    assert "0xabc" in capsys.readouterr().out
+
+
+def test_publish_sign_only(monkeypatch, capsys):
+    import anna_cli.main as main_module
+
+    calls = []
+
+    class FakeRpc:
+        def __init__(self, url):
+            pass
+
+        def call(self, method, params):
+            calls.append(method)
+            if method == "eth_getTransactionCount":
+                return "0x1"
+            if method == "eth_estimateGas":
+                return "0x5208"
+            if method == "eth_getBlockByNumber":
+                return {"baseFeePerGas": "0x3b9aca00"}
+            raise AssertionError(method)
+
+        def chain_id(self):
+            return 8453
+
+    monkeypatch.setattr(main_module, "Rpc", FakeRpc)
+    monkeypatch.setenv("ANNA_PRIVATE_KEY", "0x" + "11" * 32)
+    magnet = "magnet:?xt=urn:btih:" + "11" * 20
+    code = main(
+        [
+            "publish",
+            magnet,
+            "--registry",
+            "0x" + "00" * 20,
+            "--metadata-cid",
+            "ipfs://m",
+            "--sign-only",
+        ]
+    )
+    assert code == 0
+    payload = json.loads(capsys.readouterr().out)
+    assert payload["raw_tx"].startswith("0x")
+    assert "eth_sendRawTransaction" not in calls

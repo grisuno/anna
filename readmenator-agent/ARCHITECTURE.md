@@ -141,6 +141,7 @@
 - `cli/tests/test_bencode.py` -> pytest, random
 - `cli/tests/test_bridge.py` -> anna_cli.bridge, pytest
 - `cli/tests/test_catalog.py` -> anna_cli.catalog, io, json, pytest, urllib.error
+- `cli/tests/test_chain.py` -> anna_cli.chain, eth_account, pytest
 - `cli/tests/test_cli.py` -> anna_cli, anna_cli.abi, anna_cli.chain, anna_cli.crypto, anna_cli.main, gzip, importlib, io, json, pytest
 - `cli/tests/test_crypto.py` -> anna_cli.crypto, copy, pytest
 - `cli/tests/test_encryption_bdd.py` -> anna_cli.crypto, pytest, pytest_bdd

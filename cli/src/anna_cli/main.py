@@ -34,7 +34,16 @@ from .catalog import (
     locate_archive,
     lookup_md5,
 )
-from .chain import ChainError, address_of, call_uint, load_key, send_call, send_value
+from .chain import (
+    ChainError,
+    address_of,
+    broadcast_raw,
+    call_uint,
+    load_key,
+    send_call,
+    send_value,
+    sign_call,
+)
 from .doctor import run_checks
 from .crypto import (
     CryptoUnavailable,
@@ -196,6 +205,30 @@ def cmd_publish(args: argparse.Namespace) -> int:
         print(f"anonymous submitter {ephemeral.address} (key saved to {out})", file=sys.stderr)
     else:
         key = load_key(args.key_env)
+    if args.sign_only:
+        if args.update:
+            raw = sign_call(
+                rpc,
+                key,
+                registry,
+                "updateMetadata(bytes32,string,uint16)",
+                magnet.infohash_hex,
+                metadata_cid,
+                license_id,
+            )
+        else:
+            raw = sign_call(
+                rpc,
+                key,
+                registry,
+                "publish(bytes32,string,uint16,bytes32)",
+                magnet.infohash_hex,
+                metadata_cid,
+                license_id,
+                args.collection,
+            )
+        print(json.dumps({"raw_tx": raw}, indent=2, sort_keys=True))
+        return 0
     if args.update:
         tx = send_call(
             rpc,
@@ -390,6 +423,18 @@ def cmd_catalog_locate(args: argparse.Namespace) -> int:
                 print("tip: anna catalog torrents index <offsets.jsonl>")
             else:
                 print("tip: anna catalog torrents sync && anna catalog torrents index <offsets.jsonl>")
+    return 0
+
+
+def cmd_broadcast(args: argparse.Namespace) -> int:
+    raw = args.raw_tx if args.raw_tx.startswith("0x") else "0x" + args.raw_tx
+    tx_hash = broadcast_raw(
+        Rpc(args.rpc),
+        raw,
+        confirm=not args.no_confirm,
+        confirmations=args.confirmations,
+    )
+    print(tx_hash)
     return 0
 
 
@@ -666,6 +711,13 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--version", action="version", version=__version__)
     sub = parser.add_subparsers(dest="command", required=True)
 
+    broadcast = sub.add_parser("broadcast", help="send a signed raw transaction")
+    broadcast.add_argument("--raw-tx", required=True)
+    broadcast.add_argument("--rpc", default=DEFAULT_RPC)
+    broadcast.add_argument("--no-confirm", action="store_true")
+    broadcast.add_argument("--confirmations", type=int, default=1)
+    broadcast.set_defaults(func=cmd_broadcast)
+
     doctor = sub.add_parser("doctor", help="check optional dependencies, permissions and rpc")
     doctor.add_argument("--rpc", default=None)
     doctor.add_argument("--json", action="store_true")
@@ -690,6 +742,7 @@ def build_parser() -> argparse.ArgumentParser:
     publish.add_argument("--fund", type=float, default=0.0)
     publish.add_argument("--anon-key-out")
     publish.add_argument("--dry-run", action="store_true")
+    publish.add_argument("--sign-only", action="store_true", help="print the signed raw transaction")
     publish.set_defaults(func=cmd_publish)
 
     index = sub.add_parser("index", help="rebuild the index from chain events")

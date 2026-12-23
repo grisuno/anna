@@ -1,6 +1,6 @@
 # Second Brain
 
-*Last synthesized: 2026-12-22 | 120 files | 9 concept pages | offline, zero tokens*
+*Last synthesized: 2026-12-22 | 121 files | 9 concept pages | offline, zero tokens*
 
 > Raw sources -> readmenator wiki -> links (Karpathy LLM Wiki Pattern, deterministic).
 > Start here, then open one community page. Prefer grep over full reads.
@@ -11,20 +11,20 @@ The codebase centres on `main.py`, `config.ts`, `App.tsx`. Architecturally it is
 
 Surprising tissue lives between cli/src/anna_cli: main, gateway/src, web/src/lib: gateway: 5 extracted cross-community imports and 15 inferred bridges. Follow `connections.json` sorted by strength before refactoring.
 
-Open work clusters around documentation (8% file coverage), 0 security findings, 7 taint paths, and 5 suggested exploration questions in `queries.md`.
+Open work clusters around documentation (7% file coverage), 0 security findings, 7 taint paths, and 5 suggested exploration questions in `queries.md`.
 
 ## Stats
 
 | Metric | Value |
 |--------|-------|
-| Files | 120 |
-| Symbols | 719 |
+| Files | 121 |
+| Symbols | 752 |
 | Resolved imports | 112 |
 | Languages | js, py, sh, ts, tsx |
 | Communities | 9 |
-| Doc coverage | 8% (9/120 files) |
+| Doc coverage | 7% (9/121 files) |
 | Security findings | 0 |
-| Estimated read cost | ~5034 tokens (chars/4, offline so $0) |
+| Estimated read cost | ~5150 tokens (chars/4, offline so $0) |
 
 ## Reading Order
 
@@ -47,13 +47,13 @@ readmenator query "<question>" --target anna
 - [indexer/src (5 files, cohesion 1.00)](./community_5_indexer_src.md)
 - [cli/src/anna_cli: torrent (4 files, cohesion 0.75)](./community_6_cli_src_anna_cli_torrent.md)
 - [web/src/lib: private-fetch (3 files, cohesion 0.67)](./community_7_web_src_lib_private_fetch.md)
-- [orphans (42 files, cohesion 0.00)](./community_8_orphans.md)
+- [orphans (43 files, cohesion 0.00)](./community_8_orphans.md)
 
 ## God Nodes
 
 | File | Score |
 |------|-------|
-| `cli/src/anna_cli/main.py` | 39.0 |
+| `cli/src/anna_cli/main.py` | 39.1 |
 | `web/src/lib/config.ts` | 18.5 |
 | `web/src/App.tsx` | 18.2 |
 | `gateway/src/index.ts` | 16.0 |
@@ -67,10 +67,10 @@ readmenator query "<question>" --target anna
 - 2 -> 3: depends_on (strength 0.9, EXTRACTED)
 - 2 -> 7: depends_on (strength 0.9, EXTRACTED)
 - 0 -> 1: shares_context (strength 0.5, INFERRED)
+- 0 -> 5: shares_context (strength 0.5, INFERRED)
 - 0 -> 7: shares_context (strength 0.5, INFERRED)
 - 0 -> 8: shares_context (strength 0.5, INFERRED)
 - 1 -> 2: shares_context (strength 0.5, INFERRED)
-- 1 -> 3: shares_context (strength 0.5, INFERRED)
 
 ## Navigation Tips
 

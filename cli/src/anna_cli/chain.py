@@ -26,19 +26,29 @@ def address_of(private_key: str) -> str:
     return Account.from_key(private_key).address
 
 
-def wait_receipt(rpc: Rpc, tx_hash: str, timeout: float = 120.0) -> dict:
+def wait_receipt(
+    rpc: Rpc,
+    tx_hash: str,
+    timeout: float = 120.0,
+    confirmations: int = 1,
+) -> dict:
     deadline = time.monotonic() + timeout
+    receipt = None
+    needed = max(1, confirmations)
     while time.monotonic() < deadline:
-        receipt = rpc.call("eth_getTransactionReceipt", [tx_hash])
-        if receipt:
-            if int(receipt.get("status", "0x1"), 16) != 1:
+        if receipt is None:
+            receipt = rpc.call("eth_getTransactionReceipt", [tx_hash])
+            if receipt and int(receipt.get("status", "0x1"), 16) != 1:
                 raise ChainError(f"transaction reverted: {tx_hash}")
-            return receipt
+        if receipt:
+            mined = int(receipt.get("blockNumber") or "0x0", 16)
+            if rpc.block_number() >= mined + needed - 1:
+                return receipt
         time.sleep(0.5)
     raise ChainError(f"timed out waiting for receipt of {tx_hash}")
 
 
-def _send(rpc: Rpc, private_key: str, to: str, data: bytes, value: int, confirm: bool) -> str:
+def build_transaction(rpc: Rpc, private_key: str, to: str, data: bytes, value: int) -> dict:
     from eth_account import Account
 
     account = Account.from_key(private_key)
@@ -60,15 +70,47 @@ def _send(rpc: Rpc, private_key: str, to: str, data: bytes, value: int, confirm:
         transaction["type"] = 2
     else:
         transaction["gasPrice"] = int(rpc.call("eth_gasPrice"), 16)
+    return transaction
 
-    signed = account.sign_transaction(transaction)
+
+def sign_transaction(private_key: str, transaction: dict) -> str:
+    from eth_account import Account
+
+    signed = Account.from_key(private_key).sign_transaction(transaction)
     raw = getattr(signed, "raw_transaction", None)
     if raw is None:
         raw = getattr(signed, "rawTransaction")
-    tx_hash = rpc.call("eth_sendRawTransaction", ["0x" + raw.hex()])
+    return "0x" + raw.hex()
+
+
+def broadcast_raw(
+    rpc: Rpc,
+    raw: str,
+    confirm: bool = True,
+    confirmations: int = 1,
+) -> str:
+    tx_hash = rpc.call("eth_sendRawTransaction", [raw])
     if confirm:
-        wait_receipt(rpc, tx_hash)
+        wait_receipt(rpc, tx_hash, confirmations=confirmations)
     return tx_hash
+
+
+def _send(
+    rpc: Rpc,
+    private_key: str,
+    to: str,
+    data: bytes,
+    value: int,
+    confirm: bool,
+    confirmations: int = 1,
+) -> str:
+    transaction = build_transaction(rpc, private_key, to, data, value)
+    return broadcast_raw(
+        rpc,
+        sign_transaction(private_key, transaction),
+        confirm=confirm,
+        confirmations=confirmations,
+    )
 
 
 def send_call(
@@ -81,6 +123,18 @@ def send_call(
     confirm: bool = True,
 ) -> str:
     return _send(rpc, private_key, to, encode_call(signature, *args), value, confirm)
+
+
+def sign_call(
+    rpc: Rpc,
+    private_key: str,
+    to: str,
+    signature: str,
+    *args: object,
+    value: int = 0,
+) -> str:
+    transaction = build_transaction(rpc, private_key, to, encode_call(signature, *args), value)
+    return sign_transaction(private_key, transaction)
 
 
 def send_value(rpc: Rpc, private_key: str, to: str, amount_wei: int, confirm: bool = True) -> str:

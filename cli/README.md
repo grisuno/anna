@@ -44,6 +44,9 @@ commits and creates the release.
   quota-based storage share with weighted rendezvous hashing and a local manifest.
 - `anna doctor [--rpc URL] [--json]` checks optional dependencies, identity permissions,
   cache space and RPC reachability.
+- `anna publish ... --sign-only` prints the signed raw transaction instead of sending it;
+  `anna broadcast --raw-tx 0x.. [--confirmations N]` sends it from another machine, so the
+  signing key and the RPC endpoint never share a host.
 - `anna catalog search "<query>" [--limit N] [--offset N] [--json]` searches the public
   Anna's Archive metadata index remotely (Hugging Face datasets-server);
   `anna catalog show <md5>` looks one record up, and `anna catalog locate <md5>` finds the

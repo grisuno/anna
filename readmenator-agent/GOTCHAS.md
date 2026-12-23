@@ -4,7 +4,7 @@
 
 These files have the most connections. Changes here have high blast radius.
 
-- `cli/src/anna_cli/main.py` (score: 39.00)
+- `cli/src/anna_cli/main.py` (score: 39.10)
 - `web/src/lib/config.ts` (score: 18.50, imported by 8 files)
 - `web/src/App.tsx` (score: 18.20)
 - `gateway/src/index.ts` (score: 16.00)

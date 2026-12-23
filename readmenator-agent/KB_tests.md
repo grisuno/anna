@@ -98,6 +98,30 @@
   - `opener` (function, line 96) `def opener(request, timeout)`
   - `opener` (function, line 169) `def opener(request, timeout)`
 
+## cli/tests/test_chain.py
+- Layer: testing
+- Language: py
+- Symbols:
+  - `ReceiptRpc` (class, line 16) `class ReceiptRpc`
+  - `RevertedRpc` (class, line 28) `class RevertedRpc`
+  - `TxRpc` (class, line 33) `class TxRpc`
+  - `BroadcastRpc` (class, line 49) `class BroadcastRpc`
+  - `test_wait_receipt_with_confirmations` (function, line 59) `def test_wait_receipt_with_confirmations()`
+  - `test_wait_receipt_reverted` (function, line 64) `def test_wait_receipt_reverted()`
+  - `test_build_transaction_eip1559` (function, line 69) `def test_build_transaction_eip1559()`
+  - `test_build_transaction_legacy` (function, line 78) `def test_build_transaction_legacy()`
+  - `test_sign_transaction_binds_chain_id` (function, line 84) `def test_sign_transaction_binds_chain_id()`
+  - `test_broadcast_raw_without_confirm` (function, line 101) `def test_broadcast_raw_without_confirm()`
+  - `__init__` (method, line 17) `def __init__(self, head)`
+  - `call` (method, line 20) `def call(self, method, params)`
+  - `block_number` (method, line 24) `def block_number(self)`
+  - `call` (method, line 29) `def call(self, method, params)`
+  - `__init__` (method, line 34) `def __init__(self, base_fee)`
+  - `call` (method, line 37) `def call(self, method, params)`
+  - `chain_id` (method, line 45) `def chain_id(self)`
+  - `__init__` (method, line 50) `def __init__(self)`
+  - `call` (method, line 53) `def call(self, method, params)`
+
 ## cli/tests/test_cli.py
 - Layer: testing
 - Language: py
@@ -118,12 +142,21 @@
   - `test_version_flag` (function, line 221) `def test_version_flag(capsys)`
   - `test_index_checkpoint_resumes` (function, line 228) `def test_index_checkpoint_resumes(monkeypatch, tmp_path, capsys)`
   - `test_exit_codes` (function, line 263) `def test_exit_codes(monkeypatch)`
+  - `test_broadcast_cli` (function, line 283) `def test_broadcast_cli(monkeypatch, capsys)`
+  - `test_publish_sign_only` (function, line 302) `def test_publish_sign_only(monkeypatch, capsys)`
   - `FakeRpc` (class, line 234) `class FakeRpc`
+  - `FakeRpc` (class, line 288) `class FakeRpc`
+  - `FakeRpc` (class, line 307) `class FakeRpc`
   - `__init__` (method, line 235) `def __init__(self, url)`
   - `block_number` (method, line 238) `def block_number(self)`
   - `get_logs` (method, line 241) `def get_logs(self, address, topics, start, end)`
   - `chain_id` (method, line 245) `def chain_id(self)`
   - `handler` (function, line 276) `def handler(args, error)`
+  - `__init__` (method, line 289) `def __init__(self, url)`
+  - `call` (method, line 292) `def call(self, method, params)`
+  - `__init__` (method, line 308) `def __init__(self, url)`
+  - `call` (method, line 311) `def call(self, method, params)`
+  - `chain_id` (method, line 321) `def chain_id(self)`
 - Depends on: `cli/src/anna_cli/rpc.py`
 
 ## cli/tests/test_crypto.py

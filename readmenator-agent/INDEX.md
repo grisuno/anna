@@ -9,7 +9,7 @@
 | `cli/src/anna_cli/bencode.py` | - | anna_cli | 4 | 3 |
 | `cli/src/anna_cli/bridge.py` | with_md5: Attach the catalog md5 to a metadata URI as a query-style fragment. | anna_cli | 4 | 2 |
 | `cli/src/anna_cli/catalog.py` | - | anna_cli | 24 | 1 |
-| `cli/src/anna_cli/chain.py` | - | anna_cli | 8 | 1 |
+| `cli/src/anna_cli/chain.py` | - | anna_cli | 12 | 1 |
 | `cli/src/anna_cli/crypto.py` | - | anna_cli | 14 | 1 |
 | `cli/src/anna_cli/doctor.py` | - | anna_cli | 7 | 2 |
 | `cli/src/anna_cli/events.py` | - | anna_cli | 8 | 1 |
@@ -17,7 +17,7 @@
 | `cli/src/anna_cli/ipfs.py` | - | anna_cli | 2 | 2 |
 | `cli/src/anna_cli/keccak.py` | - | anna_cli | 3 | 4 |
 | `cli/src/anna_cli/magnet.py` | - | anna_cli | 5 | 1 |
-| `cli/src/anna_cli/main.py` | - | anna_cli | 30 | 0 |
+| `cli/src/anna_cli/main.py` | - | anna_cli | 31 | 0 |
 | `cli/src/anna_cli/node.py` | - | anna_cli | 22 | 3 |
 | `cli/src/anna_cli/pure.py` | - | anna_cli | 2 | 2 |
 | `cli/src/anna_cli/rpc.py` | - | anna_cli | 8 | 3 |
@@ -29,7 +29,8 @@
 | `cli/tests/test_bencode.py` | - | tests | 8 | 0 |
 | `cli/tests/test_bridge.py` | - | tests | 6 | 0 |
 | `cli/tests/test_catalog.py` | - | tests | 17 | 0 |
-| `cli/tests/test_cli.py` | - | tests | 22 | 0 |
+| `cli/tests/test_chain.py` | - | tests | 19 | 0 |
+| `cli/tests/test_cli.py` | - | tests | 31 | 0 |
 | `cli/tests/test_crypto.py` | - | tests | 20 | 0 |
 | `cli/tests/test_doctor.py` | - | tests | 9 | 0 |
 | `cli/tests/test_encryption_bdd.py` | - | tests | 8 | 0 |

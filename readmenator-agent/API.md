@@ -68,10 +68,14 @@ Depends on: `cli/src/anna_cli/abi.py`, `cli/src/anna_cli/rpc.py`
 Imported by: `cli/src/anna_cli/main.py`
 - `load_key` (function) `cli/src/anna_cli/chain.py:16` `def load_key(env)`
 - `address_of` (function) `cli/src/anna_cli/chain.py:23` `def address_of(private_key)`
-- `wait_receipt` (function) `cli/src/anna_cli/chain.py:29` `def wait_receipt(rpc, tx_hash, timeout)`
-- `send_call` (function) `cli/src/anna_cli/chain.py:74` `def send_call(rpc, private_key, to, signature)`
-- `send_value` (function) `cli/src/anna_cli/chain.py:86` `def send_value(rpc, private_key, to, amount_wei, confirm)`
-- `call_uint` (function) `cli/src/anna_cli/chain.py:90` `def call_uint(rpc, to, signature)`
+- `wait_receipt` (function) `cli/src/anna_cli/chain.py:29` `def wait_receipt(rpc, tx_hash, timeout, confirmations)`
+- `build_transaction` (function) `cli/src/anna_cli/chain.py:51` `def build_transaction(rpc, private_key, to, data, value)`
+- `sign_transaction` (function) `cli/src/anna_cli/chain.py:76` `def sign_transaction(private_key, transaction)`
+- `broadcast_raw` (function) `cli/src/anna_cli/chain.py:86` `def broadcast_raw(rpc, raw, confirm, confirmations)`
+- `send_call` (function) `cli/src/anna_cli/chain.py:116` `def send_call(rpc, private_key, to, signature)`
+- `sign_call` (function) `cli/src/anna_cli/chain.py:128` `def sign_call(rpc, private_key, to, signature)`
+- `send_value` (function) `cli/src/anna_cli/chain.py:140` `def send_value(rpc, private_key, to, amount_wei, confirm)`
+- `call_uint` (function) `cli/src/anna_cli/chain.py:144` `def call_uint(rpc, to, signature)`
 
 ## cli/src/anna_cli/crypto.py
 Imported by: `cli/src/anna_cli/main.py`
@@ -128,33 +132,34 @@ Imported by: `cli/src/anna_cli/main.py`
 
 ## cli/src/anna_cli/main.py
 Depends on: `cli/src/anna_cli/aa_torrents.py`, `cli/src/anna_cli/abi.py`, `cli/src/anna_cli/ann1.py`, `cli/src/anna_cli/bridge.py`, `cli/src/anna_cli/catalog.py`, `cli/src/anna_cli/chain.py`, `cli/src/anna_cli/crypto.py`, `cli/src/anna_cli/doctor.py`, `cli/src/anna_cli/events.py`, `cli/src/anna_cli/index.py`, `cli/src/anna_cli/ipfs.py`, `cli/src/anna_cli/keccak.py`, `cli/src/anna_cli/magnet.py`, `cli/src/anna_cli/node.py`, `cli/src/anna_cli/pure.py`, `cli/src/anna_cli/rpc.py`, `cli/src/anna_cli/seed.py`, `cli/src/anna_cli/torrent.py`
-- `cmd_magnet` (function) `cli/src/anna_cli/main.py:106` `def cmd_magnet(args)`
-- `cmd_publish` (function) `cli/src/anna_cli/main.py:127` `def cmd_publish(args)`
-- `cmd_index` (function) `cli/src/anna_cli/main.py:235` `def cmd_index(args)`
-- `cmd_catalog_search` (function) `cli/src/anna_cli/main.py:291` `def cmd_catalog_search(args)`
-- `cmd_catalog_show` (function) `cli/src/anna_cli/main.py:316` `def cmd_catalog_show(args)`
-- `cmd_catalog_locate` (function) `cli/src/anna_cli/main.py:333` `def cmd_catalog_locate(args)`
-- `cmd_doctor` (function) `cli/src/anna_cli/main.py:396` `def cmd_doctor(args)`
-- `cmd_node_init` (function) `cli/src/anna_cli/main.py:413` `def cmd_node_init(args)`
-- `cmd_node_assign` (function) `cli/src/anna_cli/main.py:432` `def cmd_node_assign(args)`
-- `cmd_node_status` (function) `cli/src/anna_cli/main.py:466` `def cmd_node_status(args)`
-- `cmd_catalog_torrents_sync` (function) `cli/src/anna_cli/main.py:490` `def cmd_catalog_torrents_sync(args)`
-- `cmd_catalog_torrents_index` (function) `cli/src/anna_cli/main.py:497` `def cmd_catalog_torrents_index(args)`
-- `progress` (function) `cli/src/anna_cli/main.py:498` `def progress(count)`
-- `cmd_keys_generate` (function) `cli/src/anna_cli/main.py:512` `def cmd_keys_generate(args)`
-- `cmd_encrypt` (function) `cli/src/anna_cli/main.py:522` `def cmd_encrypt(args)`
-- `cmd_decrypt` (function) `cli/src/anna_cli/main.py:533` `def cmd_decrypt(args)`
-- `cmd_decrypt_cap` (function) `cli/src/anna_cli/main.py:541` `def cmd_decrypt_cap(args)`
-- `cmd_ipfs_add` (function) `cli/src/anna_cli/main.py:553` `def cmd_ipfs_add(args)`
-- `cmd_torrent_create` (function) `cli/src/anna_cli/main.py:558` `def cmd_torrent_create(args)`
-- `cmd_seed` (function) `cli/src/anna_cli/main.py:603` `def cmd_seed(args)`
-- `cmd_collections_create` (function) `cli/src/anna_cli/main.py:615` `def cmd_collections_create(args)`
-- `cmd_collections_grant` (function) `cli/src/anna_cli/main.py:629` `def cmd_collections_grant(args)`
-- `cmd_collections_archive` (function) `cli/src/anna_cli/main.py:640` `def cmd_collections_archive(args)`
-- `cmd_moderate_withdraw` (function) `cli/src/anna_cli/main.py:648` `def cmd_moderate_withdraw(args)`
-- `cmd_moderate_restore` (function) `cli/src/anna_cli/main.py:656` `def cmd_moderate_restore(args)`
-- `build_parser` (function) `cli/src/anna_cli/main.py:664` `def build_parser()`
-- `main` (function) `cli/src/anna_cli/main.py:864` `def main(argv)`
+- `cmd_magnet` (function) `cli/src/anna_cli/main.py:115` `def cmd_magnet(args)`
+- `cmd_publish` (function) `cli/src/anna_cli/main.py:136` `def cmd_publish(args)`
+- `cmd_index` (function) `cli/src/anna_cli/main.py:268` `def cmd_index(args)`
+- `cmd_catalog_search` (function) `cli/src/anna_cli/main.py:324` `def cmd_catalog_search(args)`
+- `cmd_catalog_show` (function) `cli/src/anna_cli/main.py:349` `def cmd_catalog_show(args)`
+- `cmd_catalog_locate` (function) `cli/src/anna_cli/main.py:366` `def cmd_catalog_locate(args)`
+- `cmd_broadcast` (function) `cli/src/anna_cli/main.py:429` `def cmd_broadcast(args)`
+- `cmd_doctor` (function) `cli/src/anna_cli/main.py:441` `def cmd_doctor(args)`
+- `cmd_node_init` (function) `cli/src/anna_cli/main.py:458` `def cmd_node_init(args)`
+- `cmd_node_assign` (function) `cli/src/anna_cli/main.py:477` `def cmd_node_assign(args)`
+- `cmd_node_status` (function) `cli/src/anna_cli/main.py:511` `def cmd_node_status(args)`
+- `cmd_catalog_torrents_sync` (function) `cli/src/anna_cli/main.py:535` `def cmd_catalog_torrents_sync(args)`
+- `cmd_catalog_torrents_index` (function) `cli/src/anna_cli/main.py:542` `def cmd_catalog_torrents_index(args)`
+- `progress` (function) `cli/src/anna_cli/main.py:543` `def progress(count)`
+- `cmd_keys_generate` (function) `cli/src/anna_cli/main.py:557` `def cmd_keys_generate(args)`
+- `cmd_encrypt` (function) `cli/src/anna_cli/main.py:567` `def cmd_encrypt(args)`
+- `cmd_decrypt` (function) `cli/src/anna_cli/main.py:578` `def cmd_decrypt(args)`
+- `cmd_decrypt_cap` (function) `cli/src/anna_cli/main.py:586` `def cmd_decrypt_cap(args)`
+- `cmd_ipfs_add` (function) `cli/src/anna_cli/main.py:598` `def cmd_ipfs_add(args)`
+- `cmd_torrent_create` (function) `cli/src/anna_cli/main.py:603` `def cmd_torrent_create(args)`
+- `cmd_seed` (function) `cli/src/anna_cli/main.py:648` `def cmd_seed(args)`
+- `cmd_collections_create` (function) `cli/src/anna_cli/main.py:660` `def cmd_collections_create(args)`
+- `cmd_collections_grant` (function) `cli/src/anna_cli/main.py:674` `def cmd_collections_grant(args)`
+- `cmd_collections_archive` (function) `cli/src/anna_cli/main.py:685` `def cmd_collections_archive(args)`
+- `cmd_moderate_withdraw` (function) `cli/src/anna_cli/main.py:693` `def cmd_moderate_withdraw(args)`
+- `cmd_moderate_restore` (function) `cli/src/anna_cli/main.py:701` `def cmd_moderate_restore(args)`
+- `build_parser` (function) `cli/src/anna_cli/main.py:709` `def build_parser()`
+- `main` (function) `cli/src/anna_cli/main.py:917` `def main(argv)`
 
 ## cli/src/anna_cli/node.py
 Depends on: `cli/src/anna_cli/aa_torrents.py`
