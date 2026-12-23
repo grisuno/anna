@@ -5,24 +5,27 @@
 - Language: py
 
 ## cli/src/anna_cli/aa_torrents.py
+- Doc: extract_verified: Pull the file at a byte offset out of a container and verify its md5.
 - Layer: utility
 - Language: py
 - Symbols:
-  - `TorrentsError` (class, line 45) `class TorrentsError(ValueError)`
-  - `TorrentInfo` (class, line 50) `class TorrentInfo`
-  - `TorrentMatch` (class, line 61) `class TorrentMatch`
-  - `cache_dir` (function, line 71) `def cache_dir()`
-  - `torrents_json_path` (function, line 79) `def torrents_json_path()`
-  - `offsets_index_path` (function, line 83) `def offsets_index_path()`
-  - `sync_torrents` (function, line 87) `def sync_torrents()`
-  - `load_torrents` (function, line 117) `def load_torrents(path)`
-  - `_iter_lines` (function, line 154) `def _iter_lines(source)`
-  - `parse_record` (function, line 172) `def parse_record(payload)`
-  - `build_index` (function, line 195) `def build_index(source, db_path)`
-  - `lookup` (function, line 270) `def lookup(md5)`
-  - `print_matches` (function, line 310) `def print_matches(matches, out)`
-- Depends on: `cli/src/anna_cli/bridge.py`
-- Imported by: `cli/src/anna_cli/doctor.py`, `cli/src/anna_cli/main.py`, `cli/src/anna_cli/node.py`, `cli/tests/test_aa_torrents.py`, `cli/tests/test_node.py`
+  - `TorrentsError` (class, line 47) `class TorrentsError(ValueError)`
+  - `TorrentInfo` (class, line 52) `class TorrentInfo`
+  - `TorrentMatch` (class, line 63) `class TorrentMatch`
+  - `cache_dir` (function, line 73) `def cache_dir()`
+  - `torrents_json_path` (function, line 86) `def torrents_json_path()`
+  - `offsets_index_path` (function, line 90) `def offsets_index_path()`
+  - `sync_torrents` (function, line 94) `def sync_torrents()`
+  - `load_torrents` (function, line 124) `def load_torrents(path)`
+  - `_iter_lines` (function, line 161) `def _iter_lines(source)`
+  - `parse_record` (function, line 179) `def parse_record(payload)`
+  - `build_index` (function, line 202) `def build_index(source, db_path)`
+  - `lookup` (function, line 277) `def lookup(md5)`
+  - `print_matches` (function, line 317) `def print_matches(matches, out)`
+  - `ExtractedFile` (class, line 332) `class ExtractedFile`
+  - `extract_verified` (function, line 337) `def extract_verified(container, matches, md5, filesize, out)`
+- Depends on: `cli/src/anna_cli/bridge.py`, `cli/src/anna_cli/config.py`
+- Imported by: `cli/src/anna_cli/doctor.py`, `cli/src/anna_cli/main.py`, `cli/src/anna_cli/node.py`, `cli/tests/test_aa_torrents.py`, `cli/tests/test_config.py`, `cli/tests/test_node.py`
 
 ## cli/src/anna_cli/abi.py
 - Layer: utility
@@ -115,17 +118,37 @@
   - `ChainError` (class, line 12) `class ChainError(RuntimeError)`
   - `load_key` (function, line 16) `def load_key(env)`
   - `address_of` (function, line 23) `def address_of(private_key)`
-  - `wait_receipt` (function, line 29) `def wait_receipt(rpc, tx_hash, timeout, confirmations)`
-  - `build_transaction` (function, line 51) `def build_transaction(rpc, private_key, to, data, value)`
-  - `sign_transaction` (function, line 76) `def sign_transaction(private_key, transaction)`
-  - `broadcast_raw` (function, line 86) `def broadcast_raw(rpc, raw, confirm, confirmations)`
-  - `_send` (function, line 98) `def _send(rpc, private_key, to, data, value, confirm, confirmations)`
-  - `send_call` (function, line 116) `def send_call(rpc, private_key, to, signature)`
-  - `sign_call` (function, line 128) `def sign_call(rpc, private_key, to, signature)`
-  - `send_value` (function, line 140) `def send_value(rpc, private_key, to, amount_wei, confirm)`
-  - `call_uint` (function, line 144) `def call_uint(rpc, to, signature)`
+  - `wait_receipt` (function, line 29) `def wait_receipt(rpc, tx_hash, timeout, confirmations, finalized)`
+  - `build_transaction` (function, line 56) `def build_transaction(rpc, private_key, to, data, value)`
+  - `sign_transaction` (function, line 81) `def sign_transaction(private_key, transaction)`
+  - `broadcast_raw` (function, line 91) `def broadcast_raw(rpc, raw, confirm, confirmations, finalized)`
+  - `_send` (function, line 104) `def _send(rpc, private_key, to, data, value, confirm, confirmations)`
+  - `send_call` (function, line 122) `def send_call(rpc, private_key, to, signature)`
+  - `sign_call` (function, line 134) `def sign_call(rpc, private_key, to, signature)`
+  - `send_value` (function, line 146) `def send_value(rpc, private_key, to, amount_wei, confirm)`
+  - `call_uint` (function, line 150) `def call_uint(rpc, to, signature)`
 - Depends on: `cli/src/anna_cli/abi.py`, `cli/src/anna_cli/rpc.py`
 - Imported by: `cli/src/anna_cli/main.py`
+
+## cli/src/anna_cli/completions.py
+- Layer: utility
+- Language: py
+- Symbols:
+  - `command_tree` (function, line 8) `def command_tree(parser)`
+  - `_arms` (function, line 19) `def _arms(options, children, prefix)`
+  - `bash_completion` (function, line 25) `def bash_completion(parser)`
+  - `zsh_completion` (function, line 43) `def zsh_completion(parser)`
+- Imported by: `cli/src/anna_cli/main.py`, `cli/tests/test_completions.py`
+
+## cli/src/anna_cli/config.py
+- Layer: infrastructure
+- Language: py
+- Symbols:
+  - `config_path` (function, line 9) `def config_path()`
+  - `Config` (class, line 18) `class Config`
+  - `load_config` (function, line 25) `def load_config(path)`
+  - `text` (function, line 38) `def text(name)`
+- Imported by: `cli/src/anna_cli/aa_torrents.py`, `cli/src/anna_cli/main.py`
 
 ## cli/src/anna_cli/crypto.py
 - Doc: unpack_envelope: Read the versioned binary container, or a legacy bare-JSON envelope.
@@ -205,6 +228,7 @@
   - `cat_file` (function, line 38) `def cat_file(api, cid, timeout)`
   - `cat_from_apis` (function, line 43) `def cat_from_apis(apis, cid, timeout)`
   - `add_file` (function, line 53) `def add_file(api, path, timeout, pin, verify)`
+  - `add_to_apis` (function, line 97) `def add_to_apis(apis, path, timeout, pin, verify)`
 - Imported by: `cli/src/anna_cli/main.py`, `cli/tests/test_ipfs.py`
 
 ## cli/src/anna_cli/keccak.py
@@ -231,66 +255,77 @@
 - Layer: utility
 - Language: py
 - Symbols:
-  - `_write_secret` (function, line 105) `def _write_secret(path, text)`
-  - `_require_address` (function, line 110) `def _require_address(value, env_name, label)`
-  - `cmd_magnet` (function, line 117) `def cmd_magnet(args)`
-  - `cmd_publish` (function, line 138) `def cmd_publish(args)`
-  - `_load_checkpoint` (function, line 259) `def _load_checkpoint(path, registry, collections)`
-  - `cmd_index` (function, line 270) `def cmd_index(args)`
-  - `cmd_catalog_search` (function, line 326) `def cmd_catalog_search(args)`
-  - `cmd_catalog_show` (function, line 351) `def cmd_catalog_show(args)`
-  - `cmd_catalog_locate` (function, line 368) `def cmd_catalog_locate(args)`
-  - `cmd_broadcast` (function, line 431) `def cmd_broadcast(args)`
-  - `cmd_doctor` (function, line 443) `def cmd_doctor(args)`
-  - `cmd_node_init` (function, line 460) `def cmd_node_init(args)`
-  - `cmd_node_assign` (function, line 479) `def cmd_node_assign(args)`
-  - `cmd_node_status` (function, line 513) `def cmd_node_status(args)`
-  - `cmd_catalog_torrents_sync` (function, line 537) `def cmd_catalog_torrents_sync(args)`
-  - `cmd_catalog_torrents_index` (function, line 544) `def cmd_catalog_torrents_index(args)`
-  - `cmd_keys_generate` (function, line 559) `def cmd_keys_generate(args)`
-  - `cmd_encrypt` (function, line 569) `def cmd_encrypt(args)`
-  - `cmd_decrypt` (function, line 580) `def cmd_decrypt(args)`
-  - `cmd_decrypt_cap` (function, line 588) `def cmd_decrypt_cap(args)`
-  - `cmd_ipfs_add` (function, line 600) `def cmd_ipfs_add(args)`
-  - `cmd_ipfs_cat` (function, line 605) `def cmd_ipfs_cat(args)`
-  - `cmd_torrent_create` (function, line 616) `def cmd_torrent_create(args)`
-  - `cmd_seed` (function, line 661) `def cmd_seed(args)`
-  - `cmd_collections_create` (function, line 673) `def cmd_collections_create(args)`
-  - `cmd_collections_grant` (function, line 687) `def cmd_collections_grant(args)`
-  - `cmd_collections_archive` (function, line 698) `def cmd_collections_archive(args)`
-  - `cmd_moderate_withdraw` (function, line 706) `def cmd_moderate_withdraw(args)`
-  - `cmd_moderate_restore` (function, line 714) `def cmd_moderate_restore(args)`
-  - `build_parser` (function, line 722) `def build_parser()`
-  - `main` (function, line 936) `def main(argv)`
-  - `progress` (function, line 545) `def progress(count)`
-- Depends on: `cli/src/anna_cli/aa_torrents.py`, `cli/src/anna_cli/abi.py`, `cli/src/anna_cli/ann1.py`, `cli/src/anna_cli/bridge.py`, `cli/src/anna_cli/catalog.py`, `cli/src/anna_cli/chain.py`, `cli/src/anna_cli/crypto.py`, `cli/src/anna_cli/doctor.py`, `cli/src/anna_cli/events.py`, `cli/src/anna_cli/index.py`, `cli/src/anna_cli/ipfs.py`, `cli/src/anna_cli/keccak.py`, `cli/src/anna_cli/magnet.py`, `cli/src/anna_cli/node.py`, `cli/src/anna_cli/pure.py`, `cli/src/anna_cli/rpc.py`, `cli/src/anna_cli/seed.py`, `cli/src/anna_cli/torrent.py`
+  - `_write_secret` (function, line 108) `def _write_secret(path, text)`
+  - `_require_address` (function, line 113) `def _require_address(value, env_name, label)`
+  - `cmd_magnet` (function, line 120) `def cmd_magnet(args)`
+  - `cmd_publish` (function, line 141) `def cmd_publish(args)`
+  - `_load_checkpoint` (function, line 262) `def _load_checkpoint(path, registry, collections)`
+  - `cmd_index` (function, line 273) `def cmd_index(args)`
+  - `cmd_catalog_search` (function, line 329) `def cmd_catalog_search(args)`
+  - `cmd_catalog_show` (function, line 354) `def cmd_catalog_show(args)`
+  - `cmd_catalog_locate` (function, line 371) `def cmd_catalog_locate(args)`
+  - `cmd_broadcast` (function, line 434) `def cmd_broadcast(args)`
+  - `cmd_doctor` (function, line 447) `def cmd_doctor(args)`
+  - `cmd_node_init` (function, line 464) `def cmd_node_init(args)`
+  - `cmd_node_assign` (function, line 483) `def cmd_node_assign(args)`
+  - `cmd_completions` (function, line 517) `def cmd_completions(args)`
+  - `cmd_node_run` (function, line 525) `def cmd_node_run(args)`
+  - `cmd_node_status` (function, line 532) `def cmd_node_status(args)`
+  - `cmd_catalog_extract` (function, line 556) `def cmd_catalog_extract(args)`
+  - `cmd_catalog_torrents_sync` (function, line 585) `def cmd_catalog_torrents_sync(args)`
+  - `cmd_catalog_torrents_index` (function, line 592) `def cmd_catalog_torrents_index(args)`
+  - `cmd_keys_generate` (function, line 607) `def cmd_keys_generate(args)`
+  - `cmd_encrypt` (function, line 617) `def cmd_encrypt(args)`
+  - `cmd_decrypt` (function, line 628) `def cmd_decrypt(args)`
+  - `cmd_decrypt_cap` (function, line 636) `def cmd_decrypt_cap(args)`
+  - `cmd_ipfs_add` (function, line 648) `def cmd_ipfs_add(args)`
+  - `cmd_ipfs_cat` (function, line 654) `def cmd_ipfs_cat(args)`
+  - `cmd_torrent_create` (function, line 665) `def cmd_torrent_create(args)`
+  - `cmd_seed` (function, line 710) `def cmd_seed(args)`
+  - `_submit` (function, line 722) `def _submit(args, rpc, key, address, fn)`
+  - `cmd_collections_create` (function, line 731) `def cmd_collections_create(args)`
+  - `cmd_collections_grant` (function, line 749) `def cmd_collections_grant(args)`
+  - `cmd_collections_archive` (function, line 759) `def cmd_collections_archive(args)`
+  - `cmd_moderate_withdraw` (function, line 766) `def cmd_moderate_withdraw(args)`
+  - `cmd_moderate_restore` (function, line 773) `def cmd_moderate_restore(args)`
+  - `build_parser` (function, line 780) `def build_parser()`
+  - `main` (function, line 1026) `def main(argv)`
+  - `progress` (function, line 593) `def progress(count)`
+- Depends on: `cli/src/anna_cli/aa_torrents.py`, `cli/src/anna_cli/abi.py`, `cli/src/anna_cli/ann1.py`, `cli/src/anna_cli/bridge.py`, `cli/src/anna_cli/catalog.py`, `cli/src/anna_cli/chain.py`, `cli/src/anna_cli/completions.py`, `cli/src/anna_cli/config.py`, `cli/src/anna_cli/crypto.py`, `cli/src/anna_cli/doctor.py`, `cli/src/anna_cli/events.py`, `cli/src/anna_cli/index.py`, `cli/src/anna_cli/ipfs.py`, `cli/src/anna_cli/keccak.py`, `cli/src/anna_cli/magnet.py`, `cli/src/anna_cli/node.py`, `cli/src/anna_cli/pure.py`, `cli/src/anna_cli/rpc.py`, `cli/src/anna_cli/seed.py`, `cli/src/anna_cli/torrent.py`
 
 ## cli/src/anna_cli/node.py
 - Layer: utility
 - Language: py
 - Symbols:
-  - `NodeError` (class, line 37) `class NodeError(ValueError)`
-  - `parse_size` (function, line 41) `def parse_size(value)`
-  - `format_size` (function, line 60) `def format_size(value)`
-  - `default_dir` (function, line 68) `def default_dir()`
-  - `NodeIdentity` (class, line 74) `class NodeIdentity`
-  - `NodeSpec` (class, line 81) `class NodeSpec`
-  - `Assignment` (class, line 87) `class Assignment`
-  - `_validate_node_id` (function, line 95) `def _validate_node_id(value)`
-  - `identity_path` (function, line 102) `def identity_path(directory)`
-  - `manifest_path` (function, line 106) `def manifest_path(directory)`
-  - `init_node` (function, line 110) `def init_node(directory, quota)`
-  - `load_identity` (function, line 129) `def load_identity(directory)`
-  - `load_nodes` (function, line 150) `def load_nodes(path)`
-  - `_unit` (function, line 170) `def _unit(node_id, key)`
-  - `rendezvous_score` (function, line 179) `def rendezvous_score(node_id, key, weight)`
-  - `rank_nodes` (function, line 185) `def rank_nodes(key, nodes, replication)`
-  - `plan` (function, line 193) `def plan(torrents, nodes, replication)`
-  - `_rarity_key` (function, line 215) `def _rarity_key(assignment)`
-  - `fill` (function, line 219) `def fill(assignments, node_id, quota)`
-  - `write_manifest` (function, line 236) `def write_manifest(directory, identity, selected, used)`
-  - `load_manifest` (function, line 271) `def load_manifest(directory)`
-  - `load_universe` (function, line 284) `def load_universe(path, limit)`
+  - `NodeError` (class, line 39) `class NodeError(ValueError)`
+  - `parse_size` (function, line 43) `def parse_size(value)`
+  - `format_size` (function, line 62) `def format_size(value)`
+  - `default_dir` (function, line 70) `def default_dir()`
+  - `NodeIdentity` (class, line 76) `class NodeIdentity`
+  - `NodeSpec` (class, line 83) `class NodeSpec`
+  - `Assignment` (class, line 89) `class Assignment`
+  - `_validate_node_id` (function, line 97) `def _validate_node_id(value)`
+  - `identity_path` (function, line 104) `def identity_path(directory)`
+  - `manifest_path` (function, line 108) `def manifest_path(directory)`
+  - `init_node` (function, line 112) `def init_node(directory, quota)`
+  - `load_identity` (function, line 131) `def load_identity(directory)`
+  - `load_nodes` (function, line 152) `def load_nodes(path)`
+  - `_unit` (function, line 172) `def _unit(node_id, key)`
+  - `rendezvous_score` (function, line 181) `def rendezvous_score(node_id, key, weight)`
+  - `rank_nodes` (function, line 187) `def rank_nodes(key, nodes, replication)`
+  - `plan` (function, line 195) `def plan(torrents, nodes, replication)`
+  - `_rarity_key` (function, line 217) `def _rarity_key(assignment)`
+  - `fill` (function, line 221) `def fill(assignments, node_id, quota)`
+  - `write_manifest` (function, line 238) `def write_manifest(directory, identity, selected, used)`
+  - `load_manifest` (function, line 273) `def load_manifest(directory)`
+  - `load_universe` (function, line 286) `def load_universe(path, limit)`
+  - `NodeRequestHandler` (class, line 297) `class NodeRequestHandler(BaseHTTPRequestHandler)`
+  - `make_node_server` (function, line 369) `def make_node_server(directory, host, port, storage)`
+  - `run_node` (function, line 384) `def run_node(directory, host, port, storage)`
+  - `log_message` (method, line 301) `def log_message(self, fmt)`
+  - `_json` (method, line 304) `def _json(self, payload)`
+  - `_target` (method, line 312) `def _target(self)`
+  - `do_GET` (method, line 319) `def do_GET(self)`
 - Depends on: `cli/src/anna_cli/aa_torrents.py`
 - Imported by: `cli/src/anna_cli/doctor.py`, `cli/src/anna_cli/main.py`, `cli/tests/test_node.py`
 
@@ -317,6 +352,7 @@
 - Imported by: `cli/src/anna_cli/chain.py`, `cli/src/anna_cli/main.py`, `cli/tests/test_cli.py`
 
 ## cli/src/anna_cli/seed.py
+- Doc: make_seed_session: Session with DHT, LSD and port mapping on, so a seeder is discoverable.
 - Layer: data_access
 - Language: py
 - Symbols:
@@ -324,7 +360,10 @@
   - `_libtorrent` (function, line 11) `def _libtorrent()`
   - `create_torrent` (function, line 19) `def create_torrent(path, trackers, webseeds)`
   - `seed_forever` (function, line 41) `def seed_forever(torrent_bytes, save_path)`
-- Imported by: `cli/src/anna_cli/main.py`, `web/src/lib/torrent.ts`
+  - `make_seed_session` (function, line 53) `def make_seed_session(settings)`
+  - `resume_file` (function, line 65) `def resume_file(resume_dir, info_hash)`
+  - `seed_persistent` (function, line 69) `def seed_persistent(torrent_bytes, save_path, resume_dir, settings, poll, iterations)`
+- Imported by: `cli/src/anna_cli/main.py`, `cli/tests/test_seed.py`, `web/src/lib/torrent.ts`
 
 ## cli/src/anna_cli/torrent.py
 - Layer: utility
@@ -341,3 +380,22 @@
   - `create_torrent` (function, line 128) `def create_torrent(path)`
 - Depends on: `cli/src/anna_cli/bencode.py`
 - Imported by: `cli/src/anna_cli/main.py`
+
+## cli/src/anna_cli/transport.py
+- Doc: SamTransport: I2P SAM v3 STREAM client (HELLO, SESSION CREATE, STREAM CONNECT).
+- Layer: utility
+- Language: py
+- Symbols:
+  - `TransportError` (class, line 6) `class TransportError(RuntimeError)`
+  - `Transport` (class, line 10) `class Transport`
+  - `ClearnetTransport` (class, line 15) `class ClearnetTransport(Transport)`
+  - `SamTransport` (class, line 23) `class SamTransport(Transport)`
+  - `dial` (method, line 11) `def dial(self, host, port)`
+  - `__init__` (method, line 16) `def __init__(self, timeout)`
+  - `dial` (method, line 19) `def dial(self, host, port)`
+  - `__init__` (method, line 28) `def __init__(self, sam_host, sam_port, session_id, destination, timeout)`
+  - `_exchange` (method, line 43) `def _exchange(self, sock, line)`
+  - `_connect` (method, line 56) `def _connect(self)`
+  - `_ensure_session` (method, line 59) `def _ensure_session(self)`
+  - `dial` (method, line 76) `def dial(self, host, port)`
+- Imported by: `cli/tests/test_transport.py`

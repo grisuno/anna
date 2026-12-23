@@ -6,8 +6,10 @@ import math
 import os
 import time
 from dataclasses import asdict, dataclass
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from typing import Any
+from urllib.parse import unquote, urlsplit
 
 from .aa_torrents import TorrentInfo, load_torrents
 
@@ -287,3 +289,109 @@ def load_universe(path: Path | str | None = None, limit: int = MAX_TORRENTS) -> 
         names = sorted(torrents)[:limit]
         torrents = {name: torrents[name] for name in names}
     return torrents
+
+
+CHUNK = 64 * 1024
+
+
+class NodeRequestHandler(BaseHTTPRequestHandler):
+    root: Path
+    manifest: dict[str, Any]
+
+    def log_message(self, fmt: str, *args: object) -> None:
+        pass
+
+    def _json(self, payload: dict[str, Any]) -> None:
+        body = json.dumps(payload).encode()
+        self.send_response(200)
+        self.send_header("Content-Type", "application/json")
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
+
+    def _target(self) -> Path | None:
+        path = unquote(urlsplit(self.path).path).lstrip("/")
+        target = (self.root / path).resolve()
+        if self.root.resolve() not in target.parents or not target.is_file():
+            return None
+        return target
+
+    def do_GET(self) -> None:
+        if self.path == "/manifest.json":
+            self._json(self.manifest)
+            return
+        if self.path == "/healthz":
+            self._json({"ok": True})
+            return
+        target = self._target()
+        if target is None:
+            self.send_error(404)
+            return
+        size = target.stat().st_size
+        start, end, status = 0, size - 1, 200
+        header = self.headers.get("Range", "")
+        if header.startswith("bytes="):
+            first = header[len("bytes="):].split(",")[0]
+            left, _, right = first.partition("-")
+            try:
+                if left:
+                    start = int(left)
+                    end = int(right) if right else size - 1
+                elif right:
+                    start = max(0, size - int(right))
+            except ValueError:
+                self.send_error(400)
+                return
+            start = max(0, start)
+            end = min(end, size - 1)
+            if start > end:
+                self.send_error(416)
+                return
+            status = 206
+        self.send_response(status)
+        self.send_header("Content-Type", "application/octet-stream")
+        self.send_header("Accept-Ranges", "bytes")
+        self.send_header("Content-Length", str(end - start + 1))
+        if status == 206:
+            self.send_header("Content-Range", f"bytes {start}-{end}/{size}")
+        self.end_headers()
+        with open(target, "rb") as handle:
+            handle.seek(start)
+            remaining = end - start + 1
+            while remaining > 0:
+                chunk = handle.read(min(CHUNK, remaining))
+                if not chunk:
+                    break
+                self.wfile.write(chunk)
+                remaining -= len(chunk)
+
+
+def make_node_server(
+    directory: Path | str | None = None,
+    host: str = "127.0.0.1",
+    port: int = 8080,
+    storage: Path | str | None = None,
+) -> ThreadingHTTPServer:
+    manifest = load_manifest(directory)
+    if manifest is None:
+        raise NodeError("no manifest: run anna node assign first")
+    root = Path(storage) if storage is not None else Path(directory or default_dir()) / "files"
+    root.mkdir(parents=True, exist_ok=True)
+    handler = type("BoundNodeHandler", (NodeRequestHandler,), {"root": root, "manifest": manifest})
+    return ThreadingHTTPServer((host, port), handler)
+
+
+def run_node(
+    directory: Path | str | None = None,
+    host: str = "127.0.0.1",
+    port: int = 8080,
+    storage: Path | str | None = None,
+) -> None:
+    server = make_node_server(directory, host, port, storage)
+    print(f"node http://{host}:{server.server_address[1]} root={server.RequestHandlerClass.root}")
+    try:
+        server.serve_forever()
+    except KeyboardInterrupt:
+        pass
+    finally:
+        server.server_close()

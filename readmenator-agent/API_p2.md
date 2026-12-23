@@ -1,6 +1,35 @@
 # API (page 2 of 2)
 Previous: [API.md](API.md)
 
+## web/src/components/PrivatePanel.tsx
+Depends on: `web/src/lib/private-fetch-opfs.js`, `web/src/lib/private-fetch.js`
+Imported by: `web/src/App.tsx`
+- `PrivatePanel` (function) `web/src/components/PrivatePanel.tsx:5`
+- `append` (function) `web/src/components/PrivatePanel.tsx:13`
+- `run` (function) `web/src/components/PrivatePanel.tsx:15`
+- `onProgress` (function) `web/src/components/PrivatePanel.tsx:22`
+
+## web/src/components/SeedPanel.tsx
+Depends on: `web/src/lib/config.ts`, `web/src/lib/contracts.ts`, `web/src/lib/crypto.ts`, `web/src/lib/torrent.ts`, `web/src/lib/wallet.ts`
+Imported by: `web/src/App.tsx`
+- `SeedPanel` (function) `web/src/components/SeedPanel.tsx:10`
+- `start` (function) `web/src/components/SeedPanel.tsx:20`
+- `publish` (function) `web/src/components/SeedPanel.tsx:48`
+
+## web/src/components/WalletBar.tsx
+Depends on: `web/src/lib/config.ts`, `web/src/lib/wallet.ts`
+Imported by: `web/src/App.tsx`
+- `WalletBar` (function) `web/src/components/WalletBar.tsx:5`
+
+## web/src/lib/config.ts
+Depends on: `web/src/lib/magnet.ts`
+Imported by: `web/src/components/CatalogPanel.tsx`, `web/src/components/CollectionsPanel.tsx`, `web/src/components/DownloadPanel.tsx`, `web/src/components/IndexBrowser.tsx`, `web/src/components/SeedPanel.tsx`, `web/src/components/WalletBar.tsx`, `web/src/lib/gateway.ts`
+- `defaultGateway` (function) `web/src/lib/config.ts:15`
+- `GATEWAY_URL` (function) `web/src/lib/config.ts:21`
+- `REGISTRY_ADDRESS` (function) `web/src/lib/config.ts:25`
+- `COLLECTIONS_ADDRESS` (function) `web/src/lib/config.ts:28`
+- `ZERO_COLLECTION` (function) `web/src/lib/config.ts:42`
+
 ## web/src/lib/crypto.ts
 Imported by: `web/src/components/DownloadPanel.tsx`, `web/src/components/IdentityPanel.tsx`, `web/src/components/SeedPanel.tsx`, `web/test/crypto.test.ts`, `web/test/interop.test.ts`
 - `unpackEnvelope` (function) `web/src/lib/crypto.ts:29`

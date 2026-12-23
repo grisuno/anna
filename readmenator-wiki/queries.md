@@ -4,11 +4,7 @@ Log each answered question here so the wiki compounds. Format: question, answer,
 
 ## Suggested
 
-### Q: What does main.py depend on, and what depends on it? (18 connections)
-
-- Status: unanswered
-
-### Q: What does config.ts depend on, and what depends on it? (9 connections)
+### Q: What does main.py depend on, and what depends on it? (20 connections)
 
 - Status: unanswered
 
@@ -16,7 +12,11 @@ Log each answered question here so the wiki compounds. Format: question, answer,
 
 - Status: unanswered
 
-### Q: How are the 17 files in 'cli/src/anna_cli: main' related to each other?
+### Q: What does aa_torrents.py depend on, and what depends on it? (8 connections)
+
+- Status: unanswered
+
+### Q: How are the 19 files in 'cli/src/anna_cli: main' related to each other?
 
 - Status: unanswered
 

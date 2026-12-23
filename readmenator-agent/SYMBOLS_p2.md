@@ -3,6 +3,88 @@ Previous: [SYMBOLS.md](SYMBOLS.md)
 
 | Symbol | Kind | File:Line | Signature |
 |--------|------|-----------|-----------|
+| `pause` | method | `cli/tests/test_seed.py:43` | `def pause(self)` |
+| `pop_alerts` | method | `cli/tests/test_seed.py:39` | `def pop_alerts(self)` |
+| `save_resume_data` | method | `cli/tests/test_seed.py:34` | `def save_resume_data(self)` |
+| `test_seed_persistent_reloads_resume` | function | `cli/tests/test_seed.py:61` | `def test_seed_persistent_reloads_resume(tmp_path, monkeypatch)` |
+| `test_seed_persistent_writes_resume` | function | `cli/tests/test_seed.py:50` | `def test_seed_persistent_writes_resume(tmp_path, monkeypatch)` |
+| `encode_info` | function | `cli/tests/test_torrent.py:38` | `def encode_info(info)` |
+| `test_build_magnet_validates_hash` | function | `cli/tests/test_torrent.py:131` | `def test_build_magnet_validates_hash()` |
+| `test_choose_piece_length_scales` | function | `cli/tests/test_torrent.py:123` | `def test_choose_piece_length_scales()` |
+| `test_deterministic_for_same_content` | function | `cli/tests/test_torrent.py:78` | `def test_deterministic_for_same_content(tmp_path)` |
+| `test_folder_torrent_sorts_and_spans_files` | function | `cli/tests/test_torrent.py:44` | `def test_folder_torrent_sorts_and_spans_files(tmp_path)` |
+| `test_is_local_url` | function | `cli/tests/test_torrent.py:138` | `def test_is_local_url()` |
+| `test_magnet_roundtrips_through_registry_parser` | function | `cli/tests/test_torrent.py:59` | `def test_magnet_roundtrips_through_registry_parser(tmp_path)` |
+| `test_private_flag` | function | `cli/tests/test_torrent.py:87` | `def test_private_flag(tmp_path)` |
+| `test_rejects_invalid_inputs` | function | `cli/tests/test_torrent.py:94` | `def test_rejects_invalid_inputs(tmp_path)` |
+| `test_single_file_torrent` | function | `cli/tests/test_torrent.py:18` | `def test_single_file_torrent(tmp_path)` |
+| `test_symlinks_are_not_shared` | function | `cli/tests/test_torrent.py:108` | `def test_symlinks_are_not_shared(tmp_path)` |
+| `test_v1_infohash_matches_create_torrent_oracle` | function | `cli/tests/test_torrent.py:157` | `def test_v1_infohash_matches_create_torrent_oracle(tmp_path)` |
+| `test_webseeds_land_in_metainfo_and_magnet` | function | `cli/tests/test_torrent.py:68` | `def test_webseeds_land_in_metainfo_and_magnet(tmp_path)` |
+| `FakeSam` | class | `cli/tests/test_transport.py:9` | `class FakeSam(ThreadingTCPServer)` |
+| `Handler` | class | `cli/tests/test_transport.py:31` | `class Handler(StreamRequestHandler)` |
+| `__enter__` | method | `cli/tests/test_transport.py:22` | `def __enter__(self)` |
+| `__exit__` | method | `cli/tests/test_transport.py:26` | `def __exit__(self)` |
+| `__init__` | method | `cli/tests/test_transport.py:12` | `def __init__(self)` |
+| `handle` | method | `cli/tests/test_transport.py:32` | `def handle(self)` |
+| `port` | method | `cli/tests/test_transport.py:19` | `def port(self)` |
+| `test_sam_transport_dials_through_bridge` | function | `cli/tests/test_transport.py:60` | `def test_sam_transport_dials_through_bridge()` |
+| `test_sam_transport_reports_rejection` | function | `cli/tests/test_transport.py:75` | `def test_sam_transport_reports_rejection()` |
+| `load` | function | `cli/tests/test_vectors.py:13` | `def load(name)` |
+| `test_aes_256_gcm_nist` | function | `cli/tests/test_vectors.py:28` | `def test_aes_256_gcm_nist()` |
+| `test_hkdf_sha256_rfc5869` | function | `cli/tests/test_vectors.py:17` | `def test_hkdf_sha256_rfc5869()` |
+| `test_mlkem768_cctv` | function | `cli/tests/test_vectors.py:39` | `def test_mlkem768_cctv()` |
+| `Cheatcode` | class | `contracts/lib/forge-std/scripts/vm.py:243` | `class Cheatcode` |
+| `Cheatcodes` | class | `contracts/lib/forge-std/scripts/vm.py:353` | `class Cheatcodes` |
+| `CheatcodesPrinter` | class | `contracts/lib/forge-std/scripts/vm.py:427` | `class CheatcodesPrinter` |
+| `CmpCheatcode` | class | `contracts/lib/forge-std/scripts/vm.py:128` | `class CmpCheatcode` |
+| `Enum` | class | `contracts/lib/forge-std/scripts/vm.py:304` | `class Enum` |
+| `EnumVariant` | class | `contracts/lib/forge-std/scripts/vm.py:295` | `class EnumVariant` |
+| `Error` | class | `contracts/lib/forge-std/scripts/vm.py:265` | `class Error` |
+| `Event` | class | `contracts/lib/forge-std/scripts/vm.py:280` | `class Event` |
+| `Function` | class | `contracts/lib/forge-std/scripts/vm.py:199` | `class Function` |
+| `Item` | class | `contracts/lib/forge-std/scripts/vm.py:394` | `class Item(PyEnum)` |
+| `ItemOrder` | class | `contracts/lib/forge-std/scripts/vm.py:402` | `class ItemOrder` |
+| `Mutability` | class | `contracts/lib/forge-std/scripts/vm.py:190` | `class Mutability(PyEnum)` |
+| `Struct` | class | `contracts/lib/forge-std/scripts/vm.py:334` | `class Struct` |
+| `StructField` | class | `contracts/lib/forge-std/scripts/vm.py:323` | `class StructField` |
+| `Visibility` | class | `contracts/lib/forge-std/scripts/vm.py:180` | `class Visibility(PyEnum)` |
+| `__eq__` | method | `contracts/lib/forge-std/scripts/vm.py:137` | `def __eq__(self, other)` |
+| `__gt__` | method | `contracts/lib/forge-std/scripts/vm.py:140` | `def __gt__(self, other)` |
+| `__init__` | method | `contracts/lib/forge-std/scripts/vm.py:131` | `def __init__(self, cheatcode)` |
+| `__init__` | method | `contracts/lib/forge-std/scripts/vm.py:209` | `def __init__(self, id, description, declaration, visibility, mutability, signature, selector, selector_bytes)` |
+| `__init__` | method | `contracts/lib/forge-std/scripts/vm.py:249` | `def __init__(self, func, group, status, safety)` |
+| `__init__` | method | `contracts/lib/forge-std/scripts/vm.py:270` | `def __init__(self, name, description, declaration)` |
+| `__init__` | method | `contracts/lib/forge-std/scripts/vm.py:285` | `def __init__(self, name, description, declaration)` |
+| `__init__` | method | `contracts/lib/forge-std/scripts/vm.py:299` | `def __init__(self, name, description)` |
+| `__init__` | method | `contracts/lib/forge-std/scripts/vm.py:309` | `def __init__(self, name, description, variants)` |
+| `__init__` | method | `contracts/lib/forge-std/scripts/vm.py:328` | `def __init__(self, name, ty, description)` |
+| `__init__` | method | `contracts/lib/forge-std/scripts/vm.py:339` | `def __init__(self, name, description, fields)` |
+| `__init__` | method | `contracts/lib/forge-std/scripts/vm.py:360` | `def __init__(self, errors, events, enums, structs, cheatcodes)` |
+| `__init__` | method | `contracts/lib/forge-std/scripts/vm.py:405` | `def __init__(self, list)` |
+| `__init__` | method | `contracts/lib/forge-std/scripts/vm.py:443` | `def __init__(self, buffer, prelude, spdx_identifier, solidity_requirement, block_doc_style, indent_level...` |
+| `__lt__` | method | `contracts/lib/forge-std/scripts/vm.py:134` | `def __lt__(self, other)` |
+| `__str__` | method | `contracts/lib/forge-std/scripts/vm.py:186` | `def __str__(self)` |
+| `__str__` | method | `contracts/lib/forge-std/scripts/vm.py:195` | `def __str__(self)` |
+| `_dec_indent` | method | `contracts/lib/forge-std/scripts/vm.py:650` | `def _dec_indent(self)` |
+| `_inc_indent` | method | `contracts/lib/forge-std/scripts/vm.py:647` | `def _inc_indent(self)` |
+| `_p_comment` | method | `contracts/lib/forge-std/scripts/vm.py:588` | `def _p_comment(self, s, doc)` |
+| `_p_indent` | method | `contracts/lib/forge-std/scripts/vm.py:637` | `def _p_indent(self)` |
+| `_p_indented` | method | `contracts/lib/forge-std/scripts/vm.py:633` | `def _p_indented(self, f)` |
+| `_p_items` | method | `contracts/lib/forge-std/scripts/vm.py:497` | `def _p_items(self, contract)` |
+| `_p_line` | method | `contracts/lib/forge-std/scripts/vm.py:628` | `def _p_line(self, f)` |
+| `_p_nl` | method | `contracts/lib/forge-std/scripts/vm.py:641` | `def _p_nl(self)` |
+| `_p_str` | method | `contracts/lib/forge-std/scripts/vm.py:644` | `def _p_str(self, txt)` |
+| `_with_indent` | method | `contracts/lib/forge-std/scripts/vm.py:623` | `def _with_indent(self, f)` |
+| `cmp_cheatcode` | function | `contracts/lib/forge-std/scripts/vm.py:144` | `def cmp_cheatcode(a, b)` |
+| `default` | method | `contracts/lib/forge-std/scripts/vm.py:415` | `def default()` |
+| `finish` | method | `contracts/lib/forge-std/scripts/vm.py:473` | `def finish(self)` |
+| `from_dict` | method | `contracts/lib/forge-std/scripts/vm.py:230` | `def from_dict(d)` |
+| `from_dict` | method | `contracts/lib/forge-std/scripts/vm.py:256` | `def from_dict(d)` |
+| `from_dict` | method | `contracts/lib/forge-std/scripts/vm.py:276` | `def from_dict(d)` |
+| `from_dict` | method | `contracts/lib/forge-std/scripts/vm.py:291` | `def from_dict(d)` |
+| `from_dict` | method | `contracts/lib/forge-std/scripts/vm.py:315` | `def from_dict(d)` |
+| `from_dict` | method | `contracts/lib/forge-std/scripts/vm.py:345` | `def from_dict(d)` |
 | `from_dict` | method | `contracts/lib/forge-std/scripts/vm.py:375` | `def from_dict(d)` |
 | `from_json` | method | `contracts/lib/forge-std/scripts/vm.py:385` | `def from_json(s)` |
 | `from_json_file` | method | `contracts/lib/forge-std/scripts/vm.py:389` | `def from_json_file(file_path)` |

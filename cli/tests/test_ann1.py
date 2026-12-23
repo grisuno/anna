@@ -6,7 +6,7 @@ from pathlib import Path
 
 import pytest
 
-from anna_cli.ann1 import Ann1Error, decrypt_bytes, decrypt_share, decrypt_file, derive_key
+from anna_cli.ann1 import Ann1Error, decrypt_bytes, decrypt_file, decrypt_share, derive_key
 from anna_cli.main import main
 
 MASTER = bytes(range(32))

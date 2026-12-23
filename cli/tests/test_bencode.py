@@ -1,3 +1,5 @@
+import random
+
 import pytest
 
 from anna_cli.bencode import BencodeError, decode, encode
@@ -35,7 +37,6 @@ def test_decode_rejects_malformed_input():
             decode(raw)
 
 
-import random
 
 
 def _random_value(rng, depth=0):

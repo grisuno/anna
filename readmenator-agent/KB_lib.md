@@ -10,7 +10,7 @@
   - `COLLECTIONS_ADDRESS` (function, line 28)
   - `ZERO_COLLECTION` (function, line 42)
 - Depends on: `web/src/lib/magnet.ts`
-- Imported by: `web/src/components/CatalogPanel.tsx`, `web/src/components/CollectionsPanel.tsx`, `web/src/components/DownloadPanel.tsx`, `web/src/components/IndexBrowser.tsx`, `web/src/components/SeedPanel.tsx`, `web/src/components/WalletBar.tsx`, `web/src/lib/gateway.ts`, `web/vite.config.ts`
+- Imported by: `web/src/components/CatalogPanel.tsx`, `web/src/components/CollectionsPanel.tsx`, `web/src/components/DownloadPanel.tsx`, `web/src/components/IndexBrowser.tsx`, `web/src/components/SeedPanel.tsx`, `web/src/components/WalletBar.tsx`, `web/src/lib/gateway.ts`
 
 ## web/src/lib/contracts.ts
 - Layer: utility

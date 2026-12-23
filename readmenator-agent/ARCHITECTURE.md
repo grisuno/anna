@@ -3,6 +3,7 @@
 ## Internal Dependencies
 
 - `cli/src/anna_cli/aa_torrents.py` -> `cli/src/anna_cli/bridge.py`
+- `cli/src/anna_cli/aa_torrents.py` -> `cli/src/anna_cli/config.py`
 - `cli/src/anna_cli/abi.py` -> `cli/src/anna_cli/keccak.py`
 - `cli/src/anna_cli/chain.py` -> `cli/src/anna_cli/abi.py`
 - `cli/src/anna_cli/chain.py` -> `cli/src/anna_cli/rpc.py`
@@ -17,6 +18,8 @@
 - `cli/src/anna_cli/main.py` -> `cli/src/anna_cli/bridge.py`
 - `cli/src/anna_cli/main.py` -> `cli/src/anna_cli/catalog.py`
 - `cli/src/anna_cli/main.py` -> `cli/src/anna_cli/chain.py`
+- `cli/src/anna_cli/main.py` -> `cli/src/anna_cli/completions.py`
+- `cli/src/anna_cli/main.py` -> `cli/src/anna_cli/config.py`
 - `cli/src/anna_cli/main.py` -> `cli/src/anna_cli/crypto.py`
 - `cli/src/anna_cli/main.py` -> `cli/src/anna_cli/doctor.py`
 - `cli/src/anna_cli/main.py` -> `cli/src/anna_cli/events.py`
@@ -35,12 +38,16 @@
 - `cli/tests/test_ann1.py` -> `cli/src/anna_cli/ann1.py`
 - `cli/tests/test_bencode.py` -> `cli/src/anna_cli/bencode.py`
 - `cli/tests/test_cli.py` -> `cli/src/anna_cli/rpc.py`
+- `cli/tests/test_completions.py` -> `cli/src/anna_cli/completions.py`
+- `cli/tests/test_config.py` -> `cli/src/anna_cli/aa_torrents.py`
 - `cli/tests/test_doctor.py` -> `cli/src/anna_cli/doctor.py`
 - `cli/tests/test_ipfs.py` -> `cli/src/anna_cli/ipfs.py`
 - `cli/tests/test_keccak.py` -> `cli/src/anna_cli/keccak.py`
 - `cli/tests/test_node.py` -> `cli/src/anna_cli/aa_torrents.py`
 - `cli/tests/test_node.py` -> `cli/src/anna_cli/node.py`
+- `cli/tests/test_seed.py` -> `cli/src/anna_cli/seed.py`
 - `cli/tests/test_torrent.py` -> `cli/src/anna_cli/bencode.py`
+- `cli/tests/test_transport.py` -> `cli/src/anna_cli/transport.py`
 - `gateway/src/bridge.ts` -> `gateway/src/abi.ts`
 - `gateway/src/bridge.ts` -> `gateway/src/entries.ts`
 - `gateway/src/entries.ts` -> `gateway/src/abi.ts`
@@ -111,18 +118,19 @@
 - `web/test/gateway.test.ts` -> `web/src/lib/gateway.ts`
 - `web/test/interop.test.ts` -> `web/src/lib/crypto.ts`
 - `web/test/magnet.test.ts` -> `web/src/lib/magnet.ts`
-- `web/vite.config.ts` -> `web/src/lib/config.ts`
 
 ## External Imports
 
 - `cli/src/anna_cli/__init__.py` -> importlib.metadata
-- `cli/src/anna_cli/aa_torrents.py` -> __future__, compression, dataclasses, gzip, io, json, os, pathlib, sqlite3, sys, typing, urllib.error, urllib.request
+- `cli/src/anna_cli/aa_torrents.py` -> __future__, compression, dataclasses, gzip, hashlib, io, json, os, pathlib, sqlite3, sys, typing, urllib.error, urllib.request, zlib
 - `cli/src/anna_cli/abi.py` -> __future__
 - `cli/src/anna_cli/ann1.py` -> __future__, base64, cryptography.hazmat.primitives, cryptography.hazmat.primitives.ciphers.aead, cryptography.hazmat.primitives.kdf.hkdf, json, pathlib
 - `cli/src/anna_cli/bencode.py` -> __future__
 - `cli/src/anna_cli/bridge.py` -> __future__, re, urllib.parse
 - `cli/src/anna_cli/catalog.py` -> __future__, dataclasses, json, re, typing, urllib.error, urllib.parse, urllib.request
 - `cli/src/anna_cli/chain.py` -> __future__, eth_account, os, time
+- `cli/src/anna_cli/completions.py` -> __future__, argparse
+- `cli/src/anna_cli/config.py` -> __future__, dataclasses, os, pathlib, tomllib
 - `cli/src/anna_cli/crypto.py` -> __future__, base64, cryptography.hazmat.primitives, cryptography.hazmat.primitives.ciphers.aead, cryptography.hazmat.primitives.kdf.hkdf, json, kyber_py.ml_kem, os
 - `cli/src/anna_cli/doctor.py` -> __future__, dataclasses, importlib.util, pathlib, shutil, sys, typing
 - `cli/src/anna_cli/events.py` -> __future__
@@ -131,11 +139,12 @@
 - `cli/src/anna_cli/keccak.py` -> __future__
 - `cli/src/anna_cli/magnet.py` -> __future__, base64, dataclasses, urllib.parse
 - `cli/src/anna_cli/main.py` -> __future__, argparse, eth_account, json, os, pathlib, stat, sys, time
-- `cli/src/anna_cli/node.py` -> __future__, dataclasses, hashlib, json, math, os, pathlib, time, typing
+- `cli/src/anna_cli/node.py` -> __future__, dataclasses, hashlib, http.server, json, math, os, pathlib, time, typing, urllib.parse
 - `cli/src/anna_cli/rpc.py` -> __future__, itertools, json, urllib.error, urllib.request
 - `cli/src/anna_cli/seed.py` -> __future__, libtorrent, pathlib, time
 - `cli/src/anna_cli/torrent.py` -> __future__, dataclasses, hashlib, os, pathlib, urllib.parse
-- `cli/tests/test_aa_torrents.py` -> gzip, io, json, pytest
+- `cli/src/anna_cli/transport.py` -> __future__, socket
+- `cli/tests/test_aa_torrents.py` -> gzip, hashlib, io, json, pytest, zlib
 - `cli/tests/test_abi.py` -> anna_cli.abi
 - `cli/tests/test_ann1.py` -> __future__, anna_cli.main, base64, cryptography.hazmat.primitives.ciphers.aead, json, pathlib, pytest
 - `cli/tests/test_bencode.py` -> pytest, random
@@ -143,6 +152,8 @@
 - `cli/tests/test_catalog.py` -> anna_cli.catalog, io, json, pytest, urllib.error
 - `cli/tests/test_chain.py` -> anna_cli.chain, eth_account, pytest
 - `cli/tests/test_cli.py` -> anna_cli, anna_cli.abi, anna_cli.chain, anna_cli.crypto, anna_cli.main, gzip, importlib, io, json, pytest
+- `cli/tests/test_completions.py` -> anna_cli.main
+- `cli/tests/test_config.py` -> anna_cli.config, anna_cli.main, pytest
 - `cli/tests/test_crypto.py` -> anna_cli.crypto, copy, json, pytest
 - `cli/tests/test_encryption_bdd.py` -> anna_cli.crypto, pytest, pytest_bdd
 - `cli/tests/test_events.py` -> anna_cli.abi, anna_cli.events
@@ -150,9 +161,11 @@
 - `cli/tests/test_ipfs.py` -> base64, hashlib, http.server, json, pytest, threading
 - `cli/tests/test_laws.py` -> testme
 - `cli/tests/test_magnet.py` -> anna_cli.magnet, base64, pytest
-- `cli/tests/test_node.py` -> anna_cli.main, json, pytest
+- `cli/tests/test_node.py` -> anna_cli.main, json, pytest, threading, urllib.error, urllib.request
 - `cli/tests/test_publish_bdd.py` -> anna_cli.main, pytest, pytest_bdd
+- `cli/tests/test_seed.py` -> sys, types
 - `cli/tests/test_torrent.py` -> anna_cli.magnet, anna_cli.torrent, hashlib, json, math, os, pathlib, pytest
+- `cli/tests/test_transport.py` -> pytest, socketserver, threading
 - `cli/tests/test_vectors.py` -> anna_cli.crypto, json, kyber_py.ml_kem, pathlib, pytest
 - `contracts/lib/forge-std/scripts/vm.py` -> argparse, copy, enum, json, pathlib, re, subprocess, typing, urllib
 - `gateway/src/abi.ts` -> viem
@@ -196,4 +209,4 @@
 - `web/test/gateway.test.ts` -> vitest
 - `web/test/interop.test.ts` -> node:fs, node:path, vitest
 - `web/test/magnet.test.ts` -> vitest
-- `web/vite.config.ts` -> vite-plugin-node-polyfills
+- `web/vite.config.ts` -> vite-plugin-node-polyfills, vitest/config

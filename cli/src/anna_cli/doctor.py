@@ -54,7 +54,7 @@ def check_cache(path: Path) -> Check:
 
 def check_rpc(url: str, rpc_factory: Callable[[str], object]) -> Check:
     try:
-        block = int(getattr(rpc_factory(url), "block_number")())
+        block = int(rpc_factory(url).block_number())
     except Exception as exc:
         return Check(f"rpc {url}", FAIL, str(exc)[:120])
     return Check(f"rpc {url}", OK, f"block {block}")

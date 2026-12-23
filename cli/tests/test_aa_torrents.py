@@ -131,3 +131,94 @@ def test_sync_torrents(tmp_path):
     path = sync_torrents(out=out, opener=opener)
     assert path == out
     assert len(load_torrents(out)) == 2
+
+
+def test_extract_verified(tmp_path):
+    import hashlib
+
+    from anna_cli.aa_torrents import TorrentMatch, extract_verified
+
+    content = b"hola anna"
+    container = tmp_path / "container.bin"
+    container.write_bytes(b"HEADER" + content + b"TRAILER")
+    md5 = hashlib.md5(content).hexdigest()
+    match = TorrentMatch(
+        md5=md5,
+        torrent="a.torrent",
+        btih="1" * 40,
+        magnet="",
+        byte_start=6,
+        compressed=False,
+        compress_size=None,
+    )
+    out = tmp_path / "libro.epub"
+    result = extract_verified(container, [match], md5, len(content), out)
+    assert out.read_bytes() == content
+    assert result.size == len(content)
+    assert result.match is match
+
+
+def test_extract_skips_non_matching_offsets(tmp_path):
+    import hashlib
+
+    from anna_cli.aa_torrents import TorrentMatch, extract_verified
+
+    content = b"hola anna"
+    container = tmp_path / "container.bin"
+    container.write_bytes(b"XXXX" + content)
+    md5 = hashlib.md5(content).hexdigest()
+    base = dict(md5=md5, torrent="a.torrent", btih="1" * 40, magnet="", compressed=False, compress_size=None)
+    bad = TorrentMatch(byte_start=0, **base)
+    good = TorrentMatch(byte_start=4, **base)
+    out = tmp_path / "libro.epub"
+    assert extract_verified(container, [bad, good], md5, len(content), out).match is good
+
+
+def test_extract_fails_without_match(tmp_path):
+    import hashlib
+
+    from anna_cli.aa_torrents import TorrentMatch, extract_verified
+
+    md5 = hashlib.md5(b"hola anna").hexdigest()
+    container = tmp_path / "container.bin"
+    container.write_bytes(b"nope")
+    match = TorrentMatch(
+        md5=md5,
+        torrent="a.torrent",
+        btih="1" * 40,
+        magnet="",
+        byte_start=0,
+        compressed=False,
+        compress_size=None,
+    )
+    out = tmp_path / "libro.epub"
+    with pytest.raises(TorrentsError):
+        extract_verified(container, [match], md5, 9, out)
+    assert not out.exists()
+
+
+def test_extract_verified_compressed(tmp_path):
+    import hashlib
+    import zlib
+
+    from anna_cli.aa_torrents import TorrentMatch, extract_verified
+
+    content = b"hola anna compressed"
+    compressor = zlib.compressobj(9, zlib.DEFLATED, -15)
+    compressed = compressor.compress(content) + compressor.flush()
+    container = tmp_path / "container.bin"
+    container.write_bytes(b"PAD" + compressed)
+    md5 = hashlib.md5(content).hexdigest()
+    match = TorrentMatch(
+        md5=md5,
+        torrent="a.torrent",
+        btih="1" * 40,
+        magnet="",
+        byte_start=3,
+        compressed=True,
+        compress_size=len(compressed),
+    )
+    out = tmp_path / "libro.epub"
+    result = extract_verified(container, [match], md5, None, out)
+    assert out.read_bytes() == content
+    assert result.size == len(content)

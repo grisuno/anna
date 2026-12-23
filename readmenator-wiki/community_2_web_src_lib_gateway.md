@@ -1,10 +1,10 @@
 # web/src/lib: gateway
 
-*Community 2 | 15 files | cohesion 0.79*
+*Community 2 | 14 files | cohesion 0.79*
 
 ## Definition
 
-This community groups 15 file(s) rooted at `web/src/lib` with dominant language ts (cohesion 0.79). Central symbols: `App`, `COLLECTIONS_ADDRESS`, `CatalogPanel`, `CollectionsPanel`, `GATEWAY_URL`, `IndexBrowser`, `REGISTRY_ADDRESS`, `SeedPanel`. Core file: `web/src/lib/gateway.ts` (6 symbols).
+This community groups 14 file(s) rooted at `web/src/lib` with dominant language ts (cohesion 0.79). Central symbols: `App`, `COLLECTIONS_ADDRESS`, `CatalogPanel`, `CollectionsPanel`, `GATEWAY_URL`, `IndexBrowser`, `REGISTRY_ADDRESS`, `SeedPanel`. Core file: `web/src/lib/gateway.ts` (6 symbols).
 
 ## Files
 
@@ -24,7 +24,6 @@ This community groups 15 file(s) rooted at `web/src/lib` with dominant language 
 | `web/src/lib/wallet.ts` | ts | utility | 6 | no |
 | `web/test/gateway.test.ts` | ts | testing | 0 | no |
 | `web/test/magnet.test.ts` | ts | testing | 1 | no |
-| `web/vite.config.ts` | ts | infrastructure | 0 | no |
 
 ## Key Symbols
 
@@ -61,7 +60,7 @@ This community groups 15 file(s) rooted at `web/src/lib` with dominant language 
 
 ## Internal vs External Edges
 
-- Internal resolved imports (EXTRACTED): 28
+- Internal resolved imports (EXTRACTED): 27
 - Cross-boundary resolved imports (EXTRACTED): 7
 
 ## Connections
@@ -77,7 +76,7 @@ This community groups 15 file(s) rooted at `web/src/lib` with dominant language 
 
 ## Open Questions
 
-- Why do 15 file(s) lack file-level docs (e.g. `web/src/App.tsx`)? What purpose do they serve?
+- Why do 14 file(s) lack file-level docs (e.g. `web/src/App.tsx`)? What purpose do they serve?
 - What would break if the most connected file in web/src/lib: gateway changed?
 - Should web/src/lib: gateway be split, given cohesion 0.79?
 
@@ -97,4 +96,3 @@ This community groups 15 file(s) rooted at `web/src/lib` with dominant language 
 - `web/src/lib/wallet.ts`
 - `web/test/gateway.test.ts`
 - `web/test/magnet.test.ts`
-- `web/vite.config.ts`

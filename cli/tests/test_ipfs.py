@@ -97,3 +97,34 @@ def test_cat_from_apis_falls_back(ipfs_server):
 def test_cat_from_apis_reports_failures(ipfs_server):
     with pytest.raises(IpfsError, match="no IPFS gateway"):
         cat_from_apis([api(ipfs_server)], "bafy")
+
+
+def test_add_to_apis_requires_agreement(tmp_path, ipfs_server):
+    from anna_cli.ipfs import add_to_apis
+
+    source = tmp_path / "hello.txt"
+    source.write_bytes(b"hello ipfs")
+    ipfs_server.cid = expected_raw_cid_v1(b"hello ipfs")
+    api_url = api(ipfs_server)
+    assert add_to_apis([api_url, api_url], str(source)) == ipfs_server.cid
+
+
+def test_add_to_apis_rejects_disagreement(tmp_path, ipfs_server):
+    from anna_cli.ipfs import add_to_apis
+
+    source = tmp_path / "hello.txt"
+    source.write_bytes(b"hello ipfs")
+    ipfs_server.cid = expected_raw_cid_v1(b"hello ipfs")
+    good = api(ipfs_server)
+
+    with pytest.raises(IpfsError, match="anchoring failed"):
+        add_to_apis(["http://127.0.0.1:1", good], str(source))
+
+
+def test_add_to_apis_rejects_wrong_cid(tmp_path, ipfs_server):
+    from anna_cli.ipfs import add_to_apis
+
+    source = tmp_path / "hello.txt"
+    source.write_bytes(b"hello ipfs")
+    with pytest.raises(IpfsError):
+        add_to_apis([api(ipfs_server)], str(source))

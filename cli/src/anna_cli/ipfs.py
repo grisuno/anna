@@ -92,3 +92,28 @@ def add_file(
             if hashlib.sha256(fetched).digest() != hashlib.sha256(data).digest():
                 raise IpfsError("IPFS content does not match the local file")
     return cid
+
+
+def add_to_apis(
+    apis: list[str],
+    path: str,
+    timeout: float = 60.0,
+    pin: bool = True,
+    verify: bool = True,
+) -> str:
+    """Pin the same file on every API and require them to agree on the CID."""
+    if not apis:
+        raise IpfsError("at least one IPFS API is required")
+    cids = []
+    errors = []
+    for api in apis:
+        try:
+            cids.append(add_file(api, path, timeout=timeout, pin=pin, verify=verify))
+        except IpfsError as exc:
+            errors.append(f"{api}: {exc}")
+    if errors:
+        raise IpfsError("anchoring failed: " + "; ".join(errors))
+    unique = sorted(set(cids))
+    if len(unique) != 1:
+        raise IpfsError("IPFS nodes disagree on the CID: " + ", ".join(unique))
+    return unique[0]

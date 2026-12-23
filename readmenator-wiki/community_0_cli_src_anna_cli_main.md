@@ -1,10 +1,10 @@
 # cli/src/anna_cli: main
 
-*Community 0 | 17 files | cohesion 0.79*
+*Community 0 | 19 files | cohesion 0.77*
 
 ## Definition
 
-This community groups 17 file(s) rooted at `cli/src/anna_cli` with dominant language py (cohesion 0.79). Central symbols: `Ann1Error`, `ArchiveMatch`, `CatalogError`, `CatalogRecord`, `ChainError`, `CryptoUnavailable`, `FakeRpc`, `Index`. Core file: `cli/src/anna_cli/main.py` (32 symbols). Documented purpose: ANN1 capability envelopes: chunked AES-256-GCM with a per-blob HKDF key.  Mirror of scripts/anna_crypto.mjs so native-client downloads (KTorrent and friends) ca.
+This community groups 19 file(s) rooted at `cli/src/anna_cli` with dominant language py (cohesion 0.77). Central symbols: `Ann1Error`, `ArchiveMatch`, `CatalogError`, `CatalogRecord`, `ChainError`, `CryptoUnavailable`, `FakeRpc`, `Index`. Core file: `cli/src/anna_cli/main.py` (36 symbols). Documented purpose: ANN1 capability envelopes: chunked AES-256-GCM with a per-blob HKDF key.  Mirror of scripts/anna_crypto.mjs so native-client downloads (KTorrent and friends) ca.
 
 ## Files
 
@@ -14,18 +14,20 @@ This community groups 17 file(s) rooted at `cli/src/anna_cli` with dominant lang
 | `cli/src/anna_cli/ann1.py` | py | utility | 11 | yes |
 | `cli/src/anna_cli/catalog.py` | py | utility | 24 | no |
 | `cli/src/anna_cli/chain.py` | py | utility | 12 | no |
+| `cli/src/anna_cli/completions.py` | py | utility | 4 | no |
 | `cli/src/anna_cli/crypto.py` | py | utility | 16 | no |
 | `cli/src/anna_cli/events.py` | py | infrastructure | 8 | no |
 | `cli/src/anna_cli/index.py` | py | utility | 7 | no |
-| `cli/src/anna_cli/ipfs.py` | py | utility | 6 | no |
+| `cli/src/anna_cli/ipfs.py` | py | utility | 7 | no |
 | `cli/src/anna_cli/keccak.py` | py | utility | 3 | no |
 | `cli/src/anna_cli/magnet.py` | py | utility | 5 | no |
-| `cli/src/anna_cli/main.py` | py | utility | 32 | no |
+| `cli/src/anna_cli/main.py` | py | utility | 36 | no |
 | `cli/src/anna_cli/pure.py` | py | utility | 2 | no |
 | `cli/src/anna_cli/rpc.py` | py | utility | 8 | no |
 | `cli/tests/test_ann1.py` | py | testing | 14 | no |
 | `cli/tests/test_cli.py` | py | testing | 31 | no |
-| `cli/tests/test_ipfs.py` | py | testing | 11 | no |
+| `cli/tests/test_completions.py` | py | testing | 3 | no |
+| `cli/tests/test_ipfs.py` | py | testing | 14 | no |
 | `cli/tests/test_keccak.py` | py | testing | 3 | no |
 
 ## Key Symbols
@@ -63,8 +65,8 @@ This community groups 17 file(s) rooted at `cli/src/anna_cli` with dominant lang
 
 ## Internal vs External Edges
 
-- Internal resolved imports (EXTRACTED): 22
-- Cross-boundary resolved imports (EXTRACTED): 6
+- Internal resolved imports (EXTRACTED): 27
+- Cross-boundary resolved imports (EXTRACTED): 12
 
 ## Connections
 
@@ -73,7 +75,8 @@ This community groups 17 file(s) rooted at `cli/src/anna_cli` with dominant lang
 - [EXTRACTED] depends_on community 0 <-> 6 (strength 0.9): Extracted import edge crosses communities: cli/src/anna_cli/main.py imports cli/src/anna_cli/torrent.py.
 - [INFERRED] shares_context community 0 <-> 1 (strength 0.5): Inferred shared context (layer utility) with no import path between community 0 (cli/src/anna_cli: main) and community 1 (gateway/src).
 - [INFERRED] shares_context community 0 <-> 7 (strength 0.5): Inferred shared context (layer utility) with no import path between community 0 (cli/src/anna_cli: main) and community 7 (web/src/lib: private-fetch).
-- [INFERRED] shares_context community 0 <-> 8 (strength 0.5): Inferred shared context (layer utility) with no import path between community 0 (cli/src/anna_cli: main) and community 8 (orphans).
+- [INFERRED] shares_context community 0 <-> 8 (strength 0.5): Inferred shared context (language py and layer utility) with no import path between community 0 (cli/src/anna_cli: main) and community 8 (cli/src/anna_cli: transport).
+- [INFERRED] shares_context community 0 <-> 9 (strength 0.5): Inferred shared context (layer utility) with no import path between community 0 (cli/src/anna_cli: main) and community 9 (orphans).
 
 ## Risks
 
@@ -83,10 +86,10 @@ This community groups 17 file(s) rooted at `cli/src/anna_cli` with dominant lang
 
 ## Open Questions
 
-- Why do 16 file(s) lack file-level docs (e.g. `cli/src/anna_cli/abi.py`)? What purpose do they serve?
+- Why do 18 file(s) lack file-level docs (e.g. `cli/src/anna_cli/abi.py`)? What purpose do they serve?
 - Is the dangerous import `urllib.request` in `cli/src/anna_cli/catalog.py` still required, or can it be isolated?
 - What would break if the most connected file in cli/src/anna_cli: main changed?
-- Should cli/src/anna_cli: main be split, given cohesion 0.79?
+- Should cli/src/anna_cli: main be split, given cohesion 0.77?
 
 ## Sources
 
@@ -94,6 +97,7 @@ This community groups 17 file(s) rooted at `cli/src/anna_cli` with dominant lang
 - `cli/src/anna_cli/ann1.py`
 - `cli/src/anna_cli/catalog.py`
 - `cli/src/anna_cli/chain.py`
+- `cli/src/anna_cli/completions.py`
 - `cli/src/anna_cli/crypto.py`
 - `cli/src/anna_cli/events.py`
 - `cli/src/anna_cli/index.py`
@@ -105,5 +109,6 @@ This community groups 17 file(s) rooted at `cli/src/anna_cli` with dominant lang
 - `cli/src/anna_cli/rpc.py`
 - `cli/tests/test_ann1.py`
 - `cli/tests/test_cli.py`
+- `cli/tests/test_completions.py`
 - `cli/tests/test_ipfs.py`
 - `cli/tests/test_keccak.py`

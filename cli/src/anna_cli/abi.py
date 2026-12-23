@@ -34,7 +34,7 @@ def encode_abi(types: list[str], values: list[object]) -> bytes:
     head_length = WORD * len(types)
     head: list[int] = []
     tail = b""
-    for abi_type, value in zip(types, values):
+    for abi_type, value in zip(types, values, strict=True):
         if abi_type == "string":
             head.append(head_length + len(tail))
             tail += encode_string(str(value))

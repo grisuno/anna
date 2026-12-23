@@ -10,16 +10,17 @@ from pathlib import Path
 
 from . import __version__
 from .aa_torrents import (
+    TORRENTS_JSON_URL,
     TorrentsError,
-    build_index as build_torrents_index,
+    extract_verified,
     load_torrents,
-    lookup as lookup_torrent_offsets,
     offsets_index_path,
-    print_matches as print_torrent_matches,
     sync_torrents,
     torrents_json_path,
-    TORRENTS_JSON_URL,
 )
+from .aa_torrents import build_index as build_torrents_index
+from .aa_torrents import lookup as lookup_torrent_offsets
+from .aa_torrents import print_matches as print_torrent_matches
 from .abi import encode_abi, encode_call
 from .ann1 import Ann1Error, decrypt_share, key_from_b64url
 from .bridge import with_md5
@@ -44,7 +45,7 @@ from .chain import (
     send_value,
     sign_call,
 )
-from .doctor import run_checks
+from .config import load_config
 from .crypto import (
     CryptoUnavailable,
     b64d,
@@ -56,9 +57,10 @@ from .crypto import (
     secret_key_of,
     unpack_envelope,
 )
+from .doctor import run_checks
 from .events import decode_collections_log, decode_registry_log
 from .index import dedupe_events, merge_events, to_json
-from .ipfs import IpfsError, add_file, cat_from_apis
+from .ipfs import IpfsError, add_to_apis, cat_from_apis
 from .keccak import keccak256
 from .magnet import MagnetError, parse_magnet
 from .node import (
@@ -80,7 +82,8 @@ from .node import (
 )
 from .pure import clamp
 from .rpc import Rpc, RpcError
-from .seed import SeedUnavailable, create_torrent as create_libtorrent_torrent, seed_forever
+from .seed import SeedUnavailable, seed_forever
+from .seed import create_torrent as create_libtorrent_torrent
 from .torrent import create_torrent, is_local_url
 
 LICENSES = {
@@ -435,6 +438,7 @@ def cmd_broadcast(args: argparse.Namespace) -> int:
         raw,
         confirm=not args.no_confirm,
         confirmations=args.confirmations,
+        finalized=args.finalized,
     )
     print(tx_hash)
     return 0
@@ -510,6 +514,21 @@ def cmd_node_assign(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_completions(args: argparse.Namespace) -> int:
+    from .completions import bash_completion, zsh_completion
+
+    script = bash_completion(build_parser()) if args.shell == "bash" else zsh_completion(build_parser())
+    print(script, end="")
+    return 0
+
+
+def cmd_node_run(args: argparse.Namespace) -> int:
+    from .node import run_node
+
+    run_node(args.dir, args.host, args.port, args.storage)
+    return 0
+
+
 def cmd_node_status(args: argparse.Namespace) -> int:
     directory = Path(args.dir) if args.dir else default_dir()
     identity = load_identity(directory)
@@ -531,6 +550,35 @@ def cmd_node_status(args: argparse.Namespace) -> int:
         print(f"manifest v{manifest.get('v')} generated {manifest.get('generated_at')}")
     else:
         print("manifest none (run anna node assign)")
+    return 0
+
+
+def cmd_catalog_extract(args: argparse.Namespace) -> int:
+    records = lookup_md5(
+        args.md5,
+        dataset=args.dataset,
+        config=args.config,
+        split=args.split,
+    )
+    if not records:
+        print(f"anna: no catalog record for {args.md5}", file=sys.stderr)
+        return 1
+    record = records[0]
+    matches = lookup_torrent_offsets(record.md5, db_path=args.torrent_db)
+    if not matches:
+        raise TorrentsError(
+            "no torrent offsets for this md5 (run anna catalog torrents index)"
+        )
+    out = Path(args.out)
+    if out.exists() and not args.force:
+        raise ValueError(f"{out} exists (use --force)")
+    result = extract_verified(
+        Path(args.container), matches, record.md5, record.filesize, out
+    )
+    print(
+        f"verified {record.md5} -> {out} "
+        f"({result.size} bytes, {result.match.torrent} @ {result.match.byte_start})"
+    )
     return 0
 
 
@@ -598,7 +646,8 @@ def cmd_decrypt_cap(args: argparse.Namespace) -> int:
 
 
 def cmd_ipfs_add(args: argparse.Namespace) -> int:
-    print(add_file(args.api, args.file))
+    apis = args.api or [os.environ.get("IPFS_API_URL", "http://127.0.0.1:5001")]
+    print(add_to_apis(apis, args.file))
     return 0
 
 
@@ -670,6 +719,15 @@ def cmd_seed(args: argparse.Namespace) -> int:
     return 0
 
 
+def _submit(args, rpc, key, address, fn, *params) -> int:
+    if getattr(args, "sign_only", False):
+        raw = sign_call(rpc, key, address, fn, *params)
+        print(json.dumps({"raw_tx": raw}, indent=2, sort_keys=True))
+        return 0
+    print(send_call(rpc, key, address, fn, *params))
+    return 0
+
+
 def cmd_collections_create(args: argparse.Namespace) -> int:
     rpc = Rpc(args.rpc)
     collections = _require_address(args.collections, "ANNA_COLLECTIONS_ADDRESS", "collections")
@@ -679,6 +737,10 @@ def cmd_collections_create(args: argparse.Namespace) -> int:
     predicted = "0x" + keccak256(
         encode_abi(["address", "uint256", "uint256", "address"], [creator, nonce, rpc.chain_id(), collections])
     ).hex()
+    if args.sign_only:
+        raw = sign_call(rpc, key, collections, "createCollection(string,string)", args.name, args.metadata_cid)
+        print(json.dumps({"collection_id": predicted, "raw_tx": raw}, indent=2))
+        return 0
     tx = send_call(rpc, key, collections, "createCollection(string,string)", args.name, args.metadata_cid)
     print(json.dumps({"collection_id": predicted, "tx": tx}, indent=2))
     return 0
@@ -688,47 +750,48 @@ def cmd_collections_grant(args: argparse.Namespace) -> int:
     rpc = Rpc(args.rpc)
     collections = _require_address(args.collections, "ANNA_COLLECTIONS_ADDRESS", "collections")
     key = load_key(args.key_env)
-    tx = send_call(
-        rpc, key, collections, "setRole(bytes32,address,uint8)", args.collection, args.member, ROLES[args.role]
+    return _submit(
+        args, rpc, key, collections,
+        "setRole(bytes32,address,uint8)", args.collection, args.member, ROLES[args.role],
     )
-    print(tx)
-    return 0
 
 
 def cmd_collections_archive(args: argparse.Namespace) -> int:
     rpc = Rpc(args.rpc)
     collections = _require_address(args.collections, "ANNA_COLLECTIONS_ADDRESS", "collections")
     key = load_key(args.key_env)
-    print(send_call(rpc, key, collections, "archiveCollection(bytes32)", args.collection))
-    return 0
+    return _submit(args, rpc, key, collections, "archiveCollection(bytes32)", args.collection)
 
 
 def cmd_moderate_withdraw(args: argparse.Namespace) -> int:
     rpc = Rpc(args.rpc)
     registry = _require_address(args.registry, "ANNA_REGISTRY_ADDRESS", "registry")
     key = load_key(args.key_env)
-    print(send_call(rpc, key, registry, "withdraw(bytes32)", args.infohash))
-    return 0
+    return _submit(args, rpc, key, registry, "withdraw(bytes32)", args.infohash)
 
 
 def cmd_moderate_restore(args: argparse.Namespace) -> int:
     rpc = Rpc(args.rpc)
     registry = _require_address(args.registry, "ANNA_REGISTRY_ADDRESS", "registry")
     key = load_key(args.key_env)
-    print(send_call(rpc, key, registry, "restore(bytes32)", args.infohash))
-    return 0
+    return _submit(args, rpc, key, registry, "restore(bytes32)", args.infohash)
 
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="anna", description="P2P file collaboration CLI")
     parser.add_argument("--version", action="version", version=__version__)
     sub = parser.add_subparsers(dest="command", required=True)
+    settings = load_config()
+    default_rpc = os.environ.get("ANNA_RPC_URL") or settings.rpc or DEFAULT_RPC
+    default_registry = os.environ.get("ANNA_REGISTRY_ADDRESS") or settings.registry
+    default_collections = os.environ.get("ANNA_COLLECTIONS_ADDRESS") or settings.collections
 
     broadcast = sub.add_parser("broadcast", help="send a signed raw transaction")
     broadcast.add_argument("--raw-tx", required=True)
-    broadcast.add_argument("--rpc", default=DEFAULT_RPC)
+    broadcast.add_argument("--rpc", default=default_rpc)
     broadcast.add_argument("--no-confirm", action="store_true")
     broadcast.add_argument("--confirmations", type=int, default=1)
+    broadcast.add_argument("--finalized", action="store_true")
     broadcast.set_defaults(func=cmd_broadcast)
 
     doctor = sub.add_parser("doctor", help="check optional dependencies, permissions and rpc")
@@ -748,8 +811,8 @@ def build_parser() -> argparse.ArgumentParser:
     publish.add_argument("--license", choices=sorted(LICENSES), default="unknown")
     publish.add_argument("--collection", default=ZERO_COLLECTION)
     publish.add_argument("--update", action="store_true", help="update an existing entry instead of registering")
-    publish.add_argument("--registry", default=os.environ.get("ANNA_REGISTRY_ADDRESS"))
-    publish.add_argument("--rpc", default=DEFAULT_RPC)
+    publish.add_argument("--registry", default=default_registry)
+    publish.add_argument("--rpc", default=default_rpc)
     publish.add_argument("--key-env", default="ANNA_PRIVATE_KEY")
     publish.add_argument("--anonymous", action="store_true")
     publish.add_argument("--fund", type=float, default=0.0)
@@ -759,9 +822,9 @@ def build_parser() -> argparse.ArgumentParser:
     publish.set_defaults(func=cmd_publish)
 
     index = sub.add_parser("index", help="rebuild the index from chain events")
-    index.add_argument("--registry", default=os.environ.get("ANNA_REGISTRY_ADDRESS"))
-    index.add_argument("--collections", default=os.environ.get("ANNA_COLLECTIONS_ADDRESS"))
-    index.add_argument("--rpc", default=DEFAULT_RPC)
+    index.add_argument("--registry", default=default_registry)
+    index.add_argument("--collections", default=default_collections)
+    index.add_argument("--rpc", default=default_rpc)
     index.add_argument("--from-block", type=int, default=None)
     index.add_argument("--to-block", type=int)
     index.add_argument("--step", type=int, default=10_000)
@@ -796,6 +859,18 @@ def build_parser() -> argparse.ArgumentParser:
     catalog_locate.add_argument("--json", action="store_true")
     catalog_locate.add_argument("--torrent-db", help="sqlite index built by catalog torrents index")
     catalog_locate.set_defaults(func=cmd_catalog_locate)
+    catalog_extract = catalog_sub.add_parser(
+        "extract", help="extract and verify a file from a container torrent"
+    )
+    catalog_extract.add_argument("md5")
+    catalog_extract.add_argument("--from", dest="container", required=True)
+    catalog_extract.add_argument("--out", required=True)
+    catalog_extract.add_argument("--torrent-db", default=None)
+    catalog_extract.add_argument("--dataset", default=DEFAULT_DATASET)
+    catalog_extract.add_argument("--config", default=DEFAULT_CONFIG)
+    catalog_extract.add_argument("--split", default=DEFAULT_SPLIT)
+    catalog_extract.add_argument("--force", action="store_true")
+    catalog_extract.set_defaults(func=cmd_catalog_extract)
     catalog_torrents = catalog_sub.add_parser("torrents", help="manage the remote torrent index")
     torrents_sub = catalog_torrents.add_subparsers(dest="torrents_command", required=True)
     torrents_sync = torrents_sub.add_parser("sync", help="download Anna's Archive torrent list")
@@ -838,7 +913,7 @@ def build_parser() -> argparse.ArgumentParser:
     ipfs_sub = ipfs.add_subparsers(dest="ipfs_command", required=True)
     ipfs_add = ipfs_sub.add_parser("add")
     ipfs_add.add_argument("file")
-    ipfs_add.add_argument("--api", default=os.environ.get("IPFS_API_URL", "http://127.0.0.1:5001"))
+    ipfs_add.add_argument("--api", action="append")
     ipfs_add.add_argument("--no-verify", action="store_true")
     ipfs_add.set_defaults(func=cmd_ipfs_add)
     ipfs_cat = ipfs_sub.add_parser("cat")
@@ -874,25 +949,28 @@ def build_parser() -> argparse.ArgumentParser:
     create = collections_sub.add_parser("create")
     create.add_argument("--name", required=True)
     create.add_argument("--metadata-cid", required=True)
-    create.add_argument("--collections", default=os.environ.get("ANNA_COLLECTIONS_ADDRESS"))
-    create.add_argument("--rpc", default=DEFAULT_RPC)
+    create.add_argument("--collections", default=default_collections)
+    create.add_argument("--rpc", default=default_rpc)
     create.add_argument("--key-env", default="ANNA_PRIVATE_KEY")
+    create.add_argument("--sign-only", action="store_true")
     create.set_defaults(func=cmd_collections_create)
 
     grant = collections_sub.add_parser("grant")
     grant.add_argument("collection")
     grant.add_argument("member")
     grant.add_argument("role", choices=sorted(ROLES))
-    grant.add_argument("--collections", default=os.environ.get("ANNA_COLLECTIONS_ADDRESS"))
-    grant.add_argument("--rpc", default=DEFAULT_RPC)
+    grant.add_argument("--collections", default=default_collections)
+    grant.add_argument("--rpc", default=default_rpc)
     grant.add_argument("--key-env", default="ANNA_PRIVATE_KEY")
+    grant.add_argument("--sign-only", action="store_true")
     grant.set_defaults(func=cmd_collections_grant)
 
     archive = collections_sub.add_parser("archive")
     archive.add_argument("collection")
-    archive.add_argument("--collections", default=os.environ.get("ANNA_COLLECTIONS_ADDRESS"))
-    archive.add_argument("--rpc", default=DEFAULT_RPC)
+    archive.add_argument("--collections", default=default_collections)
+    archive.add_argument("--rpc", default=default_rpc)
     archive.add_argument("--key-env", default="ANNA_PRIVATE_KEY")
+    archive.add_argument("--sign-only", action="store_true")
     archive.set_defaults(func=cmd_collections_archive)
 
     node = sub.add_parser("node", help="plan quota-based storage without a coordinator")
@@ -917,6 +995,17 @@ def build_parser() -> argparse.ArgumentParser:
     node_status.add_argument("--json", action="store_true")
     node_status.set_defaults(func=cmd_node_status)
 
+    node_run = node_sub.add_parser("run", help="serve this node's files over HTTP")
+    node_run.add_argument("--dir", default=None)
+    node_run.add_argument("--host", default="127.0.0.1")
+    node_run.add_argument("--port", type=int, default=8080)
+    node_run.add_argument("--storage", default=None)
+    node_run.set_defaults(func=cmd_node_run)
+
+    completions = sub.add_parser("completions", help="print shell completions")
+    completions.add_argument("shell", choices=["bash", "zsh"])
+    completions.set_defaults(func=cmd_completions)
+
     moderate = sub.add_parser("moderate", help="moderate registry entries")
     moderate_sub = moderate.add_subparsers(dest="moderate_command", required=True)
     for name, handler, help_text in (
@@ -925,9 +1014,10 @@ def build_parser() -> argparse.ArgumentParser:
     ):
         item = moderate_sub.add_parser(name, help=help_text)
         item.add_argument("infohash")
-        item.add_argument("--registry", default=os.environ.get("ANNA_REGISTRY_ADDRESS"))
-        item.add_argument("--rpc", default=DEFAULT_RPC)
+        item.add_argument("--registry", default=default_registry)
+        item.add_argument("--rpc", default=default_rpc)
         item.add_argument("--key-env", default="ANNA_PRIVATE_KEY")
+        item.add_argument("--sign-only", action="store_true")
         item.set_defaults(func=handler)
 
     return parser

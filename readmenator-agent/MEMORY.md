@@ -2,17 +2,17 @@
 
 > Cross-session context for agents. Sections 1-6 are regenerated from the source tree with zero LLM tokens: declared rules are quoted verbatim with `file:line`, measured baselines come from the scan. Section 7 is written by agents and humans and is preserved across rebuilds.
 
-Generated from 121 files at commit `45f7b37fe2d9`. Read this first, then `readmenator-wiki/index.md`, then `readmenator . ask "<question>"` for anything specific.
+Generated from 128 files at commit `624080096efe`. Read this first, then `readmenator-wiki/index.md`, then `readmenator . ask "<question>"` for anything specific.
 
 ## 1. Purpose and domain
 
 - What it is: P2P file collaboration: BitTorrent v2 / WebTorrent content, an on-chain registry (`README.md:5`)
-- Domain vocabulary (term, files): `cli` (43), `web` (36), `anna` (23), `gateway` (22), `scripts` (18), `error` (16), `file` (14), `fetch` (13), `private` (12), `parse` (12), `magnet` (11), `torrent` (11), `index` (11), `e2e` (11), `url` (11)
-- Subsystem `cli/src/anna_cli: main`: 17 files, core `cli/src/anna_cli/main.py`
+- Domain vocabulary (term, files): `cli` (50), `web` (36), `anna` (26), `gateway` (22), `scripts` (18), `error` (17), `file` (16), `fetch` (13), `parse` (13), `private` (12), `torrent` (12), `magnet` (11), `index` (11), `e2e` (11), `load` (11)
+- Subsystem `cli/src/anna_cli: main`: 19 files, core `cli/src/anna_cli/main.py`
 - Subsystem `gateway/src`: 17 files, core `gateway/src/catalog.ts`
-- Subsystem `web/src/lib: gateway`: 15 files, core `web/src/lib/gateway.ts`
-- Subsystem `web/src/lib: crypto`: 10 files, core `web/src/lib/crypto.ts`
-- Subsystem `cli/src/anna_cli: node`: 7 files, core `cli/src/anna_cli/node.py`
+- Subsystem `web/src/lib: gateway`: 14 files, core `web/src/lib/gateway.ts`
+- Subsystem `web/src/lib: crypto`: 11 files, core `web/src/lib/crypto.ts`
+- Subsystem `cli/src/anna_cli: node`: 9 files, core `cli/src/anna_cli/node.py`
 - Subsystem `indexer/src`: 5 files, core `indexer/src/events.ts`
 - Subsystem `cli/src/anna_cli: torrent`: 4 files, core `cli/src/anna_cli/torrent.py`
 - Subsystem `web/src/lib: private-fetch`: 3 files, core `web/src/lib/private-fetch.js`: anna private-mode fetch core: platform-agnostic (browser + Node), zero deps.
@@ -61,11 +61,11 @@ Declared:
 - none declared in instruction files (add them to AGENTS.md or record them in section 7)
 
 Measured baseline:
-- py: 45 files, 524 symbols; docstrings on 1% of symbols; functions snake_case (100%); types PascalCase (100%); median file 99 lines, max 963.
+- py: 52 files, 606 symbols; docstrings on 1% of symbols; functions snake_case (100%); types PascalCase (100%); median file 88 lines, max 1053.
 - ts: 45 files, 140 symbols; docstrings on 0% of symbols; functions camelCase (63%); types PascalCase (100%); median file 64 lines, max 350.
 - sh: 18 files, 27 symbols; docstrings on 0% of symbols; functions snake_case (100%); median file 78 lines, max 415.
 - tsx: 10 files, 29 symbols; docstrings on 0% of symbols; functions snake_case (45%); median file 102 lines, max 194.
-- Tests: 39 files under cli/tests, gateway/test, indexer/test; follow the existing naming (e.g. `test_aa_torrents.py`).
+- Tests: 43 files under cli/tests, gateway/test, indexer/test; follow the existing naming (e.g. `test_aa_torrents.py`).
 
 ## 5. Minimum deliverables
 
@@ -82,8 +82,8 @@ Measured baseline:
 
 ## 6. Risks to respect
 
-- God nodes (changes ripple widely): `cli/src/anna_cli/main.py`, `web/src/lib/config.ts`, `web/src/App.tsx`, `gateway/src/index.ts`, `cli/src/anna_cli/aa_torrents.py`
-- Hotspots (complex and central): `web/src/lib/private-fetch.js`, `contracts/lib/forge-std/scripts/vm.py`, `web/e2e/private.spec.ts`, `gateway/src/index.ts`, `web/src/lib/crypto.ts`
+- God nodes (changes ripple widely): `cli/src/anna_cli/main.py`, `web/src/App.tsx`, `cli/src/anna_cli/aa_torrents.py`, `web/src/lib/config.ts`, `gateway/src/index.ts`
+- Hotspots (complex and central): `web/src/lib/private-fetch.js`, `contracts/lib/forge-std/scripts/vm.py`, `cli/src/anna_cli/main.py`, `web/e2e/private.spec.ts`, `gateway/src/index.ts`
 - Full blast radius: `readmenator-agent/GOTCHAS.md`; findings: `readmenator-agent/SECURITY.md`.
 
 ## 7. Session log (preserved across rebuilds)

@@ -106,3 +106,22 @@ Who sees what in `share_local.sh --private` + `fetch_private.mjs`:
 - Gateway and webseed run as Tor onion services: no Cloudflare in the path, no exit node for onion rendezvous, stable addresses derived from the service keys.
 - The downloader reaches both through a Tor SOCKS proxy (`--proxy socks5h://127.0.0.1:9070`); Tor Browser covers the browser case.
 - Honest limits: the seeder ISP can see Tor usage (bridges/obfs4 for high risk); the gateway host still talks to its Base RPC provider; the on-chain entry links the infohash to the onion (the onion is a locator, not an IP); global adversaries can still correlate timing/volume.
+
+## Catalog and torrent metadata
+
+- The book catalog is remote metadata, not content. Searches go to the gateway (or
+  directly to the Hugging Face datasets-server from the CLI), so the operator and
+  the dataset host learn the queries and the requester IP. Use `--proxy`/Tor for
+  index traffic if that matters.
+- `anna publish --md5` puts the md5 in the metadata URI fragment. Fragments are
+  client-side for retrieval but are stored verbatim on-chain: the link between a
+  registry entry and a catalog record is public by design. Skip `--md5` when
+  unlinkability matters more than discoverability.
+- The local torrent index (`catalog torrents index`) is a sqlite file in the
+  user's cache: it records what the user looked up, never what they downloaded.
+- Seeding over BitTorrent exposes the node IP to peers, trackers and the DHT
+  unless the swarm is private. anna's ML-KEM encryption protects content, not
+  network identity; use a VPN/I2P/Tor transport for that.
+- Byte ranges from `torrents_byteoffsets_records` identify a file inside a
+  container torrent. Fetching exactly that range still requires a client that
+  speaks piece ranges; ordinary clients download whole files.

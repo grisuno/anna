@@ -31,6 +31,7 @@ def wait_receipt(
     tx_hash: str,
     timeout: float = 120.0,
     confirmations: int = 1,
+    finalized: bool = False,
 ) -> dict:
     deadline = time.monotonic() + timeout
     receipt = None
@@ -42,7 +43,11 @@ def wait_receipt(
                 raise ChainError(f"transaction reverted: {tx_hash}")
         if receipt:
             mined = int(receipt.get("blockNumber") or "0x0", 16)
-            if rpc.block_number() >= mined + needed - 1:
+            if finalized:
+                block = rpc.call("eth_getBlockByNumber", ["finalized", False])
+                if block and int(block.get("number") or "0x0", 16) >= mined:
+                    return receipt
+            elif rpc.block_number() >= mined + needed - 1:
                 return receipt
         time.sleep(0.5)
     raise ChainError(f"timed out waiting for receipt of {tx_hash}")
@@ -79,7 +84,7 @@ def sign_transaction(private_key: str, transaction: dict) -> str:
     signed = Account.from_key(private_key).sign_transaction(transaction)
     raw = getattr(signed, "raw_transaction", None)
     if raw is None:
-        raw = getattr(signed, "rawTransaction")
+        raw = signed.rawTransaction
     return "0x" + raw.hex()
 
 
@@ -88,10 +93,11 @@ def broadcast_raw(
     raw: str,
     confirm: bool = True,
     confirmations: int = 1,
+    finalized: bool = False,
 ) -> str:
     tx_hash = rpc.call("eth_sendRawTransaction", [raw])
     if confirm:
-        wait_receipt(rpc, tx_hash, confirmations=confirmations)
+        wait_receipt(rpc, tx_hash, confirmations=confirmations, finalized=finalized)
     return tx_hash
 
 

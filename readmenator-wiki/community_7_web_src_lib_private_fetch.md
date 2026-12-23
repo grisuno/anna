@@ -57,7 +57,6 @@ This community groups 3 file(s) rooted at `web/src/lib` with dominant language j
 - [EXTRACTED] depends_on community 2 <-> 7 (strength 0.9): Extracted import edge crosses communities: web/src/App.tsx imports web/src/components/PrivatePanel.tsx.
 - [INFERRED] shares_context community 0 <-> 7 (strength 0.5): Inferred shared context (layer utility) with no import path between community 0 (cli/src/anna_cli: main) and community 7 (web/src/lib: private-fetch).
 - [INFERRED] shares_context community 1 <-> 7 (strength 0.5): Inferred shared context (layer utility) with no import path between community 1 (gateway/src) and community 7 (web/src/lib: private-fetch).
-- [INFERRED] shares_context community 3 <-> 7 (strength 0.5): Inferred shared context (layer utility) with no import path between community 3 (web/src/lib: crypto) and community 7 (web/src/lib: private-fetch).
 
 ## Risks
 

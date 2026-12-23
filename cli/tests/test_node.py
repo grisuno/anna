@@ -174,3 +174,41 @@ def test_cli_init_assign_status(tmp_path, capsys):
     assert main(["node", "status", "--dir", str(directory), "--json"]) == 0
     payload = json.loads(capsys.readouterr().out)
     assert payload["manifest"]["assignment"][0]["btih"] == "1" * 40
+
+
+def test_node_server_serves_manifest_and_ranges(tmp_path):
+    import json
+    import threading
+    import urllib.error
+    import urllib.request
+
+    from anna_cli.node import NodeError, make_node_server
+
+    storage = tmp_path / "files"
+    storage.mkdir()
+    (storage / "a.bin").write_bytes(b"0123456789")
+    (tmp_path / "manifest.json").write_text(json.dumps({"v": 1, "node_id": "abc"}))
+
+    with pytest.raises(NodeError):
+        make_node_server(tmp_path / "empty", port=0)
+
+    server = make_node_server(tmp_path, port=0, storage=storage)
+    thread = threading.Thread(target=server.serve_forever, daemon=True)
+    thread.start()
+    try:
+        base = f"http://127.0.0.1:{server.server_address[1]}"
+        manifest = json.loads(urllib.request.urlopen(base + "/manifest.json").read())
+        assert manifest["node_id"] == "abc"
+        assert urllib.request.urlopen(base + "/healthz").read() == b'{"ok": true}'
+        assert urllib.request.urlopen(base + "/a.bin").read() == b"0123456789"
+        request = urllib.request.Request(base + "/a.bin", headers={"Range": "bytes=2-5"})
+        with urllib.request.urlopen(request) as response:
+            assert response.status == 206
+            assert response.read() == b"2345"
+            assert response.headers["Content-Range"] == "bytes 2-5/10"
+        with pytest.raises(urllib.error.HTTPError) as excinfo:
+            urllib.request.urlopen(base + "/..%2fmanifest.json")
+        assert excinfo.value.code == 404
+    finally:
+        server.shutdown()
+        server.server_close()

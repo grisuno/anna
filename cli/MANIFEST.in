@@ -3,3 +3,4 @@ include README.md
 include pyproject.toml
 recursive-include tests *.py
 recursive-include tests/vectors *.json
+include src/anna_cli/py.typed

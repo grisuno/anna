@@ -1,11 +1,13 @@
 from __future__ import annotations
 
 import gzip
+import hashlib
 import io
 import json
 import os
 import sqlite3
 import sys
+import zlib
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Callable, Iterator
@@ -72,6 +74,11 @@ def cache_dir() -> Path:
     override = os.environ.get("ANNA_CACHE_DIR")
     if override:
         return Path(override)
+    from .config import load_config
+
+    configured = load_config().cache_dir
+    if configured:
+        return Path(configured)
     base = os.environ.get("XDG_CACHE_HOME")
     return (Path(base) if base else Path.home() / ".cache") / "anna"
 
@@ -315,3 +322,56 @@ def print_matches(matches: list[TorrentMatch], out=sys.stdout) -> None:
             print(f"  magnet: {match.magnet}", file=out)
         else:
             print("  (torrent name not in the synced list: anna catalog torrents sync)", file=out)
+
+
+VERIFY_CHUNK = 1024 * 1024
+MAX_COMPRESSED = 512 * 1024 * 1024
+
+
+@dataclass(frozen=True)
+class ExtractedFile:
+    size: int
+    match: TorrentMatch
+
+
+def extract_verified(
+    container: Path,
+    matches: list[TorrentMatch],
+    md5: str,
+    filesize: int | None,
+    out: Path,
+) -> ExtractedFile:
+    """Pull the file at a byte offset out of a container and verify its md5."""
+    value = normalize_md5(md5)
+    with open(container, "rb") as handle:
+        for match in matches:
+            if match.compressed:
+                if not match.compress_size or match.compress_size > MAX_COMPRESSED:
+                    continue
+                handle.seek(match.byte_start)
+                raw = handle.read(match.compress_size)
+                try:
+                    candidate = zlib.decompress(raw, -15)
+                except zlib.error:
+                    continue
+                if hashlib.md5(candidate).hexdigest() != value:
+                    continue
+                out.write_bytes(candidate)
+                return ExtractedFile(size=len(candidate), match=match)
+            if filesize is None or filesize <= 0:
+                continue
+            handle.seek(match.byte_start)
+            digest = hashlib.md5()
+            remaining = filesize
+            with open(out, "wb") as target:
+                while remaining > 0:
+                    chunk = handle.read(min(VERIFY_CHUNK, remaining))
+                    if not chunk:
+                        break
+                    digest.update(chunk)
+                    target.write(chunk)
+                    remaining -= len(chunk)
+            if remaining == 0 and digest.hexdigest() == value:
+                return ExtractedFile(size=filesize, match=match)
+            out.unlink(missing_ok=True)
+    raise TorrentsError(f"no torrent match verified md5 {value} in {container}")

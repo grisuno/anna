@@ -1,5 +1,5 @@
 import pytest
-from pytest_bdd import given, scenario, then, when
+from pytest_bdd import scenario, then, when
 
 from anna_cli.main import main
 

@@ -15,6 +15,10 @@
   - `test_lookup_without_index` (function, line 110) `def test_lookup_without_index(tmp_path)`
   - `test_lookup_unresolved_torrent_has_no_magnet` (function, line 114) `def test_lookup_unresolved_torrent_has_no_magnet(tmp_path)`
   - `test_sync_torrents` (function, line 124) `def test_sync_torrents(tmp_path)`
+  - `test_extract_verified` (function, line 136) `def test_extract_verified(tmp_path)`
+  - `test_extract_skips_non_matching_offsets` (function, line 161) `def test_extract_skips_non_matching_offsets(tmp_path)`
+  - `test_extract_fails_without_match` (function, line 177) `def test_extract_fails_without_match(tmp_path)`
+  - `test_extract_verified_compressed` (function, line 200) `def test_extract_verified_compressed(tmp_path)`
   - `opener` (function, line 127) `def opener(request, timeout)`
 - Depends on: `cli/src/anna_cli/aa_torrents.py`
 
@@ -55,14 +59,14 @@
 - Layer: testing
 - Language: py
 - Symbols:
-  - `test_known_vectors` (function, line 6) `def test_known_vectors()`
-  - `test_roundtrip` (function, line 15) `def test_roundtrip()`
-  - `test_rejects_unsupported_types` (function, line 21) `def test_rejects_unsupported_types()`
-  - `test_decode_reports_truncated_input` (function, line 27) `def test_decode_reports_truncated_input()`
-  - `test_decode_rejects_malformed_input` (function, line 32) `def test_decode_rejects_malformed_input()`
-  - `_random_value` (function, line 41) `def _random_value(rng, depth)`
-  - `test_roundtrip_deterministic_fuzz` (function, line 58) `def test_roundtrip_deterministic_fuzz()`
-  - `test_decode_only_raises_bencode_error_on_garbage` (function, line 65) `def test_decode_only_raises_bencode_error_on_garbage()`
+  - `test_known_vectors` (function, line 8) `def test_known_vectors()`
+  - `test_roundtrip` (function, line 17) `def test_roundtrip()`
+  - `test_rejects_unsupported_types` (function, line 23) `def test_rejects_unsupported_types()`
+  - `test_decode_reports_truncated_input` (function, line 29) `def test_decode_reports_truncated_input()`
+  - `test_decode_rejects_malformed_input` (function, line 34) `def test_decode_rejects_malformed_input()`
+  - `_random_value` (function, line 42) `def _random_value(rng, depth)`
+  - `test_roundtrip_deterministic_fuzz` (function, line 59) `def test_roundtrip_deterministic_fuzz()`
+  - `test_decode_only_raises_bencode_error_on_garbage` (function, line 66) `def test_decode_only_raises_bencode_error_on_garbage()`
 - Depends on: `cli/src/anna_cli/bencode.py`
 
 ## cli/tests/test_bridge.py
@@ -112,6 +116,8 @@
   - `test_build_transaction_legacy` (function, line 78) `def test_build_transaction_legacy()`
   - `test_sign_transaction_binds_chain_id` (function, line 84) `def test_sign_transaction_binds_chain_id()`
   - `test_broadcast_raw_without_confirm` (function, line 101) `def test_broadcast_raw_without_confirm()`
+  - `FinalizedRpc` (class, line 107) `class FinalizedRpc`
+  - `test_wait_receipt_waits_for_finalized` (function, line 119) `def test_wait_receipt_waits_for_finalized()`
   - `__init__` (method, line 17) `def __init__(self, head)`
   - `call` (method, line 20) `def call(self, method, params)`
   - `block_number` (method, line 24) `def block_number(self)`
@@ -121,6 +127,8 @@
   - `chain_id` (method, line 45) `def chain_id(self)`
   - `__init__` (method, line 50) `def __init__(self)`
   - `call` (method, line 53) `def call(self, method, params)`
+  - `__init__` (method, line 108) `def __init__(self, finalized_block)`
+  - `call` (method, line 111) `def call(self, method, params)`
 
 ## cli/tests/test_cli.py
 - Layer: testing
@@ -158,6 +166,30 @@
   - `call` (method, line 311) `def call(self, method, params)`
   - `chain_id` (method, line 321) `def chain_id(self)`
 - Depends on: `cli/src/anna_cli/rpc.py`
+
+## cli/tests/test_completions.py
+- Layer: testing
+- Language: py
+- Symbols:
+  - `test_bash_completion_covers_commands_and_flags` (function, line 5) `def test_bash_completion_covers_commands_and_flags()`
+  - `test_zsh_completion_covers_commands` (function, line 16) `def test_zsh_completion_covers_commands()`
+  - `test_completions_command_parses` (function, line 24) `def test_completions_command_parses()`
+- Depends on: `cli/src/anna_cli/completions.py`
+
+## cli/tests/test_config.py
+- Layer: testing
+- Language: py
+- Symbols:
+  - `write` (function, line 8) `def write(tmp_path, text)`
+  - `test_missing_config` (function, line 14) `def test_missing_config(tmp_path, monkeypatch)`
+  - `test_xdg_path` (function, line 20) `def test_xdg_path(tmp_path, monkeypatch)`
+  - `test_parse_table` (function, line 26) `def test_parse_table(tmp_path)`
+  - `test_top_level_keys` (function, line 38) `def test_top_level_keys(tmp_path)`
+  - `test_invalid_toml` (function, line 42) `def test_invalid_toml(tmp_path)`
+  - `test_cli_defaults_from_config` (function, line 47) `def test_cli_defaults_from_config(tmp_path, monkeypatch)`
+  - `test_env_wins_over_config` (function, line 63) `def test_env_wins_over_config(tmp_path, monkeypatch)`
+  - `test_cache_dir_from_config` (function, line 70) `def test_cache_dir_from_config(tmp_path, monkeypatch)`
+- Depends on: `cli/src/anna_cli/aa_torrents.py`
 
 ## cli/tests/test_crypto.py
 - Layer: testing
@@ -254,6 +286,9 @@
   - `test_add_file_can_skip_verification` (function, line 85) `def test_add_file_can_skip_verification(tmp_path, ipfs_server)`
   - `test_cat_from_apis_falls_back` (function, line 91) `def test_cat_from_apis_falls_back(ipfs_server)`
   - `test_cat_from_apis_reports_failures` (function, line 97) `def test_cat_from_apis_reports_failures(ipfs_server)`
+  - `test_add_to_apis_requires_agreement` (function, line 102) `def test_add_to_apis_requires_agreement(tmp_path, ipfs_server)`
+  - `test_add_to_apis_rejects_disagreement` (function, line 112) `def test_add_to_apis_rejects_disagreement(tmp_path, ipfs_server)`
+  - `test_add_to_apis_rejects_wrong_cid` (function, line 124) `def test_add_to_apis_rejects_wrong_cid(tmp_path, ipfs_server)`
   - `do_POST` (method, line 11) `def do_POST(self)`
   - `log_message` (method, line 34) `def log_message(self)`
 - Depends on: `cli/src/anna_cli/ipfs.py`
@@ -307,6 +342,7 @@
   - `test_fill_skips_items_that_do_not_fit` (function, line 127) `def test_fill_skips_items_that_do_not_fit()`
   - `test_manifest_roundtrip` (function, line 134) `def test_manifest_roundtrip(tmp_path)`
   - `test_cli_init_assign_status` (function, line 153) `def test_cli_init_assign_status(tmp_path, capsys)`
+  - `test_node_server_serves_manifest_and_ranges` (function, line 179) `def test_node_server_serves_manifest_and_ranges(tmp_path)`
 - Depends on: `cli/src/anna_cli/aa_torrents.py`, `cli/src/anna_cli/node.py`
 
 ## cli/tests/test_publish_bdd.py
@@ -322,6 +358,24 @@
   - `output_has_selector` (function, line 61) `def output_has_selector(context)`
   - `exits_with_error` (function, line 66) `def exits_with_error(context)`
   - `error_mentions_magnet` (function, line 71) `def error_mentions_magnet(context)`
+
+## cli/tests/test_seed.py
+- Layer: testing
+- Language: py
+- Symbols:
+  - `fake_lt` (function, line 7) `def fake_lt()`
+  - `test_seed_persistent_writes_resume` (function, line 50) `def test_seed_persistent_writes_resume(tmp_path, monkeypatch)`
+  - `test_seed_persistent_reloads_resume` (function, line 61) `def test_seed_persistent_reloads_resume(tmp_path, monkeypatch)`
+  - `SaveAlert` (class, line 11) `class SaveAlert`
+  - `Session` (class, line 22) `class Session`
+  - `__init__` (method, line 12) `def __init__(self, params)`
+  - `__init__` (method, line 23) `def __init__(self, settings)`
+  - `add_torrent` (method, line 29) `def add_torrent(self, params)`
+  - `pop_alerts` (method, line 39) `def pop_alerts(self)`
+  - `pause` (method, line 43) `def pause(self)`
+  - `Handle` (class, line 33) `class Handle`
+  - `save_resume_data` (method, line 34) `def save_resume_data(self)`
+- Depends on: `cli/src/anna_cli/seed.py`
 
 ## cli/tests/test_torrent.py
 - Layer: testing
@@ -341,6 +395,21 @@
   - `test_is_local_url` (function, line 138) `def test_is_local_url()`
   - `test_v1_infohash_matches_create_torrent_oracle` (function, line 157) `def test_v1_infohash_matches_create_torrent_oracle(tmp_path)`
 - Depends on: `cli/src/anna_cli/bencode.py`
+
+## cli/tests/test_transport.py
+- Layer: testing
+- Language: py
+- Symbols:
+  - `FakeSam` (class, line 9) `class FakeSam(ThreadingTCPServer)`
+  - `Handler` (class, line 31) `class Handler(StreamRequestHandler)`
+  - `test_sam_transport_dials_through_bridge` (function, line 60) `def test_sam_transport_dials_through_bridge()`
+  - `test_sam_transport_reports_rejection` (function, line 75) `def test_sam_transport_reports_rejection()`
+  - `__init__` (method, line 12) `def __init__(self)`
+  - `port` (method, line 19) `def port(self)`
+  - `__enter__` (method, line 22) `def __enter__(self)`
+  - `__exit__` (method, line 26) `def __exit__(self)`
+  - `handle` (method, line 32) `def handle(self)`
+- Depends on: `cli/src/anna_cli/transport.py`
 
 ## cli/tests/test_vectors.py
 - Layer: testing

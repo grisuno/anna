@@ -37,7 +37,8 @@ commits and creates the release.
   `anna decrypt --identity id.json --in f.anna --out f` implement ML-KEM-768 + HKDF-SHA256 + AES-256-GCM.
 - `anna torrent create <path> [--tracker ws://..] [--out f.torrent] [--magnet-out f.magnet]`
   builds a v1 torrent and magnet for a file or folder with no dependencies.
-- `anna ipfs add <file>` pins through an IPFS HTTP API with CIDv1 and verifies the
+- `anna ipfs add <file> [--api URL ...]` pins through one or more IPFS HTTP APIs (all must
+  agree on the CID) with CIDv1 and verifies the
   returned CID against the local content; `anna ipfs cat <cid> --out f --api URL ...`
   reads a CID from one of several gateways.
 - `anna seed <file> --tracker wss://..` creates a BitTorrent v2 torrent and seeds it (needs `libtorrent`).
@@ -58,6 +59,8 @@ commits and creates the release.
   `~/.cache/anna`); `anna catalog torrents index <torrents_byteoffsets_records.jsonl[.zst]>`
   indexes the official `md5 -> torrent_filename + byte_start` records into a local sqlite
   cache. Combined, `locate` resolves a catalog md5 to the torrent that contains it.
+- `anna catalog extract <md5> --from <container> --out <file>` pulls the file at its byte
+  offset out of a downloaded container torrent and verifies its md5 before writing.
 
 Private keys are read from the environment (`ANNA_PRIVATE_KEY`), never from argv.
 Metadata can be encrypted client-side before pinning: the chain only ever sees a CID.

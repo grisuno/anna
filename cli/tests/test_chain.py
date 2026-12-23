@@ -102,3 +102,19 @@ def test_broadcast_raw_without_confirm():
     rpc = BroadcastRpc()
     assert broadcast_raw(rpc, "0x1234", confirm=False) == "0xdead"
     assert rpc.sent == ["0x1234"]
+
+
+class FinalizedRpc:
+    def __init__(self, finalized_block):
+        self.finalized_block = finalized_block
+
+    def call(self, method, params):
+        if method == "eth_getTransactionReceipt":
+            return {"status": "0x1", "blockNumber": hex(16)}
+        assert method == "eth_getBlockByNumber"
+        assert params[0] == "finalized"
+        return {"number": hex(self.finalized_block)}
+
+
+def test_wait_receipt_waits_for_finalized():
+    assert wait_receipt(FinalizedRpc(17), "0xaa", finalized=True)["blockNumber"] == hex(16)

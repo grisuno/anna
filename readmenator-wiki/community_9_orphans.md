@@ -1,10 +1,10 @@
 # orphans
 
-*Community 8 | 43 files | cohesion 0.00*
+*Community 9 | 44 files | cohesion 0.00*
 
 ## Definition
 
-This community groups 43 file(s) rooted at `scripts` with dominant language sh (cohesion 0.00). Central symbols: `BroadcastRpc`, `Cheatcode`, `Cheatcodes`, `CheatcodesPrinter`, `CmpCheatcode`, `Enum`, `EnumVariant`, `Error`. Core file: `contracts/lib/forge-std/scripts/vm.py` (75 symbols). Documented purpose: Bootstraps a download from the real on-chain index: publishes an entry with anna publish against a local Registry (bytes32 infohash), reads it back from the gat.
+This community groups 44 file(s) rooted at `scripts` with dominant language sh (cohesion 0.00). Central symbols: `BroadcastRpc`, `Cheatcode`, `Cheatcodes`, `CheatcodesPrinter`, `CmpCheatcode`, `Enum`, `EnumVariant`, `Error`. Core file: `contracts/lib/forge-std/scripts/vm.py` (75 symbols). Documented purpose: Bootstraps a download from the real on-chain index: publishes an entry with anna publish against a local Registry (bytes32 infohash), reads it back from the gat.
 
 ## Files
 
@@ -46,7 +46,13 @@ This community groups 43 file(s) rooted at `scripts` with dominant language sh (
 |------|----------|-------|---------|-----|
 | `web/src/lib/private-fetch-node.js` | js | utility | 13 | yes |
 | `web/src/lib/private-fetch-opfs.d.ts` | ts | utility | 1 | no |
-| `web/src/lib/private-fetch.d.ts` | ts | utility | 4 | no |
+
+### `web` (2 files)
+
+| File | Language | Layer | Symbols | Doc |
+|------|----------|-------|---------|-----|
+| `web/playwright.config.ts` | ts | infrastructure | 0 | no |
+| `web/vite.config.ts` | ts | infrastructure | 0 | no |
 
 ### `cli/src/anna_cli` (1 files)
 
@@ -66,19 +72,13 @@ This community groups 43 file(s) rooted at `scripts` with dominant language sh (
 |------|----------|-------|---------|-----|
 | `indexer/test/worker.test.ts` | ts | testing | 4 | no |
 
-### `web` (1 files)
-
-| File | Language | Layer | Symbols | Doc |
-|------|----------|-------|---------|-----|
-| `web/playwright.config.ts` | ts | infrastructure | 0 | no |
-
 ### `web/src` (1 files)
 
 | File | Language | Layer | Symbols | Doc |
 |------|----------|-------|---------|-----|
 | `web/src/main.tsx` | tsx | presentation | 0 | no |
 
-*... and 23 more files in this community.*
+*... and 24 more files in this community.*
 
 
 ## Key Symbols
@@ -121,9 +121,8 @@ This community groups 43 file(s) rooted at `scripts` with dominant language sh (
 
 ## Connections
 
-- [INFERRED] shares_context community 0 <-> 8 (strength 0.5): Inferred shared context (layer utility) with no import path between community 0 (cli/src/anna_cli: main) and community 8 (orphans).
-- [INFERRED] shares_context community 1 <-> 8 (strength 0.5): Inferred shared context (layer utility) with no import path between community 1 (gateway/src) and community 8 (orphans).
-- [INFERRED] shares_context community 3 <-> 8 (strength 0.5): Inferred shared context (layer utility) with no import path between community 3 (web/src/lib: crypto) and community 8 (orphans).
+- [INFERRED] shares_context community 0 <-> 9 (strength 0.5): Inferred shared context (layer utility) with no import path between community 0 (cli/src/anna_cli: main) and community 9 (orphans).
+- [INFERRED] shares_context community 1 <-> 9 (strength 0.5): Inferred shared context (layer utility) with no import path between community 1 (gateway/src) and community 9 (orphans).
 
 ## Risks
 
@@ -139,7 +138,7 @@ This community groups 43 file(s) rooted at `scripts` with dominant language sh (
 
 ## Open Questions
 
-- Why do 37 file(s) lack file-level docs (e.g. `cli/src/anna_cli/__init__.py`)? What purpose do they serve?
+- Why do 38 file(s) lack file-level docs (e.g. `cli/src/anna_cli/__init__.py`)? What purpose do they serve?
 - Is the dangerous import `subprocess` in `contracts/lib/forge-std/scripts/vm.py` still required, or can it be isolated?
 - What would break if the most connected file in orphans changed?
 - Should orphans be split, given cohesion 0.00?
@@ -166,4 +165,4 @@ This community groups 43 file(s) rooted at `scripts` with dominant language sh (
 - `deploy/ipfs_mirror.sh`
 - `indexer/test/worker.test.ts`
 - `scripts/check_no_rce.py`
-- *... and 23 more*
+- *... and 24 more*

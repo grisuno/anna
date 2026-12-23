@@ -30,14 +30,14 @@ This community groups 4 file(s) rooted at `cli/src/anna_cli` with dominant langu
 - `collect_files` (function, `cli/src/anna_cli/torrent.py:82`) `def collect_files(root)`
 - `_hash_pieces` (function, `cli/src/anna_cli/torrent.py:106`) `def _hash_pieces(root, files, piece_length)`
 - `create_torrent` (function, `cli/src/anna_cli/torrent.py:128`) `def create_torrent(path)`
-- `test_known_vectors` (function, `cli/tests/test_bencode.py:6`) `def test_known_vectors()`
-- `test_roundtrip` (function, `cli/tests/test_bencode.py:15`) `def test_roundtrip()`
-- `test_rejects_unsupported_types` (function, `cli/tests/test_bencode.py:21`) `def test_rejects_unsupported_types()`
-- `test_decode_reports_truncated_input` (function, `cli/tests/test_bencode.py:27`) `def test_decode_reports_truncated_input()`
-- `test_decode_rejects_malformed_input` (function, `cli/tests/test_bencode.py:32`) `def test_decode_rejects_malformed_input()`
-- `_random_value` (function, `cli/tests/test_bencode.py:41`) `def _random_value(rng, depth)`
-- `test_roundtrip_deterministic_fuzz` (function, `cli/tests/test_bencode.py:58`) `def test_roundtrip_deterministic_fuzz()`
-- `test_decode_only_raises_bencode_error_on_garbage` (function, `cli/tests/test_bencode.py:65`) `def test_decode_only_raises_bencode_error_on_garbage()`
+- `test_known_vectors` (function, `cli/tests/test_bencode.py:8`) `def test_known_vectors()`
+- `test_roundtrip` (function, `cli/tests/test_bencode.py:17`) `def test_roundtrip()`
+- `test_rejects_unsupported_types` (function, `cli/tests/test_bencode.py:23`) `def test_rejects_unsupported_types()`
+- `test_decode_reports_truncated_input` (function, `cli/tests/test_bencode.py:29`) `def test_decode_reports_truncated_input()`
+- `test_decode_rejects_malformed_input` (function, `cli/tests/test_bencode.py:34`) `def test_decode_rejects_malformed_input()`
+- `_random_value` (function, `cli/tests/test_bencode.py:42`) `def _random_value(rng, depth)`
+- `test_roundtrip_deterministic_fuzz` (function, `cli/tests/test_bencode.py:59`) `def test_roundtrip_deterministic_fuzz()`
+- `test_decode_only_raises_bencode_error_on_garbage` (function, `cli/tests/test_bencode.py:66`) `def test_decode_only_raises_bencode_error_on_garbage()`
 - `test_single_file_torrent` (function, `cli/tests/test_torrent.py:18`) `def test_single_file_torrent(tmp_path)`
 - `encode_info` (function, `cli/tests/test_torrent.py:38`) `def encode_info(info)`
 - `test_folder_torrent_sorts_and_spans_files` (function, `cli/tests/test_torrent.py:44`) `def test_folder_torrent_sorts_and_spans_files(tmp_path)`
@@ -56,7 +56,8 @@ This community groups 4 file(s) rooted at `cli/src/anna_cli` with dominant langu
 ## Connections
 
 - [EXTRACTED] depends_on community 0 <-> 6 (strength 0.9): Extracted import edge crosses communities: cli/src/anna_cli/main.py imports cli/src/anna_cli/torrent.py.
-- [INFERRED] shares_context community 4 <-> 6 (strength 0.5): Inferred shared context (language py) with no import path between community 4 (cli/src/anna_cli: node) and community 6 (cli/src/anna_cli: torrent).
+- [INFERRED] shares_context community 3 <-> 6 (strength 0.5): Inferred shared context (layer testing) with no import path between community 3 (web/src/lib: crypto) and community 6 (cli/src/anna_cli: torrent).
+- [INFERRED] shares_context community 4 <-> 6 (strength 0.5): Inferred shared context (language py and layer testing) with no import path between community 4 (cli/src/anna_cli: node) and community 6 (cli/src/anna_cli: torrent).
 
 ## Risks
 
