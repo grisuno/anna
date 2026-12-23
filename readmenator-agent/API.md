@@ -121,7 +121,10 @@ Imported by: `cli/src/anna_cli/main.py`
 
 ## cli/src/anna_cli/ipfs.py
 Imported by: `cli/src/anna_cli/main.py`, `cli/tests/test_ipfs.py`
-- `add_file` (function) `cli/src/anna_cli/ipfs.py:13` `def add_file(api, path, timeout, pin)`
+- `expected_raw_cid_v1` (function) `cli/src/anna_cli/ipfs.py:20` `def expected_raw_cid_v1(data)` -- CIDv1 for a single raw block (files up to the default chunk size).
+- `cat_file` (function) `cli/src/anna_cli/ipfs.py:38` `def cat_file(api, cid, timeout)`
+- `cat_from_apis` (function) `cli/src/anna_cli/ipfs.py:43` `def cat_from_apis(apis, cid, timeout)`
+- `add_file` (function) `cli/src/anna_cli/ipfs.py:53` `def add_file(api, path, timeout, pin, verify)`
 
 ## cli/src/anna_cli/keccak.py
 Imported by: `cli/src/anna_cli/abi.py`, `cli/src/anna_cli/events.py`, `cli/src/anna_cli/main.py`, `cli/tests/test_keccak.py`
@@ -153,15 +156,16 @@ Depends on: `cli/src/anna_cli/aa_torrents.py`, `cli/src/anna_cli/abi.py`, `cli/s
 - `cmd_decrypt` (function) `cli/src/anna_cli/main.py:580` `def cmd_decrypt(args)`
 - `cmd_decrypt_cap` (function) `cli/src/anna_cli/main.py:588` `def cmd_decrypt_cap(args)`
 - `cmd_ipfs_add` (function) `cli/src/anna_cli/main.py:600` `def cmd_ipfs_add(args)`
-- `cmd_torrent_create` (function) `cli/src/anna_cli/main.py:605` `def cmd_torrent_create(args)`
-- `cmd_seed` (function) `cli/src/anna_cli/main.py:650` `def cmd_seed(args)`
-- `cmd_collections_create` (function) `cli/src/anna_cli/main.py:662` `def cmd_collections_create(args)`
-- `cmd_collections_grant` (function) `cli/src/anna_cli/main.py:676` `def cmd_collections_grant(args)`
-- `cmd_collections_archive` (function) `cli/src/anna_cli/main.py:687` `def cmd_collections_archive(args)`
-- `cmd_moderate_withdraw` (function) `cli/src/anna_cli/main.py:695` `def cmd_moderate_withdraw(args)`
-- `cmd_moderate_restore` (function) `cli/src/anna_cli/main.py:703` `def cmd_moderate_restore(args)`
-- `build_parser` (function) `cli/src/anna_cli/main.py:711` `def build_parser()`
-- `main` (function) `cli/src/anna_cli/main.py:919` `def main(argv)`
+- `cmd_ipfs_cat` (function) `cli/src/anna_cli/main.py:605` `def cmd_ipfs_cat(args)`
+- `cmd_torrent_create` (function) `cli/src/anna_cli/main.py:616` `def cmd_torrent_create(args)`
+- `cmd_seed` (function) `cli/src/anna_cli/main.py:661` `def cmd_seed(args)`
+- `cmd_collections_create` (function) `cli/src/anna_cli/main.py:673` `def cmd_collections_create(args)`
+- `cmd_collections_grant` (function) `cli/src/anna_cli/main.py:687` `def cmd_collections_grant(args)`
+- `cmd_collections_archive` (function) `cli/src/anna_cli/main.py:698` `def cmd_collections_archive(args)`
+- `cmd_moderate_withdraw` (function) `cli/src/anna_cli/main.py:706` `def cmd_moderate_withdraw(args)`
+- `cmd_moderate_restore` (function) `cli/src/anna_cli/main.py:714` `def cmd_moderate_restore(args)`
+- `build_parser` (function) `cli/src/anna_cli/main.py:722` `def build_parser()`
+- `main` (function) `cli/src/anna_cli/main.py:936` `def main(argv)`
 
 ## cli/src/anna_cli/node.py
 Depends on: `cli/src/anna_cli/aa_torrents.py`

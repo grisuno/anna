@@ -123,7 +123,7 @@ This community groups 43 file(s) rooted at `scripts` with dominant language sh (
 
 - [INFERRED] shares_context community 0 <-> 8 (strength 0.5): Inferred shared context (layer utility) with no import path between community 0 (cli/src/anna_cli: main) and community 8 (orphans).
 - [INFERRED] shares_context community 1 <-> 8 (strength 0.5): Inferred shared context (layer utility) with no import path between community 1 (gateway/src) and community 8 (orphans).
-- [INFERRED] shares_context community 4 <-> 8 (strength 0.5): Inferred shared context (layer utility) with no import path between community 4 (cli/src/anna_cli: node) and community 8 (orphans).
+- [INFERRED] shares_context community 3 <-> 8 (strength 0.5): Inferred shared context (layer utility) with no import path between community 3 (web/src/lib: crypto) and community 8 (orphans).
 
 ## Risks
 

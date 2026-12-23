@@ -10,7 +10,7 @@ Second-brain semantic layer: nouns map atomically to file sets (EXTRACTED); verb
 | `gateway` | 22 | 26 | `gateway/src/abi.ts`, `gateway/src/bridge.ts`, `gateway/src/catalog.ts`, `gateway/src/chain.ts`, `gateway/src/ens.ts` |
 | `scripts` | 18 | 18 | `cli/src/anna_cli/ann1.py`, `contracts/lib/forge-std/scripts/vm.py`, `scripts/check_no_rce.py`, `scripts/demo_f0.sh`, `scripts/e2e_bootstrap_index.sh` |
 | `error` | 16 | 18 | `cli/src/anna_cli/aa_torrents.py`, `cli/src/anna_cli/ann1.py`, `cli/src/anna_cli/bencode.py`, `cli/src/anna_cli/bridge.py`, `cli/src/anna_cli/catalog.py` |
-| `file` | 14 | 21 | `cli/src/anna_cli/ann1.py`, `cli/src/anna_cli/ipfs.py`, `cli/src/anna_cli/torrent.py`, `cli/tests/test_aa_torrents.py`, `cli/tests/test_ann1.py` |
+| `file` | 14 | 24 | `cli/src/anna_cli/ann1.py`, `cli/src/anna_cli/ipfs.py`, `cli/src/anna_cli/torrent.py`, `cli/tests/test_aa_torrents.py`, `cli/tests/test_ann1.py` |
 | `fetch` | 13 | 29 | `cli/src/anna_cli/catalog.py`, `cli/tests/test_catalog.py`, `gateway/src/catalog.ts`, `gateway/src/entries.ts`, `gateway/src/tracker.ts` |
 | `private` | 12 | 28 | `cli/tests/test_catalog.py`, `cli/tests/test_torrent.py`, `scripts/e2e_bootstrap_index.sh`, `scripts/e2e_webseed_retry_local.sh`, `scripts/share_local.sh` |
 | `parse` | 12 | 15 | `cli/src/anna_cli/aa_torrents.py`, `cli/src/anna_cli/catalog.py`, `cli/src/anna_cli/magnet.py`, `cli/src/anna_cli/node.py`, `cli/tests/test_aa_torrents.py` |
@@ -45,6 +45,7 @@ Second-brain semantic layer: nouns map atomically to file sets (EXTRACTED); verb
 | `key` | 7 | 14 | `cli/src/anna_cli/ann1.py`, `cli/src/anna_cli/chain.py`, `cli/src/anna_cli/crypto.py`, `cli/src/anna_cli/node.py`, `cli/tests/test_ann1.py` |
 | `tracker` | 7 | 14 | `cli/tests/test_cli.py`, `gateway/src/tracker-protocol.ts`, `gateway/src/tracker.ts`, `gateway/test/tracker-protocol.test.ts`, `gateway/test/tracker.test.ts` |
 | `webseed` | 7 | 14 | `scripts/e2e_bootstrap_index.sh`, `scripts/e2e_ipfs_mirror_local.sh`, `scripts/e2e_webseed_retry_local.sh`, `scripts/e2e_webseed_rotation.sh`, `scripts/e2e_webseed_swap_local.sh` |
+| `rejects` | 7 | 12 | `cli/tests/test_ann1.py`, `cli/tests/test_bencode.py`, `cli/tests/test_bridge.py`, `cli/tests/test_catalog.py`, `cli/tests/test_crypto.py` |
 | `collections` | 7 | 11 | `cli/src/anna_cli/events.py`, `cli/src/anna_cli/main.py`, `indexer/src/events.ts`, `indexer/test/scan.test.ts`, `web/src/components/CollectionsPanel.tsx` |
 | `get` | 7 | 11 | `cli/src/anna_cli/rpc.py`, `cli/tests/test_cli.py`, `contracts/lib/forge-std/scripts/vm.py`, `indexer/test/scan.test.ts`, `indexer/test/worker.test.ts` |
 | `metadata` | 7 | 8 | `cli/src/anna_cli/bridge.py`, `cli/src/anna_cli/catalog.py`, `cli/tests/test_bridge.py`, `cli/tests/test_cli.py`, `cli/tests/test_events.py` |
@@ -52,7 +53,6 @@ Second-brain semantic layer: nouns map atomically to file sets (EXTRACTED); verb
 | `md5` | 6 | 21 | `cli/src/anna_cli/bridge.py`, `cli/src/anna_cli/catalog.py`, `cli/tests/test_bridge.py`, `cli/tests/test_catalog.py`, `cli/tests/test_cli.py` |
 | `node` | 6 | 18 | `cli/src/anna_cli/main.py`, `cli/src/anna_cli/node.py`, `cli/tests/test_ann1.py`, `cli/tests/test_node.py`, `web/src/lib/private-fetch-node.js` |
 | `panel` | 6 | 18 | `web/src/components/CatalogPanel.tsx`, `web/src/components/CollectionsPanel.tsx`, `web/src/components/DownloadPanel.tsx`, `web/src/components/IdentityPanel.tsx`, `web/src/components/PrivatePanel.tsx` |
-| `rejects` | 6 | 11 | `cli/tests/test_ann1.py`, `cli/tests/test_bencode.py`, `cli/tests/test_bridge.py`, `cli/tests/test_catalog.py`, `cli/tests/test_crypto.py` |
 | `write` | 6 | 11 | `cli/src/anna_cli/main.py`, `cli/src/anna_cli/node.py`, `cli/tests/test_aa_torrents.py`, `scripts/share_local.sh`, `web/src/lib/private-fetch-node.js` |
 
 ## Verb Edges

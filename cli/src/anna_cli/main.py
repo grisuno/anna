@@ -58,7 +58,7 @@ from .crypto import (
 )
 from .events import decode_collections_log, decode_registry_log
 from .index import dedupe_events, merge_events, to_json
-from .ipfs import IpfsError, add_file
+from .ipfs import IpfsError, add_file, cat_from_apis
 from .keccak import keccak256
 from .magnet import MagnetError, parse_magnet
 from .node import (
@@ -602,6 +602,17 @@ def cmd_ipfs_add(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_ipfs_cat(args: argparse.Namespace) -> int:
+    apis = args.api or [os.environ.get("IPFS_API_URL", "http://127.0.0.1:5001")]
+    data = cat_from_apis(apis, args.cid)
+    if args.out:
+        Path(args.out).write_bytes(data)
+        print(f"{len(data)} bytes -> {args.out}", file=sys.stderr)
+    else:
+        sys.stdout.buffer.write(data)
+    return 0
+
+
 def cmd_torrent_create(args: argparse.Namespace) -> int:
     for tracker in args.tracker:
         if is_local_url(tracker):
@@ -828,7 +839,13 @@ def build_parser() -> argparse.ArgumentParser:
     ipfs_add = ipfs_sub.add_parser("add")
     ipfs_add.add_argument("file")
     ipfs_add.add_argument("--api", default=os.environ.get("IPFS_API_URL", "http://127.0.0.1:5001"))
+    ipfs_add.add_argument("--no-verify", action="store_true")
     ipfs_add.set_defaults(func=cmd_ipfs_add)
+    ipfs_cat = ipfs_sub.add_parser("cat")
+    ipfs_cat.add_argument("cid")
+    ipfs_cat.add_argument("--out")
+    ipfs_cat.add_argument("--api", action="append")
+    ipfs_cat.set_defaults(func=cmd_ipfs_cat)
 
     torrent = sub.add_parser("torrent", help="create .torrent files and magnet links")
     torrent_sub = torrent.add_subparsers(dest="torrent_command", required=True)

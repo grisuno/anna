@@ -4,7 +4,7 @@
 
 ## Definition
 
-This community groups 17 file(s) rooted at `cli/src/anna_cli` with dominant language py (cohesion 0.79). Central symbols: `Ann1Error`, `ArchiveMatch`, `CatalogError`, `CatalogRecord`, `ChainError`, `CryptoUnavailable`, `FakeRpc`, `Index`. Core file: `cli/src/anna_cli/main.py` (31 symbols). Documented purpose: ANN1 capability envelopes: chunked AES-256-GCM with a per-blob HKDF key.  Mirror of scripts/anna_crypto.mjs so native-client downloads (KTorrent and friends) ca.
+This community groups 17 file(s) rooted at `cli/src/anna_cli` with dominant language py (cohesion 0.79). Central symbols: `Ann1Error`, `ArchiveMatch`, `CatalogError`, `CatalogRecord`, `ChainError`, `CryptoUnavailable`, `FakeRpc`, `Index`. Core file: `cli/src/anna_cli/main.py` (32 symbols). Documented purpose: ANN1 capability envelopes: chunked AES-256-GCM with a per-blob HKDF key.  Mirror of scripts/anna_crypto.mjs so native-client downloads (KTorrent and friends) ca.
 
 ## Files
 
@@ -17,15 +17,15 @@ This community groups 17 file(s) rooted at `cli/src/anna_cli` with dominant lang
 | `cli/src/anna_cli/crypto.py` | py | utility | 16 | no |
 | `cli/src/anna_cli/events.py` | py | infrastructure | 8 | no |
 | `cli/src/anna_cli/index.py` | py | utility | 7 | no |
-| `cli/src/anna_cli/ipfs.py` | py | utility | 2 | no |
+| `cli/src/anna_cli/ipfs.py` | py | utility | 6 | no |
 | `cli/src/anna_cli/keccak.py` | py | utility | 3 | no |
 | `cli/src/anna_cli/magnet.py` | py | utility | 5 | no |
-| `cli/src/anna_cli/main.py` | py | utility | 31 | no |
+| `cli/src/anna_cli/main.py` | py | utility | 32 | no |
 | `cli/src/anna_cli/pure.py` | py | utility | 2 | no |
 | `cli/src/anna_cli/rpc.py` | py | utility | 8 | no |
 | `cli/tests/test_ann1.py` | py | testing | 14 | no |
 | `cli/tests/test_cli.py` | py | testing | 31 | no |
-| `cli/tests/test_ipfs.py` | py | testing | 5 | no |
+| `cli/tests/test_ipfs.py` | py | testing | 11 | no |
 | `cli/tests/test_keccak.py` | py | testing | 3 | no |
 
 ## Key Symbols

@@ -1,6 +1,6 @@
 # Second Brain
 
-*Last synthesized: 2026-12-22 | 121 files | 9 concept pages | offline, zero tokens*
+*Last synthesized: 2026-12-23 | 121 files | 9 concept pages | offline, zero tokens*
 
 > Raw sources -> readmenator wiki -> links (Karpathy LLM Wiki Pattern, deterministic).
 > Start here, then open one community page. Prefer grep over full reads.
@@ -18,13 +18,13 @@ Open work clusters around documentation (7% file coverage), 0 security findings,
 | Metric | Value |
 |--------|-------|
 | Files | 121 |
-| Symbols | 758 |
+| Symbols | 769 |
 | Resolved imports | 112 |
 | Languages | js, py, sh, ts, tsx |
 | Communities | 9 |
 | Doc coverage | 7% (9/121 files) |
 | Security findings | 0 |
-| Estimated read cost | ~5199 tokens (chars/4, offline so $0) |
+| Estimated read cost | ~5271 tokens (chars/4, offline so $0) |
 
 ## Reading Order
 
@@ -53,7 +53,7 @@ readmenator query "<question>" --target anna
 
 | File | Score |
 |------|-------|
-| `cli/src/anna_cli/main.py` | 39.1 |
+| `cli/src/anna_cli/main.py` | 39.2 |
 | `web/src/lib/config.ts` | 18.5 |
 | `web/src/App.tsx` | 18.2 |
 | `gateway/src/index.ts` | 16.0 |

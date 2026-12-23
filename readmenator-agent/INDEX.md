@@ -14,10 +14,10 @@
 | `cli/src/anna_cli/doctor.py` | - | anna_cli | 7 | 2 |
 | `cli/src/anna_cli/events.py` | - | anna_cli | 8 | 1 |
 | `cli/src/anna_cli/index.py` | dedupe_events: Drop repeated logs by (tx, logIndex), keeping the first occurrence. | anna_cli | 7 | 1 |
-| `cli/src/anna_cli/ipfs.py` | - | anna_cli | 2 | 2 |
+| `cli/src/anna_cli/ipfs.py` | expected_raw_cid_v1: CIDv1 for a single raw block (files up to the default chunk size). | anna_cli | 6 | 2 |
 | `cli/src/anna_cli/keccak.py` | - | anna_cli | 3 | 4 |
 | `cli/src/anna_cli/magnet.py` | - | anna_cli | 5 | 1 |
-| `cli/src/anna_cli/main.py` | - | anna_cli | 31 | 0 |
+| `cli/src/anna_cli/main.py` | - | anna_cli | 32 | 0 |
 | `cli/src/anna_cli/node.py` | - | anna_cli | 22 | 3 |
 | `cli/src/anna_cli/pure.py` | - | anna_cli | 2 | 2 |
 | `cli/src/anna_cli/rpc.py` | - | anna_cli | 8 | 3 |
@@ -36,7 +36,7 @@
 | `cli/tests/test_encryption_bdd.py` | - | tests | 8 | 0 |
 | `cli/tests/test_events.py` | - | tests | 9 | 0 |
 | `cli/tests/test_index.py` | - | tests | 8 | 0 |
-| `cli/tests/test_ipfs.py` | - | tests | 5 | 0 |
+| `cli/tests/test_ipfs.py` | - | tests | 11 | 0 |
 | `cli/tests/test_keccak.py` | - | tests | 3 | 0 |
 | `cli/tests/test_laws.py` | - | tests | 6 | 0 |
 | `cli/tests/test_magnet.py` | - | tests | 6 | 0 |

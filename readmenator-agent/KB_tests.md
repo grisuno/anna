@@ -246,10 +246,16 @@
 - Language: py
 - Symbols:
   - `_Handler` (class, line 10) `class _Handler(BaseHTTPRequestHandler)`
-  - `ipfs_server` (function, line 27) `def ipfs_server()`
-  - `test_add_file_returns_cid` (function, line 38) `def test_add_file_returns_cid(tmp_path, ipfs_server)`
+  - `ipfs_server` (function, line 39) `def ipfs_server()`
+  - `api` (function, line 53) `def api(server)`
+  - `test_expected_raw_cid_v1_structure` (function, line 57) `def test_expected_raw_cid_v1_structure()`
+  - `test_add_file_verifies_cid` (function, line 69) `def test_add_file_verifies_cid(tmp_path, ipfs_server)`
+  - `test_add_file_rejects_wrong_cid` (function, line 78) `def test_add_file_rejects_wrong_cid(tmp_path, ipfs_server)`
+  - `test_add_file_can_skip_verification` (function, line 85) `def test_add_file_can_skip_verification(tmp_path, ipfs_server)`
+  - `test_cat_from_apis_falls_back` (function, line 91) `def test_cat_from_apis_falls_back(ipfs_server)`
+  - `test_cat_from_apis_reports_failures` (function, line 97) `def test_cat_from_apis_reports_failures(ipfs_server)`
   - `do_POST` (method, line 11) `def do_POST(self)`
-  - `log_message` (method, line 22) `def log_message(self)`
+  - `log_message` (method, line 34) `def log_message(self)`
 - Depends on: `cli/src/anna_cli/ipfs.py`
 
 ## cli/tests/test_keccak.py

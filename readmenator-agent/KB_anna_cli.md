@@ -195,11 +195,16 @@
 - Imported by: `cli/src/anna_cli/main.py`
 
 ## cli/src/anna_cli/ipfs.py
+- Doc: expected_raw_cid_v1: CIDv1 for a single raw block (files up to the default chunk size).
 - Layer: utility
 - Language: py
 - Symbols:
-  - `IpfsError` (class, line 9) `class IpfsError(RuntimeError)`
-  - `add_file` (function, line 13) `def add_file(api, path, timeout, pin)`
+  - `IpfsError` (class, line 16) `class IpfsError(RuntimeError)`
+  - `expected_raw_cid_v1` (function, line 20) `def expected_raw_cid_v1(data)`
+  - `_post` (function, line 29) `def _post(url, body, headers, timeout)`
+  - `cat_file` (function, line 38) `def cat_file(api, cid, timeout)`
+  - `cat_from_apis` (function, line 43) `def cat_from_apis(apis, cid, timeout)`
+  - `add_file` (function, line 53) `def add_file(api, path, timeout, pin, verify)`
 - Imported by: `cli/src/anna_cli/main.py`, `cli/tests/test_ipfs.py`
 
 ## cli/src/anna_cli/keccak.py
@@ -247,15 +252,16 @@
   - `cmd_decrypt` (function, line 580) `def cmd_decrypt(args)`
   - `cmd_decrypt_cap` (function, line 588) `def cmd_decrypt_cap(args)`
   - `cmd_ipfs_add` (function, line 600) `def cmd_ipfs_add(args)`
-  - `cmd_torrent_create` (function, line 605) `def cmd_torrent_create(args)`
-  - `cmd_seed` (function, line 650) `def cmd_seed(args)`
-  - `cmd_collections_create` (function, line 662) `def cmd_collections_create(args)`
-  - `cmd_collections_grant` (function, line 676) `def cmd_collections_grant(args)`
-  - `cmd_collections_archive` (function, line 687) `def cmd_collections_archive(args)`
-  - `cmd_moderate_withdraw` (function, line 695) `def cmd_moderate_withdraw(args)`
-  - `cmd_moderate_restore` (function, line 703) `def cmd_moderate_restore(args)`
-  - `build_parser` (function, line 711) `def build_parser()`
-  - `main` (function, line 919) `def main(argv)`
+  - `cmd_ipfs_cat` (function, line 605) `def cmd_ipfs_cat(args)`
+  - `cmd_torrent_create` (function, line 616) `def cmd_torrent_create(args)`
+  - `cmd_seed` (function, line 661) `def cmd_seed(args)`
+  - `cmd_collections_create` (function, line 673) `def cmd_collections_create(args)`
+  - `cmd_collections_grant` (function, line 687) `def cmd_collections_grant(args)`
+  - `cmd_collections_archive` (function, line 698) `def cmd_collections_archive(args)`
+  - `cmd_moderate_withdraw` (function, line 706) `def cmd_moderate_withdraw(args)`
+  - `cmd_moderate_restore` (function, line 714) `def cmd_moderate_restore(args)`
+  - `build_parser` (function, line 722) `def build_parser()`
+  - `main` (function, line 936) `def main(argv)`
   - `progress` (function, line 545) `def progress(count)`
 - Depends on: `cli/src/anna_cli/aa_torrents.py`, `cli/src/anna_cli/abi.py`, `cli/src/anna_cli/ann1.py`, `cli/src/anna_cli/bridge.py`, `cli/src/anna_cli/catalog.py`, `cli/src/anna_cli/chain.py`, `cli/src/anna_cli/crypto.py`, `cli/src/anna_cli/doctor.py`, `cli/src/anna_cli/events.py`, `cli/src/anna_cli/index.py`, `cli/src/anna_cli/ipfs.py`, `cli/src/anna_cli/keccak.py`, `cli/src/anna_cli/magnet.py`, `cli/src/anna_cli/node.py`, `cli/src/anna_cli/pure.py`, `cli/src/anna_cli/rpc.py`, `cli/src/anna_cli/seed.py`, `cli/src/anna_cli/torrent.py`
 

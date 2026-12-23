@@ -1,17 +1,17 @@
 {
   "tool": "readmenator",
   "schema_version": 2,
-  "generated_at": "2026-12-23T02:11:02Z",
+  "generated_at": "2026-12-23T03:09:45Z",
   "project_root": ".",
   "project_name": "anna",
-  "git_commit": "1c3d95c57964a7829e42caafdab498eb7c5ade28",
+  "git_commit": "45f7b37fe2d97e7791ee57b1119166858f4a6da3",
   "git_branch": "master",
-  "source_fingerprint": "8775af00fa300fd29158ae63ab7a78eeef6ffe8792fcacaa5795bfe87b1ecf2d",
+  "source_fingerprint": "0baf18cbd669a73386e79a151c687bc7dce639585273ecf6d4c1c95745d327e9",
   "freshness_check": "readmenator . fresh  # exit 0 = docs match sources, exit 1 = run: readmenator . --rebuild",
   "files": 121,
-  "symbols": 758,
-  "imports": 387,
-  "calls": 4495,
+  "symbols": 769,
+  "imports": 392,
+  "calls": 4574,
   "inherits": 17,
   "resolved_imports": 112,
   "security_findings": 0,
@@ -61,8 +61,8 @@
   "documents": [
     {
       "path": "API.md",
-      "lines": 493,
-      "approx_tokens": 8141
+      "lines": 497,
+      "approx_tokens": 8253
     },
     {
       "path": "API_p2.md",
@@ -72,12 +72,12 @@
     {
       "path": "ARCHITECTURE.md",
       "lines": 199,
-      "approx_tokens": 3067
+      "approx_tokens": 3079
     },
     {
       "path": "CONCEPTS.md",
       "lines": 120,
-      "approx_tokens": 4781
+      "approx_tokens": 4788
     },
     {
       "path": "GOTCHAS.md",
@@ -87,12 +87,12 @@
     {
       "path": "INDEX.md",
       "lines": 125,
-      "approx_tokens": 1887
+      "approx_tokens": 1909
     },
     {
       "path": "KB_anna_cli.md",
-      "lines": 337,
-      "approx_tokens": 4492
+      "lines": 343,
+      "approx_tokens": 4609
     },
     {
       "path": "KB_components.md",
@@ -146,8 +146,8 @@
     },
     {
       "path": "KB_tests.md",
-      "lines": 346,
-      "approx_tokens": 5563
+      "lines": 352,
+      "approx_tokens": 5718
     },
     {
       "path": "KB_web.md",
@@ -177,12 +177,12 @@
     {
       "path": "SYMBOLS.md",
       "lines": 500,
-      "approx_tokens": 12885
+      "approx_tokens": 12925
     },
     {
       "path": "SYMBOLS_p2.md",
-      "lines": 271,
-      "approx_tokens": 4579
+      "lines": 282,
+      "approx_tokens": 4854
     },
     {
       "path": "recipes/add-function.md",

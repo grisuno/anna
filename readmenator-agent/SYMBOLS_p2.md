@@ -3,6 +3,17 @@ Previous: [SYMBOLS.md](SYMBOLS.md)
 
 | Symbol | Kind | File:Line | Signature |
 |--------|------|-----------|-----------|
+| `from_dict` | method | `contracts/lib/forge-std/scripts/vm.py:375` | `def from_dict(d)` |
+| `from_json` | method | `contracts/lib/forge-std/scripts/vm.py:385` | `def from_json(s)` |
+| `from_json_file` | method | `contracts/lib/forge-std/scripts/vm.py:389` | `def from_json_file(file_path)` |
+| `get_list` | method | `contracts/lib/forge-std/scripts/vm.py:411` | `def get_list(self)` |
+| `group` | function | `contracts/lib/forge-std/scripts/vm.py:172` | `def group(s)` |
+| `main` | function | `contracts/lib/forge-std/scripts/vm.py:31` | `def main()` |
+| `memory_to_calldata` | function | `contracts/lib/forge-std/scripts/vm.py:97` | `def memory_to_calldata(m)` |
+| `p_contract` | method | `contracts/lib/forge-std/scripts/vm.py:478` | `def p_contract(self, contract, name, inherits)` |
+| `p_enum` | method | `contracts/lib/forge-std/scripts/vm.py:545` | `def p_enum(self, enum)` |
+| `p_enum_variants` | method | `contracts/lib/forge-std/scripts/vm.py:551` | `def p_enum_variants(self, variants)` |
+| `p_enums` | method | `contracts/lib/forge-std/scripts/vm.py:541` | `def p_enums(self, enums)` |
 | `p_error` | method | `contracts/lib/forge-std/scripts/vm.py:529` | `def p_error(self, error)` |
 | `p_errors` | method | `contracts/lib/forge-std/scripts/vm.py:525` | `def p_errors(self, errors)` |
 | `p_event` | method | `contracts/lib/forge-std/scripts/vm.py:537` | `def p_event(self, event)` |

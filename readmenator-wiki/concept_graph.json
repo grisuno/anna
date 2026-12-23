@@ -218,7 +218,7 @@
         "web/src/lib/private-fetch.js",
         "web/src/lib/torrent.ts"
       ],
-      "mentions": 21,
+      "mentions": 24,
       "confidence": "EXTRACTED"
     },
     {
@@ -771,6 +771,20 @@
       "confidence": "EXTRACTED"
     },
     {
+      "name": "rejects",
+      "files": [
+        "cli/tests/test_ann1.py",
+        "cli/tests/test_bencode.py",
+        "cli/tests/test_bridge.py",
+        "cli/tests/test_catalog.py",
+        "cli/tests/test_crypto.py",
+        "cli/tests/test_ipfs.py",
+        "cli/tests/test_torrent.py"
+      ],
+      "mentions": 12,
+      "confidence": "EXTRACTED"
+    },
+    {
       "name": "collections",
       "files": [
         "cli/src/anna_cli/events.py",
@@ -863,19 +877,6 @@
         "web/src/components/SeedPanel.tsx"
       ],
       "mentions": 18,
-      "confidence": "EXTRACTED"
-    },
-    {
-      "name": "rejects",
-      "files": [
-        "cli/tests/test_ann1.py",
-        "cli/tests/test_bencode.py",
-        "cli/tests/test_bridge.py",
-        "cli/tests/test_catalog.py",
-        "cli/tests/test_crypto.py",
-        "cli/tests/test_torrent.py"
-      ],
-      "mentions": 11,
       "confidence": "EXTRACTED"
     },
     {

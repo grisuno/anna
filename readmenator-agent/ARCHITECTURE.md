@@ -127,7 +127,7 @@
 - `cli/src/anna_cli/doctor.py` -> __future__, dataclasses, importlib.util, pathlib, shutil, sys, typing
 - `cli/src/anna_cli/events.py` -> __future__
 - `cli/src/anna_cli/index.py` -> __future__, dataclasses, typing
-- `cli/src/anna_cli/ipfs.py` -> __future__, json, os, pathlib, urllib.request
+- `cli/src/anna_cli/ipfs.py` -> __future__, base64, hashlib, json, os, pathlib, urllib.parse, urllib.request
 - `cli/src/anna_cli/keccak.py` -> __future__
 - `cli/src/anna_cli/magnet.py` -> __future__, base64, dataclasses, urllib.parse
 - `cli/src/anna_cli/main.py` -> __future__, argparse, eth_account, json, os, pathlib, stat, sys, time
@@ -147,7 +147,7 @@
 - `cli/tests/test_encryption_bdd.py` -> anna_cli.crypto, pytest, pytest_bdd
 - `cli/tests/test_events.py` -> anna_cli.abi, anna_cli.events
 - `cli/tests/test_index.py` -> anna_cli.index
-- `cli/tests/test_ipfs.py` -> http.server, json, pytest, threading
+- `cli/tests/test_ipfs.py` -> base64, hashlib, http.server, json, pytest, threading
 - `cli/tests/test_laws.py` -> testme
 - `cli/tests/test_magnet.py` -> anna_cli.magnet, base64, pytest
 - `cli/tests/test_node.py` -> anna_cli.main, json, pytest

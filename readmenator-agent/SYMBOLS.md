@@ -117,8 +117,12 @@ Pages: [SYMBOLS.md](SYMBOLS.md), [SYMBOLS_p2.md](SYMBOLS_p2.md)
 | `merge_events` | function | `cli/src/anna_cli/index.py:120` | `def merge_events(events)` |
 | `reputation` | function | `cli/src/anna_cli/index.py:128` | `def reputation(index)` |
 | `to_json` | function | `cli/src/anna_cli/index.py:144` | `def to_json(index)` |
-| `IpfsError` | class | `cli/src/anna_cli/ipfs.py:9` | `class IpfsError(RuntimeError)` |
-| `add_file` | function | `cli/src/anna_cli/ipfs.py:13` | `def add_file(api, path, timeout, pin)` |
+| `IpfsError` | class | `cli/src/anna_cli/ipfs.py:16` | `class IpfsError(RuntimeError)` |
+| `_post` | function | `cli/src/anna_cli/ipfs.py:29` | `def _post(url, body, headers, timeout)` |
+| `add_file` | function | `cli/src/anna_cli/ipfs.py:53` | `def add_file(api, path, timeout, pin, verify)` |
+| `cat_file` | function | `cli/src/anna_cli/ipfs.py:38` | `def cat_file(api, cid, timeout)` |
+| `cat_from_apis` | function | `cli/src/anna_cli/ipfs.py:43` | `def cat_from_apis(apis, cid, timeout)` |
+| `expected_raw_cid_v1` | function | `cli/src/anna_cli/ipfs.py:20` | `def expected_raw_cid_v1(data)` |
 | `_permute` | function | `cli/src/anna_cli/keccak.py:47` | `def _permute(state)` |
 | `_rotl` | function | `cli/src/anna_cli/keccak.py:41` | `def _rotl(value, shift)` |
 | `keccak256` | function | `cli/src/anna_cli/keccak.py:67` | `def keccak256(data)` |
@@ -130,33 +134,34 @@ Pages: [SYMBOLS.md](SYMBOLS.md), [SYMBOLS_p2.md](SYMBOLS_p2.md)
 | `_load_checkpoint` | function | `cli/src/anna_cli/main.py:259` | `def _load_checkpoint(path, registry, collections)` |
 | `_require_address` | function | `cli/src/anna_cli/main.py:110` | `def _require_address(value, env_name, label)` |
 | `_write_secret` | function | `cli/src/anna_cli/main.py:105` | `def _write_secret(path, text)` |
-| `build_parser` | function | `cli/src/anna_cli/main.py:711` | `def build_parser()` |
+| `build_parser` | function | `cli/src/anna_cli/main.py:722` | `def build_parser()` |
 | `cmd_broadcast` | function | `cli/src/anna_cli/main.py:431` | `def cmd_broadcast(args)` |
 | `cmd_catalog_locate` | function | `cli/src/anna_cli/main.py:368` | `def cmd_catalog_locate(args)` |
 | `cmd_catalog_search` | function | `cli/src/anna_cli/main.py:326` | `def cmd_catalog_search(args)` |
 | `cmd_catalog_show` | function | `cli/src/anna_cli/main.py:351` | `def cmd_catalog_show(args)` |
 | `cmd_catalog_torrents_index` | function | `cli/src/anna_cli/main.py:544` | `def cmd_catalog_torrents_index(args)` |
 | `cmd_catalog_torrents_sync` | function | `cli/src/anna_cli/main.py:537` | `def cmd_catalog_torrents_sync(args)` |
-| `cmd_collections_archive` | function | `cli/src/anna_cli/main.py:687` | `def cmd_collections_archive(args)` |
-| `cmd_collections_create` | function | `cli/src/anna_cli/main.py:662` | `def cmd_collections_create(args)` |
-| `cmd_collections_grant` | function | `cli/src/anna_cli/main.py:676` | `def cmd_collections_grant(args)` |
+| `cmd_collections_archive` | function | `cli/src/anna_cli/main.py:698` | `def cmd_collections_archive(args)` |
+| `cmd_collections_create` | function | `cli/src/anna_cli/main.py:673` | `def cmd_collections_create(args)` |
+| `cmd_collections_grant` | function | `cli/src/anna_cli/main.py:687` | `def cmd_collections_grant(args)` |
 | `cmd_decrypt` | function | `cli/src/anna_cli/main.py:580` | `def cmd_decrypt(args)` |
 | `cmd_decrypt_cap` | function | `cli/src/anna_cli/main.py:588` | `def cmd_decrypt_cap(args)` |
 | `cmd_doctor` | function | `cli/src/anna_cli/main.py:443` | `def cmd_doctor(args)` |
 | `cmd_encrypt` | function | `cli/src/anna_cli/main.py:569` | `def cmd_encrypt(args)` |
 | `cmd_index` | function | `cli/src/anna_cli/main.py:270` | `def cmd_index(args)` |
 | `cmd_ipfs_add` | function | `cli/src/anna_cli/main.py:600` | `def cmd_ipfs_add(args)` |
+| `cmd_ipfs_cat` | function | `cli/src/anna_cli/main.py:605` | `def cmd_ipfs_cat(args)` |
 | `cmd_keys_generate` | function | `cli/src/anna_cli/main.py:559` | `def cmd_keys_generate(args)` |
 | `cmd_magnet` | function | `cli/src/anna_cli/main.py:117` | `def cmd_magnet(args)` |
-| `cmd_moderate_restore` | function | `cli/src/anna_cli/main.py:703` | `def cmd_moderate_restore(args)` |
-| `cmd_moderate_withdraw` | function | `cli/src/anna_cli/main.py:695` | `def cmd_moderate_withdraw(args)` |
+| `cmd_moderate_restore` | function | `cli/src/anna_cli/main.py:714` | `def cmd_moderate_restore(args)` |
+| `cmd_moderate_withdraw` | function | `cli/src/anna_cli/main.py:706` | `def cmd_moderate_withdraw(args)` |
 | `cmd_node_assign` | function | `cli/src/anna_cli/main.py:479` | `def cmd_node_assign(args)` |
 | `cmd_node_init` | function | `cli/src/anna_cli/main.py:460` | `def cmd_node_init(args)` |
 | `cmd_node_status` | function | `cli/src/anna_cli/main.py:513` | `def cmd_node_status(args)` |
 | `cmd_publish` | function | `cli/src/anna_cli/main.py:138` | `def cmd_publish(args)` |
-| `cmd_seed` | function | `cli/src/anna_cli/main.py:650` | `def cmd_seed(args)` |
-| `cmd_torrent_create` | function | `cli/src/anna_cli/main.py:605` | `def cmd_torrent_create(args)` |
-| `main` | function | `cli/src/anna_cli/main.py:919` | `def main(argv)` |
+| `cmd_seed` | function | `cli/src/anna_cli/main.py:661` | `def cmd_seed(args)` |
+| `cmd_torrent_create` | function | `cli/src/anna_cli/main.py:616` | `def cmd_torrent_create(args)` |
+| `main` | function | `cli/src/anna_cli/main.py:936` | `def main(argv)` |
 | `progress` | function | `cli/src/anna_cli/main.py:545` | `def progress(count)` |
 | `Assignment` | class | `cli/src/anna_cli/node.py:87` | `class Assignment` |
 | `NodeError` | class | `cli/src/anna_cli/node.py:37` | `class NodeError(ValueError)` |
@@ -375,10 +380,16 @@ Pages: [SYMBOLS.md](SYMBOLS.md), [SYMBOLS_p2.md](SYMBOLS_p2.md)
 | `test_reputation_counts` | function | `cli/tests/test_index.py:110` | `def test_reputation_counts()` |
 | `test_restore_clears_withdrawn` | function | `cli/tests/test_index.py:95` | `def test_restore_clears_withdrawn()` |
 | `_Handler` | class | `cli/tests/test_ipfs.py:10` | `class _Handler(BaseHTTPRequestHandler)` |
+| `api` | function | `cli/tests/test_ipfs.py:53` | `def api(server)` |
 | `do_POST` | method | `cli/tests/test_ipfs.py:11` | `def do_POST(self)` |
-| `ipfs_server` | function | `cli/tests/test_ipfs.py:27` | `def ipfs_server()` |
-| `log_message` | method | `cli/tests/test_ipfs.py:22` | `def log_message(self)` |
-| `test_add_file_returns_cid` | function | `cli/tests/test_ipfs.py:38` | `def test_add_file_returns_cid(tmp_path, ipfs_server)` |
+| `ipfs_server` | function | `cli/tests/test_ipfs.py:39` | `def ipfs_server()` |
+| `log_message` | method | `cli/tests/test_ipfs.py:34` | `def log_message(self)` |
+| `test_add_file_can_skip_verification` | function | `cli/tests/test_ipfs.py:85` | `def test_add_file_can_skip_verification(tmp_path, ipfs_server)` |
+| `test_add_file_rejects_wrong_cid` | function | `cli/tests/test_ipfs.py:78` | `def test_add_file_rejects_wrong_cid(tmp_path, ipfs_server)` |
+| `test_add_file_verifies_cid` | function | `cli/tests/test_ipfs.py:69` | `def test_add_file_verifies_cid(tmp_path, ipfs_server)` |
+| `test_cat_from_apis_falls_back` | function | `cli/tests/test_ipfs.py:91` | `def test_cat_from_apis_falls_back(ipfs_server)` |
+| `test_cat_from_apis_reports_failures` | function | `cli/tests/test_ipfs.py:97` | `def test_cat_from_apis_reports_failures(ipfs_server)` |
+| `test_expected_raw_cid_v1_structure` | function | `cli/tests/test_ipfs.py:57` | `def test_expected_raw_cid_v1_structure()` |
 | `test_always_32_bytes` | function | `cli/tests/test_keccak.py:23` | `def test_always_32_bytes()` |
 | `test_event_topic_matches_foundry` | function | `cli/tests/test_keccak.py:18` | `def test_event_topic_matches_foundry()` |
 | `test_known_vectors` | function | `cli/tests/test_keccak.py:13` | `def test_known_vectors()` |
@@ -485,16 +496,5 @@ Pages: [SYMBOLS.md](SYMBOLS.md), [SYMBOLS_p2.md](SYMBOLS_p2.md)
 | `from_dict` | method | `contracts/lib/forge-std/scripts/vm.py:291` | `def from_dict(d)` |
 | `from_dict` | method | `contracts/lib/forge-std/scripts/vm.py:315` | `def from_dict(d)` |
 | `from_dict` | method | `contracts/lib/forge-std/scripts/vm.py:345` | `def from_dict(d)` |
-| `from_dict` | method | `contracts/lib/forge-std/scripts/vm.py:375` | `def from_dict(d)` |
-| `from_json` | method | `contracts/lib/forge-std/scripts/vm.py:385` | `def from_json(s)` |
-| `from_json_file` | method | `contracts/lib/forge-std/scripts/vm.py:389` | `def from_json_file(file_path)` |
-| `get_list` | method | `contracts/lib/forge-std/scripts/vm.py:411` | `def get_list(self)` |
-| `group` | function | `contracts/lib/forge-std/scripts/vm.py:172` | `def group(s)` |
-| `main` | function | `contracts/lib/forge-std/scripts/vm.py:31` | `def main()` |
-| `memory_to_calldata` | function | `contracts/lib/forge-std/scripts/vm.py:97` | `def memory_to_calldata(m)` |
-| `p_contract` | method | `contracts/lib/forge-std/scripts/vm.py:478` | `def p_contract(self, contract, name, inherits)` |
-| `p_enum` | method | `contracts/lib/forge-std/scripts/vm.py:545` | `def p_enum(self, enum)` |
-| `p_enum_variants` | method | `contracts/lib/forge-std/scripts/vm.py:551` | `def p_enum_variants(self, variants)` |
-| `p_enums` | method | `contracts/lib/forge-std/scripts/vm.py:541` | `def p_enums(self, enums)` |
 
 Next: [SYMBOLS_p2.md](SYMBOLS_p2.md)

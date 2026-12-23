@@ -37,7 +37,9 @@ commits and creates the release.
   `anna decrypt --identity id.json --in f.anna --out f` implement ML-KEM-768 + HKDF-SHA256 + AES-256-GCM.
 - `anna torrent create <path> [--tracker ws://..] [--out f.torrent] [--magnet-out f.magnet]`
   builds a v1 torrent and magnet for a file or folder with no dependencies.
-- `anna ipfs add <file>` pins a file through a local IPFS HTTP API.
+- `anna ipfs add <file>` pins through an IPFS HTTP API with CIDv1 and verifies the
+  returned CID against the local content; `anna ipfs cat <cid> --out f --api URL ...`
+  reads a CID from one of several gateways.
 - `anna seed <file> --tracker wss://..` creates a BitTorrent v2 torrent and seeds it (needs `libtorrent`).
 - `anna collections create|grant|archive` manage signed collections and roles.
 - `anna node init --quota 200GB`, `anna node assign`, `anna node status` plan a
