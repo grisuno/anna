@@ -6,7 +6,7 @@ import {
   encrypt,
   publicKeyOf,
   secretKeyOf,
-  type Envelope,
+  unpackEnvelope,
   type Identity,
 } from "../src/lib/crypto";
 
@@ -18,9 +18,9 @@ run("cross-language envelope", () => {
     const identity = JSON.parse(
       readFileSync(join(dir!, "python-identity.json"), "utf8"),
     ) as Identity;
-    const envelope = JSON.parse(
-      readFileSync(join(dir!, "python-envelope.json"), "utf8"),
-    ) as Envelope;
+    const envelope = unpackEnvelope(
+      new Uint8Array(readFileSync(join(dir!, "python-envelope.json"))),
+    );
     const plaintext = new TextDecoder().decode(await decrypt(envelope, secretKeyOf(identity)));
     expect(plaintext).toBe("interop from python");
     const reply = await encrypt(new TextEncoder().encode("interop from typescript"), [

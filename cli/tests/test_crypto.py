@@ -168,3 +168,36 @@ def test_flipping_any_sealed_byte_is_rejected(identity, target):
     holder[key] = b64e(bytes(raw))
     with pytest.raises(Exception):
         decrypt(tampered, secret_key_of(identity))
+
+
+def test_container_roundtrip_and_legacy_fallback(identity):
+    import json
+
+    from anna_cli.crypto import pack_envelope, unpack_envelope
+
+    envelope = encrypt(b"x", [public_key_of(identity)])
+    packed = pack_envelope(envelope)
+    assert packed[:4] == b"ANNA"
+    assert unpack_envelope(packed) == envelope
+    assert unpack_envelope(json.dumps(envelope).encode()) == envelope
+
+
+def test_container_rejects_bad_header(identity):
+    from anna_cli.crypto import pack_envelope, unpack_envelope
+
+    envelope = encrypt(b"x", [public_key_of(identity)])
+    good = pack_envelope(envelope)
+    for mutate in (
+        lambda data: data.__setitem__(4, 2),
+        lambda data: data.__setitem__(5, 9),
+        lambda data: data.__setitem__(6, 9),
+        lambda data: data.__setitem__(8, data[8] + 1),
+    ):
+        bad = bytearray(good)
+        mutate(bad)
+        with pytest.raises(ValueError):
+            unpack_envelope(bytes(bad))
+    with pytest.raises(ValueError):
+        unpack_envelope(b"ANNA")
+    with pytest.raises(ValueError):
+        unpack_envelope(b"not json")

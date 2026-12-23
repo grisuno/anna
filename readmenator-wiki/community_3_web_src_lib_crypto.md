@@ -4,7 +4,7 @@
 
 ## Definition
 
-This community groups 10 file(s) rooted at `web/src/lib` with dominant language ts (cohesion 0.63). Central symbols: `DownloadPanel`, `IdentityPanel`, `SeedUnavailable`, `_libtorrent`, `aad`, `addSource`, `addTorrentFile`, `aesDecrypt`. Core file: `web/src/lib/crypto.ts` (13 symbols).
+This community groups 10 file(s) rooted at `web/src/lib` with dominant language ts (cohesion 0.63). Central symbols: `DownloadPanel`, `IdentityPanel`, `SeedUnavailable`, `_libtorrent`, `aad`, `addSource`, `addTorrentFile`, `aesDecrypt`. Core file: `web/src/lib/crypto.ts` (15 symbols).
 
 ## Files
 
@@ -13,7 +13,7 @@ This community groups 10 file(s) rooted at `web/src/lib` with dominant language 
 | `cli/src/anna_cli/seed.py` | py | data_access | 4 | no |
 | `web/src/components/DownloadPanel.tsx` | tsx | presentation | 5 | no |
 | `web/src/components/IdentityPanel.tsx` | tsx | presentation | 5 | no |
-| `web/src/lib/crypto.ts` | ts | utility | 13 | no |
+| `web/src/lib/crypto.ts` | ts | utility | 15 | no |
 | `web/src/lib/files.ts` | ts | utility | 2 | no |
 | `web/src/lib/storage.ts` | ts | data_access | 3 | no |
 | `web/src/lib/torrent.ts` | ts | utility | 5 | no |
@@ -37,22 +37,22 @@ This community groups 10 file(s) rooted at `web/src/lib` with dominant language 
 - `remove` (function, `web/src/components/IdentityPanel.tsx:17`)
 - `exportIdentity` (function, `web/src/components/IdentityPanel.tsx:22`)
 - `importIdentity` (function, `web/src/components/IdentityPanel.tsx:30`)
-- `toBase64` (function, `web/src/lib/crypto.ts:28`)
-- `fromBase64` (function, `web/src/lib/crypto.ts:34`)
-- `generateIdentity` (function, `web/src/lib/crypto.ts:41`)
-- `toBytes` (function, `web/src/lib/crypto.ts:51`)
-- `publicKeyOf` (function, `web/src/lib/crypto.ts:57`)
-- `secretKeyOf` (function, `web/src/lib/crypto.ts:61`)
-- `parsePublicKeys` (function, `web/src/lib/crypto.ts:65`)
-- `deriveKey` (function, `web/src/lib/crypto.ts:77`)
-- `aesEncrypt` (function, `web/src/lib/crypto.ts:95`)
-- `aesDecrypt` (function, `web/src/lib/crypto.ts:110`)
-- `aad` (function, `web/src/lib/crypto.ts:125`)
-- `encrypt` (function, `web/src/lib/crypto.ts:133`)
-- `decrypt` (function, `web/src/lib/crypto.ts:170`)
+- `unpackEnvelope` (function, `web/src/lib/crypto.ts:29`)
+- `length` (function, `web/src/lib/crypto.ts:39`)
+- `toBase64` (function, `web/src/lib/crypto.ts:47`)
+- `fromBase64` (function, `web/src/lib/crypto.ts:53`)
+- `generateIdentity` (function, `web/src/lib/crypto.ts:60`)
+- `toBytes` (function, `web/src/lib/crypto.ts:70`)
+- `publicKeyOf` (function, `web/src/lib/crypto.ts:76`)
+- `secretKeyOf` (function, `web/src/lib/crypto.ts:80`)
+- `parsePublicKeys` (function, `web/src/lib/crypto.ts:84`)
+- `deriveKey` (function, `web/src/lib/crypto.ts:96`)
+- `aesEncrypt` (function, `web/src/lib/crypto.ts:114`)
+- `aesDecrypt` (function, `web/src/lib/crypto.ts:129`)
+- `aad` (function, `web/src/lib/crypto.ts:144`)
+- `encrypt` (function, `web/src/lib/crypto.ts:152`)
+- `decrypt` (function, `web/src/lib/crypto.ts:189`)
 - `safeFileName` (function, `web/src/lib/files.ts:1`)
-- `downloadBlob` (function, `web/src/lib/files.ts:8`)
-- `loadIdentity` (function, `web/src/lib/storage.ts:5`)
 
 ## Internal vs External Edges
 
@@ -65,6 +65,7 @@ This community groups 10 file(s) rooted at `web/src/lib` with dominant language 
 - [EXTRACTED] depends_on community 2 <-> 3 (strength 0.9): Extracted import edge crosses communities: web/src/App.tsx imports web/src/components/DownloadPanel.tsx.
 - [INFERRED] shares_context community 1 <-> 3 (strength 0.5): Inferred shared context (language ts) with no import path between community 1 (gateway/src) and community 3 (web/src/lib: crypto).
 - [INFERRED] shares_context community 3 <-> 5 (strength 0.5): Inferred shared context (language ts) with no import path between community 3 (web/src/lib: crypto) and community 5 (indexer/src).
+- [INFERRED] shares_context community 3 <-> 6 (strength 0.5): Inferred shared context (layer testing) with no import path between community 3 (web/src/lib: crypto) and community 6 (cli/src/anna_cli: torrent).
 
 ## Risks
 

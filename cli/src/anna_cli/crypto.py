@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import base64
+import json
 import os
 
 ALG = "ML-KEM-768+HKDF-SHA256+AES-256-GCM"
@@ -9,6 +10,10 @@ KEM = "ML-KEM-768"
 SUITE = "HKDF-SHA256+AES-256-GCM"
 VERSION = 1
 AAD_PREFIX = "anna-e2e-v1"
+MAGIC = b"ANNA"
+CONTAINER_VERSION = 1
+KEM_IDS = {KEM: 1}
+SUITE_IDS = {SUITE: 1}
 
 
 class CryptoUnavailable(RuntimeError):
@@ -141,3 +146,43 @@ def decrypt(envelope: dict, secret_key: bytes) -> bytes:
         b64d(payload["data"]),
         _aad(envelope["alg"], recipients),
     )
+
+
+def pack_envelope(envelope: dict) -> bytes:
+    kem_id = KEM_IDS.get(envelope.get("kem", KEM))
+    suite_id = SUITE_IDS.get(envelope.get("suite", SUITE))
+    if kem_id is None or suite_id is None:
+        raise ValueError("unsupported envelope suite")
+    body = json.dumps(envelope, sort_keys=True, separators=(",", ":")).encode()
+    header = MAGIC + bytes((CONTAINER_VERSION, kem_id, suite_id, 0))
+    return header + len(body).to_bytes(4, "big") + body
+
+
+def unpack_envelope(data: bytes) -> dict:
+    """Read the versioned binary container, or a legacy bare-JSON envelope."""
+    if not data.startswith(MAGIC):
+        try:
+            envelope = json.loads(data)
+        except (json.JSONDecodeError, UnicodeDecodeError) as exc:
+            raise ValueError("not an anna envelope") from exc
+        if not isinstance(envelope, dict):
+            raise ValueError("not an anna envelope")
+        return envelope
+    if len(data) < 12:
+        raise ValueError("truncated anna envelope")
+    version, kem_id, suite_id, _flags = data[4:8]
+    if version != CONTAINER_VERSION:
+        raise ValueError("unsupported anna envelope version")
+    if kem_id not in KEM_IDS.values() or suite_id not in SUITE_IDS.values():
+        raise ValueError("unsupported anna envelope suite")
+    length = int.from_bytes(data[8:12], "big")
+    body = data[12:]
+    if len(body) != length:
+        raise ValueError("anna envelope length mismatch")
+    try:
+        envelope = json.loads(body)
+    except (json.JSONDecodeError, UnicodeDecodeError) as exc:
+        raise ValueError("anna envelope body is not valid json") from exc
+    if not isinstance(envelope, dict):
+        raise ValueError("anna envelope body must be an object")
+    return envelope

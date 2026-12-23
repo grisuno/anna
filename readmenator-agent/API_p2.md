@@ -3,19 +3,21 @@ Previous: [API.md](API.md)
 
 ## web/src/lib/crypto.ts
 Imported by: `web/src/components/DownloadPanel.tsx`, `web/src/components/IdentityPanel.tsx`, `web/src/components/SeedPanel.tsx`, `web/test/crypto.test.ts`, `web/test/interop.test.ts`
-- `toBase64` (function) `web/src/lib/crypto.ts:28`
-- `fromBase64` (function) `web/src/lib/crypto.ts:34`
-- `generateIdentity` (function) `web/src/lib/crypto.ts:41`
-- `toBytes` (function) `web/src/lib/crypto.ts:51`
-- `publicKeyOf` (function) `web/src/lib/crypto.ts:57`
-- `secretKeyOf` (function) `web/src/lib/crypto.ts:61`
-- `parsePublicKeys` (function) `web/src/lib/crypto.ts:65`
-- `deriveKey` (function) `web/src/lib/crypto.ts:77`
-- `aesEncrypt` (function) `web/src/lib/crypto.ts:95`
-- `aesDecrypt` (function) `web/src/lib/crypto.ts:110`
-- `aad` (function) `web/src/lib/crypto.ts:125`
-- `encrypt` (function) `web/src/lib/crypto.ts:133`
-- `decrypt` (function) `web/src/lib/crypto.ts:170`
+- `unpackEnvelope` (function) `web/src/lib/crypto.ts:29`
+- `length` (function) `web/src/lib/crypto.ts:39`
+- `toBase64` (function) `web/src/lib/crypto.ts:47`
+- `fromBase64` (function) `web/src/lib/crypto.ts:53`
+- `generateIdentity` (function) `web/src/lib/crypto.ts:60`
+- `toBytes` (function) `web/src/lib/crypto.ts:70`
+- `publicKeyOf` (function) `web/src/lib/crypto.ts:76`
+- `secretKeyOf` (function) `web/src/lib/crypto.ts:80`
+- `parsePublicKeys` (function) `web/src/lib/crypto.ts:84`
+- `deriveKey` (function) `web/src/lib/crypto.ts:96`
+- `aesEncrypt` (function) `web/src/lib/crypto.ts:114`
+- `aesDecrypt` (function) `web/src/lib/crypto.ts:129`
+- `aad` (function) `web/src/lib/crypto.ts:144`
+- `encrypt` (function) `web/src/lib/crypto.ts:152`
+- `decrypt` (function) `web/src/lib/crypto.ts:189`
 
 ## web/src/lib/files.ts
 Imported by: `web/src/components/DownloadPanel.tsx`, `web/src/components/IdentityPanel.tsx`, `web/src/lib/torrent.ts`, `web/test/files.test.ts`

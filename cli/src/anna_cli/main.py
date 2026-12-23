@@ -51,8 +51,10 @@ from .crypto import (
     decrypt,
     encrypt,
     generate_identity,
+    pack_envelope,
     public_key_of,
     secret_key_of,
+    unpack_envelope,
 )
 from .events import decode_collections_log, decode_registry_log
 from .index import dedupe_events, merge_events, to_json
@@ -570,14 +572,14 @@ def cmd_encrypt(args: argparse.Namespace) -> int:
     else:
         public_key = b64d(args.recipient)
     envelope = encrypt(Path(args.input).read_bytes(), [public_key])
-    Path(args.out).write_text(json.dumps(envelope, indent=2) + "\n")
+    Path(args.out).write_bytes(pack_envelope(envelope))
     print(f"encrypted {args.input} -> {args.out} ({len(envelope['recipients'])} recipient)")
     return 0
 
 
 def cmd_decrypt(args: argparse.Namespace) -> int:
     identity = json.loads(Path(args.identity).read_text())
-    envelope = json.loads(Path(args.input).read_text())
+    envelope = unpack_envelope(Path(args.input).read_bytes())
     Path(args.out).write_bytes(decrypt(envelope, secret_key_of(identity)))
     print(f"decrypted {args.input} -> {args.out}")
     return 0

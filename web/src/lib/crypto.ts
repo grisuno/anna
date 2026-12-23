@@ -23,7 +23,26 @@ export interface Envelope {
 export const IDENTITY_ALG = "ML-KEM-768";
 export const ENVELOPE_ALG = "ML-KEM-768+HKDF-SHA256+AES-256-GCM";
 const AAD_PREFIX = "anna-e2e-v1";
+const CONTAINER_MAGIC = [0x41, 0x4e, 0x4e, 0x41];
 const encoder = new TextEncoder();
+
+export function unpackEnvelope(data: Uint8Array): Envelope {
+  if (
+    data.length >= CONTAINER_MAGIC.length &&
+    CONTAINER_MAGIC.every((byte, position) => data[position] === byte)
+  ) {
+    if (data.length < 12) throw new Error("truncated anna envelope");
+    const [version, kemId, suiteId] = data.subarray(4, 7);
+    if (version !== 1 || kemId !== 1 || suiteId !== 1) {
+      throw new Error("unsupported anna envelope header");
+    }
+    const length = ((data[8] << 24) | (data[9] << 16) | (data[10] << 8) | data[11]) >>> 0;
+    const body = data.subarray(12);
+    if (body.length !== length) throw new Error("anna envelope length mismatch");
+    return JSON.parse(new TextDecoder().decode(body)) as Envelope;
+  }
+  return JSON.parse(new TextDecoder().decode(data)) as Envelope;
+}
 
 export function toBase64(bytes: Uint8Array): string {
   let binary = "";

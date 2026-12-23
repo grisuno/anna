@@ -2,7 +2,7 @@
 
 > Cross-session context for agents. Sections 1-6 are regenerated from the source tree with zero LLM tokens: declared rules are quoted verbatim with `file:line`, measured baselines come from the scan. Section 7 is written by agents and humans and is preserved across rebuilds.
 
-Generated from 121 files at commit `6e68a53497f8`. Read this first, then `readmenator-wiki/index.md`, then `readmenator . ask "<question>"` for anything specific.
+Generated from 121 files at commit `1c3d95c57964`. Read this first, then `readmenator-wiki/index.md`, then `readmenator . ask "<question>"` for anything specific.
 
 ## 1. Purpose and domain
 
@@ -61,8 +61,8 @@ Declared:
 - none declared in instruction files (add them to AGENTS.md or record them in section 7)
 
 Measured baseline:
-- py: 45 files, 509 symbols; docstrings on 0% of symbols; functions snake_case (100%); types PascalCase (100%); median file 88 lines, max 944.
-- ts: 45 files, 138 symbols; docstrings on 0% of symbols; functions camelCase (63%); types PascalCase (100%); median file 64 lines, max 350.
+- py: 45 files, 513 symbols; docstrings on 1% of symbols; functions snake_case (100%); types PascalCase (100%); median file 88 lines, max 946.
+- ts: 45 files, 140 symbols; docstrings on 0% of symbols; functions camelCase (63%); types PascalCase (100%); median file 64 lines, max 350.
 - sh: 18 files, 27 symbols; docstrings on 0% of symbols; functions snake_case (100%); median file 78 lines, max 415.
 - tsx: 10 files, 29 symbols; docstrings on 0% of symbols; functions snake_case (45%); median file 102 lines, max 194.
 - Tests: 39 files under cli/tests, gateway/test, indexer/test; follow the existing naming (e.g. `test_aa_torrents.py`).
@@ -74,7 +74,7 @@ Declared:
 
 Measured baseline:
 - Tests pass: `python -m pytest -q`.
-- Docstring coverage stays at or above 0%.
+- Docstring coverage stays at or above 1%.
 - No new security findings at medium or above (current: 0).
 - No new dependency cycles (current: 0).
 - Files stay under 300 lines where possible (`readmenator . lint`).
@@ -83,7 +83,7 @@ Measured baseline:
 ## 6. Risks to respect
 
 - God nodes (changes ripple widely): `cli/src/anna_cli/main.py`, `web/src/lib/config.ts`, `web/src/App.tsx`, `gateway/src/index.ts`, `cli/src/anna_cli/aa_torrents.py`
-- Hotspots (complex and central): `web/src/lib/private-fetch.js`, `contracts/lib/forge-std/scripts/vm.py`, `web/e2e/private.spec.ts`, `gateway/src/index.ts`, `cli/src/anna_cli/main.py`
+- Hotspots (complex and central): `web/src/lib/private-fetch.js`, `contracts/lib/forge-std/scripts/vm.py`, `web/e2e/private.spec.ts`, `gateway/src/index.ts`, `web/src/lib/crypto.ts`
 - Full blast radius: `readmenator-agent/GOTCHAS.md`; findings: `readmenator-agent/SECURITY.md`.
 
 ## 7. Session log (preserved across rebuilds)

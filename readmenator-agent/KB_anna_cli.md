@@ -128,23 +128,26 @@
 - Imported by: `cli/src/anna_cli/main.py`
 
 ## cli/src/anna_cli/crypto.py
+- Doc: unpack_envelope: Read the versioned binary container, or a legacy bare-JSON envelope.
 - Layer: utility
 - Language: py
 - Symbols:
-  - `CryptoUnavailable` (class, line 14) `class CryptoUnavailable(RuntimeError)`
-  - `_require` (function, line 18) `def _require()`
-  - `b64e` (function, line 29) `def b64e(raw)`
-  - `b64d` (function, line 33) `def b64d(text)`
-  - `generate_identity` (function, line 37) `def generate_identity()`
-  - `public_key_of` (function, line 48) `def public_key_of(identity)`
-  - `secret_key_of` (function, line 52) `def secret_key_of(identity)`
-  - `hkdf_sha256` (function, line 56) `def hkdf_sha256(ikm, salt, info, length)`
-  - `aes_gcm_encrypt` (function, line 61) `def aes_gcm_encrypt(key, nonce, data, aad)`
-  - `aes_gcm_decrypt` (function, line 66) `def aes_gcm_decrypt(key, nonce, data, aad)`
-  - `_derive` (function, line 71) `def _derive(shared_secret, kem_ciphertext)`
-  - `_aad` (function, line 75) `def _aad(alg, recipients)`
-  - `encrypt` (function, line 81) `def encrypt(plaintext, public_keys)`
-  - `decrypt` (function, line 105) `def decrypt(envelope, secret_key)`
+  - `CryptoUnavailable` (class, line 19) `class CryptoUnavailable(RuntimeError)`
+  - `_require` (function, line 23) `def _require()`
+  - `b64e` (function, line 34) `def b64e(raw)`
+  - `b64d` (function, line 38) `def b64d(text)`
+  - `generate_identity` (function, line 42) `def generate_identity()`
+  - `public_key_of` (function, line 53) `def public_key_of(identity)`
+  - `secret_key_of` (function, line 57) `def secret_key_of(identity)`
+  - `hkdf_sha256` (function, line 61) `def hkdf_sha256(ikm, salt, info, length)`
+  - `aes_gcm_encrypt` (function, line 66) `def aes_gcm_encrypt(key, nonce, data, aad)`
+  - `aes_gcm_decrypt` (function, line 71) `def aes_gcm_decrypt(key, nonce, data, aad)`
+  - `_derive` (function, line 76) `def _derive(shared_secret, kem_ciphertext)`
+  - `_aad` (function, line 80) `def _aad(alg, recipients)`
+  - `encrypt` (function, line 86) `def encrypt(plaintext, public_keys)`
+  - `decrypt` (function, line 110) `def decrypt(envelope, secret_key)`
+  - `pack_envelope` (function, line 151) `def pack_envelope(envelope)`
+  - `unpack_envelope` (function, line 161) `def unpack_envelope(data)`
 - Imported by: `cli/src/anna_cli/main.py`
 
 ## cli/src/anna_cli/doctor.py
@@ -223,37 +226,37 @@
 - Layer: utility
 - Language: py
 - Symbols:
-  - `_write_secret` (function, line 103) `def _write_secret(path, text)`
-  - `_require_address` (function, line 108) `def _require_address(value, env_name, label)`
-  - `cmd_magnet` (function, line 115) `def cmd_magnet(args)`
-  - `cmd_publish` (function, line 136) `def cmd_publish(args)`
-  - `_load_checkpoint` (function, line 257) `def _load_checkpoint(path, registry, collections)`
-  - `cmd_index` (function, line 268) `def cmd_index(args)`
-  - `cmd_catalog_search` (function, line 324) `def cmd_catalog_search(args)`
-  - `cmd_catalog_show` (function, line 349) `def cmd_catalog_show(args)`
-  - `cmd_catalog_locate` (function, line 366) `def cmd_catalog_locate(args)`
-  - `cmd_broadcast` (function, line 429) `def cmd_broadcast(args)`
-  - `cmd_doctor` (function, line 441) `def cmd_doctor(args)`
-  - `cmd_node_init` (function, line 458) `def cmd_node_init(args)`
-  - `cmd_node_assign` (function, line 477) `def cmd_node_assign(args)`
-  - `cmd_node_status` (function, line 511) `def cmd_node_status(args)`
-  - `cmd_catalog_torrents_sync` (function, line 535) `def cmd_catalog_torrents_sync(args)`
-  - `cmd_catalog_torrents_index` (function, line 542) `def cmd_catalog_torrents_index(args)`
-  - `cmd_keys_generate` (function, line 557) `def cmd_keys_generate(args)`
-  - `cmd_encrypt` (function, line 567) `def cmd_encrypt(args)`
-  - `cmd_decrypt` (function, line 578) `def cmd_decrypt(args)`
-  - `cmd_decrypt_cap` (function, line 586) `def cmd_decrypt_cap(args)`
-  - `cmd_ipfs_add` (function, line 598) `def cmd_ipfs_add(args)`
-  - `cmd_torrent_create` (function, line 603) `def cmd_torrent_create(args)`
-  - `cmd_seed` (function, line 648) `def cmd_seed(args)`
-  - `cmd_collections_create` (function, line 660) `def cmd_collections_create(args)`
-  - `cmd_collections_grant` (function, line 674) `def cmd_collections_grant(args)`
-  - `cmd_collections_archive` (function, line 685) `def cmd_collections_archive(args)`
-  - `cmd_moderate_withdraw` (function, line 693) `def cmd_moderate_withdraw(args)`
-  - `cmd_moderate_restore` (function, line 701) `def cmd_moderate_restore(args)`
-  - `build_parser` (function, line 709) `def build_parser()`
-  - `main` (function, line 917) `def main(argv)`
-  - `progress` (function, line 543) `def progress(count)`
+  - `_write_secret` (function, line 105) `def _write_secret(path, text)`
+  - `_require_address` (function, line 110) `def _require_address(value, env_name, label)`
+  - `cmd_magnet` (function, line 117) `def cmd_magnet(args)`
+  - `cmd_publish` (function, line 138) `def cmd_publish(args)`
+  - `_load_checkpoint` (function, line 259) `def _load_checkpoint(path, registry, collections)`
+  - `cmd_index` (function, line 270) `def cmd_index(args)`
+  - `cmd_catalog_search` (function, line 326) `def cmd_catalog_search(args)`
+  - `cmd_catalog_show` (function, line 351) `def cmd_catalog_show(args)`
+  - `cmd_catalog_locate` (function, line 368) `def cmd_catalog_locate(args)`
+  - `cmd_broadcast` (function, line 431) `def cmd_broadcast(args)`
+  - `cmd_doctor` (function, line 443) `def cmd_doctor(args)`
+  - `cmd_node_init` (function, line 460) `def cmd_node_init(args)`
+  - `cmd_node_assign` (function, line 479) `def cmd_node_assign(args)`
+  - `cmd_node_status` (function, line 513) `def cmd_node_status(args)`
+  - `cmd_catalog_torrents_sync` (function, line 537) `def cmd_catalog_torrents_sync(args)`
+  - `cmd_catalog_torrents_index` (function, line 544) `def cmd_catalog_torrents_index(args)`
+  - `cmd_keys_generate` (function, line 559) `def cmd_keys_generate(args)`
+  - `cmd_encrypt` (function, line 569) `def cmd_encrypt(args)`
+  - `cmd_decrypt` (function, line 580) `def cmd_decrypt(args)`
+  - `cmd_decrypt_cap` (function, line 588) `def cmd_decrypt_cap(args)`
+  - `cmd_ipfs_add` (function, line 600) `def cmd_ipfs_add(args)`
+  - `cmd_torrent_create` (function, line 605) `def cmd_torrent_create(args)`
+  - `cmd_seed` (function, line 650) `def cmd_seed(args)`
+  - `cmd_collections_create` (function, line 662) `def cmd_collections_create(args)`
+  - `cmd_collections_grant` (function, line 676) `def cmd_collections_grant(args)`
+  - `cmd_collections_archive` (function, line 687) `def cmd_collections_archive(args)`
+  - `cmd_moderate_withdraw` (function, line 695) `def cmd_moderate_withdraw(args)`
+  - `cmd_moderate_restore` (function, line 703) `def cmd_moderate_restore(args)`
+  - `build_parser` (function, line 711) `def build_parser()`
+  - `main` (function, line 919) `def main(argv)`
+  - `progress` (function, line 545) `def progress(count)`
 - Depends on: `cli/src/anna_cli/aa_torrents.py`, `cli/src/anna_cli/abi.py`, `cli/src/anna_cli/ann1.py`, `cli/src/anna_cli/bridge.py`, `cli/src/anna_cli/catalog.py`, `cli/src/anna_cli/chain.py`, `cli/src/anna_cli/crypto.py`, `cli/src/anna_cli/doctor.py`, `cli/src/anna_cli/events.py`, `cli/src/anna_cli/index.py`, `cli/src/anna_cli/ipfs.py`, `cli/src/anna_cli/keccak.py`, `cli/src/anna_cli/magnet.py`, `cli/src/anna_cli/node.py`, `cli/src/anna_cli/pure.py`, `cli/src/anna_cli/rpc.py`, `cli/src/anna_cli/seed.py`, `cli/src/anna_cli/torrent.py`
 
 ## cli/src/anna_cli/node.py

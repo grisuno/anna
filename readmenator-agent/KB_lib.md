@@ -21,19 +21,21 @@
 - Layer: utility
 - Language: ts
 - Symbols:
-  - `toBase64` (function, line 28)
-  - `fromBase64` (function, line 34)
-  - `generateIdentity` (function, line 41)
-  - `toBytes` (function, line 51)
-  - `publicKeyOf` (function, line 57)
-  - `secretKeyOf` (function, line 61)
-  - `parsePublicKeys` (function, line 65)
-  - `deriveKey` (function, line 77)
-  - `aesEncrypt` (function, line 95)
-  - `aesDecrypt` (function, line 110)
-  - `aad` (function, line 125)
-  - `encrypt` (function, line 133)
-  - `decrypt` (function, line 170)
+  - `unpackEnvelope` (function, line 29)
+  - `toBase64` (function, line 47)
+  - `fromBase64` (function, line 53)
+  - `generateIdentity` (function, line 60)
+  - `toBytes` (function, line 70)
+  - `publicKeyOf` (function, line 76)
+  - `secretKeyOf` (function, line 80)
+  - `parsePublicKeys` (function, line 84)
+  - `deriveKey` (function, line 96)
+  - `aesEncrypt` (function, line 114)
+  - `aesDecrypt` (function, line 129)
+  - `aad` (function, line 144)
+  - `encrypt` (function, line 152)
+  - `decrypt` (function, line 189)
+  - `length` (function, line 39)
 - Imported by: `web/src/components/DownloadPanel.tsx`, `web/src/components/IdentityPanel.tsx`, `web/src/components/SeedPanel.tsx`, `web/test/crypto.test.ts`, `web/test/interop.test.ts`
 
 ## web/src/lib/files.ts

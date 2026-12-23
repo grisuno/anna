@@ -79,20 +79,22 @@ Pages: [SYMBOLS.md](SYMBOLS.md), [SYMBOLS_p2.md](SYMBOLS_p2.md)
 | `sign_call` | function | `cli/src/anna_cli/chain.py:128` | `def sign_call(rpc, private_key, to, signature)` |
 | `sign_transaction` | function | `cli/src/anna_cli/chain.py:76` | `def sign_transaction(private_key, transaction)` |
 | `wait_receipt` | function | `cli/src/anna_cli/chain.py:29` | `def wait_receipt(rpc, tx_hash, timeout, confirmations)` |
-| `CryptoUnavailable` | class | `cli/src/anna_cli/crypto.py:14` | `class CryptoUnavailable(RuntimeError)` |
-| `_aad` | function | `cli/src/anna_cli/crypto.py:75` | `def _aad(alg, recipients)` |
-| `_derive` | function | `cli/src/anna_cli/crypto.py:71` | `def _derive(shared_secret, kem_ciphertext)` |
-| `_require` | function | `cli/src/anna_cli/crypto.py:18` | `def _require()` |
-| `aes_gcm_decrypt` | function | `cli/src/anna_cli/crypto.py:66` | `def aes_gcm_decrypt(key, nonce, data, aad)` |
-| `aes_gcm_encrypt` | function | `cli/src/anna_cli/crypto.py:61` | `def aes_gcm_encrypt(key, nonce, data, aad)` |
-| `b64d` | function | `cli/src/anna_cli/crypto.py:33` | `def b64d(text)` |
-| `b64e` | function | `cli/src/anna_cli/crypto.py:29` | `def b64e(raw)` |
-| `decrypt` | function | `cli/src/anna_cli/crypto.py:105` | `def decrypt(envelope, secret_key)` |
-| `encrypt` | function | `cli/src/anna_cli/crypto.py:81` | `def encrypt(plaintext, public_keys)` |
-| `generate_identity` | function | `cli/src/anna_cli/crypto.py:37` | `def generate_identity()` |
-| `hkdf_sha256` | function | `cli/src/anna_cli/crypto.py:56` | `def hkdf_sha256(ikm, salt, info, length)` |
-| `public_key_of` | function | `cli/src/anna_cli/crypto.py:48` | `def public_key_of(identity)` |
-| `secret_key_of` | function | `cli/src/anna_cli/crypto.py:52` | `def secret_key_of(identity)` |
+| `CryptoUnavailable` | class | `cli/src/anna_cli/crypto.py:19` | `class CryptoUnavailable(RuntimeError)` |
+| `_aad` | function | `cli/src/anna_cli/crypto.py:80` | `def _aad(alg, recipients)` |
+| `_derive` | function | `cli/src/anna_cli/crypto.py:76` | `def _derive(shared_secret, kem_ciphertext)` |
+| `_require` | function | `cli/src/anna_cli/crypto.py:23` | `def _require()` |
+| `aes_gcm_decrypt` | function | `cli/src/anna_cli/crypto.py:71` | `def aes_gcm_decrypt(key, nonce, data, aad)` |
+| `aes_gcm_encrypt` | function | `cli/src/anna_cli/crypto.py:66` | `def aes_gcm_encrypt(key, nonce, data, aad)` |
+| `b64d` | function | `cli/src/anna_cli/crypto.py:38` | `def b64d(text)` |
+| `b64e` | function | `cli/src/anna_cli/crypto.py:34` | `def b64e(raw)` |
+| `decrypt` | function | `cli/src/anna_cli/crypto.py:110` | `def decrypt(envelope, secret_key)` |
+| `encrypt` | function | `cli/src/anna_cli/crypto.py:86` | `def encrypt(plaintext, public_keys)` |
+| `generate_identity` | function | `cli/src/anna_cli/crypto.py:42` | `def generate_identity()` |
+| `hkdf_sha256` | function | `cli/src/anna_cli/crypto.py:61` | `def hkdf_sha256(ikm, salt, info, length)` |
+| `pack_envelope` | function | `cli/src/anna_cli/crypto.py:151` | `def pack_envelope(envelope)` |
+| `public_key_of` | function | `cli/src/anna_cli/crypto.py:53` | `def public_key_of(identity)` |
+| `secret_key_of` | function | `cli/src/anna_cli/crypto.py:57` | `def secret_key_of(identity)` |
+| `unpack_envelope` | function | `cli/src/anna_cli/crypto.py:161` | `def unpack_envelope(data)` |
 | `Check` | class | `cli/src/anna_cli/doctor.py:20` | `class Check` |
 | `check_cache` | function | `cli/src/anna_cli/doctor.py:46` | `def check_cache(path)` |
 | `check_optional` | function | `cli/src/anna_cli/doctor.py:32` | `def check_optional(module, extra)` |
@@ -125,37 +127,37 @@ Pages: [SYMBOLS.md](SYMBOLS.md), [SYMBOLS_p2.md](SYMBOLS_p2.md)
 | `_parse_xt` | function | `cli/src/anna_cli/magnet.py:26` | `def _parse_xt(value)` |
 | `infohash_hex` | method | `cli/src/anna_cli/magnet.py:22` | `def infohash_hex(self)` |
 | `parse_magnet` | function | `cli/src/anna_cli/magnet.py:53` | `def parse_magnet(uri)` |
-| `_load_checkpoint` | function | `cli/src/anna_cli/main.py:257` | `def _load_checkpoint(path, registry, collections)` |
-| `_require_address` | function | `cli/src/anna_cli/main.py:108` | `def _require_address(value, env_name, label)` |
-| `_write_secret` | function | `cli/src/anna_cli/main.py:103` | `def _write_secret(path, text)` |
-| `build_parser` | function | `cli/src/anna_cli/main.py:709` | `def build_parser()` |
-| `cmd_broadcast` | function | `cli/src/anna_cli/main.py:429` | `def cmd_broadcast(args)` |
-| `cmd_catalog_locate` | function | `cli/src/anna_cli/main.py:366` | `def cmd_catalog_locate(args)` |
-| `cmd_catalog_search` | function | `cli/src/anna_cli/main.py:324` | `def cmd_catalog_search(args)` |
-| `cmd_catalog_show` | function | `cli/src/anna_cli/main.py:349` | `def cmd_catalog_show(args)` |
-| `cmd_catalog_torrents_index` | function | `cli/src/anna_cli/main.py:542` | `def cmd_catalog_torrents_index(args)` |
-| `cmd_catalog_torrents_sync` | function | `cli/src/anna_cli/main.py:535` | `def cmd_catalog_torrents_sync(args)` |
-| `cmd_collections_archive` | function | `cli/src/anna_cli/main.py:685` | `def cmd_collections_archive(args)` |
-| `cmd_collections_create` | function | `cli/src/anna_cli/main.py:660` | `def cmd_collections_create(args)` |
-| `cmd_collections_grant` | function | `cli/src/anna_cli/main.py:674` | `def cmd_collections_grant(args)` |
-| `cmd_decrypt` | function | `cli/src/anna_cli/main.py:578` | `def cmd_decrypt(args)` |
-| `cmd_decrypt_cap` | function | `cli/src/anna_cli/main.py:586` | `def cmd_decrypt_cap(args)` |
-| `cmd_doctor` | function | `cli/src/anna_cli/main.py:441` | `def cmd_doctor(args)` |
-| `cmd_encrypt` | function | `cli/src/anna_cli/main.py:567` | `def cmd_encrypt(args)` |
-| `cmd_index` | function | `cli/src/anna_cli/main.py:268` | `def cmd_index(args)` |
-| `cmd_ipfs_add` | function | `cli/src/anna_cli/main.py:598` | `def cmd_ipfs_add(args)` |
-| `cmd_keys_generate` | function | `cli/src/anna_cli/main.py:557` | `def cmd_keys_generate(args)` |
-| `cmd_magnet` | function | `cli/src/anna_cli/main.py:115` | `def cmd_magnet(args)` |
-| `cmd_moderate_restore` | function | `cli/src/anna_cli/main.py:701` | `def cmd_moderate_restore(args)` |
-| `cmd_moderate_withdraw` | function | `cli/src/anna_cli/main.py:693` | `def cmd_moderate_withdraw(args)` |
-| `cmd_node_assign` | function | `cli/src/anna_cli/main.py:477` | `def cmd_node_assign(args)` |
-| `cmd_node_init` | function | `cli/src/anna_cli/main.py:458` | `def cmd_node_init(args)` |
-| `cmd_node_status` | function | `cli/src/anna_cli/main.py:511` | `def cmd_node_status(args)` |
-| `cmd_publish` | function | `cli/src/anna_cli/main.py:136` | `def cmd_publish(args)` |
-| `cmd_seed` | function | `cli/src/anna_cli/main.py:648` | `def cmd_seed(args)` |
-| `cmd_torrent_create` | function | `cli/src/anna_cli/main.py:603` | `def cmd_torrent_create(args)` |
-| `main` | function | `cli/src/anna_cli/main.py:917` | `def main(argv)` |
-| `progress` | function | `cli/src/anna_cli/main.py:543` | `def progress(count)` |
+| `_load_checkpoint` | function | `cli/src/anna_cli/main.py:259` | `def _load_checkpoint(path, registry, collections)` |
+| `_require_address` | function | `cli/src/anna_cli/main.py:110` | `def _require_address(value, env_name, label)` |
+| `_write_secret` | function | `cli/src/anna_cli/main.py:105` | `def _write_secret(path, text)` |
+| `build_parser` | function | `cli/src/anna_cli/main.py:711` | `def build_parser()` |
+| `cmd_broadcast` | function | `cli/src/anna_cli/main.py:431` | `def cmd_broadcast(args)` |
+| `cmd_catalog_locate` | function | `cli/src/anna_cli/main.py:368` | `def cmd_catalog_locate(args)` |
+| `cmd_catalog_search` | function | `cli/src/anna_cli/main.py:326` | `def cmd_catalog_search(args)` |
+| `cmd_catalog_show` | function | `cli/src/anna_cli/main.py:351` | `def cmd_catalog_show(args)` |
+| `cmd_catalog_torrents_index` | function | `cli/src/anna_cli/main.py:544` | `def cmd_catalog_torrents_index(args)` |
+| `cmd_catalog_torrents_sync` | function | `cli/src/anna_cli/main.py:537` | `def cmd_catalog_torrents_sync(args)` |
+| `cmd_collections_archive` | function | `cli/src/anna_cli/main.py:687` | `def cmd_collections_archive(args)` |
+| `cmd_collections_create` | function | `cli/src/anna_cli/main.py:662` | `def cmd_collections_create(args)` |
+| `cmd_collections_grant` | function | `cli/src/anna_cli/main.py:676` | `def cmd_collections_grant(args)` |
+| `cmd_decrypt` | function | `cli/src/anna_cli/main.py:580` | `def cmd_decrypt(args)` |
+| `cmd_decrypt_cap` | function | `cli/src/anna_cli/main.py:588` | `def cmd_decrypt_cap(args)` |
+| `cmd_doctor` | function | `cli/src/anna_cli/main.py:443` | `def cmd_doctor(args)` |
+| `cmd_encrypt` | function | `cli/src/anna_cli/main.py:569` | `def cmd_encrypt(args)` |
+| `cmd_index` | function | `cli/src/anna_cli/main.py:270` | `def cmd_index(args)` |
+| `cmd_ipfs_add` | function | `cli/src/anna_cli/main.py:600` | `def cmd_ipfs_add(args)` |
+| `cmd_keys_generate` | function | `cli/src/anna_cli/main.py:559` | `def cmd_keys_generate(args)` |
+| `cmd_magnet` | function | `cli/src/anna_cli/main.py:117` | `def cmd_magnet(args)` |
+| `cmd_moderate_restore` | function | `cli/src/anna_cli/main.py:703` | `def cmd_moderate_restore(args)` |
+| `cmd_moderate_withdraw` | function | `cli/src/anna_cli/main.py:695` | `def cmd_moderate_withdraw(args)` |
+| `cmd_node_assign` | function | `cli/src/anna_cli/main.py:479` | `def cmd_node_assign(args)` |
+| `cmd_node_init` | function | `cli/src/anna_cli/main.py:460` | `def cmd_node_init(args)` |
+| `cmd_node_status` | function | `cli/src/anna_cli/main.py:513` | `def cmd_node_status(args)` |
+| `cmd_publish` | function | `cli/src/anna_cli/main.py:138` | `def cmd_publish(args)` |
+| `cmd_seed` | function | `cli/src/anna_cli/main.py:650` | `def cmd_seed(args)` |
+| `cmd_torrent_create` | function | `cli/src/anna_cli/main.py:605` | `def cmd_torrent_create(args)` |
+| `main` | function | `cli/src/anna_cli/main.py:919` | `def main(argv)` |
+| `progress` | function | `cli/src/anna_cli/main.py:545` | `def progress(count)` |
 | `Assignment` | class | `cli/src/anna_cli/node.py:87` | `class Assignment` |
 | `NodeError` | class | `cli/src/anna_cli/node.py:37` | `class NodeError(ValueError)` |
 | `NodeIdentity` | class | `cli/src/anna_cli/node.py:74` | `class NodeIdentity` |
@@ -324,6 +326,8 @@ Pages: [SYMBOLS.md](SYMBOLS.md), [SYMBOLS_p2.md](SYMBOLS_p2.md)
 | `_payload_without_data` | function | `cli/tests/test_crypto.py:102` | `def _payload_without_data(envelope)` |
 | `_recipient_without_kem_ct` | function | `cli/tests/test_crypto.py:106` | `def _recipient_without_kem_ct(envelope)` |
 | `identity` | function | `cli/tests/test_crypto.py:18` | `def identity()` |
+| `test_container_rejects_bad_header` | function | `cli/tests/test_crypto.py:185` | `def test_container_rejects_bad_header(identity)` |
+| `test_container_roundtrip_and_legacy_fallback` | function | `cli/tests/test_crypto.py:173` | `def test_container_roundtrip_and_legacy_fallback(identity)` |
 | `test_envelope_is_self_describing` | function | `cli/tests/test_crypto.py:63` | `def test_envelope_is_self_describing(identity)` |
 | `test_flipping_any_sealed_byte_is_rejected` | function | `cli/tests/test_crypto.py:145` | `def test_flipping_any_sealed_byte_is_rejected(identity, target)` |
 | `test_malformed_envelopes_fail_cleanly` | function | `cli/tests/test_crypto.py:130` | `def test_malformed_envelopes_fail_cleanly(identity, mutate)` |
@@ -492,9 +496,5 @@ Pages: [SYMBOLS.md](SYMBOLS.md), [SYMBOLS_p2.md](SYMBOLS_p2.md)
 | `p_enum` | method | `contracts/lib/forge-std/scripts/vm.py:545` | `def p_enum(self, enum)` |
 | `p_enum_variants` | method | `contracts/lib/forge-std/scripts/vm.py:551` | `def p_enum_variants(self, variants)` |
 | `p_enums` | method | `contracts/lib/forge-std/scripts/vm.py:541` | `def p_enums(self, enums)` |
-| `p_error` | method | `contracts/lib/forge-std/scripts/vm.py:529` | `def p_error(self, error)` |
-| `p_errors` | method | `contracts/lib/forge-std/scripts/vm.py:525` | `def p_errors(self, errors)` |
-| `p_event` | method | `contracts/lib/forge-std/scripts/vm.py:537` | `def p_event(self, event)` |
-| `p_events` | method | `contracts/lib/forge-std/scripts/vm.py:533` | `def p_events(self, events)` |
 
 Next: [SYMBOLS_p2.md](SYMBOLS_p2.md)

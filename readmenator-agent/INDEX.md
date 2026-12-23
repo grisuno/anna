@@ -10,7 +10,7 @@
 | `cli/src/anna_cli/bridge.py` | with_md5: Attach the catalog md5 to a metadata URI as a query-style fragment. | anna_cli | 4 | 2 |
 | `cli/src/anna_cli/catalog.py` | - | anna_cli | 24 | 1 |
 | `cli/src/anna_cli/chain.py` | - | anna_cli | 12 | 1 |
-| `cli/src/anna_cli/crypto.py` | - | anna_cli | 14 | 1 |
+| `cli/src/anna_cli/crypto.py` | unpack_envelope: Read the versioned binary container, or a legacy bare-JSON envelope. | anna_cli | 16 | 1 |
 | `cli/src/anna_cli/doctor.py` | - | anna_cli | 7 | 2 |
 | `cli/src/anna_cli/events.py` | - | anna_cli | 8 | 1 |
 | `cli/src/anna_cli/index.py` | dedupe_events: Drop repeated logs by (tx, logIndex), keeping the first occurrence. | anna_cli | 7 | 1 |
@@ -31,7 +31,7 @@
 | `cli/tests/test_catalog.py` | - | tests | 17 | 0 |
 | `cli/tests/test_chain.py` | - | tests | 19 | 0 |
 | `cli/tests/test_cli.py` | - | tests | 31 | 0 |
-| `cli/tests/test_crypto.py` | - | tests | 20 | 0 |
+| `cli/tests/test_crypto.py` | - | tests | 22 | 0 |
 | `cli/tests/test_doctor.py` | - | tests | 9 | 0 |
 | `cli/tests/test_encryption_bdd.py` | - | tests | 8 | 0 |
 | `cli/tests/test_events.py` | - | tests | 9 | 0 |
@@ -103,7 +103,7 @@
 | `web/src/components/WalletBar.tsx` | - | components | 1 | 1 |
 | `web/src/lib/config.ts` | - | lib | 5 | 8 |
 | `web/src/lib/contracts.ts` | - | lib | 0 | 2 |
-| `web/src/lib/crypto.ts` | - | lib | 13 | 5 |
+| `web/src/lib/crypto.ts` | - | lib | 15 | 5 |
 | `web/src/lib/files.ts` | - | lib | 2 | 4 |
 | `web/src/lib/gateway.ts` | - | lib | 6 | 4 |
 | `web/src/lib/magnet.ts` | - | lib | 4 | 5 |

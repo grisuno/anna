@@ -11,7 +11,7 @@ These files have the most connections. Changes here have high blast radius.
 - `cli/src/anna_cli/aa_torrents.py` (score: 13.30, imported by 5 files)
 - `web/src/components/DownloadPanel.tsx` (score: 12.50, imported by 1 files)
 - `web/src/components/SeedPanel.tsx` (score: 12.30, imported by 1 files)
-- `web/src/lib/crypto.ts` (score: 11.30, imported by 5 files)
+- `web/src/lib/crypto.ts` (score: 11.50, imported by 5 files)
 - `web/src/lib/gateway.ts` (score: 10.60, imported by 4 files)
 - `web/src/components/CollectionsPanel.tsx` (score: 10.50, imported by 1 files)
 
@@ -35,8 +35,8 @@ Editing these files can break the listed number of dependents. Run their tests a
 - `web/src/lib/private-fetch.js` -- complexity: 0.3, centrality: 1.0, combined: 0.7
 - `contracts/lib/forge-std/scripts/vm.py` -- complexity: 1.0, centrality: 0.1, combined: 0.4
 - `gateway/src/index.ts` -- complexity: 0.0, centrality: 0.6, combined: 0.4
-- `cli/src/anna_cli/main.py` -- complexity: 0.4, centrality: 0.2, combined: 0.3
 - `web/src/lib/crypto.ts` -- complexity: 0.2, centrality: 0.4, combined: 0.3
+- `cli/src/anna_cli/main.py` -- complexity: 0.4, centrality: 0.2, combined: 0.3
 - `indexer/test/events.test.ts` -- complexity: 0.1, centrality: 0.4, combined: 0.3
 - `web/src/lib/private-fetch-opfs.js` -- complexity: 0.2, centrality: 0.3, combined: 0.2
 - `web/src/components/CollectionsPanel.tsx` -- complexity: 0.1, centrality: 0.3, combined: 0.2

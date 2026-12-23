@@ -18,13 +18,13 @@ Open work clusters around documentation (7% file coverage), 0 security findings,
 | Metric | Value |
 |--------|-------|
 | Files | 121 |
-| Symbols | 752 |
+| Symbols | 758 |
 | Resolved imports | 112 |
 | Languages | js, py, sh, ts, tsx |
 | Communities | 9 |
 | Doc coverage | 7% (9/121 files) |
 | Security findings | 0 |
-| Estimated read cost | ~5150 tokens (chars/4, offline so $0) |
+| Estimated read cost | ~5199 tokens (chars/4, offline so $0) |
 
 ## Reading Order
 
@@ -67,10 +67,10 @@ readmenator query "<question>" --target anna
 - 2 -> 3: depends_on (strength 0.9, EXTRACTED)
 - 2 -> 7: depends_on (strength 0.9, EXTRACTED)
 - 0 -> 1: shares_context (strength 0.5, INFERRED)
-- 0 -> 5: shares_context (strength 0.5, INFERRED)
 - 0 -> 7: shares_context (strength 0.5, INFERRED)
 - 0 -> 8: shares_context (strength 0.5, INFERRED)
 - 1 -> 2: shares_context (strength 0.5, INFERRED)
+- 1 -> 3: shares_context (strength 0.5, INFERRED)
 
 ## Navigation Tips
 

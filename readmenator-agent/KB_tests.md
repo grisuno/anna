@@ -183,6 +183,8 @@
   - `test_malformed_envelopes_fail_cleanly` (function, line 130) `def test_malformed_envelopes_fail_cleanly(identity, mutate)`
   - `test_non_object_envelope_rejected` (function, line 139) `def test_non_object_envelope_rejected(identity)`
   - `test_flipping_any_sealed_byte_is_rejected` (function, line 145) `def test_flipping_any_sealed_byte_is_rejected(identity, target)`
+  - `test_container_roundtrip_and_legacy_fallback` (function, line 173) `def test_container_roundtrip_and_legacy_fallback(identity)`
+  - `test_container_rejects_bad_header` (function, line 185) `def test_container_rejects_bad_header(identity)`
 
 ## cli/tests/test_doctor.py
 - Layer: testing

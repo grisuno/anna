@@ -119,6 +119,10 @@ reads directly or consume such a document.
 
 ## E2E envelope format
 
+`.anna` files use a versioned container: `ANNA` magic, version, kem id, suite id,
+flags, a big-endian u32 body length, then the JSON envelope. Readers accept both
+the container and legacy bare-JSON envelopes, so old files keep decrypting.
+
 ```
 {
   "v": 1,

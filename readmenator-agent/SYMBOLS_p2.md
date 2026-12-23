@@ -3,6 +3,10 @@ Previous: [SYMBOLS.md](SYMBOLS.md)
 
 | Symbol | Kind | File:Line | Signature |
 |--------|------|-----------|-----------|
+| `p_error` | method | `contracts/lib/forge-std/scripts/vm.py:529` | `def p_error(self, error)` |
+| `p_errors` | method | `contracts/lib/forge-std/scripts/vm.py:525` | `def p_errors(self, errors)` |
+| `p_event` | method | `contracts/lib/forge-std/scripts/vm.py:537` | `def p_event(self, event)` |
+| `p_events` | method | `contracts/lib/forge-std/scripts/vm.py:533` | `def p_events(self, events)` |
 | `p_function` | method | `contracts/lib/forge-std/scripts/vm.py:584` | `def p_function(self, func)` |
 | `p_functions` | method | `contracts/lib/forge-std/scripts/vm.py:580` | `def p_functions(self, cheatcodes)` |
 | `p_prelude` | method | `contracts/lib/forge-std/scripts/vm.py:512` | `def p_prelude(self, contract)` |
@@ -167,19 +171,21 @@ Previous: [SYMBOLS.md](SYMBOLS.md)
 | `REGISTRY_ADDRESS` | function | `web/src/lib/config.ts:25` | `` |
 | `ZERO_COLLECTION` | function | `web/src/lib/config.ts:42` | `` |
 | `defaultGateway` | function | `web/src/lib/config.ts:15` | `` |
-| `aad` | function | `web/src/lib/crypto.ts:125` | `` |
-| `aesDecrypt` | function | `web/src/lib/crypto.ts:110` | `` |
-| `aesEncrypt` | function | `web/src/lib/crypto.ts:95` | `` |
-| `decrypt` | function | `web/src/lib/crypto.ts:170` | `` |
-| `deriveKey` | function | `web/src/lib/crypto.ts:77` | `` |
-| `encrypt` | function | `web/src/lib/crypto.ts:133` | `` |
-| `fromBase64` | function | `web/src/lib/crypto.ts:34` | `` |
-| `generateIdentity` | function | `web/src/lib/crypto.ts:41` | `` |
-| `parsePublicKeys` | function | `web/src/lib/crypto.ts:65` | `` |
-| `publicKeyOf` | function | `web/src/lib/crypto.ts:57` | `` |
-| `secretKeyOf` | function | `web/src/lib/crypto.ts:61` | `` |
-| `toBase64` | function | `web/src/lib/crypto.ts:28` | `` |
-| `toBytes` | function | `web/src/lib/crypto.ts:51` | `` |
+| `aad` | function | `web/src/lib/crypto.ts:144` | `` |
+| `aesDecrypt` | function | `web/src/lib/crypto.ts:129` | `` |
+| `aesEncrypt` | function | `web/src/lib/crypto.ts:114` | `` |
+| `decrypt` | function | `web/src/lib/crypto.ts:189` | `` |
+| `deriveKey` | function | `web/src/lib/crypto.ts:96` | `` |
+| `encrypt` | function | `web/src/lib/crypto.ts:152` | `` |
+| `fromBase64` | function | `web/src/lib/crypto.ts:53` | `` |
+| `generateIdentity` | function | `web/src/lib/crypto.ts:60` | `` |
+| `length` | function | `web/src/lib/crypto.ts:39` | `` |
+| `parsePublicKeys` | function | `web/src/lib/crypto.ts:84` | `` |
+| `publicKeyOf` | function | `web/src/lib/crypto.ts:76` | `` |
+| `secretKeyOf` | function | `web/src/lib/crypto.ts:80` | `` |
+| `toBase64` | function | `web/src/lib/crypto.ts:47` | `` |
+| `toBytes` | function | `web/src/lib/crypto.ts:70` | `` |
+| `unpackEnvelope` | function | `web/src/lib/crypto.ts:29` | `` |
 | `downloadBlob` | function | `web/src/lib/files.ts:8` | `` |
 | `safeFileName` | function | `web/src/lib/files.ts:1` | `` |
 | `checkAvailability` | function | `web/src/lib/gateway.ts:90` | `` |

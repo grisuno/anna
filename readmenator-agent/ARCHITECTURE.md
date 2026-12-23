@@ -123,7 +123,7 @@
 - `cli/src/anna_cli/bridge.py` -> __future__, re, urllib.parse
 - `cli/src/anna_cli/catalog.py` -> __future__, dataclasses, json, re, typing, urllib.error, urllib.parse, urllib.request
 - `cli/src/anna_cli/chain.py` -> __future__, eth_account, os, time
-- `cli/src/anna_cli/crypto.py` -> __future__, base64, cryptography.hazmat.primitives, cryptography.hazmat.primitives.ciphers.aead, cryptography.hazmat.primitives.kdf.hkdf, kyber_py.ml_kem, os
+- `cli/src/anna_cli/crypto.py` -> __future__, base64, cryptography.hazmat.primitives, cryptography.hazmat.primitives.ciphers.aead, cryptography.hazmat.primitives.kdf.hkdf, json, kyber_py.ml_kem, os
 - `cli/src/anna_cli/doctor.py` -> __future__, dataclasses, importlib.util, pathlib, shutil, sys, typing
 - `cli/src/anna_cli/events.py` -> __future__
 - `cli/src/anna_cli/index.py` -> __future__, dataclasses, typing
@@ -143,7 +143,7 @@
 - `cli/tests/test_catalog.py` -> anna_cli.catalog, io, json, pytest, urllib.error
 - `cli/tests/test_chain.py` -> anna_cli.chain, eth_account, pytest
 - `cli/tests/test_cli.py` -> anna_cli, anna_cli.abi, anna_cli.chain, anna_cli.crypto, anna_cli.main, gzip, importlib, io, json, pytest
-- `cli/tests/test_crypto.py` -> anna_cli.crypto, copy, pytest
+- `cli/tests/test_crypto.py` -> anna_cli.crypto, copy, json, pytest
 - `cli/tests/test_encryption_bdd.py` -> anna_cli.crypto, pytest, pytest_bdd
 - `cli/tests/test_events.py` -> anna_cli.abi, anna_cli.events
 - `cli/tests/test_index.py` -> anna_cli.index
